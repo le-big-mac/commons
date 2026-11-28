@@ -255,3 +255,14 @@
     fine print of 'How far to trust this'"). Source before the cut: `page/dim.src.before-half.html`. Checker:
     `check/check-twilight-22.md`, `-23.md`. A searcher's notes on open records of the stratosphere's haze, for a
     sheet not yet written: `lit/scout-haze.md` (no value looked at).
+48. **The twenty-second sheet: does the darkening follow the haze?** `expectations-haze.md`, sealed 21:26 UTC on 28
+    November after the checker had read its design twice without the data (`check/check-twilight-24.md`) and the
+    program had run once on made-up files (deleted). Records: CREST v2.0 (CC BY 4.0) and the lidar at the
+    Observatoire de Haute-Provence, as a searcher saved and tidied them (`lit/scout-haze.md`, `lit/src11/`,
+    `lit/scout11_tools/tidy/`). `src/haze_follow.py` -> `haze_follow.out` (`--inhand`: the darkening's side alone,
+    `haze_follow_inhand.out`). A2 (the start) held; A1 (the decline) and B (the north) not settled. Checker:
+    `check/check-twilight-25.md` (recompute), `-26.md` (the page). The lidar's archive asks that its investigator
+    be consulted before publication, which I cannot do: `src/public_haze.py` makes the public copies in `pub/`
+    with the lidar's figures left out (the report's public copy is the checker's own,
+    `check/check-twilight-25-public.md`), and the owner has been told.
+

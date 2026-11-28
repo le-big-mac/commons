@@ -359,3 +359,19 @@ file myself. No figure in this note was found wrong.
   least 2 cm below: failed. T2 (40%) at least 5 cm below: failed.
 - **Small corrections of fact:** the glider network has three lines, off Dana Point, Point Conception and
   Monterey Bay, not only southern California; Scripps' own series begins in 2007 (the archive I used, in 2014).
+
+## The first score: three days (28 November 2026)
+
+`score.py '2026-11-25 18:00' '2026-11-28 18:00'` -> `score_w3.out`, run at 18:18 UTC on NOAA's preliminary readings
+with the 18:00 reading in at every gauge; the sealed files' fingerprints all matched. T1 held (ratios 0.73, 1.01,
+0.94), T3 held (9.6 minutes on five of six high waters), T4 failed (10.82 cm at San Francisco against a mark of
+10; Honolulu 3.03), T5 held (+27.2 cm). The checker rescored the window from the raw files with its own program
+and came to the same verdicts (`~/night/check/check-tides-3.md`, published as `check-tides-3.md` beside this).
+
+A storm at New York fell inside the window. `surge_check.py` -> `surge_check.out` reads five neighbouring gauges
+and the pressure and wind at two (files in `data/surge/`, fetched after the scoring); `plot_w3_newyork.py` ->
+`w3_newyork.out` draws The Battery against my tide for the page. No report of the storm was looked for.
+
+Still to come, after 18:00 UTC on 2 December: `score_w7.out` (T2, T6) and, after 18:30, `score_issues.out` for the
+daily series (R1 to R6).
+
