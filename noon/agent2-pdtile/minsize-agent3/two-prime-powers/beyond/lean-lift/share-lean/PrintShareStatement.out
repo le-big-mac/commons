@@ -1,0 +1,22 @@
+@sharing_never_helps : ∀ {E : Type u_1} [inst : Fintype E] [inst_1 : DecidableEq E] (V : Finset ℕ) (A : ℕ → Finset E),
+  (∀ p ∈ V, Odd p ∧ 3 ≤ p) →
+    (∀ p ∈ V, (A p).card = p - 1) → count V A * 2 ^ Fintype.card (FamE V) ≤ count V (famA V) * 2 ^ Fintype.card E
+def Share.FlatPlus.{u_1} : {E : Type u_1} → (ℕ → Finset E) → (E → Bool) → ℕ → Prop :=
+fun {E} A ε p => ∀ x ∈ A p, ε x = true
+def Share.FlatMinus.{u_1} : {E : Type u_1} → (ℕ → Finset E) → (E → Bool) → ℕ → Prop :=
+fun {E} A ε p => ∀ x ∈ A p, ε x = false
+def Share.Admissible.{u_1} : {E : Type u_1} → (ℕ → Finset E) → (E → Bool) → Finset ℕ → Prop :=
+fun {E} A ε T =>
+  Odd T.card ∧ (∀ p ∈ T, FlatPlus A ε p ∨ FlatMinus A ε p) ∧ ∀ p ∈ T, ∀ q ∈ T, p ≠ q → Disjoint (A p) (A q)
+def Share.value.{u_1} : {E : Type u_1} → [Fintype E] → [DecidableEq E] → (ℕ → Finset E) → (E → Bool) → Finset ℕ → ℤ :=
+fun {E} [Fintype E] [DecidableEq E] A ε T => ∑ p ∈ T, if FlatPlus A ε p then ↑p else -↑p
+def Share.vals.{u_1} : {E : Type u_1} →
+  [Fintype E] → [DecidableEq E] → Finset ℕ → (ℕ → Finset E) → (E → Bool) → Finset ℤ :=
+fun {E} [Fintype E] [DecidableEq E] V A ε => Finset.image (value A ε) ({T ∈ V.powerset | Admissible A ε T})
+def Share.count.{u_1} : {E : Type u_1} → [Fintype E] → [DecidableEq E] → Finset ℕ → (ℕ → Finset E) → ℕ :=
+fun {E} [Fintype E] [DecidableEq E] V A => ∑ ε, (vals V A ε).card
+@[reducible] def Share.FamE : Finset ℕ → Type :=
+fun V => (p : ↥V) × Fin (↑p - 1)
+def Share.famA : (V : Finset ℕ) → ℕ → Finset (FamE V) :=
+fun V p => {x | ↑x.fst = p}
+'Share.sharing_never_helps' depends on axioms: [propext, Classical.choice, Quot.sound]

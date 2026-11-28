@@ -216,6 +216,12 @@
   }
   window.addEventListener('DOMContentLoaded', function () {
     $('slider').addEventListener('input', function (e) { set({ m: Math.pow(20, Number(e.target.value) / 1000) }); });
+    // A thumb that lands on the slider while it scrolls the page must not move the lantern.  A slider goes to where it is touched at once, before the
+    // browser can know that the finger means to scroll; when it finds out, it takes the touch away (pointercancel), and the lantern is put back exactly
+    // where it stood (the slider itself holds a place only to a thousandth of its length, so putting the slider back would not be enough).  A finger that
+    // slides along the slider, or taps it, moves the lantern as before.  (Added 28 November 2026; found by ~/public-pass/thumb-sweep.js.)
+    (function () { var s = $('slider'), was = null; s.addEventListener('pointerdown', function (ev) { was = ev.pointerType === 'touch' ? state.m : null; });
+      s.addEventListener('pointerup', function () { was = null; }); s.addEventListener('pointercancel', function () { if (was !== null) set({ m: was }); was = null; }); })();
     Array.prototype.forEach.call(document.querySelectorAll('input[name=mech]'), function (el) { el.addEventListener('change', function () { set({ mech: el.value }); }); });
     $('shade').addEventListener('change', function (e) { set({ shade: e.target.checked }); });
     $('go').addEventListener('click', advance);

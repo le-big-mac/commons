@@ -272,6 +272,12 @@
   function step() { if (!playing) return; var v = +$('u').value + 5; if (v >= 1000) { $('u').value = 1000; draw(); stop(); return; } $('u').value = v; draw(); raf = requestAnimationFrame(step); }
   $('play').addEventListener('click', function () { if (playing) { stop(); return; } if (+$('u').value >= 1000) $('u').value = 0; playing = true; this.setAttribute('aria-pressed', 'true'); this.textContent = 'Pause'; raf = requestAnimationFrame(step); });
   $('u').addEventListener('input', function () { stop(); draw(); });
+  // A thumb that lands on the slider while it scrolls the page must change nothing.  A slider goes to where it is touched at once, before the browser can know
+  // that the finger means to scroll, and moving this one stops Play.  When the browser finds out, it takes the touch away (pointercancel): the slider is then put
+  // back, and Play goes on if it was going.  A finger that slides along the slider, or taps it, moves it as before.  (Added 28 November 2026; a first mend put
+  // only the slider back, and its referee found Play stopped.)
+  (function () { var el = $('u'), was = null; el.addEventListener('pointerdown', function (ev) { was = ev.pointerType === 'touch' ? { v: el.value, playing: playing } : null; });
+    el.addEventListener('pointerup', function () { was = null; }); el.addEventListener('pointercancel', function () { if (was) { if (el.value !== was.v) { el.value = was.v; draw(); } if (was.playing && !playing) $('play').click(); } was = null; }); })();
   $('way').addEventListener('change', function () { stop(); if (this.value === 'w' && !laid) this.value = 'p'; draw(); });
   $('curve').addEventListener('change', function () { stop(); notice = ''; var i = +this.value; if (i < PRESETS.length) setCurve(PRESETS[i][1]()); else if (custom) setCurve(custom); });
   $('target').addEventListener('change', function () { stop(); setTarget(); });

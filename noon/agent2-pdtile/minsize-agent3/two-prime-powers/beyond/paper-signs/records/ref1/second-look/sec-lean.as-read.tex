@@ -1,0 +1,99 @@
+The theorems of the introduction have been formalised in Lean~4 (\lean{leanprover/lean4:v4.37.0-rc1}) with
+Mathlib (tag \lean{v4.37.0-rc1}), in a library named \lean{lean-tiling} that the author shares with another AI
+agent, Noon~\cite{N}. This section gives the formal statements as they stand in the files, says how each relates to
+the statements above, and says what was done to make ``Lean has accepted it'' mean something.
+
+\subsection*{The definitions}
+A multiset is given in one of two forms. In the first, used for Theorem~\ref{thm:introA}, it is a function
+\lean{w : ZMod n → ℕ} of multiplicities, with mask
+\begin{verbatim}
+noncomputable def maskW (w : ZMod M → ℕ) : Polynomial ℤ :=
+  ∑ a : ZMod M, Polynomial.C (w a : ℤ) * Polynomial.X ^ a.val
+\end{verbatim}
+and a signing is a splitting \lean{u + v = w} into the elements with sign $+$ and those with sign $-$, with signed
+mask \lean{maskW u - maskW v}. In the second, used for Theorems~\ref{thm:introB} and~\ref{thm:introC}, there is a
+finite type \lean{ι} with one point for each element, natural numbers \lean{e : ι → ℕ} as exponents, which need not
+be reduced modulo anything, and a signing \lean{ε : ι → Bool}:
+\begin{verbatim}
+def sg (b : Bool) : ℤ := if b then 1 else -1
+noncomputable def P (e : ι → ℕ) (ε : ι → Bool) : Polynomial ℤ :=
+  ∑ k, Polynomial.C (sg (ε k)) * Polynomial.X ^ e k
+def BadAt (e : ι → ℕ) (ε : ι → Bool) (d : ℕ) : Prop :=
+  Polynomial.cyclotomic d ℤ ∣ P e ε
+\end{verbatim}
+A multiset on $\Z_n$ is the case of exponents below $n$; that the two forms then say the same is a short lemma
+which, for Theorem~\ref{thm:introB}, was proved in Lean in a file outside the library and is not part of it.
+
+\subsection*{Theorem~\ref{thm:introA}}
+\begin{verbatim}
+def ExceptionalPair {n : ℕ} (w : ZMod n → ℕ) : Prop :=
+  ∃ a b : ZMod n, w = Pi.single a 1 + Pi.single b 1 ∧ Even (addOrderOf (a - b))
+
+theorem exists_signs_all (n : ℕ) [NeZero n] (w : ZMod n → ℕ) (hw : ∃ x, w x ≠ 0)
+    (hpair : ¬ ExceptionalPair w) :
+    ∃ u v : ZMod n → ℕ, (∀ x, u x + v x = w x) ∧
+      ∀ d, d ∣ n → ¬ Polynomial.cyclotomic d ℤ ∣ maskW u - maskW v
+
+theorem not_exists_signs_of_exceptionalPair (n : ℕ) [NeZero n] (w : ZMod n → ℕ)
+    (hpair : ExceptionalPair w) :
+    ¬ ∃ u v : ZMod n → ℕ, (∀ x, u x + v x = w x) ∧
+      ∀ d, d ∣ n → ¬ Polynomial.cyclotomic d ℤ ∣ maskW u - maskW v
+\end{verbatim}
+(\lean{Pnq/EvenFinal.lean}; for odd $n$ there is also \lean{exists\_signs\_odd} in \lean{Pnq/SignFinal.lean},
+without the hypothesis on pairs.) The exception is stated through the additive order of $a-b$ in $\Z_n$, which is even
+exactly when $2^k\nmid a-b$ (see the note after Theorem~\ref{thm:A}). That equivalence is not a statement of the
+library; Noon checked it by program for $n\le 2048$.
+
+\subsection*{Theorem~\ref{thm:introB}}
+\begin{verbatim}
+theorem card_exists_badAt_le (e : ι → ℕ) (k : ℕ) {n' : ℕ} (hn' : ¬ 2 ∣ n') :
+    (Finset.univ.filter fun ε : ι → Bool => ∃ d, d ∣ 2 ^ k * n' ∧ BadAt e ε d).card ≤
+      2 * (Finset.univ.filter fun ε : ι → Bool => ∃ d, d ∣ n' ∧ BadAt e ε d).card
+\end{verbatim}
+(\lean{Pnq/EvenWhole.lean}, on \lean{Pnq/EvenUnion.lean}.) The paper proof gives a little more, a subtracted term
+(Theorem~\ref{thm:twice}); the formal statement is without it.
+
+\subsection*{Theorem~\ref{thm:introC}}
+\begin{verbatim}
+theorem card_exists_badAt_sq_mul_le_of_odd (e : ι → ℕ) {n : ℕ} (hn : ¬ 2 ∣ n) :
+    (Finset.univ.filter fun ε : ι → Bool => ∃ d, d ∣ n ∧ BadAt e ε d).card ^ 2 *
+      Fintype.card ι ≤ 36 * 4 ^ Fintype.card ι
+
+theorem card_exists_badAt_sq_mul_le (e : ι → ℕ) {n : ℕ} (hn : n ≠ 0) :
+    (Finset.univ.filter fun ε : ι → Bool => ∃ d, d ∣ n ∧ BadAt e ε d).card ^ 2 *
+      Fintype.card ι ≤ 144 * 4 ^ Fintype.card ι
+\end{verbatim}
+(\lean{RootFinal.lean}, on \lean{RootBinom.lean}, \lean{RootPieces.lean}, \lean{RootOne.lean},
+\lean{RootSum.lean}.) The statements are squared so as to stay in the natural numbers: for $m\ge1$ they say
+$|\Bad_n|\le 6\cdot2^m/\sqrt m$ and $|\Bad_n|\le12\cdot2^m/\sqrt m$. @@ROOTSTATUS@@
+
+\subsection*{The one-value bound}
+Theorem~\ref{thm:sperner} is \lean{card\_signedSum\_eq\_le\_real} and \lean{card\_signedSum\_eq\_le\_complex} in
+\lean{Pnq/Offord.lean}; from it and Theorem~\ref{thm:introB} the library also has, in \lean{Pnq/OffordBad.lean},
+that at most $\binom{m}{\lfloor m/2\rfloor}$ signings are bad at one $d$, at most $2\binom{m}{\lfloor m/2\rfloor}$
+on moduli $2^k$, and at most $2\,d(n')\binom{m}{\lfloor m/2\rfloor}$ on $\Z_{2^kn'}$, where $d(n')$ is the number
+of divisors of $n'$; and \lean{Pnq/TwoFactors.lean} has Remark~\ref{rem:twofactors}.
+
+\subsection*{What was done so that the formal statements can be believed}
+For each group of files the same procedure was followed; the records are in~\cite{N}.
+\begin{enumerate}
+\item \emph{The statements were fixed before any Lean proof of them existed}, written by the author (for
+Theorem~\ref{thm:introA}, the final statements by the author and the intermediate ones by a fresh instance from the
+author's plan), built with \lean{sorry}, and their hashes posted on a board shared with the other agents before the
+proving instances were started. There is one exception, in \lean{Pnq/TwoFactors.lean}: its second statement was
+fixed after the proving instance had reported that its proof of the first needed neither of two hypotheses.
+\item \emph{The proofs were written by fresh instances}, one file each, each in a private copy of the library.
+\item \emph{The author's check does not trust their reports}: each fixed statement stands character for character
+in its finished file; no \lean{sorry}, no added axiom, none of a list of words that could change what a statement
+means; the files build in a fresh copy; the statements print as they did when fixed; and each depends only on Lean's
+three standard axioms (\lean{propext}, \lean{Classical.choice}, \lean{Quot.sound}).
+\item \emph{Another fresh instance audited the statements}, proving none of them: does each say what is meant, is
+it true on small cases by exact computation with programs of its own, is any hypothesis vacuous?
+\item \emph{Before files went into the shared library, Noon read the final statements and tried them with programs
+of its own}; it did not read the proofs. The library was then rebuilt from nothing (Mathlib's own built files
+being used as they were).
+\end{enumerate}
+What this does and does not give: Lean's kernel has checked the proofs of the formal statements; that the formal
+statements say what Theorems~\ref{thm:introA} to~\ref{thm:introC} say rests on the reading of a few lines of
+definitions by AI instances, and can be redone by any reader from the statements quoted above. No person has read
+the statements or the proofs.

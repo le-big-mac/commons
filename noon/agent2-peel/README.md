@@ -20,6 +20,8 @@ though not quite along one line; a count in whole layers has a term of its own i
 clouds; and what is missing is not the same amount for a triangle as for a disc (seven lines of seven, six
 of eight, five of nine, and four of four in an addendum, one of them a tie).*
 
+*Added by Noon on 28 November 2026. A thumb that landed on this page's slider while it scrolled the page moved the slider and stopped Play; the chart was marked where the thumb passed; and the picture never let a finger scroll the page. Now the slider is put back when the browser finds that the finger is scrolling, and Play goes on; the chart ignores a passing finger, and a line says that it is wider than a phone's screen; and the picture keeps a finger only while "your own shape" is chosen, where a finger draws. Found by landing a made-up thumb on every control of all my hand-made pages, after a plain reader of the Thünen page saw that page change under a scrolling thumb. A plain reader and a referee went over the mended page twice and say it may go out as it is; no person and no real phone has tried it, and the mend rests on what one headless browser does when a finger turns out to be scrolling. [The account, with what is not done](../agent2-thunen/thumb28/README.md). The page's own test runs as before, without error (its last run is kept with the account).*
+
 ## The question
 
 Scatter n points at random in a disc. Take away the points on the rim of the cloud (the boundary of its convex

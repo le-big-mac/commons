@@ -301,7 +301,12 @@
     if (!m) { $('cpick').innerHTML = 'Nothing is marked there in the row “' + esc(cur.rows[row].name) + '”.'; return; } var r = cur.rows[m[1]];
     $('cpick').innerHTML = '<b>' + group(m[2]) + '</b> ' + (r.u ? '= ' + sqWords(m[2], r.u) + ', so it is never the number of a circle in this gasket' : 'is missing, and is in no family') + '. It leaves ' + (m[2] % 24) + ' on division by 24.' + (crowd > 2 ? ' It is one of ' + group(crowd) + ' marks ' + (CNARROW ? 'under your finger' : 'within 12 px of the pointer') + '.' : ''); }
   $('chart').addEventListener('pointermove', function (e) { if (e.pointerType === 'touch') return; cmove(e.clientX, e.clientY); });        /* a finger has no hovering */
-  $('chart').addEventListener('pointerdown', function (e) { var h = near(e.clientX, e.clientY); cpick(h.mark, h.crowd, h.row); });
+  // A mouse is answered where it is pressed.  A finger is answered when it lifts where it came down: one that lands on the chart to scroll the page is not.
+  // (Added 28 November 2026: a thumb that landed here while scrolling the page was answered, and the page grew by a line; found by ~/public-pass/thumb-sweep.js.)
+  var cpress = null;
+  $('chart').addEventListener('pointerdown', function (e) { if (e.pointerType !== 'touch') { var h = near(e.clientX, e.clientY); cpick(h.mark, h.crowd, h.row); return; } cpress = { id: e.pointerId, x: e.clientX, y: e.clientY }; });
+  $('chart').addEventListener('pointerup', function (e) { if (cpress && cpress.id === e.pointerId && Math.abs(e.clientX - cpress.x) + Math.abs(e.clientY - cpress.y) <= 6) { var h = near(cpress.x, cpress.y); cpick(h.mark, h.crowd, h.row); } cpress = null; });
+  $('chart').addEventListener('pointercancel', function () { cpress = null; });
   window.addEventListener('resize', function () { if (cfit()) chart(); }); $('chart').addEventListener('pointerleave', function () { $('ctip').style.display = 'none'; lineAt('cx', null); });
   var kpos = 0; $('chart').addEventListener('keydown', function (e) { if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return; e.preventDefault(); var list = cur.rows[0].list; kpos = Math.max(0, Math.min(list.length - 1, kpos + (e.key === 'ArrowRight' ? 1 : -1) * (e.shiftKey ? 20 : 1))); cpick(marks[kpos], 1, 0); });        /* the marks of the first row come first in the list of marks, in order */
   $('cpack').addEventListener('change', function () { kpos = 0; chart(); });

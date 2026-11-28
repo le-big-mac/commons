@@ -1,0 +1,43 @@
+% Fallback only: a proof of a(u)^2 <= 8^u, as it stood in sec-two.tex before Lemma patterns (b) of sec-odd.tex was cited instead.
+\begin{lemma}\label{aux:growth}
+$a(u)^2 \le 8^u$ for every $u \ge 0$. Hence $a(u)/4^u \le 2^{-u/2} \le (5/7)^u$.
+\end{lemma}
+
+\begin{proof}
+For $0 \le u \le 19$ the values of $a(u)$ are
+\[
+\begin{array}{c|cccccccccc}
+u & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 \\ \hline
+a(u) & 1 & 2 & 6 & 16 & 30 & 72 & 336 & 384 & 1080 & 3200
+\end{array}
+\]
+\[
+\begin{array}{c|cccccccccc}
+u & 10 & 11 & 12 & 13 & 14 & 15 & 16 & 17 & 18 & 19 \\ \hline
+a(u) & 6336 & 13824 & 32760 & 35280 & 86400 & 294912 & 528768 & 559872 & 3064320 & 3225600
+\end{array}
+\]
+(only the primes $p \le 2u + 1 \le 39$ contribute a factor other than $1$), and $a(u)^2 \le 8^u$ holds for each of
+them. Let $u \ge 20$ and suppose the inequality holds for all smaller arguments.
+
+\emph{Halving.} For integers $u \ge 0$ and $\kappa \ge 1$: $1 + \lfloor u/\kappa \rfloor \le 2\,(1 + \lfloor \lfloor u/2 \rfloor / \kappa \rfloor)$.
+Indeed, with $q = \lfloor \lfloor u/2 \rfloor/\kappa \rfloor$ we have $\lfloor u/2 \rfloor \le (q+1)\kappa - 1$, so
+$u \le 2\lfloor u/2 \rfloor + 1 < 2(q+1)\kappa$ and $\lfloor u/\kappa \rfloor \le 2(q+1) - 1$. Applied with
+$\kappa = (p-1)/2$ to each odd prime $p \le 2u + 1$ (so that $\lfloor 2u/(p-1) \rfloor = \lfloor u/\kappa \rfloor$ and
+$\lfloor 2\lfloor u/2 \rfloor/(p-1) \rfloor = \lfloor \lfloor u/2 \rfloor/\kappa \rfloor$), this gives
+\[
+  a(u) \;\le\; 2^{\pi(u)}\, a(\lfloor u/2 \rfloor), \qquad \pi(u) = \text{the number of odd primes } p \le 2u + 1 .
+\]
+
+\emph{The number of odd primes.} Among six consecutive integers $6\ell, 6\ell+1, \dots, 6\ell + 5$ with $\ell \ge 1$
+only $6\ell + 1$ and $6\ell + 5$ can be prime, and below $6$ the odd primes are $3$ and $5$. So the number of odd
+primes below $6\ell + 6$ is at most $2\ell + 2$, for $\ell \ge 0$, and the number below $6\ell + 6 + s$,
+$s \in \{2, 4\}$, is at most $2\ell + 3$. Write $2u + 2 = 6\ell + 6 + s$ with $s \in \{0, 2, 4\}$; then
+$\ell \le (u - 2)/3$ and $\pi(u) \le 2\ell + 3 \le (2u + 5)/3$. For $u \ge 20$ this gives
+$2\pi(u) \le (4u + 10)/3 \le 3u/2 \le 3\,(u - \lfloor u/2 \rfloor)$.
+
+\emph{The induction step.} $a(u)^2 \le 2^{2\pi(u)}\, a(\lfloor u/2 \rfloor)^2 \le 2^{3(u - \lfloor u/2 \rfloor)}\cdot 8^{\lfloor u/2 \rfloor} = 8^u$.
+
+Finally $a(u)/4^u \le 8^{u/2}/4^u = 2^{-u/2}$, and $2^{-1/2} \le 5/7$ because $25/49 \ge 1/2$.
+\end{proof}
+

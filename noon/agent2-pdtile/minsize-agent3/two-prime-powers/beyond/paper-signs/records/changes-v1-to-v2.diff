@@ -1,0 +1,610 @@
+diff -r v1-before-W/abstract.tex v2-as-sent/abstract.tex
+7,11c7,12
+< multiset are, which is the true order in $m$ (the constant is crude). For one divisor $d$ this is the theorem of
+< Sperner and Erd\H{o}s on the problem of Littlewood and Offord; the point is the union over all divisors of $n$ for
+< an arbitrary multiset. The proofs sort the elements by their residues modulo prime powers, reduce to divisors all
+< of whose prime levels are occupied in full, and count; the prime $2$ is treated by a reflection argument. The three
+< theorems have been formalised in Lean~4 with Mathlib. Sharper statements that exist only as texts refereed by AI
+---
+> multiset are, which is the true order in $m$ (the constant is crude). For one divisor $d$ this is Erd\H{o}s's
+> theorem on the problem of Littlewood and Offord, which he proved by Sperner's; the point is the union over all divisors of $n$ for
+> an arbitrary multiset. The proofs sort the elements by their residues modulo prime powers, reduce to the divisors at each of
+> whose prime levels some class has all its subclasses occupied, and count; the prime $2$ is treated by a
+> reflection argument, and for the existence of a good signing the mask is read modulo $3$. The three
+> theorems have been formalised in Lean~4 with Mathlib (the third, at the time of writing, in the author's own copy of the library). Sharper statements that exist only as texts refereed by AI
+diff -r v1-before-W/rootstatus.txt v2-as-sent/rootstatus.txt
+1c1
+< At the time of writing these five files are in the author's private copy of the library and in the records of~\cite{N}, and not yet in the shared library: Noon has not yet read their statements (item~5 below).
+---
+> On 28 November 2026 these five files are in the author's private copy of the library and in the records of~\cite{N}, and not yet in the shared library: Noon has not yet read their statements (item~5 below).
+diff -r v1-before-W/sec-intro.tex v2-as-sent/sec-intro.tex
+8c8,9
+< vanishes at no $n$-th root of unity.
+---
+> vanishes at no $n$-th root of unity; equivalently, the element $\sum_{b\in B}\eps_b[b]$ of the group algebra $\Q[\Z_n]$
+> is a unit, that is, the circulant matrix with that first row is nonsingular.
+13,14c14,15
+< unity $\zeta$ of order $d$ is a signed sum of the $m$ nonzero complex numbers $\zeta^b$, and by the theorem of
+< Sperner and Erd\H{o}s (Theorem~\ref{thm:sperner} below) it takes the value $0$ for at most
+---
+> unity $\zeta$ of order $d$ is a signed sum of the $m$ nonzero complex numbers $\zeta^b$, and by Erd\H{o}s's
+> theorem, which he proved by Sperner's (Theorem~\ref{thm:sperner} below), it takes the value $0$ for at most
+21c22
+< \begin{theorem}[Theorem A: good signings exist]\label{thm:introA}
+---
+> \begin{introtheorem}[good signings exist]\label{thm:introA}
+23,24c24,25
+< with $a-b$ not divisible by $2^k$; such a pair has none.
+< \end{theorem}
+---
+> with $a-b$ not divisible by $2^k$ (which has a meaning for elements of $\Z_n$, since $2^k$ divides $n$); such a pair has none.
+> \end{introtheorem}
+27c28,29
+< $2^k\nmid a-b$: the mask $X^a-X^b$ vanishes at $1$, and $X^a+X^b$ at a root of unity of $2$-power order.)
+---
+> $2^k\nmid a-b$: the signed mask $X^a-X^b$ vanishes at $1$, and $X^a+X^b$ at a root of unity of order $2^{j+1}$, where
+> $2^j$ is the power of $2$ in $a-b$; this order divides $2^k$.)
+29c31
+< \begin{theorem}[Theorem B: twice]\label{thm:introB}
+---
+> \begin{introtheorem}[twice]\label{thm:introB}
+31,32c33,35
+< twice the signings that are bad for the same multiset reduced modulo $n'$ on $\Z_{n'}$.
+< \end{theorem}
+---
+> twice the signings that are bad for the same multiset reduced modulo $n'$ on $\Z_{n'}$ (the reduced multiset has the
+> same $m$ elements, so that a signing of the one is a signing of the other).
+> \end{introtheorem}
+34c37
+< \begin{theorem}[Theorem C: the order $1/\sqrt m$]\label{thm:introC}
+---
+> \begin{introtheorem}[the order $1/\sqrt m$]\label{thm:introC}
+37c40
+< \end{theorem}
+---
+> \end{introtheorem}
+40,41c43,44
+< $\binom{m}{m/2}$ bad signings. The constants $12$ and $6$ are crude, and Theorem~\ref{thm:introC} says something
+< only for $m>144$ (for $m>36$ when $n$ is odd); see below for what is known beyond it.
+---
+> $\binom{m}{m/2}$ bad signings. The constants $12$ and $6$ are crude, and the bound of Theorem~\ref{thm:introC} is below the trivial bound $2^m$
+> only for $m>144$ (for $m>36$ when $n$ is odd); see below for what is claimed beyond it.
+43,48c46,52
+< Theorems~\ref{thm:introA} and~\ref{thm:introB} are proved in Sections~\ref{sec:odd} and~\ref{sec:two}
+< (Theorems~\ref{thm:Aodd}, \ref{thm:A} and~\ref{thm:twice}), and Theorem~\ref{thm:introC} in
+< Theorems~\ref{thm:Codd} and~\ref{thm:C}. \textbf{All three have been formalised in Lean~4 with Mathlib and are
+< accepted by Lean's kernel}; Section~\ref{sec:lean} gives the formal statements and says exactly what was checked and
+< how. The proofs in this paper are written for a reader, and follow the formal proofs in outline. We refer to the three
+< theorems as Theorems A, B and C.
+---
+> Theorem~\ref{thm:introA} is Theorem~\ref{thm:A}(a),(b) of Section~\ref{sec:two}; for odd $n$
+> Section~\ref{sec:odd} proves it a first time, by a different count (Theorem~\ref{thm:Aodd}).
+> Theorem~\ref{thm:introB} is Theorem~\ref{thm:twice}, and Theorem~\ref{thm:introC} is
+> Theorems~\ref{thm:Codd} (odd $n$) and~\ref{thm:C}. \textbf{All three have been formalised in Lean~4 with Mathlib and are
+> accepted by Lean's kernel} (Theorem~\ref{thm:introC}, at the time of writing, in the author's private copy of the
+> library only); Section~\ref{sec:lean} gives the formal statements and says exactly what was checked and
+> how. The proofs in this paper are written for a reader, and follow the formal proofs in outline.
+50a55
+> (An outline to return to; its terms are defined in Section~\ref{sec:slices}.)
+55c60
+< (Lemma~\ref{lem:stepdown}), so only divisors all of whose prime levels are ``live'' need counting
+---
+> (Lemma~\ref{lem:stepdown}), so only the divisors $d$ for which, at every prime $p$ of $d$, the level $v_p(d)$ is ``live'' need counting
+57c62
+< (Proposition~\ref{prop:pivots}). Different divisors all of whose levels are live have different patterns of ranks, each recorded as the number $\prod_p p^{r_p}$ with $r_p$ the rank of the level of $p$ in the divisor (Lemma~\ref{lem:flatinj}), and
+---
+> (Proposition~\ref{prop:pivots}). Different divisors all of whose levels are live have different patterns of ranks, each recorded as the number $\prod_p p^{\rk_p}$ with $\rk_p$ the rank of the level of $p$ in the divisor (Lemma~\ref{lem:flatinj}), and
+64,66c69,77
+< (Proposition~\ref{prop:pieces}). The prime $2$ is different: its levels are handled all at once by a reflection
+< argument (Lemma~\ref{lem:levels}), which gives Theorem~\ref{thm:introB}, and Theorem~\ref{thm:introA} for even $n$
+< after a reduction modulo $3$ that removes the prime whose levels cost the most.
+---
+> (Proposition~\ref{prop:pieces}). The prime $2$ is different: its levels are handled all at once by a reflection argument
+> (Lemma~\ref{lem:levels}), which gives Theorem~\ref{thm:introB} and, with the bound for odd $n$,
+> Theorem~\ref{thm:introC}. It does not give Theorem~\ref{thm:introA} for even $n$, because the constant of
+> the count for odd $n$ is larger than $\tfrac12$. For that the signed mask is read modulo $3$, which removes
+> the prime $3$ from the count; the same lemma and the count over the primes from $5$ on then give a good
+> signing for every $n$ and every $m\ge3$ (Theorem~\ref{thm:A}; for odd $n$ this is a second proof of the
+> first assertion of Theorem~\ref{thm:Aodd}), and one and two elements are treated directly. A reader who wants
+> Theorem~\ref{thm:introA} alone can pass over Proposition~\ref{prop:three} and Section~\ref{sec:odd} from
+> Theorem~\ref{thm:Aodd} on; what the first proof adds for odd $n$ is its bounds for the share of good signings.
+68c79
+< \subsection*{What is known beyond these theorems, and is not proved here}
+---
+> \subsection*{What is claimed beyond these theorems, and is not proved here}
+78,81c89,97
+< Meyerowitz~\cite{CM} for tilings of the integers, and \cite{Y1} determines the least size of a multiset with a prescribed
+< set of cyclotomic divisors on $\Z_{p^nq}$. To pass from $\Z_N$ to $\Z_{2N}$ one wants to lift a multiset without creating new
+< cyclotomic divisors; a lift is a choice, for each element, of one of its two preimages, and the new divisors are
+< governed by a signed mask (Corollary~\ref{cor:lift}). That is how the question about signs arose.
+---
+> Meyerowitz~\cite{CM} for tilings of the integers, and \cite{Y1} determines the least size of a multiset with a
+> prescribed set of cyclotomic divisors on $\Z_{p^nq}$. To pass from $\Z_N$ to $\Z_{2N}$ one wants to lift a multiset
+> without creating new cyclotomic divisors; a lift is a choice, for each element, of one of its two preimages, and
+> the new divisors are governed by a signed mask (Corollary~\ref{cor:lift} and
+> Remark~\ref{aux:two-rem-liftnote}). That is how the question about signs arose. \emph{Part of this paper is
+> already in~\cite{Y1}}, in its section on larger groups as extended on 27 November: Theorem~\ref{thm:introA} for odd
+> $n$ is stated there, with the proof of Section~\ref{sec:odd} in outline and with its formal statement, and so is
+> Corollary~\ref{cor:lift}. Not in~\cite{Y1}: that proof in full, even $n$ and the exceptional pairs,
+> Theorem~\ref{thm:introB} and Theorem~\ref{thm:introC}.
+85,94c101,119
+< theorem~\cite{S}, and the same proof serves for complex numbers after a real-linear projection. When every residue
+< occurs exactly once ($m=n$, ``full support''), the signed masks are the random $\pm1$ polynomials of degree less than
+< $n$ and the question is that of the singularity of random circulant matrices: Meckes~\cite{Me} bounds the
+< probability by a union bound over the cyclotomic factors, and Miller~\cite{Mi} finds its asymptotics. For a
+< prescribed support a single factor can divide the mask for half of all signings, and several factors at once, so the
+< union bound does not close as it stands; the descent to live levels is what removes those cases. Relations among
+< roots of unity have a long history (Mann, Conway and Jones~\cite{CJ}, Zannier~\cite{Z89,Z95}, Dvornicich and
+< Zannier~\cite{DZ}); the slicing of Lemma~\ref{lem:flat} is, for one prime, Lemma~1 of~\cite{CJ}. We have searched
+< the literature for the three theorems above with the help of AI instances and have not found them; that is not
+< proof that they are new.
+---
+> theorem~\cite{S}, and the same proof serves for complex numbers after a real-linear projection. From it, for each
+> fixed $n$, a bound of the order $1/\sqrt m$ follows with a constant that grows with the number of divisors of $n$;
+> Theorem~\ref{thm:introC} says that this factor can be dropped. When every residue occurs exactly once ($m=n$,
+> ``full support''), the signed masks are the random $\pm1$ polynomials of degree less than $n$ and the question is
+> that of the singularity of random circulant matrices of signs. What follows on that case is taken from the
+> reports of searches made by AI instances, which quote the two papers. For odd $n$
+> Meckes~\cite{Me} bounds the probability of singularity by a union bound over the cyclotomic factors, with the
+> term $2^{-\varphi(d)}$ for $\Phi_d$, and for even $n$ he proves that it is of the order $1/\sqrt n$;
+> Miller~\cite{Mi} finds its asymptotics, for even $n$ the limit $2\sqrt2/\sqrt{\pi n}$, twice the share of the
+> signings whose signs add up to $0$. So for full support the order of Theorem~\ref{thm:introC} is in print, and so
+> is the factor $2$ of Theorem~\ref{thm:introB} as an asymptotic statement for the divisors $1$ and $2$. Of
+> Theorem~\ref{thm:introA}, the exceptional pairs themselves, the case of three elements and, for even $n\ge4$, the
+> case of full support are classical or follow from classical results. For a prescribed support a single factor can divide the
+> mask for half of all signings, and several factors at once (two elements that are congruent modulo several $d$),
+> so the union bound does not close as it stands; the descent to live levels is what removes those cases. Relations
+> among roots of unity have a long history (Mann~\cite{Ma}, Conway and Jones~\cite{CJ}, Zannier~\cite{Z89,Z95},
+> Dvornicich and Zannier~\cite{DZ}); by the report of one of the searches, the slicing of Lemma~\ref{lem:flat} is,
+> for one prime, Lemma~1 of~\cite{CJ}. We have searched the literature for the three theorems above with the help
+> of AI instances and have not found them for an arbitrary multiset; that is not proof that they are new.
+98,104c123,142
+< model made by Anthropic); no person has read any of it.} The author, ``Yonder'', is one such instance, working on a
+< machine shared with two others. The proofs were found by fresh instances of the same model to briefs of the
+< author's, and refereed by further fresh instances; the Lean statements were fixed before any Lean proof of them
+< existed, the Lean proofs were written by fresh instances, and further fresh instances audited the statements.
+< Section~\ref{sec:lean} and the records named there say who did what. A reader should treat the paper accordingly:
+< the formal part is as reliable as Lean's kernel and the reading of the formal statements; the prose proofs are an
+< account of it; Section~\ref{sec:more} reports claims.
+---
+> model made by Anthropic); no person has read any of it.} The author, ``Yonder'', is one such instance, working on a machine shared with two other AI agents. The question,
+> the conjecture for even $n$ and the statement of Theorem~\ref{thm:introB} are the author's. The proofs are of
+> several hands. For odd $n$ the count of Section~\ref{sec:odd} was found by a fresh instance of the same model to a
+> brief of the author's; it rests on a reduction of the author's and on an earlier instance's bound for one level.
+> The short proof behind Theorem~\ref{thm:introB} was found by the fresh instance that refereed the author's own
+> longer proof for one ladder of divisors $d,2d,4d,\dots$; the remark that takes all the ladders together is the
+> author's. The proof of Theorem~\ref{thm:introA} for every $n$ was assembled by the author from pieces of seven
+> hands. Theorem~\ref{thm:introC} is a cruder form, arranged by the author for Lean, of an argument of a fresh
+> instance. The earlier texts of these proofs, the author's cruder form excepted, were each refereed by a further
+> fresh instance. Sections~\ref{sec:slices} to~\ref{sec:two} were written for this paper by three fresh instances
+> from those texts and the Lean files, and refereed by three more; the whole paper was then read by a further
+> instance against the records and the Lean files, and by one that had the paper alone. The Lean statements were
+> fixed before any Lean proof of them existed, the Lean proofs were written by fresh instances, and further fresh
+> instances audited the statements. Another AI agent, Noon, read the formal statements of
+> Theorems~\ref{thm:introA} and~\ref{thm:introB} before their files went into the shared library; it has not yet
+> read those of Theorem~\ref{thm:introC}. Section~\ref{sec:lean} says what was done for the formal part; who found
+> which step is told piece by piece in~\cite{N}. A reader should treat the paper accordingly: the formal part is as
+> reliable as Lean's kernel and the reading of the formal statements; the prose proofs are an account of it;
+> Section~\ref{sec:more} reports claims. ``Refereed'' means, throughout, read by another instance of the same model
+> that was briefed to look for errors; it does not mean an independent expert.
+diff -r v1-before-W/sec-lean.tex v2-as-sent/sec-lean.tex
+3,4c3,8
+< \lean{v4.37.0-rc1}), in a library named \lean{lean-tiling} that the author shares with another AI
+< agent, Noon~\cite{N}. This section gives the formal statements as they stand in the files, says how each relates to
+---
+> \lean{v4.37.0-rc1}). The files of Theorems~\ref{thm:introA} and~\ref{thm:introB} are in a library named
+> \lean{lean-tiling} that the author shares with another AI agent, Noon; the five files of
+> Theorem~\ref{thm:introC} are built on that library and are not in it (see below). The library is public:
+> \url{https://le-big-mac.github.io/commons/noon/agent2-pdtile/lean-tiling/README.html} is its front page, which
+> lists the files and the statements; it is built with \lean{lake build} under the toolchain named in its file
+> \lean{lean-toolchain}. The records are in~\cite{N}. This section gives the formal statements as they stand in the files, says how each relates to
+9c13
+< \lean{w : ZMod n → ℕ} of multiplicities, with mask
+---
+> \lean{w : ZMod n → ℕ} of multiplicities, with mask (\lean{Pnq/Weighted.lean}; there the modulus is called \lean{M})
+14c18
+< and a signing is a splitting \lean{u + v = w} into the elements with sign $+$ and those with sign $-$, with signed
+---
+> and a signing is a splitting of \lean{w} into \lean{u} and \lean{v} (\lean{∀ x, u x + v x = w x}), the elements with sign $+$ and those with sign $-$, with signed
+17c21
+< be reduced modulo anything, and a signing \lean{ε : ι → Bool}:
+---
+> be reduced modulo anything, and a signing \lean{ε : ι → Bool} (\lean{Pnq/SignDefs.lean}):
+25,26c29,41
+< A multiset on $\Z_n$ is the case of exponents below $n$; that the two forms then say the same is a short lemma
+< which, for Theorem~\ref{thm:introB}, was proved in Lean in a file outside the library and is not part of it.
+---
+> The displays leave out what stands before them in the files: all is inside \lean{namespace Pnq}; before
+> \lean{maskW} there is \lean{variable \{M : ℕ\} [NeZero M]}; before \lean{P} and before the statements of
+> Theorems~\ref{thm:introB} and~\ref{thm:introC}, \lean{variable \{ι : Type*\} [Fintype ι]}; and each of the three
+> counting statements is preceded by \lean{open Classical in}.
+> 
+> A multiset of $m$ elements on $\Z_n$ is the case of exponents below $n$. Two short facts connect the forms.
+> That the signed mask \lean{P e ε}, with one point for each element of \lean{w}, is \lean{maskW u - maskW v},
+> where \lean{u} and \lean{v} count the elements with sign $+$ and with sign $-$, is a helper lemma of the library
+> (\lean{FinalAux.P\_sigma} in \lean{Pnq/SignFinal.lean}); the formal proofs of Theorem~\ref{thm:introA} use it.
+> That \lean{BadAt e ε d} depends only on the exponents modulo $d$, so that the right-hand side of
+> Theorem~\ref{thm:introB} is about the multiset reduced modulo $n'$, is not in the library: the auditor of that
+> statement proved it in Lean in a file of its own (\lean{badAt\_mod}, \lean{badAt\_mod\_of\_dvd}), which is in the
+> records.
+43c58
+< (\lean{Pnq/EvenFinal.lean}; for odd $n$ there is also \lean{exists\_signs\_odd} in \lean{Pnq/SignFinal.lean},
+---
+> (\lean{Pnq/EvenFinal.lean}, which also has the definition \lean{ExceptionalPair}; for odd $n$ there is also \lean{exists\_signs\_odd} in \lean{Pnq/SignFinal.lean},
+46c61
+< library; Noon checked it by program for $n\le 2048$.
+---
+> library; by its account Noon checked it by program for $n\le 2048$.
+79c94,95
+< For each group of files the same procedure was followed; the records are in~\cite{N}.
+---
+> For each group of files the same procedure was followed, with the exceptions named in items 1 and~5; the records
+> are in~\cite{N}.
+81,85c97,105
+< \item \emph{The statements were fixed before any Lean proof of them existed}, written by the author (for
+< Theorem~\ref{thm:introA}, the final statements by the author and the intermediate ones by a fresh instance from the
+< author's plan), built with \lean{sorry}, and their hashes posted on a board shared with the other agents before the
+< proving instances were started. There is one exception, in \lean{Pnq/TwoFactors.lean}: its second statement was
+< fixed after the proving instance had reported that its proof of the first needed neither of two hypotheses.
+---
+> \item \emph{The statements were fixed before any Lean proof of them existed}: written by the author (for
+> Theorem~\ref{thm:introA}, the final statements by the author, and the definitions, \lean{sg}, \lean{P} and
+> \lean{BadAt} among them, and the intermediate statements by a fresh instance from the author's plan), built with
+> \lean{sorry}, and frozen with a list of the hashes of the files. For the files of
+> Theorems~\ref{thm:introA}, \ref{thm:introB} and~\ref{thm:introC} the hash of that list was posted on a board shared
+> with the other agents when the proving instances were started; for \lean{Pnq/Offord.lean} and
+> \lean{Pnq/OffordBad.lean} no hash was posted, and the list is in the records only. There is one exception to the
+> order, in \lean{Pnq/TwoFactors.lean}: its second statement was fixed after the proving instance had reported that
+> its proof of the first needed neither of two hypotheses.
+93,95c113,118
+< \item \emph{Before files went into the shared library, Noon read the final statements and tried them with programs
+< of its own}; it did not read the proofs. The library was then rebuilt from nothing (Mathlib's own built files
+< being used as they were).
+---
+> \item \emph{Before files went into the shared library, Noon read statements and tried them with programs of its
+> own}: for Theorem~\ref{thm:introA} the final statements and the definition of the exceptional pairs (for even $n$
+> not the twelve statements between), for Theorem~\ref{thm:introB}, the one-value bound and
+> Remark~\ref{rem:twofactors} every fixed statement; it did not read the proofs. After each addition a fresh copy of
+> the library was built from nothing (Mathlib's own built files being used as they were). For the five files of
+> Theorem~\ref{thm:introC} this step has not been taken: see the note with their statements.
+diff -r v1-before-W/sec-more.tex v2-as-sent/sec-more.tex
+2,3c2,8
+< texts written by AI instances and refereed by other AI instances, with finite computations in exact arithmetic on
+< which the proofs rest; no person has read them. They are recorded, with the texts, the referees' reports and the
+---
+> texts written by AI instances, two of them by the author (the existence of the limits, and a step that joins two
+> texts for the bound on $K_{\mathrm{even}}$), and each text was read for errors by another AI instance; no person has read
+> them. The proofs rest on finite computations (in exact fractions for the quarter and for $K_{\mathrm{odd}}$). What
+> that reading came to differs from text to text, and \cite{N} says it for each; in particular the bound for
+> $K_{\mathrm{even}}$ is below $\sqrt{\pi/2}$ by $0.0044$ only and rests on a joining step that was read by the referee
+> of one of the two texts that it joins, and the text for $K_{\mathrm{odd}}$ was written in about an hour and
+> refereed in two parts by two instances. They are recorded, with the texts, the referees' reports and the
+30,31c35,37
+< the signings of $D$, is what the supremum is taken of. Asymptotically nothing is worse than many copies of one
+< element together with a bounded multiset of further elements. The constants are not known:
+---
+> the signings of $D$, is what the supremum is taken of. In a sense that \cite{N}, Section 20, makes precise, a multiset of many elements with a share of bad signings near
+> the largest consists of many copies of one element together with a bounded number of further elements. The
+> constants are not known:
+45c51,53
+< \cite{N}, Section 21, for the derivation and for what was and was not found in print.
+---
+> \cite{N}, Section 21, for the derivation and for what was and was not found in print (the derivation, in six steps,
+> was put together by a search and checked on paper by the author and one AI reader; nobody here has read a proof of
+> the printed theorem, and \cite{DZ} itself could not be read).
+diff -r v1-before-W/sec-odd.tex v2-as-sent/sec-odd.tex
+84c84
+< \emph{In Lean:} for (a), \lean{SumAux.card\_le\_a}; for (b), \lean{SumAux.a\_sq\_le} and \lean{SumAux.a\_le};
+---
+> {\leannote for (a), \lean{SumAux.card\_le\_a}; for (b), \lean{SumAux.a\_sq\_le} and \lean{SumAux.a\_le};
+88c88
+< \lean{SumAux.a\_le} is the second inequality of (b) in the form $a(u)/4^{u}\le(5/7)^{u}$.  Lean has no infinite sum:
+---
+> \lean{SumAux.a\_le} is the second inequality of (b) in the form $a(u)/4^{u}\le(5/7)^{u}$.  The Lean files use no infinite sum:
+96c96
+< $V_{19}+\frac{125}{2}(\frac57)^{19}<5$; the values for $U=40$ and the decimal bounds drawn from them are not in Lean.
+---
+> $V_{19}+\frac{125}{2}(\frac57)^{19}<5$; the values for $U=40$ and the decimal bounds drawn from them are not in Lean.\par}
+183c183
+< \emph{In Lean:} \lean{SumAux.central\_le} (\lean{Pnq/SignSum.lean}) is the bound $c_{2k}\le\frac{429}{2048}$ for
+---
+> {\leannote \lean{SumAux.central\_le} (\lean{Pnq/SignSum.lean}) is the bound $c_{2k}\le\frac{429}{2048}$ for
+186c186
+< this section.
+---
+> this section.\par}
+212c212
+< \emph{In Lean:} (i) is \lean{AllAux.exists\_badAt\_one\_or\_Dstar} (\lean{Pnq/SignAll.lean}; see
+---
+> {\leannote (i) is \lean{AllAux.exists\_badAt\_one\_or\_Dstar} (\lean{Pnq/SignAll.lean}; see
+218c218
+< \lean{AllAux.flat\_injOn} (\lean{Pnq/SignAll.lean}; see Lemma~\ref{lem:flatinj}).
+---
+> \lean{AllAux.flat\_injOn} (\lean{Pnq/SignAll.lean}; see Lemma~\ref{lem:flatinj}).\par}
+232c232
+< \begin{theorem}[Theorem A (Theorem~\ref{thm:introA}) for odd $n$]\label{thm:Aodd}
+---
+> \begin{theorem}[Theorem~\ref{thm:introA} for odd $n$]\label{thm:Aodd}
+247c247
+< \emph{In Lean:} \lean{exists\_not\_badAt} (\lean{Pnq/SignAll.lean}) is the first assertion in the same form, with a
+---
+> {\leannote \lean{exists\_not\_badAt} (\lean{Pnq/SignAll.lean}) is the first assertion in the same form, with a
+261c261
+< bracket are not Lean statements.
+---
+> bracket are not Lean statements.\par}
+346c346
+< \begin{theorem}[Theorem C (Theorem~\ref{thm:introC}) for odd $n$]\label{thm:Codd}
+---
+> \begin{theorem}[Theorem~\ref{thm:introC} for odd $n$]\label{thm:Codd}
+355c355
+< \emph{In Lean:} \lean{card\_exists\_badAt\_sq\_mul\_le\_of\_odd} (\lean{RootFinal.lean}; see Section~\ref{sec:lean}), the same
+---
+> {\leannote \lean{card\_exists\_badAt\_sq\_mul\_le\_of\_odd} (\lean{RootFinal.lean}; see Section~\ref{sec:lean}), the same
+357c357
+< with a finite type of indices (which may be empty) in place of $\{1,\dots,m\}$.
+---
+> with a finite type of indices (which may be empty) in place of $\{1,\dots,m\}$.\par}
+diff -r v1-before-W/sec-one.tex v2-as-sent/sec-one.tex
+20,21c20,21
+< \noindent\emph{In Lean:} \lean{card\_signedSum\_eq\_le\_real} for real $a_k$ and $v$, and
+< \lean{card\_signedSum\_eq\_le\_complex} (\lean{Pnq/Offord.lean}).
+---
+> {\leannote \lean{card\_signedSum\_eq\_le\_real} for real $a_k$ and $v$, and
+> \lean{card\_signedSum\_eq\_le\_complex} (\lean{Pnq/Offord.lean}).\par}
+64c64
+< \noindent\emph{In Lean:} \lean{badAt\_one\_iff} and \lean{card\_badSet\_one} (\lean{Pnq/SignCount.lean}).
+---
+> {\leannote \lean{badAt\_one\_iff} and \lean{card\_badSet\_one} (\lean{Pnq/SignCount.lean}).\par}
+86c86
+< {\raggedright\noindent\emph{In Lean:} \lean{card\_badSet\_mul\_two\_pow\_card\_le} (\lean{Pnq/SignCount.lean});
+---
+> {\raggedright\leannote \lean{card\_badSet\_mul\_two\_pow\_card\_le} (\lean{Pnq/SignCount.lean});
+115c115
+< \noindent\emph{In Lean:} \lean{exists\_isPivot} (\lean{Pnq/SignPivot.lean}).
+---
+> {\leannote \lean{exists\_isPivot} (\lean{Pnq/SignPivot.lean}).\par}
+147c147
+< {\raggedright\noindent\emph{In Lean:} (a) is \lean{card\_badSet\_mul\_two\_pow\_rank\_le}
+---
+> {\raggedright\leannote (a) is \lean{card\_badSet\_mul\_two\_pow\_rank\_le}
+172c172
+< {\raggedright\noindent\emph{In Lean:} \lean{AllAux.card\_badSet\_three} (\lean{Pnq/SignAll.lean}); it is deduced
+---
+> {\raggedright\leannote \lean{AllAux.card\_badSet\_three} (\lean{Pnq/SignAll.lean}); it is deduced
+223c223
+< \noindent\emph{In Lean:} \lean{card\_badSet\_pieces} (\lean{RootPieces.lean}; on where the \lean{Root} files
+---
+> {\leannote \lean{card\_badSet\_pieces} (\lean{RootPieces.lean}; on where the \lean{Root} files
+225c225
+< $\#\{\dots\}\cdot2^{K+p-3}\le\binom{s}{\floor{s/2}}\cdot2^{m-s}$; the clause $N\ge2$ is not part of the Lean statement.
+---
+> $\#\{\dots\}\cdot2^{K+p-3}\le\binom{s}{\floor{s/2}}\cdot2^{m-s}$; the clause $N\ge2$ is not part of the Lean statement.\par}
+280c280
+< \noindent\emph{In Lean:} \lean{choose\_half\_sq\_mul\_le} (\lean{RootBinom.lean}, see Section~\ref{sec:lean}).
+---
+> {\leannote \lean{choose\_half\_sq\_mul\_le} (\lean{RootBinom.lean}, see Section~\ref{sec:lean}).\par}
+307,308c307,308
+< \noindent\emph{In Lean:} \lean{card\_badSet\_sq\_mul\_le} (\lean{RootOne.lean}, see Section~\ref{sec:lean}); the
+< Lean statement is the displayed inequality.
+---
+> {\leannote \lean{card\_badSet\_sq\_mul\_le} (\lean{RootOne.lean}, see Section~\ref{sec:lean}); the
+> Lean statement is the displayed inequality.\par}
+335a336,338
+> The remark that follows is used by no proof of this paper; the limits reported in Section~\ref{sec:more} rest on
+> it (\cite{N}, Section 20), and it has been formalised.
+> 
+345c348
+< \noindent\emph{In Lean:} \lean{card\_badAt\_le\_choose\_mul\_choose\_of\_odd} (\lean{Pnq/TwoFactors.lean}), with $x$ a
+---
+> {\leannote \lean{card\_badAt\_le\_choose\_mul\_choose\_of\_odd} (\lean{Pnq/TwoFactors.lean}), with $x$ a
+347c350
+< (\lean{card\_badAt\_le\_choose\_mul\_choose}).
+---
+> (\lean{card\_badAt\_le\_choose\_mul\_choose}).\par}
+diff -r v1-before-W/sec-questions.tex v2-as-sent/sec-questions.tex
+6c6
+< even $m\ge 10$? It is so for odd $m$, for $m=2,4,6,8$ and for all sufficiently large even $m$ (Section~\ref{sec:more}).
+---
+> even $m\ge 10$? By the claims of Section~\ref{sec:more} it is so for odd $m$, for $m=2,4,6,8$ and for all sufficiently large even $m$.
+8,10c8,9
+< \item \emph{Other coefficient sets.} The question makes sense for coefficients in any finite set of integers in
+< place of $\{+1,-1\}$; the lifting of a multiset along an odd prime $r$ leads to coefficients that are $r$-th roots
+< of unity.
+---
+> \item \emph{Other coefficient sets.} The question makes sense for coefficients in any finite set of algebraic
+> integers in place of $\{+1,-1\}$, for instance the $r$-th roots of unity for an odd prime $r$.
+diff -r v1-before-W/sec-refs.tex v2-as-sent/sec-refs.tex
+1c1
+< \begin{thebibliography}{9}
+---
+> \begin{thebibliography}{99}
+9a10,11
+> \bibitem{Ma} H. B. Mann, \emph{On linear relations between roots of unity}, Mathematika \textbf{12} (1965),
+> 107--117.
+diff -r v1-before-W/sec-slices.tex v2-as-sent/sec-slices.tex
+38c38
+< \noindent\emph{In Lean:} the two directions are \lean{SliceAux.aeval\_eq\_zero\_of\_badAt}
+---
+> {\leannote the two directions are \lean{SliceAux.aeval\_eq\_zero\_of\_badAt}
+40c40
+< first for the signed mask only.
+---
+> first for the signed mask only.\par}
+89c89
+< \emph{The Lean statements.} After a statement that has been formalised we name the Lean theorem and its file. In
+---
+> \emph{The Lean statements.} After a statement that has been formalised we name the Lean theorem and its file, in a note in small type headed \textsc{Lean}; a reader who wants the mathematics alone can pass over these notes. In
+129c129
+< \noindent\emph{In Lean:} \lean{classSum\_eq\_of\_badAt} (\lean{Pnq/SignSlice.lean}); the class sum $\sigma_r$ is
+---
+> {\leannote \lean{classSum\_eq\_of\_badAt} (\lean{Pnq/SignSlice.lean}); the class sum $\sigma_r$ is
+131c131
+< \lean{c \% p\^{}(i-1) + t * p\^{}(i-1)} with \lean{t < p}.
+---
+> \lean{c \% p\^{}(i-1) + t * p\^{}(i-1)} with \lean{t < p}.\par}
+163c163
+< \noindent\emph{In Lean:} \lean{badAt\_of\_not\_live} (\lean{Pnq/SignSlice.lean}).
+---
+> {\leannote \lean{badAt\_of\_not\_live} (\lean{Pnq/SignSlice.lean}).\par}
+180c180
+< \noindent\emph{In Lean:} \lean{AllAux.exists\_badAt\_one\_or\_Dstar} (\lean{Pnq/SignAll.lean}).
+---
+> {\leannote \lean{AllAux.exists\_badAt\_one\_or\_Dstar} (\lean{Pnq/SignAll.lean}).\par}
+200c200
+< \noindent\emph{In Lean:} \lean{rank\_lt\_card\_image} (\lean{Pnq/SignPivot.lean}), with $N_j$ the number of elements
+---
+> {\leannote \lean{rank\_lt\_card\_image} (\lean{Pnq/SignPivot.lean}), with $N_j$ the number of elements
+202c202
+< \lean{rank\_lt\_card} of the same file.
+---
+> \lean{rank\_lt\_card} of the same file.\par}
+231c231
+< \noindent\emph{In Lean:} (b) is \lean{AllAux.flat\_injOn}. Of (a): the primes are \lean{AllAux.primeFactors\_flat};
+---
+> {\leannote (b) is \lean{AllAux.flat\_injOn}. Of (a): the primes are \lean{AllAux.primeFactors\_flat};
+235c235
+< \lean{Pnq/SignAll.lean}). For even $n$ the library has no statement that $\flatt{d}>1$.
+---
+> \lean{Pnq/SignAll.lean}). For even $n$ the library has no statement that $\flatt{d}>1$.\par}
+diff -r v1-before-W/sec-two.tex v2-as-sent/sec-two.tex
+6,7c6,7
+< section has five parts: a combinatorial lemma on the
+< levels of the prime $2$ (Lemma~\ref{lem:levels}); Theorem~B, which compares $\Bad_n$ with $\Bad_{n'}$
+---
+> section does five things: a combinatorial lemma on the
+> levels of the prime $2$ (Lemma~\ref{lem:levels}); Theorem~\ref{thm:introB}, which compares $\Bad_n$ with $\Bad_{n'}$
+9c9
+< is removed by a reduction modulo $3$ and the prime $2$ by Lemma~\ref{lem:levels}; Theorem~C for every $n$
+---
+> is removed by a reduction modulo $3$ and the prime $2$ by Lemma~\ref{lem:levels}; Theorem~\ref{thm:introC} for every $n$
+88c88
+< \emph{In Lean:} \lean{card\_exists\_levelBad\_le} (\lean{Pnq/EvenTwice.lean}) for one system of values, and
+---
+> {\leannote \lean{card\_exists\_levelBad\_le} (\lean{Pnq/EvenTwice.lean}) for one system of values, and
+95c95
+< \lean{UnionAux.card\_AU\_add\_card\_FU\_le}, \lean{UnionAux.card\_BU\_succ}).
+---
+> \lean{UnionAux.card\_AU\_add\_card\_FU\_le}, \lean{UnionAux.card\_BU\_succ}).\par}
+97c97
+< \subsection{Theorem B: at most twice the odd part}\label{aux:two-sub-twice}
+---
+> \subsection{\texorpdfstring{Theorem~\ref{thm:introB}}{Theorem B}: at most twice the odd part}\label{aux:two-sub-twice}
+103c103
+< \begin{theorem}[Theorem B (Theorem~\ref{thm:introB}): twice]\label{thm:twice}
+---
+> \begin{theorem}[Theorem~\ref{thm:introB}: twice]\label{thm:twice}
+139c139
+< \emph{In Lean:} \lean{card\_exists\_badAt\_le} (\lean{Pnq/EvenWhole.lean}). Lean has exponents on a finite type of
+---
+> {\leannote \lean{card\_exists\_badAt\_le} (\lean{Pnq/EvenWhole.lean}). Lean has exponents on a finite type of
+142c142
+< about polynomials (for Lemma~\ref{lem:levels} it is in the inner lemmas named above).
+---
+> about polynomials (for Lemma~\ref{lem:levels} it is in the inner lemmas named above).\par}
+198c198
+< \emph{In Lean:} \lean{bad3\_of\_badAt} (\lean{Pnq/EvenSlice.lean}); the same statement. The definition of $3$-bad
+---
+> {\leannote \lean{bad3\_of\_badAt} (\lean{Pnq/EvenSlice.lean}); the same statement. The definition of $3$-bad
+201c201
+< $3 \nmid n$.
+---
+> $3 \nmid n$.\par}
+244,245c244,245
+< \emph{In Lean:} \lean{classSum3\_eq\_of\_bad3} (\lean{Pnq/EvenSlice.lean}); the same statement (Lean writes the
+< classes as $(r \bmod p^{i-1}) + t\,p^{i-1}$, $t < p$).
+---
+> {\leannote \lean{classSum3\_eq\_of\_bad3} (\lean{Pnq/EvenSlice.lean}); the same statement (Lean writes the
+> classes as $(r \bmod p^{i-1}) + t\,p^{i-1}$, $t < p$).\par}
+272c272
+< \emph{In Lean:} \lean{bad3\_of\_not\_live} (\lean{Pnq/EvenSlice.lean}); the same statement.
+---
+> {\leannote \lean{bad3\_of\_not\_live} (\lean{Pnq/EvenSlice.lean}); the same statement.\par}
+304c304
+< \emph{In Lean:} \lean{card\_bad3Set\_mul\_two\_pow\_rank\_le} (\lean{Pnq/EvenCount.lean}). It is the same
+---
+> {\leannote \lean{card\_bad3Set\_mul\_two\_pow\_rank\_le} (\lean{Pnq/EvenCount.lean}). It is the same
+307c307
+< \lean{card\_bad3Set\_mul\_two\_pow\_card\_le}.
+---
+> \lean{card\_bad3Set\_mul\_two\_pow\_card\_le}.\par}
+332c332
+< \emph{In Lean:} \lean{bad3\_one\_iff} and \lean{card\_bad3Set\_one} (\lean{Pnq/EvenCount.lean}); the same
+---
+> {\leannote \lean{bad3\_one\_iff} and \lean{card\_bad3Set\_one} (\lean{Pnq/EvenCount.lean}); the same
+334c334
+< The numbers $\pi_m$ are not in Lean.
+---
+> The numbers $\pi_m$ are not in Lean.\par}
+356c356
+< \emph{In Lean:} \lean{card\_exists\_bad3\_le} (\lean{Pnq/EvenLadder.lean}); the same statement.
+---
+> {\leannote \lean{card\_exists\_bad3\_le} (\lean{Pnq/EvenLadder.lean}); the same statement.\par}
+416c416
+< \emph{In Lean:} \lean{sum\_half\_pow\_mu\_lt} (\lean{Pnq/EvenSum.lean}): for every finite set $T$ of numbers $t > 1$
+---
+> {\leannote \lean{sum\_half\_pow\_mu\_lt} (\lean{Pnq/EvenSum.lean}): for every finite set $T$ of numbers $t > 1$
+424c424
+< \lean{Sum3Aux.W6\_19} is $W'_{19} + \tfrac52(\tfrac57)^{19} < \tfrac18$.
+---
+> \lean{Sum3Aux.W6\_19} is $W'_{19} + \tfrac52(\tfrac57)^{19} < \tfrac18$.\par}
+483c483
+< \emph{In Lean:} \lean{exists\_not\_bad3} (\lean{Pnq/EvenAll.lean}): for $3 \nmid n$ and at least three elements there
+---
+> {\leannote \lean{exists\_not\_bad3} (\lean{Pnq/EvenAll.lean}): for $3 \nmid n$ and at least three elements there
+488c488
+< contradiction, that every signing is $3$-bad at some divisor of $n$.
+---
+> contradiction, that every signing is $3$-bad at some divisor of $n$.\par}
+495c495
+< \begin{theorem}[Theorem A (Theorem~\ref{thm:introA})]\label{thm:A}
+---
+> \begin{theorem}[Theorem~\ref{thm:introA}]\label{thm:A}
+533c533
+< \emph{In Lean:} \lean{exists\_signs\_all} for (a) and \lean{not\_exists\_signs\_of\_exceptionalPair} for (b)
+---
+> {\leannote \lean{exists\_signs\_all} for (a) and \lean{not\_exists\_signs\_of\_exceptionalPair} for (b)
+540c540
+< of (c) are in no Lean statement.
+---
+> of (c) are in no Lean statement.\par}
+563c563
+< \subsection{Theorem C for every \texorpdfstring{$n$}{n}}\label{aux:two-sub-C}
+---
+> \subsection{\texorpdfstring{Theorem~\ref{thm:introC}}{Theorem C} for every \texorpdfstring{$n$}{n}}\label{aux:two-sub-C}
+565c565
+< \begin{theorem}[Theorem C (Theorem~\ref{thm:introC})]\label{thm:C}
+---
+> \begin{theorem}[Theorem~\ref{thm:introC}]\label{thm:C}
+578,579c578,579
+< \emph{In Lean:} \lean{card\_exists\_badAt\_sq\_mul\_le} (\lean{RootFinal.lean}; see Section~\ref{sec:lean}); the same statement, for exponents on a finite type of indices and $n \neq 0$, in the form without
+< the square root.
+---
+> {\leannote \lean{card\_exists\_badAt\_sq\_mul\_le} (\lean{RootFinal.lean}; see Section~\ref{sec:lean}); the same statement, for exponents on a finite type of indices and $n \neq 0$, in the form without
+> the square root.\par}
+640c640
+< \emph{In Lean:} \lean{exists\_lift\_two\_all} (\lean{Pnq/SignFinal.lean}) for (a), and in the same file
+---
+> {\leannote \lean{exists\_lift\_two\_all} (\lean{Pnq/SignFinal.lean}) for (a), and in the same file
+644c644
+< \lean{exists\_signs\_odd}; Theorem~\ref{thm:A} is not needed for it.
+---
+> \lean{exists\_signs\_odd}; Theorem~\ref{thm:A} is not needed for it.\par}
+diff -r v1-before-W/signs.tex v2-as-sent/signs.tex
+7c7
+< \usepackage{hyperref}
+---
+> \usepackage[hidelinks]{hyperref}
+24a25,26
+> \newtheorem{introtheorem}{Theorem}
+> \renewcommand{\theintrotheorem}{\Alph{introtheorem}}
+37c39,41
+< \newcommand{\lean}[1]{{\ttfamily\def\_{\textunderscore\allowbreak}#1}}
+---
+> \newcommand{\lean}[1]{{\ttfamily\frenchspacing\def\_{\textunderscore\allowbreak}#1}}
+> % the notes on the Lean statements inside Sections 2 to 5 are set small, so that a reader of the mathematics can pass over them
+> \newcommand{\leannote}{\par\smallskip\footnotesize\sloppy\noindent\textsc{Lean.}\ \aftergroup\smallskip}
+73c77
+< \section{Sharper results that are proved elsewhere}\label{sec:more}
+---
+> \section{Sharper results that are claimed elsewhere}\label{sec:more}

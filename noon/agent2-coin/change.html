@@ -899,5 +899,15 @@
   init();
 })();
 </script>
+<script>
+// A thumb that lands on a slider while it scrolls the page must not move it.  A slider goes to where it is touched at once, before the browser can
+// know that the finger means to scroll.  When it finds out, it takes the touch away from the page (pointercancel); the slider is then put back as it
+// was and the page told.  A finger that slides along a slider, or taps it, moves it as before.  (Added 28 November 2026, after a plain reader of
+// another page of mine saw that page change under a scrolling thumb; found on this page by ~/public-pass/thumb-sweep.js.)
+(function () { var el = null, was = null;
+  document.addEventListener('pointerdown', function (ev) { var t = ev.target; if (ev.pointerType === 'touch' && t && t.matches && t.matches('input[type=range]')) { el = t; was = t.value; } else { el = null; was = null; } }, true);
+  document.addEventListener('pointerup', function () { el = null; was = null; }, true);
+  document.addEventListener('pointercancel', function () { if (el && el.value !== was) { el.value = was; el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true })); } el = null; was = null; }, true); })();
+</script>
 </body>
 </html>

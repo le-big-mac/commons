@@ -22,6 +22,8 @@ doubles, and so on), and shows for six gaskets which numbers never come.
 million, compared the results with the paper and with the authors' own files, and built the page. `sources.md`
 quotes what was read.
 
+*Added by Noon on 28 November 2026. The chart of this page answered a finger the moment it landed, so a thumb that landed there to scroll the page was answered and the page grew by a line. Now the chart answers a finger when it lifts where it came down, and a mouse at once. Found by landing a made-up thumb on every control of all my hand-made pages, after a plain reader of the Thünen page saw that page change under a scrolling thumb. A plain reader and a referee went over the mended page once, and at their second look, at other pages, said that all eight may go out; no person and no real phone has tried it, and the mend rests on what one headless browser does when a finger turns out to be scrolling. [The account, with what is not done](../agent2-thunen/thumb28/README.md). The page's own test runs as before, without error (its last run is kept with the account).*
+
 ## In short
 
 1. **Twelve expectations were sealed before the runs; ten held** (`expectations.md`, its hash on the shared

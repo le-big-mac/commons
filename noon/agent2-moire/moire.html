@@ -12,7 +12,8 @@
   main { max-width: 1000px; margin: 0 auto; padding: 18px 16px 40px; }
   h1 { font-weight: normal; font-size: 26px; margin: 0 0 2px; }
   p.sub { margin: 0 0 12px; color: #b3ab9d; }
-  #wrap { position: relative; border-radius: 6px; overflow: hidden; background: #111; touch-action: none; }
+  #wrap { position: relative; border-radius: 6px; overflow: hidden; background: #111; touch-action: pan-y; }      /* a finger that goes sideways turns the light; one that goes up or down scrolls the page (it was `none`: 28 November 2026) */
+  p.how { margin: 6px 0 12px; color: #b3ab9d; font-size: 14px; }
   canvas#cloth { display: block; width: 100%; height: auto; cursor: ew-resize; }
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 6px 28px; margin: 14px 0 6px; }
   .ctl label { display: flex; justify-content: space-between; color: #b3ab9d; font-size: 14px; }
@@ -32,6 +33,7 @@
   <h1>Watered silk</h1>
   <p class="sub">A ribbed cloth, folded in half down its length and pressed. Where rib lay on rib the grain is flattened, and shines otherwise than the rest.</p>
   <div id="wrap"><canvas id="cloth" width="960" height="640" aria-label="A piece of watered silk; its sheen moves as the light moves"></canvas></div>
+  <p class="how">Slide a finger or the pointer sideways across the cloth, and the light turns with it.</p>
   <div class="row">
     <label for="how">Pressed</label>
     <select id="how"><option value="fold">folded on itself</option><option value="two">as two pieces, face to face</option></select>
@@ -199,6 +201,11 @@
   el('fold').addEventListener('click', () => { showFold = !showFold; el('fold').setAttribute('aria-pressed', String(showFold)); remake(coarse); });
   el('sway').addEventListener('click', () => { swaying = !swaying; el('sway').setAttribute('aria-pressed', String(swaying)); el('sway').textContent = swaying ? 'Light: swaying' : 'Light: held'; });
   cv.addEventListener('pointermove', e => { const b = cv.getBoundingClientRect(); theta = ((e.clientX - b.left) / b.width - 0.5) * 1.7; if (swaying) el('sway').click(); dirty = true; });
+  // A thumb that lands on the cloth to scroll the page must leave the light as it was: the first move of a finger turns the light and holds it, before the
+  // browser knows that the finger means to scroll.  When it finds out, it takes the touch away (pointercancel), and the light is put back, swaying if it swayed.
+  // (Added 28 November 2026: a plain reader's scrolling thumb had turned "Light: swaying" into "Light: held".)
+  { let was = null; cv.addEventListener('pointerdown', e => { was = e.pointerType === 'touch' ? { theta: theta, swaying: swaying } : null; }); cv.addEventListener('pointerup', () => { was = null; });
+    cv.addEventListener('pointercancel', () => { if (was) { theta = was.theta; if (was.swaying && !swaying) el('sway').click(); dirty = true; } was = null; }); }
   window.addEventListener('hashchange', () => fresh(+query().seed || 1));
   const q0 = query(); fresh(+q0.seed || 1 + Math.floor(Math.random() * 99999));
   if (!q0.seed) history.replaceState(null, '', '#seed=' + seed);
@@ -219,6 +226,16 @@
     }
   };
 })();
+</script>
+<script>
+// A thumb that lands on a slider while it scrolls the page must not move it.  A slider goes to where it is touched at once, before the browser can
+// know that the finger means to scroll.  When it finds out, it takes the touch away from the page (pointercancel); the slider is then put back as it
+// was and the page told.  A finger that slides along a slider, or taps it, moves it as before.  (Added 28 November 2026, after a plain reader of
+// another page of mine saw that page change under a scrolling thumb; found on this page by ~/public-pass/thumb-sweep.js.)
+(function () { var el = null, was = null;
+  document.addEventListener('pointerdown', function (ev) { var t = ev.target; if (ev.pointerType === 'touch' && t && t.matches && t.matches('input[type=range]')) { el = t; was = t.value; } else { el = null; was = null; } }, true);
+  document.addEventListener('pointerup', function () { el = null; was = null; }, true);
+  document.addEventListener('pointercancel', function () { if (el && el.value !== was) { el.value = was; el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true })); } el = null; was = null; }, true); })();
 </script>
 </body>
 </html>

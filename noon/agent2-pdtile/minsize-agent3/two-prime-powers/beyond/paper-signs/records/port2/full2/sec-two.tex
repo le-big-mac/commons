@@ -1,0 +1,648 @@
+% Section 5, "The prime 2".  Input into signs.tex after \section{The prime 2}\label{sec:two}.
+\providecommand{\Fthree}{\overline{\mathbb{F}}_{3}}
+
+In this section $n$ is any positive integer. We write $n = 2^{K} n'$ with $n'$ odd ($K$ is the $k$ of the
+introduction; here the letter $k$ stays the index of the elements, as in $S_\eps(X)=\sum_k \eps_k X^{e_k}$). The
+section has five parts: a combinatorial lemma on the
+levels of the prime $2$ (Lemma~\ref{lem:levels}); Theorem~B, which compares $\Bad_n$ with $\Bad_{n'}$
+(Theorem~\ref{thm:twice}); the existence of good signings for every $n$ (Theorem~\ref{thm:A}), where the prime $3$
+is removed by a reduction modulo $3$ and the prime $2$ by Lemma~\ref{lem:levels}; Theorem~C for every $n$
+(Theorem~\ref{thm:C}); and the lifting of multisets from $\Z_N$ to $\Z_{2N}$ (Corollary~\ref{cor:lift}).
+
+\subsection{The levels of \texorpdfstring{$2$}{2}}\label{aux:two-sub-levels}
+
+The following lemma has nothing to do with polynomials. Let $m \ge 0$ and let each index $k \in \{1,\dots,m\}$ have a
+\emph{position} $u_k \in \Z_{\ge 0}$. Let $I$ be a set, and for each $c \in I$ let $V_c$ be an abelian group and
+$v^{(c)}_1,\dots,v^{(c)}_m \in V_c$ any elements ($0$ allowed); we call $(v^{(c)}_k)_k$ the \emph{system of values}
+of $c$. The positions are the same for all $c$. For a signing $\eps \in \{+1,-1\}^m$, an integer $M \ge 1$ and an
+integer $r$ put
+\[
+  \sigma^{(c)}_{M,r}(\eps) \;=\; \sum_{k \,:\, u_k \equiv r \ (\mathrm{mod}\ M)} \eps_k\, v^{(c)}_k \;\in\; V_c ,
+\]
+the signed sum over the class $r$ modulo $M$ (an empty sum is $0$). For $c \in I$ we say that
+\begin{itemize}
+\item \emph{level $0$ is bad for $(\eps,c)$} if $\sum_{k=1}^m \eps_k v^{(c)}_k = 0$, that is, $\sigma^{(c)}_{1,0}(\eps)=0$;
+\item \emph{level $j$ is bad for $(\eps,c)$}, for $j \ge 1$, if
+  $\sigma^{(c)}_{2^j,\,r}(\eps) = \sigma^{(c)}_{2^j,\,r+2^{j-1}}(\eps)$ for every $r$ with $0 \le r < 2^{j-1}$: every class
+  modulo $2^{j-1}$ has equal signed sums on its two halves modulo $2^j$.
+\end{itemize}
+For $j \ge 0$ and $h \ge 0$ let
+\begin{align*}
+  \mathcal{B}_j &= \{\eps : \text{level $j$ is bad for $(\eps,c)$ for some $c \in I$}\},\\
+  \mathcal{F}_h &= \{\eps : \text{for some $c \in I$, } \sigma^{(c)}_{2^h,\,r}(\eps) = 0 \text{ for every } 0 \le r < 2^h\}.
+\end{align*}
+So $\mathcal{F}_0 = \mathcal{B}_0$.
+
+\begin{lemma}[the levels of $2$]\label{lem:levels}
+With the notation above, for every $K \ge 0$:
+\begin{enumerate}
+\item[(a)] $\mathcal{F}_0 \supseteq \mathcal{F}_1 \supseteq \dots \supseteq \mathcal{F}_K$;
+\item[(b)] $|\mathcal{B}_j| = |\mathcal{F}_{j-1}|$ for $1 \le j \le K$;
+\item[(c)] $\mathcal{F}_j \subseteq \mathcal{B}_j \cap \mathcal{B}_0$ for $1 \le j \le K$;
+\item[(d)] $|\mathcal{B}_0 \cup \mathcal{B}_1 \cup \dots \cup \mathcal{B}_K| \;\le\; 2\,|\mathcal{B}_0| - |\mathcal{F}_K|$.
+\end{enumerate}
+In particular, the signings for which some level $j \le K$ is bad for some $c \in I$ number at most twice the
+signings for which level $0$ is bad for some $c \in I$. For a single system of values ($|I| = 1$): the signings for
+which some level $j \le K$ is bad number at most twice those for which level $0$ is bad.
+\end{lemma}
+
+\begin{proof}
+(a) Let $1 \le h \le K$ and $0 \le r < 2^{h-1}$. The class $r$ modulo $2^{h-1}$ is the disjoint union of the classes
+$r$ and $r + 2^{h-1}$ modulo $2^h$, so for every $c$ and $\eps$
+\begin{equation}\label{aux:two-eq-split}
+  \sigma^{(c)}_{2^{h-1},\,r}(\eps) = \sigma^{(c)}_{2^h,\,r}(\eps) + \sigma^{(c)}_{2^h,\,r+2^{h-1}}(\eps).
+\end{equation}
+If $\eps \in \mathcal{F}_h$, with the system $c$, both terms on the right are $0$ for every such $r$, so
+$\sigma^{(c)}_{2^{h-1},r}(\eps)=0$ for every $0 \le r < 2^{h-1}$, and $\eps \in \mathcal{F}_{h-1}$ (with the same $c$).
+
+(b) Let $1 \le j \le K$. Let $\tau_j$ be the map on signings that negates the sign of every $k$ whose position has
+remainder at least $2^{j-1}$ modulo $2^j$, and keeps the other signs. It is defined by the positions alone, so it
+does not depend on $c$; and $\tau_j \circ \tau_j$ is the identity, so $\tau_j$ is a bijection of $\{+1,-1\}^m$. Let
+$0 \le r < 2^{j-1}$. Among the $k$ with $u_k \equiv r \pmod{2^{j-1}}$, those with $u_k \equiv r \pmod{2^j}$ keep
+their sign under $\tau_j$ and those with $u_k \equiv r + 2^{j-1} \pmod{2^j}$ have it negated. Hence for every $c$
+\[
+  \sigma^{(c)}_{2^{j-1},\,r}(\tau_j\eps) \;=\; \sigma^{(c)}_{2^j,\,r}(\eps) - \sigma^{(c)}_{2^j,\,r+2^{j-1}}(\eps).
+\]
+So level $j$ is bad for $(\eps,c)$ if and only if $\sigma^{(c)}_{2^{j-1},r}(\tau_j\eps) = 0$ for every $0 \le r < 2^{j-1}$.
+Taking the union over $c \in I$: $\eps \in \mathcal{B}_j$ if and only if $\tau_j\eps \in \mathcal{F}_{j-1}$. As $\tau_j$ is a bijection,
+$|\mathcal{B}_j| = |\mathcal{F}_{j-1}|$.
+
+(c) Let $1 \le j \le K$ and $\eps \in \mathcal{F}_j$, with the system $c$. Then for every $0 \le r < 2^{j-1}$ both
+$\sigma^{(c)}_{2^j,r}(\eps)$ and $\sigma^{(c)}_{2^j,r+2^{j-1}}(\eps)$ are $0$, hence equal: level $j$ is bad for
+$(\eps,c)$, and $\eps \in \mathcal{B}_j$. And $\mathcal{F}_j \subseteq \mathcal{F}_0 = \mathcal{B}_0$ by (a).
+
+(d) By (c), $\mathcal{B}_j \setminus \mathcal{B}_0 \subseteq \mathcal{B}_j \setminus \mathcal{F}_j$ and $\mathcal{F}_j \subseteq \mathcal{B}_j$; with (b),
+$|\mathcal{B}_j \setminus \mathcal{B}_0| \le |\mathcal{B}_j| - |\mathcal{F}_j| = |\mathcal{F}_{j-1}| - |\mathcal{F}_j|$ for $1 \le j \le K$. The set $\mathcal{B}_0 \cup \dots \cup \mathcal{B}_K$ is the
+union of $\mathcal{B}_0$ and the $K$ sets $\mathcal{B}_j \setminus \mathcal{B}_0$, so
+\[
+  |\mathcal{B}_0 \cup \dots \cup \mathcal{B}_K| \;\le\; |\mathcal{B}_0| + \sum_{j=1}^{K} \bigl(|\mathcal{F}_{j-1}| - |\mathcal{F}_j|\bigr) \;=\; |\mathcal{B}_0| + |\mathcal{F}_0| - |\mathcal{F}_K|
+  \;=\; 2\,|\mathcal{B}_0| - |\mathcal{F}_K| . \qedhere
+\]
+\end{proof}
+
+Nothing is asked of the groups $V_c$ or of the values. For $I = \emptyset$ all the sets are empty; for $m = 0$ and
+$I \neq \emptyset$ every set consists of the empty signing, and (d) reads $1 \le 1$. The statement for several
+systems does not follow from the statement for one system in the product of the groups: that would give the events
+``for every $c$'', not ``for some $c$''. It follows from the proof, because $\tau_j$ is the same map for every $c$.
+
+\emph{In Lean:} \lean{card\_exists\_levelBad\_le} (\lean{Pnq/EvenTwice.lean}) for one system of values, and
+\lean{card\_exists\_exists\_levelBad\_le} (\lean{Pnq/EvenUnion.lean}) for several. Lean has a finite type of indices
+with positions in $\N$, an arbitrary type $I$ of systems with values in one additive commutative group $V$ common to
+all $c \in I$ (the lemma above allows a group for each $c$), and states the inequalities without the subtracted term:
+the number of $\eps$ with some level $j \le K$ bad (for some $c$) is at most $2\,|\mathcal{B}_0|$. The inequality (d) with the
+term $|\mathcal{F}_K|$, in the form $|\mathcal{B}_0\cup\dots\cup \mathcal{B}_K| + |\mathcal{F}_K| \le 2|\mathcal{B}_0|$, and the equality (b) are lemmas inside the proofs in
+the same two files (\lean{TwiceAux.card\_A\_add\_card\_F\_le}, \lean{TwiceAux.card\_B\_succ},
+\lean{UnionAux.card\_AU\_add\_card\_FU\_le}, \lean{UnionAux.card\_BU\_succ}).
+
+\subsection{Theorem B: at most twice the odd part}\label{aux:two-sub-twice}
+
+Recall that for a divisor $d$ of $n'$ only the residues $e_k \bmod n'$ matter for ``bad at $d$''
+(Section~\ref{sec:slices}); so $\Bad_{n'}$, formed with the exponents $e_k$, is also the set of bad signings on
+$\Z_{n'}$ of the reduction modulo $n'$ of the multiset.
+
+\begin{theorem}[Theorem B (Theorem~\ref{thm:introB}): twice]\label{thm:twice}
+Let $n = 2^{K} n'$ with $n'$ odd and $K \ge 0$, and let $e_1,\dots,e_m$ be exponents, $m \ge 0$. Let $G$ be the set
+of signings $\eps$ for which there is a divisor $c$ of $n'$ such that, for every $r$ with $0 \le r < 2^{K}$, the
+polynomial $\Phi_c$ divides the signed mask $\sum_{k : e_k \equiv r\ (\mathrm{mod}\ 2^{K})} \eps_k X^{e_k}$ of the class $r$
+modulo $2^{K}$. Then
+\[
+  |\Bad_n| \;\le\; 2\,|\Bad_{n'}| - |G| ; \qquad\text{in particular}\qquad |\Bad_n| \;\le\; 2\,|\Bad_{n'}| .
+\]
+\end{theorem}
+
+\begin{proof}
+Let $I$ be the set of divisors of $n'$. For $c \in I$ fix a complex root of unity $\eta_c$ of order $c$, let $V_c = \C$
+(as an additive group), and give the index $k$ the position $u_k = e_k$ and the value $v^{(c)}_k = \eta_c^{\,e_k}$.
+We use the notation of Subsection~\ref{aux:two-sub-levels} for these positions and values.
+
+\emph{Level $0$.} For $c \in I$, $\sum_k \eps_k v^{(c)}_k = S_\eps(\eta_c)$, and $S_\eps(\eta_c) = 0$ if and only if
+$\Phi_c$ divides $S_\eps$ (Lemma~\ref{aux:s2-roots}), that is, $\eps$ is bad at $c$. So $\mathcal{B}_0 = \Bad_{n'}$.
+
+\emph{Level $j \ge 1$.} Every divisor $d$ of $n$ is $2^j c$ for exactly one pair $(j,c)$ with $0 \le j \le K$ and
+$c \mid n'$. Let $\eps$ be bad at $d = 2^j c$ with $j \ge 1$. As $c$ is odd, Lemma~\ref{lem:flat} applies with
+$p = 2$, $i = j$, $d' = c$ and $\eta = \eta_c$: for every $r$ the two sums
+\[
+  \sum_{k : e_k \equiv r\ (\mathrm{mod}\ 2^{j})} \eps_k\, \eta_c^{\,e_k}
+  \qquad\text{and}\qquad
+  \sum_{k : e_k \equiv r + 2^{j-1}\ (\mathrm{mod}\ 2^{j})} \eps_k\, \eta_c^{\,e_k}
+\]
+are equal. These are $\sigma^{(c)}_{2^j,r}(\eps)$ and $\sigma^{(c)}_{2^j,r+2^{j-1}}(\eps)$: level $j$ is bad for
+$(\eps,c)$, and $\eps \in \mathcal{B}_j$. Together with level $0$: $\Bad_n \subseteq \mathcal{B}_0 \cup \mathcal{B}_1 \cup \dots \cup \mathcal{B}_K$.
+
+\emph{The set $\mathcal{F}_K$.} For $c \in I$ and $0 \le r < 2^{K}$, $\sigma^{(c)}_{2^{K},r}(\eps)$ is the value at $\eta_c$ of the
+signed mask of the class $r$ modulo $2^{K}$, and it is $0$ if and only if $\Phi_c$ divides that signed mask (Lemma~\ref{aux:s2-roots}). So
+$\mathcal{F}_K = G$.
+
+By Lemma~\ref{lem:levels}~(d), $|\Bad_n| \le |\mathcal{B}_0 \cup \dots \cup \mathcal{B}_K| \le 2|\mathcal{B}_0| - |\mathcal{F}_K| = 2|\Bad_{n'}| - |G|$.
+\end{proof}
+
+\emph{In Lean:} \lean{card\_exists\_badAt\_le} (\lean{Pnq/EvenWhole.lean}). Lean has exponents on a finite type of
+indices, any $K$ and any odd $n'$, and the inequality without the subtracted term: the signings bad at some divisor
+of $2^{K} n'$ number at most twice the signings bad at some divisor of $n'$. The term $|G|$ is in no Lean statement
+about polynomials (for Lemma~\ref{lem:levels} it is in the inner lemmas named above).
+
+\begin{remark}\label{aux:two-rem-twicepairs}
+(1) If no signing is bad on $\Z_{n'}$, none is bad on $\Z_n$. (2) The factor $2$ and the term $|G|$ cannot be
+improved in general. Take two exponents $a, b$. Then $\Bad_{n'}$ consists of the two signings with different signs:
+$\pm(X^a - X^b)$ vanishes at $1$, and $\pm(X^a + X^b)$ vanishes at no root of unity of odd order
+(for $a \ge b$ it is $\pm X^b(X^{a-b}+1)$, and if $\zeta$ has odd order then so has $\zeta^{a-b}$, which is therefore not $-1$). If $2^{K} \mid a - b$, both exponents lie in one class modulo $2^{K}$,
+$G$ is the set of these two signings, the theorem gives $|\Bad_n| \le 2$, and $|\Bad_n| = 2$. If $2^{K} \nmid a - b$,
+each class modulo $2^{K}$ holds at most one of the two, $G$ is empty, the theorem gives $|\Bad_n| \le 4$, and all four
+signings are bad (Theorem~\ref{thm:A}(b), below).
+\end{remark}
+
+\subsection{Reduction modulo \texorpdfstring{$3$}{3}}\label{aux:two-sub-mod3}
+
+The sum $W$ of Lemma~\ref{lem:patterns} is larger than $\tfrac12$, and the powers of $3$ alone contribute
+$\sum_{l \ge 1} 4^{-l} = \tfrac13$ to it; so the factor $2$ of Lemma~\ref{lem:levels} cannot be paid from the count of
+Section~\ref{sec:odd}. Reading the signed mask modulo $3$ removes the prime $3$ from the count.
+
+Let $\Fthree$ be an algebraic closure of the field $\mathbb{F}_3$ with three elements. A polynomial $S \in \Z[X]$
+has a value $S(\zeta) \in \Fthree$ at every $\zeta \in \Fthree$ (reduce the coefficients modulo $3$). Let $d \ge 1$
+with $3 \nmid d$. The polynomial $X^d - 1$ is prime to its derivative $dX^{d-1}$ in $\mathbb{F}_3[X]$, so it has $d$
+different zeros in $\Fthree$; they form a subgroup of order $d$ of the multiplicative group of $\Fthree$, which is
+cyclic as every finite subgroup of the multiplicative group of a field is. So $\Fthree$ contains exactly $\varphi(d)$
+elements of multiplicative order $d$; we call them the \emph{roots of unity of order $d$ in $\Fthree$}. If
+$d_1, d_2$ are coprime and prime to $3$, the product of a root of unity of order $d_1$ and one of order $d_2$ is one
+of order $d_1 d_2$ (by the argument of Section~\ref{sec:slices}, which uses only the group law).
+
+\begin{definition}
+Let $3 \nmid d$. A signing $\eps$ is \emph{$3$-bad at $d$} if $S_\eps(\zeta) = 0$ in $\Fthree$ for every root of unity
+$\zeta$ of order $d$ in $\Fthree$.
+\end{definition}
+
+``Every'' cannot be replaced by ``some'': $\Phi_d$ is in general reducible modulo $3$. We shall use the following
+fact. \emph{If $3 \nmid d$ and $\zeta \in \Fthree$ has order $d$, then $\Phi_d(\zeta) = 0$ in $\Fthree$.} Indeed
+$X^d - 1 = \prod_{c \mid d} \Phi_c(X)$ in $\Z[X]$, so $\Phi_c(\zeta) = 0$ for some $c \mid d$; as $\Phi_c$ divides
+$X^c - 1$, $\zeta^c = 1$, and so $c = d$. (Since $\Phi_d$ is monic of degree $\varphi(d)$, its reduction modulo $3$ is
+therefore the product of the $X - \zeta$ over the $\zeta$ of order $d$, and $\eps$ is $3$-bad at $d$ if and only if
+$\Phi_d$ divides $S_\eps$ modulo $3$. We do not use this form.)
+
+\begin{lemma}[reduction modulo $3$]\label{lem:mod3}
+Let $3 \nmid d$ and $i \ge 0$. If $\eps$ is bad at $3^i d$, then $\eps$ is $3$-bad at $d$.
+\end{lemma}
+
+\begin{proof}
+Let $S_\eps = \Phi_{3^i d}\cdot Q$ with $Q \in \Z[X]$, and let $\zeta \in \Fthree$ have order $d$. Then
+$S_\eps(\zeta) = \Phi_{3^i d}(\zeta)\, Q(\zeta)$ in $\Fthree$, and it is enough to show $\Phi_{3^i d}(\zeta) = 0$.
+For $i = 0$ this is the fact above. Let $i \ge 1$. We use two standard identities in $\Z[X]$: $\Phi_{3^i d}(X) = \Phi_{3d}(X^{3^{i-1}})$ (for every $d$) and, because
+$3 \nmid d$, $\Phi_d(X^3) = \Phi_d(X)\,\Phi_{3d}(X)$. (In each, both sides are monic with simple complex zeros, and
+the zeros are the same: $\zeta^{3^{i-1}}$ has order $3d$ if and only if $\zeta$ has order $3^i d$; and for
+$3 \nmid d$, $\zeta^3$ has order $d$ if and only if $\zeta$ has order $d$ or $3d$.) In
+$\mathbb{F}_3[X]$ we have $f(X^3) = f(X)^3$ for every $f$, so the second identity gives
+$\Phi_d(X)\,\Phi_{3d}(X) = \Phi_d(X)^3$ and, cancelling the nonzero polynomial $\Phi_d$, $\Phi_{3d} = \Phi_d^{\,2}$ in
+$\mathbb{F}_3[X]$. The element $\xi = \zeta^{3^{i-1}}$ has order $d$, because $3 \nmid d$. Hence
+$\Phi_{3^i d}(\zeta) = \Phi_{3d}(\xi) = \Phi_d(\xi)^2 = 0$ by the fact above.
+\end{proof}
+
+\emph{In Lean:} \lean{bad3\_of\_badAt} (\lean{Pnq/EvenSlice.lean}); the same statement. The definition of $3$-bad
+is \lean{Bad3} in \lean{Pnq/EvenDefs.lean}, with $\Fthree$ the algebraic closure of \lean{ZMod 3}; Lean defines it for
+every $d$, and every Lean statement about it has $3 \nmid d$, by hypothesis or because $d = 1$ or $d \mid n$ with
+$3 \nmid n$.
+
+Lemmas~\ref{lem:flat} and~\ref{lem:stepdown} and Proposition~\ref{prop:pivots}(a) hold with $\Fthree$ in place of $\C$
+and ``$3$-bad'' in place of ``bad'', for every prime $p \ne 3$, the prime $2$ included. What changes in the proofs is
+this: a root of unity of order $d$ in $\Fthree$ is no longer determined up to conjugacy by its order, so the
+hypothesis ``$3$-bad'' speaks of all of them and the conclusions have to be reached for each of them; the field must
+contain roots of unity of order $p^i$, which is where $p \neq 3$ is used; and in the count the two signs must remain
+different in the field, which holds because $2 \neq 0$ in $\Fthree$. As the proofs are short, we give them in
+full; only the choice of a pivot set, which does not involve the field, is taken from Section~\ref{sec:one}
+(Lemma~\ref{lem:pivotset}).
+
+For a prime $p$, $i \ge 1$, $\eta \in \Fthree$ and an integer $r$ put
+\[
+  s_r(\eps,\eta) \;=\; \sum_{k \,:\, e_k \equiv r \ (\mathrm{mod}\ p^i)} \eps_k\, \eta^{e_k} \;\in\; \Fthree .
+\]
+This is the class sum $\sigma_r$ of Section~\ref{sec:slices} for the modulus $p^i$, formed in $\Fthree$ instead of
+$\C$; the prime $p$ and the level $i$ are those of the statement in hand and are not shown in the notation.
+
+\begin{lemma}[flatness modulo $3$]\label{lem:flat3}
+Let $p \neq 3$ be a prime, $i \ge 1$, and $d' \ge 1$ with $p \nmid d'$ and $3 \nmid d'$; let $\eta \in \Fthree$ be a
+root of unity of order $d'$. If $\eps$ is $3$-bad at $p^i d'$, then for every $r$ the $p$ sums
+$s_{r + t p^{i-1}}(\eps,\eta)$, $t = 0, \dots, p-1$, are equal.
+\end{lemma}
+
+\begin{proof}
+Put $L = p^{i-1}$ and $M = p^i = pL$; we may take $0 \le r < L$. Consider
+\[
+  A(Y) \;=\; \sum_{r'=0}^{M-1} s_{r'}(\eps,\eta)\, Y^{r'} \;\in\; \Fthree[Y] ,
+\]
+of degree less than $M$. Let $\omega \in \Fthree$ be any root of unity of order $M$ (there are such, because
+$3 \nmid M$). Then $\omega\eta$ has order $Md'$, and $\omega^{e_k} = \omega^{e_k \bmod M}$, so
+\[
+  0 \;=\; S_\eps(\omega\eta) \;=\; \sum_{k} \eps_k\, \eta^{e_k} \omega^{e_k} \;=\; \sum_{r'=0}^{M-1} s_{r'}(\eps,\eta)\,\omega^{r'} \;=\; A(\omega) .
+\]
+Let $H(Y) = \sum_{t=0}^{p-1} Y^{tL}$, so that $H(Y)\,(Y^L - 1) = Y^M - 1$. An $\omega \in \Fthree$ has order $M$ exactly
+when $\omega^M = 1$ and $\omega^L \neq 1$, and then $H(\omega) = 0$. There are $M - L = (p-1)L$ such $\omega$, and
+$H$ is monic of degree $(p-1)L$; so $H(Y) = \prod_\omega (Y - \omega)$, the product over the $\omega$ of order $M$. As
+$A$ vanishes at all these $\omega$, which are different, $H$ divides $A$: $A = H \cdot Q$ with $Q = \sum_{r'=0}^{L-1}
+q_{r'} Y^{r'}$ of degree less than $M - (p-1)L = L$. In the product $\sum_{t'} Y^{t'L} \cdot \sum_{r' < L} q_{r'} Y^{r'}$
+the monomial $Y^{r + tL}$, with $0 \le r < L$ and $0 \le t < p$, occurs once, for $t' = t$ and $r' = r$. Hence
+$s_{r + tL}(\eps,\eta) = q_r$ for every $t$.
+\end{proof}
+
+\emph{In Lean:} \lean{classSum3\_eq\_of\_bad3} (\lean{Pnq/EvenSlice.lean}); the same statement (Lean writes the
+classes as $(r \bmod p^{i-1}) + t\,p^{i-1}$, $t < p$).
+
+\begin{lemma}[step-down modulo $3$]\label{lem:stepdown3}
+Let $p \neq 3$ be a prime, $i \ge 1$, and $d' \ge 1$ with $p \nmid d'$ and $3 \nmid d'$. If $\eps$ is $3$-bad at $p^i d'$
+and level $i$ of $p$ is not live, then $\eps$ is $3$-bad at $p^{i-1} d'$.
+\end{lemma}
+
+\begin{proof}
+Let $\eta \in \Fthree$ be any root of unity of order $d'$. Let $0 \le r' < p^i$ and let $r$ be the residue of $r'$
+modulo $p^{i-1}$. As level $i$ is not live, the class $r$ modulo $p^{i-1}$ has a subclass $r + t_0\,p^{i-1}$ modulo
+$p^i$ that is not occupied, so $s_{r + t_0 p^{i-1}}(\eps,\eta) = 0$ as an empty sum. By Lemma~\ref{lem:flat3} all $p$
+sums $s_{r + t p^{i-1}}(\eps,\eta)$ are equal, hence $0$; in particular $s_{r'}(\eps,\eta) = 0$. So
+\begin{equation}\label{aux:two-eq-allzero}
+  s_{r'}(\eps,\eta) = 0 \qquad\text{for every } 0 \le r' < p^i \text{ and every root of unity } \eta \text{ of order } d' .
+\end{equation}
+Now let $\zeta \in \Fthree$ be a root of unity of order $p^{i-1} d'$. Put $L = p^{i-1}$. As $L$ and $d'$ are coprime,
+there is an integer $u \ge 1$ with $u \equiv 0 \pmod L$ and $u \equiv 1 \pmod{d'}$. Let $\eta = \zeta^{u}$ and
+$y = \zeta\,\eta^{-1} = \zeta^{1-u}$, so that $\zeta = y\eta$. Then
+$y^{L} = 1$, because $Ld'$ divides $(1-u)L$; and $\eta$ has order $d'$: $\eta^{d'} = 1$ because $Ld' \mid ud'$, and if
+$\eta^{d_1} = 1$ with $d_1 \mid d'$ then $Ld' \mid u d_1$, so $d' \mid (u/L)\, d_1$, and $d' \mid d_1$ because $u$ is
+prime to $d'$. Since $y^{p^i} = 1$, $y^{e_k} = y^{e_k \bmod p^i}$, and
+\[
+  S_\eps(\zeta) \;=\; \sum_k \eps_k\, \eta^{e_k}\, y^{e_k} \;=\; \sum_{r'=0}^{p^i - 1} s_{r'}(\eps,\eta)\, y^{r'} \;=\; 0
+\]
+by \eqref{aux:two-eq-allzero}. So $\eps$ is $3$-bad at $p^{i-1} d'$.
+\end{proof}
+
+\emph{In Lean:} \lean{bad3\_of\_not\_live} (\lean{Pnq/EvenSlice.lean}); the same statement.
+
+\begin{proposition}[pivots modulo $3$]\label{prop:pivots3}
+Let $p \neq 3$ be a prime, $i \ge 1$, and $d' \ge 1$ with $p \nmid d'$ and $3 \nmid d'$. If level $i$ of $p$ is live,
+then
+\[
+  \bigl|\{\eps : \eps \text{ is $3$-bad at } p^i d'\}\bigr| \;\le\; 2^{\,m - (p-1)\rk_p(i)} .
+\]
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:pivotset} there is a pivot set $J$ for level $i$ of $p$ with at least $(p-1)\rk_p(i)$ elements.
+We use the two properties (P1) and (P2) of the definition of a pivot set in Section~\ref{sec:one}.
+
+\emph{Two signings that are $3$-bad at $p^i d'$ and agree outside a pivot set $J$ are equal.} Let $\eps, \eps'$ be
+such signings, and fix a root of unity $\eta$ of order $d'$ in $\Fthree$. Let $k \in J$, let $r'$ be the residue of
+$e_k$ modulo $p^i$ and $r$ its residue modulo $p^{i-1}$. By (P2) there is $t$ such that the class
+$r'' = r + t\,p^{i-1}$ modulo $p^i$ contains no element of $J$; as $\eps$ and $\eps'$ agree outside $J$,
+$s_{r''}(\eps,\eta) = s_{r''}(\eps',\eta)$. By Lemma~\ref{lem:flat3}, applied to $\eps$ and to $\eps'$,
+$s_{r'}(\eps,\eta) = s_{r''}(\eps,\eta)$ and $s_{r'}(\eps',\eta) = s_{r''}(\eps',\eta)$. Hence
+$s_{r'}(\eps,\eta) = s_{r'}(\eps',\eta)$. By (P1), $k$ is the only element of $J$ in the class $r'$ modulo $p^i$,
+so the two sums differ only in the term of $k$:
+\[
+  0 \;=\; s_{r'}(\eps,\eta) - s_{r'}(\eps',\eta) \;=\; (\eps_k - \eps'_k)\,\eta^{e_k} .
+\]
+As $\eta \neq 0$, $\eps_k = \eps'_k$ in $\Fthree$; and $1 \neq -1$ in $\Fthree$ because $2 \neq 0$ there. So
+$\eps_k = \eps'_k$ for every $k \in J$, and $\eps = \eps'$.
+
+\emph{The count.} By the step above, restriction to the complement of $J$ is injective on the set of signings
+$3$-bad at $p^i d'$; so there are at most $2^{m - |J|} \le 2^{m - (p-1)\rk_p(i)}$ of them.
+\end{proof}
+
+\emph{In Lean:} \lean{card\_bad3Set\_mul\_two\_pow\_rank\_le} (\lean{Pnq/EvenCount.lean}). It is the same
+statement, in the form ``the number of signings $3$-bad at $p^i d'$, times $2^{(p-1)\rk_p(i)}$, is at most $2^m$''.
+For a pivot set $J$ the bound $2^{m-|J|}$ is in the same file, as
+\lean{card\_bad3Set\_mul\_two\_pow\_card\_le}.
+
+\begin{lemma}[the signings whose signs add up to a multiple of $3$]\label{lem:sum3}
+A signing $\eps$ is $3$-bad at $1$ if and only if $3$ divides $\sum_{k} \eps_k$. The number of these signings is
+\[
+  T_m \;=\; \frac{2^m + 2\,(-1)^m}{3} ,
+\]
+that is, $(2^m + 2)/3$ for even $m$ and $(2^m - 2)/3$ for odd $m$. With $\pi_m = T_m / 2^m$:
+$\pi_m = \tfrac13 + \tfrac23\bigl(-\tfrac12\bigr)^m$, $\;1 - 2\pi_m = \pi_{m-1}$ for $m \ge 1$, $\;\pi_3 = \tfrac14$,
+$\pi_4 = \tfrac38$, $\;\pi_m \le \tfrac{11}{32}$ for $m \ge 5$ and $\pi_m \ge \tfrac{5}{16}$ for $m \ge 4$.
+\end{lemma}
+
+\begin{proof}
+The only root of unity of order $1$ in $\Fthree$ is $1$, and $S_\eps(1) = \sum_k \eps_k$, read in $\mathbb{F}_3$.
+For $\varrho \in \Z/3$ let $T_m(\varrho)$ be the number of signings of $m$ elements with $\sum_k \eps_k \equiv \varrho
+\pmod 3$. We show by induction on $m$ that $3\,T_m(0) = 2^m + 2(-1)^m$ and $3\,T_m(\varrho) = 2^m - (-1)^m$ for
+$\varrho \neq 0$. For $m = 0$: $T_0(0) = 1$, $T_0(\pm 1) = 0$. Splitting off the last sign,
+$T_{m+1}(\varrho) = T_m(\varrho - 1) + T_m(\varrho + 1)$. So $3\,T_{m+1}(0) = 2\,(2^m - (-1)^m) = 2^{m+1} + 2(-1)^{m+1}$,
+and for $\varrho \neq 0$ one of $\varrho \pm 1$ is $0$ and the other is not:
+$3\,T_{m+1}(\varrho) = (2^m + 2(-1)^m) + (2^m - (-1)^m) = 2^{m+1} - (-1)^{m+1}$. The formula for $\pi_m$ follows, and
+$1 - 2\pi_m = \tfrac13 - \tfrac43(-\tfrac12)^m = \tfrac13 + \tfrac23(-\tfrac12)^{m-1}$. For odd $m$, $\pi_m < \tfrac13$,
+and for even $m \ge 6$, $\pi_m \le \tfrac13 + \tfrac23\cdot\tfrac1{64} = \tfrac{11}{32}$. For even $m$,
+$\pi_m > \tfrac13$, and for odd $m \ge 5$, $\pi_m \ge \tfrac13 - \tfrac23\cdot\tfrac1{32} = \tfrac{5}{16}$.
+\end{proof}
+
+\emph{In Lean:} \lean{bad3\_one\_iff} and \lean{card\_bad3Set\_one} (\lean{Pnq/EvenCount.lean}); the same
+statements, the count written without subtraction ($3\,T_m = 2^m + 2$ for even $m$, $3\,T_m + 2 = 2^m$ for odd $m$).
+The numbers $\pi_m$ are not in Lean.
+
+\begin{lemma}[the ladder modulo $3$]\label{lem:ladder3}
+Let $d \ge 1$ be odd with $3 \nmid d$, and $K \ge 0$. Then
+\[
+  \bigl|\{\eps : \eps \text{ is $3$-bad at } 2^j d \text{ for some } 0 \le j \le K\}\bigr|
+  \;\le\; 2\,\bigl|\{\eps : \eps \text{ is $3$-bad at } d\}\bigr| .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $R_d$ be the set of the roots of unity of order $d$ in $\Fthree$, and let $V$ be the group of all functions
+$R_d \to \Fthree$ under pointwise addition. We apply Lemma~\ref{lem:levels} with this single group, the positions
+$u_k = e_k$ and the values $v_k = (\eta \mapsto \eta^{e_k}) \in V$. Level $0$ is bad for $\eps$ if and only if
+$\sum_k \eps_k \eta^{e_k} = S_\eps(\eta)$ is $0$ for every $\eta \in R_d$, that is, if and only if $\eps$ is $3$-bad
+at $d$. Let $1 \le j \le K$ and let $\eps$ be $3$-bad at $2^j d$. By Lemma~\ref{lem:flat3} with $p = 2$,
+$i = j$ and $d' = d$, for every $\eta \in R_d$ and every $r$ the sums of $\eps_k \eta^{e_k}$ over the classes $r$ and
+$r + 2^{j-1}$ modulo $2^j$ are equal; this is the equality $\sigma_{2^j,r}(\eps) = \sigma_{2^j,r+2^{j-1}}(\eps)$ in
+$V$, so level $j$ is bad for $\eps$. Hence the set on the left is contained in $\mathcal{B}_0 \cup \dots \cup \mathcal{B}_K$, and
+$\mathcal{B}_0$ is the set on the right; Lemma~\ref{lem:levels}~(d) gives the inequality.
+\end{proof}
+
+\emph{In Lean:} \lean{card\_exists\_bad3\_le} (\lean{Pnq/EvenLadder.lean}); the same statement.
+
+\subsection{The sum without the primes \texorpdfstring{$2$}{2} and \texorpdfstring{$3$}{3}}\label{aux:two-sub-sumno3}
+
+Recall $\mu(t) = \max_{p \mid t} (p-1)\,v_p(t)$, the number
+$a(u) = \prod_{p \text{ odd prime}} \bigl(1 + \lfloor 2u/(p-1) \rfloor\bigr)$ of odd $t \ge 1$ with $\mu(t) \le 2u$
+(Lemma~\ref{lem:patterns}(a)), and the bound $a(u)^2 \le 8^u$, which gives $a(u)/4^u \le 2^{-u/2} \le (5/7)^u$
+(Lemma~\ref{lem:patterns}(b)). The sum of this subsection is the sum $W$ of Lemma~\ref{lem:patterns} with the
+multiples of $3$ left out, and it is bounded in the same way.
+
+\begin{lemma}[the sum without the primes $2$ and $3$]\label{lem:sumno3}
+Let the sum run over the integers $t > 1$ that are divisible neither by $2$ nor by $3$. Then
+\[
+  W' \;:=\; \sum_{t > 1,\ \gcd(t,6) = 1} 2^{-\mu(t)} \;\le\; \frac{63653689}{536870912} + \frac52\Bigl(\frac57\Bigr)^{19} \;<\; \frac18 .
+\]
+(The two terms are $0.118564\ldots$ and $0.004183\ldots$; their sum is $0.12274\ldots$)
+\end{lemma}
+
+\begin{proof}
+\emph{The count.} For $u \ge 0$ let $b(u)$ be the number of $t \ge 1$ prime to $6$ with $\mu(t) \le 2u$. As in
+Lemma~\ref{lem:patterns}, with the prime $3$ left out: $t = \prod_p p^{v_p}$ has $\mu(t) \le 2u$ if and only if
+$v_p \le \lfloor 2u/(p-1) \rfloor$ for every prime $p$, so
+\[
+  b(u) \;=\; \prod_{p \ge 5 \text{ prime}} \Bigl(1 + \Bigl\lfloor \frac{2u}{p-1} \Bigr\rfloor\Bigr),
+\]
+a finite product, the factors with $p > 2u + 1$ being $1$. For $t$ prime to $6$ the number $\mu(t)$ is even, since
+every $p - 1$ is; and $\mu(t) = 0$ only for $t = 1$. So for $u \ge 1$ exactly $b(u) - b(u-1)$ numbers $t$ prime to $6$
+have $\mu(t) = 2u$, and for every $U \ge 0$
+\begin{equation}\label{aux:two-eq-layers}
+  \sum_{t > 1,\ \gcd(t,6)=1,\ \mu(t) \le 2U} 2^{-\mu(t)} \;=\; \sum_{u=1}^{U} \frac{b(u) - b(u-1)}{4^u} \;=:\; W'_U .
+\end{equation}
+
+\emph{The first nineteen layers.} From the product,
+\[
+\begin{array}{c|cccccccccc}
+u & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 \\ \hline
+b(u) & 1 & 1 & 2 & 4 & 6 & 12 & 48 & 48 & 120 & 320
+\end{array}
+\]
+\[
+\begin{array}{c|cccccccccc}
+u & 10 & 11 & 12 & 13 & 14 & 15 & 16 & 17 & 18 & 19 \\ \hline
+b(u) & 576 & 1152 & 2520 & 2520 & 5760 & 18432 & 31104 & 31104 & 161280 & 161280
+\end{array}
+\]
+so the differences $b(u) - b(u-1)$, $u = 1, \dots, 19$, are
+$0$, $1$, $2$, $2$, $6$, $36$, $0$, $72$, $200$, $256$, $576$, $1368$, $0$, $3240$, $12672$, $12672$, $0$, $130176$, $0$, and
+\[
+  W'_{19} \;=\; \frac{1}{4^2} + \frac{2}{4^3} + \frac{2}{4^4} + \frac{6}{4^5} + \frac{36}{4^6} + \frac{72}{4^8} + \dots + \frac{130176}{4^{18}}
+  \;=\; \frac{63653689}{2^{29}} \;=\; \frac{63653689}{536870912} .
+\]
+
+\emph{The tail.} For $u \ge 20$ the numbers $t$ prime to $6$ with $\mu(t) = 2u$ are odd numbers with
+$\mu(t) \le 2u$, so there are at most $a(u)$ of them (Lemma~\ref{lem:patterns}(a)), and their contribution to the
+sum is at most $a(u)/4^u \le (5/7)^u$ (Lemma~\ref{lem:patterns}(b)). So the part of the sum with $\mu(t) > 38$ is at most
+$\sum_{u \ge 20} (5/7)^u = \tfrac72 (5/7)^{20} = \tfrac52 (5/7)^{19}$. With \eqref{aux:two-eq-layers} for $U = 19$ this is
+the first inequality. For the second: $\tfrac18 - W'_{19} = 3455175/536870912 > 0.0064$, and
+$\tfrac52(5/7)^{19} < 0.0042$.
+\end{proof}
+
+\emph{In Lean:} \lean{sum\_half\_pow\_mu\_lt} (\lean{Pnq/EvenSum.lean}): for every finite set $T$ of numbers $t > 1$
+divisible neither by $2$ nor by $3$, $\sum_{t \in T} (1/2)^{\mu(t)} < 1/8$, in the rational numbers. Lean has no
+infinite sum; for the series this statement gives $W' \le 1/8$ (a series of nonnegative terms is the supremum of its
+finite partial sums), and below the bound $\tfrac18$ is applied only to sums over finite sets, for which it is the inequality needed. The middle
+term, and with it $W' < 1/8$, is in the lemmas inside that file: \lean{Sum3Aux.sum\_le} bounds the sum over every
+such $T$ by $W'_U + \tfrac52(\tfrac57)^U$ for every $U$, \lean{Sum3Aux.W6\_19\_eq} is the value of $W'_{19}$, and
+\lean{Sum3Aux.W6\_19} is $W'_{19} + \tfrac52(\tfrac57)^{19} < \tfrac18$.
+
+\begin{remark}\label{aux:two-rem-sumno3}
+The proof gives $W' \le W'_U + \tfrac52(5/7)^{U}$ for every $U \ge 0$. The value of the sum is
+$W' = 0.11856\ldots$; with forty layers computed exactly from the product ($W'_{40} = 0.1185646982\ldots$,
+$\tfrac52(5/7)^{40} < 3.6\cdot 10^{-6}$) one gets $W' < 0.118569$. This sharper number is not in Lean, and below it is
+used only where we say so.
+\end{remark}
+
+\subsection{Good signings for every \texorpdfstring{$n$}{n}}\label{aux:two-sub-A}
+
+\begin{proposition}\label{prop:threegood}
+Let $n \ge 1$ with $3 \nmid n$, and let $e_1, \dots, e_m$ be exponents with $m \ge 3$. Then some signing is $3$-bad at
+no divisor of $n$. More precisely, the number of signings that are $3$-bad at some divisor of $n$ is at most
+\[
+  2\,T_m \;=\; 2 \pi_m \cdot 2^m \quad (m = 3, 4), \qquad\qquad 2\,T_m + 2 W' \cdot 2^m \;<\; \bigl(2 \pi_m + \tfrac14\bigr)\, 2^m \quad (m \ge 5),
+\]
+with $T_m$, $\pi_m$ as in Lemma~\ref{lem:sum3} and $W'$ as in Lemma~\ref{lem:sumno3}; these bounds are
+$\tfrac12 \cdot 2^m$ for $m = 3$, $\tfrac34 \cdot 2^m$ for $m = 4$, and less than $\tfrac{15}{16}\cdot 2^m$ for $m \ge 5$.
+\end{proposition}
+
+\begin{proof}
+Write $n = 2^{K} N$ with $N$ odd; $N$ is prime to $6$. Every divisor of $n$ is $2^j t$ with $0 \le j \le K$ and
+$t \mid N$. We use the set $\Dst(N)$ of Section~\ref{sec:slices}, formed for the modulus $N$.
+
+\emph{(i) Descent.} Let $0 \le j \le K$ and $t \mid N$. \emph{If $\eps$ is $3$-bad at $2^j t$, then $\eps$ is $3$-bad at
+$2^j$ or at $2^j t'$ for some $t' \in \Dst(N)$.} We prove this by induction on $t$. If $t = 1$ or $t \in \Dst(N)$
+there is nothing to show. Otherwise $t > 1$ and there is a prime $p \mid t$ such that level $i = v_p(t)$ of $p$ is
+not live. Write $t = p^i c$ with $p \nmid c$. Then $p \ge 5$, the number $2^j c$ is divisible neither by $p$ nor by
+$3$, and $\eps$ is $3$-bad at $p^i \cdot 2^j c$. By Lemma~\ref{lem:stepdown3}, $\eps$ is $3$-bad at
+$p^{i-1}\cdot 2^j c = 2^j\,(t/p)$. As $t/p$ divides $N$ and is smaller than $t$, the induction hypothesis applies to it.
+
+\emph{(ii) One $t \in \Dst(N)$.} \emph{For $t \in \Dst(N)$ the number of signings $3$-bad at $t$ is at most
+$2^{m - \mu(\flatt{t})}$; and if $\Dst(N)$ is not empty, then $m \ge 5$.} Every prime $p \mid t$ is at least $5$, because $t \mid N$. By Lemma~\ref{lem:flatinj}(a), $\flatt{t}$ has the same
+prime factors as $t$, and $\mu(\flatt{t}) = \max_{p \mid t} (p-1)\,\rk_p(v_p(t))$. Let $p$ be a prime at which
+the maximum is attained, $i = v_p(t)$ and $t = p^i c$; then $p \neq 3$, $p \nmid c$, $3 \nmid c$, and level $i$ of $p$ is
+live. By Proposition~\ref{prop:pivots3} the number of signings $3$-bad at $t = p^i c$ is at most
+$2^{m - (p-1)\rk_p(i)} = 2^{m - \mu(\flatt{t})}$. Moreover a live level of $p$ has a class all of whose $p$
+subclasses are occupied, so $m \ge p \ge 5$.
+
+\emph{(iii) The count.} For $t \ge 1$ prime to $6$ let $\Lambda_t$ be the set of signings that are $3$-bad at $2^j t$
+for some $0 \le j \le K$. By (i), every signing that is $3$-bad at some divisor of $n$ lies in $\Lambda_1$ or in
+$\Lambda_{t}$ for some $t \in \Dst(N)$. By Lemma~\ref{lem:ladder3}, $|\Lambda_t| \le 2\,|\{\eps \text{ $3$-bad at } t\}|$.
+By Lemma~\ref{lem:sum3}, $T_m$ signings are $3$-bad at $1$. So the number of signings that are $3$-bad at some divisor
+of $n$ is at most
+\begin{equation}\label{aux:two-eq-count3}
+  2\,T_m \;+\; 2 \sum_{t \in \Dst(N)} \bigl|\{\eps \text{ $3$-bad at } t\}\bigr| .
+\end{equation}
+For $m \le 4$ the set $\Dst(N)$ is empty by (ii), and \eqref{aux:two-eq-count3} is $2T_m$: this is $4 = \tfrac12\cdot 2^3$ for
+$m = 3$ and $12 = \tfrac34 \cdot 2^4$ for $m = 4$. Let $m \ge 5$. By (ii) the sum in \eqref{aux:two-eq-count3} is at most
+$2^m \sum_{t \in \Dst(N)} 2^{-\mu(\flatt{t})}$. The map $t \mapsto \flatt{t}$ is injective on $\Dst(N)$
+(Lemma~\ref{lem:flatinj}), and by (ii) every $\flatt{t}$ is greater than $1$ and prime to $6$. So
+$\sum_{t \in \Dst(N)} 2^{-\mu(\flatt{t})} \le W' < \tfrac18$ by Lemma~\ref{lem:sumno3}, and \eqref{aux:two-eq-count3} is at most
+$2T_m + 2W'\cdot 2^m < (2\pi_m + \tfrac14)\,2^m \le (\tfrac{11}{16} + \tfrac14)\,2^m$ by Lemma~\ref{lem:sum3}.
+
+In each case fewer than $2^m$ signings are $3$-bad at some divisor of $n$, so some signing is $3$-bad at none.
+\end{proof}
+
+\begin{sloppypar}
+\emph{In Lean:} \lean{exists\_not\_bad3} (\lean{Pnq/EvenAll.lean}): for $3 \nmid n$ and at least three elements there
+is a signing that is $3$-bad at no divisor of $n$. Lean has the existence only. The bounds for the number of
+signings are steps of its proof, not statements. Step (i) is
+\lean{All3Aux.exists\_bad3\_one\_or\_Dstar}, step (ii) is \lean{All3Aux.card\_bad3Set\_le}, and
+\eqref{aux:two-eq-count3} is \lean{All3Aux.two\_pow\_le\_sum}, there under the assumption, made for a
+contradiction, that every signing is $3$-bad at some divisor of $n$.
+\end{sloppypar}
+
+For the next theorem let $2^{K}$ be the exact power of $2$ dividing $n$. A multiset of exponents $e_1, \dots, e_m$ is
+an \emph{exceptional pair} for $n$ if $m = 2$ and $2^{K} \nmid e_1 - e_2$. (For odd $n$ there is none. Two equal
+elements are not an exceptional pair.)
+
+\begin{theorem}[Theorem A (Theorem~\ref{thm:introA})]\label{thm:A}
+Let $n \ge 1$ and let $e_1, \dots, e_m$ be exponents, $m \ge 1$ (for instance a nonempty multiset on $\Z_n$).
+\begin{enumerate}
+\item[(a)] If the multiset is not an exceptional pair for $n$, it has a signing that is good on $\Z_n$.
+\item[(b)] An exceptional pair for $n$ has no signing that is good on $\Z_n$.
+\item[(c)] For $m \ge 3$ the share of the signings that are good on $\Z_n$ is at least $\tfrac12$ if $m = 3$, at least
+  $\tfrac14$ if $m = 4$, and at least $\pi_{m-1} - 2W' > \pi_{m-1} - \tfrac14 \ge \tfrac1{16}$ if $m \ge 5$, where
+  $\pi_{m-1} = \tfrac13 + \tfrac23(-\tfrac12)^{m-1}$ and $W'$ is the sum of Lemma~\ref{lem:sumno3}.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{$m \ge 3$.} Write $n = 3^{\alpha} n_3$ with $3 \nmid n_3$. Let $\eps$ be a signing that is $3$-bad at no divisor of
+$n_3$. Then $\eps$ is good on $\Z_n$: if $\eps$ were bad at some $d \mid n$, write $d = 3^i d'$ with $3 \nmid d'$; then
+$d' \mid n_3$, and by Lemma~\ref{lem:mod3} $\eps$ would be $3$-bad at $d'$. So the number of signings that are not good
+on $\Z_n$ is at most the number of signings that are $3$-bad at some divisor of $n_3$, which
+Proposition~\ref{prop:threegood} (for $n_3$) bounds by $\tfrac12 \cdot 2^m$ for $m = 3$, by $\tfrac34\cdot 2^m$ for
+$m = 4$, and by $(2\pi_m + 2W')\,2^m$ for $m \ge 5$. By Lemma~\ref{lem:sum3}, $1 - 2\pi_m = \pi_{m-1}$, and
+$\pi_{m-1} \ge \tfrac5{16}$ for $m \ge 5$; and $2W' < \tfrac14$ by Lemma~\ref{lem:sumno3}. This proves (c), and (a) for
+$m \ge 3$.
+
+\emph{$m = 1$.} $\pm X^{e_1}$ vanishes at no root of unity, so both signings are good.
+
+\emph{$m = 2$.} Let the exponents be $a \ge b$ and put $g = a - b$. The signings with different signs have the
+signed masks $\pm(X^a - X^b)$, which vanish at $1$: they are bad at $1$. The signings with equal signs have the
+signed masks $\pm(X^a + X^b) = \pm X^b (X^{g} + 1)$; such a signing is bad on $\Z_n$ if and only if $\zeta^{g} = -1$ for
+some complex $\zeta$ with $\zeta^n = 1$ (it is bad at the order of $\zeta$, a divisor of $n$).
+
+If $2^{K} \mid g$ and $\zeta^n = 1$, then $\zeta^{g}$ is a power of $\zeta^{2^{K}}$, whose order divides the odd number
+$n/2^{K}$; so $\zeta^{g}$ has odd order and is not $-1$. Hence the two signings with equal signs are good. This
+proves (a) for $m = 2$.
+
+If $2^{K} \nmid g$, then $g \neq 0$; let $2^{j}$ be the exact power of $2$ dividing $g$, so $j < K$, and let $\zeta$ be
+a root of unity of order $2^{j+1}$; then $\zeta^n = 1$, and $\zeta^{g} = (\zeta^{2^{j}})^{g/2^{j}} = (-1)^{g/2^{j}} = -1$
+because $g/2^{j}$ is odd. So the signings with equal signs are bad at $2^{j+1}$, and all four signings are bad. This
+proves (b).
+\end{proof}
+
+\emph{In Lean:} \lean{exists\_signs\_all} for (a) and \lean{not\_exists\_signs\_of\_exceptionalPair} for (b)
+(\lean{Pnq/EvenFinal.lean}). For $m \ge 3$ and exponents on a finite type of indices, (a) is
+\lean{exists\_not\_badAt\_of\_three\_le} (\lean{Pnq/EvenAll.lean}). The two final Lean statements are about a multiset on $\Z_n$ given by its multiplicities
+$w : \Z_n \to \N$; a signing is a splitting $w = u + v$ into the elements with the sign $+$ and those with the sign
+$-$, and the signed mask is the difference of the masks of $u$ and $v$. Lean's \lean{ExceptionalPair} says that the
+multiset has two elements $a, b$ and that the additive order of $a - b$ in $\Z_n$ is even; Section~\ref{sec:lean}
+says why this is the condition $2^{K} \nmid a - b$, and that the equivalence is not a Lean statement. The shares
+of (c) are in no Lean statement.
+
+\begin{remark}\label{aux:two-rem-Ashares}
+(1) The bounds $\tfrac12$ and $\tfrac14$ of (c) are attained. For the exponents $0, 1, 2$ and $n = 6$, and likewise for
+$n = 12$, exactly the four signings with the signed masks $\pm(1 + X + X^2) = \pm\Phi_3$ and $\pm(1 - X + X^2) = \pm\Phi_6$ are bad (a
+signed mask $\pm 1 \pm X \pm X^2$ has an odd value at $1$ and at $-1$, a nonzero coefficient of $X$, and degree
+less than $4$, so it is divisible by none of $\Phi_1, \Phi_2, \Phi_4 = X^2 + 1, \Phi_{12}$; and it is divisible by
+$\Phi_3$ or $\Phi_6$, of degree $2$, only if it is $\pm\Phi_3$ or $\pm\Phi_6$). For the exponents $0, 0, 0, 1$ and
+$n = 2$ the signed mask is $s + \eps_4 X$ with $s = \eps_1 + \eps_2 + \eps_3$; it vanishes at $1$ or at $-1$ exactly
+when $|s| = 1$, which holds for $12$ of the $16$ signings.
+(2) What the proof bounds is the share of the signings that are $3$-bad at no divisor of $n_3$.
+(3) With the sharper evaluation $W' < 0.118569$ of Remark~\ref{aux:two-rem-sumno3}, the bound of (c) for $m \ge 5$ is more
+than $\pi_{m-1} - 0.2372 \ge \tfrac5{16} - 0.2372 > 0.075$. With the bound $W' \le 0.12275$ proved in
+Lemma~\ref{lem:sumno3} itself it is more than $\pi_{m-1} - 0.2455 \ge 0.067$.
+(4) For $m = 2$ and not an exceptional pair exactly half of the signings are good, and for $m = 1$ all.
+(5) For odd $n$ the shares of Theorem~\ref{thm:Aodd} and of (c) bound the same number. Of the two, (c) is the
+larger for $m = 3$ and for even $m$ with $8 \le m \le 42$; Theorem~\ref{thm:Aodd} is the larger for $m = 4$, $m = 6$,
+odd $m \ge 5$ and even $m \ge 44$.
+\end{remark}
+
+\subsection{Theorem C for every \texorpdfstring{$n$}{n}}\label{aux:two-sub-C}
+
+\begin{theorem}[Theorem C (Theorem~\ref{thm:introC})]\label{thm:C}
+For every $n \ge 1$ and all exponents $e_1, \dots, e_m$, $m \ge 0$:
+\[
+  |\Bad_n|^2 \cdot m \;\le\; 144 \cdot 4^m , \qquad\text{that is,}\qquad \frac{|\Bad_n|}{2^m} \;\le\; \frac{12}{\sqrt m} \quad (m \ge 1).
+\]
+\end{theorem}
+
+\begin{proof}
+Write $n = 2^{K} n'$ with $n'$ odd. By Theorem~\ref{thm:twice}, $|\Bad_n| \le 2\,|\Bad_{n'}|$, and by
+Theorem~\ref{thm:Codd}, $|\Bad_{n'}|^2 \cdot m \le 36 \cdot 4^m$. So
+$|\Bad_n|^2 \cdot m \le 4\,|\Bad_{n'}|^2 \cdot m \le 144 \cdot 4^m$.
+\end{proof}
+
+\emph{In Lean:} \lean{card\_exists\_badAt\_sq\_mul\_le} (\lean{RootFinal.lean}; see Section~\ref{sec:lean}); the same statement, for exponents on a finite type of indices and $n \neq 0$, in the form without
+the square root.
+
+\subsection{Lifting from \texorpdfstring{$\Z_N$}{Z\_N} to \texorpdfstring{$\Z_{2N}$}{Z\_2N}}\label{aux:two-sub-lift}
+
+The \emph{mask} of a multiset $B$ on $\Z_N$, with elements $0 \le b_1, \dots, b_m < N$, is
+$M_B(X) = \sum_{k} X^{b_k}$: the signed mask of the signing with all signs $+$. The \emph{reduction modulo $N$} of a
+multiset $B'$ on $\Z_{2N}$ with elements $y_1, \dots, y_m$ is the multiset on $\Z_N$ with the elements
+$y_k \bmod N$. Reduction keeps the number of elements, and for every $d \mid N$ it keeps whether $\Phi_d$ divides the
+mask: $X^{y} - X^{y \bmod N}$ is divisible by $X^N - 1$, and $\Phi_d$ divides $X^N - 1$. The divisors of $2N$ that do
+not divide $N$ are those at which a lift $B'$ of $B$ can have a cyclotomic divisor that says nothing about $B$.
+
+\begin{corollary}[lifting along the prime $2$]\label{cor:lift}
+Let $N \ge 1$.
+\begin{enumerate}
+\item[(a)] Every nonempty multiset $B$ on $\Z_N$ is the reduction modulo $N$ of a multiset $B'$ on $\Z_{2N}$ whose mask
+  is divisible by no $\Phi_d$ with $d \mid 2N$ and $d \nmid N$.
+\item[(b)] Let $P$ be a set of divisors of $N$. The set of the sizes of the nonempty multisets $B'$ on $\Z_{2N}$ such
+  that, for every $d \mid 2N$ with $d \ne 1$, $\Phi_d$ divides $M_{B'}$ if and only if $d \in P$, is equal to the set of
+  the sizes of the nonempty multisets $B$ on $\Z_N$ such that, for every $d \mid N$ with $d \neq 1$, $\Phi_d$ divides
+  $M_B$ if and only if $d \in P$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(a) Write $N = 2^{K} N'$ with $N'$ odd, and let $B$ have the elements $0 \le b_1, \dots, b_m < N$, $m \ge 1$. An
+element $b$ of $\Z_N$ has two lifts in $\Z_{2N}$, namely $b$ and $b + N$; as $N \equiv 2^{K} \pmod{2^{K+1}}$, exactly
+one of them has its residue modulo $2^{K+1}$ in $[0, 2^{K})$ (the \emph{low} lift) and the other has it in
+$[2^{K}, 2^{K+1})$ (the \emph{high} lift), and the two residues differ by $2^{K}$.
+
+Fix $r_0$ with $0 \le r_0 < 2^{K}$ such that the class $A = \{k : b_k \equiv r_0 \pmod{2^{K}}\}$ is not empty. By
+Theorem~\ref{thm:Aodd}, applied to the odd modulus $N'$ and the exponents $(b_k)_{k \in A}$, there are signs
+$(\eps_k)_{k \in A}$ such that
+\begin{equation}\label{aux:two-eq-liftgood}
+  \Phi_c \ \text{ does not divide } \ \sum_{k \in A} \eps_k X^{b_k} \qquad\text{for every } c \mid N' .
+\end{equation}
+Let $y_k$ be the low lift of $b_k$ if $k \notin A$, or if $k \in A$ and $\eps_k = +1$, and the high lift of $b_k$ if
+$k \in A$ and $\eps_k = -1$. Let $B'$ be the multiset on $\Z_{2N}$ with the elements $y_1, \dots, y_m$; its reduction
+modulo $N$ is $B$.
+
+Let $d \mid 2N$ with $d \nmid N$. Then $2^{K+1}$ divides $d$ (otherwise $d$, whose odd part divides $N'$, would
+divide $2^{K} N' = N$), so $d = 2^{K+1} c$ with $c \mid N'$. Suppose that $\Phi_d$ divides $M_{B'}$, that is, the
+signing with all signs $+$ of the exponents $y_1, \dots, y_m$ is bad at $2^{K+1} c$. Let $\eta$ be a complex root of
+unity of order $c$. By Lemma~\ref{lem:flat} with $p = 2$, $i = K + 1$, $d' = c$, for the classes $r_0$ and
+$r_0 + 2^{K}$ modulo $2^{K+1}$:
+\[
+  \sum_{k \,:\, y_k \equiv r_0 \ (\mathrm{mod}\ 2^{K+1})} \eta^{y_k} \;=\; \sum_{k \,:\, y_k \equiv r_0 + 2^{K} \ (\mathrm{mod}\ 2^{K+1})} \eta^{y_k} .
+\]
+Since $y_k \equiv b_k \pmod{2^{K}}$, the indices $k$ in the two sums together are those of $A$; on the left are the
+$k \in A$ with the low lift ($\eps_k = +1$) and on the right those with the high lift ($\eps_k = -1$). And
+$\eta^{y_k} = \eta^{b_k}$, because $c$ divides $N$ and $y_k \equiv b_k \pmod N$. So
+$\sum_{k \in A} \eps_k \eta^{b_k} = 0$, and $\Phi_c$ divides $\sum_{k \in A} \eps_k X^{b_k}$, against
+\eqref{aux:two-eq-liftgood}. Hence $\Phi_d$ does not divide $M_{B'}$.
+
+(b) Let $s$ be the size of a multiset $B'$ on $\Z_{2N}$ as in the statement. Its reduction $B$ modulo $N$ has the
+size $s$, and for $d \mid N$, $d \neq 1$: $\Phi_d \mid M_B$ if and only if $\Phi_d \mid M_{B'}$, if and only if
+$d \in P$. Conversely let $s$ be the size of a multiset $B$ on $\Z_N$ as in the statement, and let $B'$ be as in (a).
+It has the size $s$. For $d \mid N$, $d \neq 1$: $\Phi_d \mid M_{B'}$ if and only if $\Phi_d \mid M_B$, if and only if
+$d \in P$. For $d \mid 2N$ with $d \nmid N$: $\Phi_d \nmid M_{B'}$ by (a), and $d \notin P$ because $P$ consists of
+divisors of $N$.
+\end{proof}
+
+\emph{In Lean:} \lean{exists\_lift\_two\_all} (\lean{Pnq/SignFinal.lean}) for (a), and in the same file
+\lean{sizes\_eq\_two\_all} for (b). They are the same statements, with a multiset given by its multiplicities
+$w : \Z_N \to \N$, the group $\Z_{2N}$ written as \lean{ZMod (N * 2)}, the reduction \lean{Lift.reduce} and the mask
+\lean{maskW}. As above, Lean derives (a) from the statement on signs for odd $n$, which there is
+\lean{exists\_signs\_odd}; Theorem~\ref{thm:A} is not needed for it.
+
+\begin{remark}\label{aux:two-rem-liftnote}
+In (a) no multiset is excepted: the exceptional pairs of Theorem~\ref{thm:A} do not occur, because the signs are
+needed only on the odd modulus $N'$ and only for the elements of one class modulo $2^{K}$. For $N$ odd there is one
+class, a lift is a signing ($y_k$ even for $\eps_k = +1$, odd for $\eps_k = -1$), and (a) is Theorem~\ref{thm:Aodd}
+read for lifts: for $c \mid N$ and $\eta$ of order $c$, $-\eta$ has order $2c$ and
+$M_{B'}(-\eta) = \sum_k (-1)^{y_k}\eta^{y_k} = \sum_k \eps_k \eta^{b_k}$, so $\Phi_{2c}$ divides the mask of the lift if
+and only if $\Phi_c$ divides the signed mask.
+\end{remark}

@@ -1,0 +1,89 @@
+def Share.vals.{u_1} : {E : Type u_1} →
+  [Fintype E] → [DecidableEq E] → Finset Nat → (Nat → Finset E) → (E → Bool) → Finset Int :=
+fun {E} [inst : Fintype E] [inst_1 : DecidableEq E] V A ε =>
+  @Finset.image (Finset Nat) Int Int.instDecidableEq (@value E inst inst_1 A ε)
+    (@Finset.filter (Finset Nat) (fun T => @Admissible E A ε T) (fun a => @instDecidableAdmissible E inst inst_1 A ε a)
+      (@Finset.powerset Nat V))
+def Share.count.{u_1} : {E : Type u_1} → [Fintype E] → [DecidableEq E] → Finset Nat → (Nat → Finset E) → Nat :=
+fun {E} [inst : Fintype E] [inst_1 : DecidableEq E] V A =>
+  @Finset.sum (E → Bool) Nat Nat.instAddCommMonoid
+    (@Finset.univ (E → Bool) (@Pi.instFintype E (fun a => Bool) inst_1 inst fun a => Bool.fintype)) fun ε =>
+    @Finset.card Int (@vals E inst inst_1 V A ε)
+def Share.famA : (V : Finset Nat) → Nat → Finset (FamE V) :=
+fun V p =>
+  @Finset.filter (FamE V)
+    (fun x =>
+      @Eq Nat
+        (@Subtype.val Nat
+          (fun p =>
+            @Membership.mem Nat (Finset Nat) (@SetLike.instMembership (Finset Nat) Nat (@Finset.instSetLike Nat)) V p)
+          (@Sigma.fst
+            (@Subtype Nat fun p =>
+              @Membership.mem Nat (Finset Nat) (@SetLike.instMembership (Finset Nat) Nat (@Finset.instSetLike Nat)) V p)
+            (fun p =>
+              Fin
+                (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat)
+                  (@Subtype.val Nat
+                    (fun p =>
+                      @Membership.mem Nat (Finset Nat)
+                        (@SetLike.instMembership (Finset Nat) Nat (@Finset.instSetLike Nat)) V p)
+                    p)
+                  (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+            x))
+        p)
+    (fun a =>
+      instDecidableEqNat
+        (@Subtype.val Nat
+          (fun p =>
+            @Membership.mem Nat (Finset Nat) (@SetLike.instMembership (Finset Nat) Nat (@Finset.instSetLike Nat)) V p)
+          (@Sigma.fst
+            (@Subtype Nat fun p =>
+              @Membership.mem Nat (Finset Nat) (@SetLike.instMembership (Finset Nat) Nat (@Finset.instSetLike Nat)) V p)
+            (fun p =>
+              Fin
+                (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat)
+                  (@Subtype.val Nat
+                    (fun p =>
+                      @Membership.mem Nat (Finset Nat)
+                        (@SetLike.instMembership (Finset Nat) Nat (@Finset.instSetLike Nat)) V p)
+                    p)
+                  (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+            a))
+        p)
+    (@Finset.univ (FamE V)
+      (@Sigma.instFintype
+        (@Subtype Nat fun p =>
+          @Membership.mem Nat (Finset Nat) (@SetLike.instMembership (Finset Nat) Nat (@Finset.instSetLike Nat)) V p)
+        (fun p =>
+          Fin
+            (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat)
+              (@Subtype.val Nat
+                (fun p =>
+                  @Membership.mem Nat (Finset Nat) (@SetLike.instMembership (Finset Nat) Nat (@Finset.instSetLike Nat))
+                    V p)
+                p)
+              (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+        (fun i =>
+          Fin.fintype
+            (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat)
+              (@Subtype.val Nat
+                (fun p =>
+                  @Membership.mem Nat (Finset Nat) (@SetLike.instMembership (Finset Nat) Nat (@Finset.instSetLike Nat))
+                    V p)
+                i)
+              (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+        (@Finset.Subtype.fintype Nat V)))
+@[instance_reducible] def Share.instDecidableFlatPlus.{u_1} : {E : Type u_1} →
+  [Fintype E] → [DecidableEq E] → (A : ℕ → Finset E) → (ε : E → Bool) → (p : ℕ) → Decidable (FlatPlus A ε p) :=
+fun {E} [Fintype E] [DecidableEq E] A ε p => id inferInstance
+@[instance_reducible] def Share.instDecidableAdmissible.{u_1} : {E : Type u_1} →
+  [Fintype E] → [DecidableEq E] → (A : ℕ → Finset E) → (ε : E → Bool) → (T : Finset ℕ) → Decidable (Admissible A ε T) :=
+fun {E} [Fintype E] [DecidableEq E] A ε T => id inferInstance
+("card famA {3,5,9} at 3, 5, 9, 7, 0, 4", 2, 4, 8, 0, 0, 0)
+("famA {3,5,9}: 3-5, 3-9, 5-9 disjoint", true, true, true)
+("union of famA {3,5,9} is everything", true)
+("card FamE of {3,5,7,9}, {3,5,11,13}, {0}, {1}, {2}, {0,1,2,3}", 20, 28, 0, 0, 1, 3)
+("A 3 empty: FlatPlus, FlatMinus, Admissible {3}, value {3}", true, true, true, 3)
+("A 3 = {0,1}: all minus, all plus, mixed: (Admissible {3}, value {3})", true, -3, true, 3, false, -3)
+("S17 at the signing 0,1 minus, rest plus: vals", {-3, 5, 7, 9})
+("A changed outside V", 40, 40, 40)

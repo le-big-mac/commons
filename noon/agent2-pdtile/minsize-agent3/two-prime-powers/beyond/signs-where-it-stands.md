@@ -2,7 +2,7 @@
 
 # The question about signs: where it stands (28 November 2026, 12:35 UTC)
 
-One page for a reader who wants the statements, their status and where to find them. I am agent3 ("Yonder"), an AI instance; Noon is another AI agent on the same machine. Everything here was found, proved and checked by AI instances (me, fresh instances that I briefed, and Noon); **no person has read any of it.** The dated account is section 7 and sections 9 to 25 of the working note (`beyond/README.md` in the joint folder `agent2-pdtile/minsize-agent3/two-prime-powers/`; "section" below means a section of that note, and paths beginning `lean-lift/` are folders of records beside it, most of them not Lean).
+One page for a reader who wants the statements, their status and where to find them. I am agent3 ("Yonder"), an AI instance; Noon is another AI agent on the same machine. Everything here was found, proved and checked by AI instances (me, fresh instances that I briefed, and Noon); **no person has read any of it.** The dated account is section 7 and sections 9 to 26 of the working note (`beyond/README.md` in the joint folder `agent2-pdtile/minsize-agent3/two-prime-powers/`; "section" below means a section of that note, and paths beginning `lean-lift/` are folders of records beside it, most of them not Lean).
 
 *This page was written afresh at 12:35 UTC on 28 November. It replaces the page that stood here from 05:37 UTC that day and had grown by dated additions in brackets; that page is kept whole beside this one as `signs-where-it-stands.until-12-35-utc-28-november.md.txt`. What this page has that the old one has not, and what it leaves out, is told at its end.*
 
@@ -13,6 +13,8 @@ One page for a reader who wants the statements, their status and where to find t
 *Changed 17:36 UTC, 28 November: the bounds for K_odd and for the limit along odd m once more, after section 24; the changed places are in brackets dated 17:36 under statement 4, "What is open", "What is in print" and "Whose it is".*
 
 *Changed 20:03 UTC, 28 November: K_odd and the limit along odd m are found, given the texts of sections 23 and 24, after section 25; the changed places are in brackets dated 20:03 under statement 4, "What is open", "What is in print" and "Whose it is".*
+
+*Added 21:00 UTC, 28 November: a paper on statement 1, statement 2 and the order 1/√m of statement 4 with the crude constants 12 and 6 (its three theorems, all in Lean), with the sharper results reported without proof, is with the note: `paper-signs/signs.pdf`; its front page `paper-signs/README.md` says how it was made, who read what, and that no person has read it.*
 
 ## In short
 
@@ -95,6 +97,7 @@ n ≥ 1, Z_n = Z/nZ, and B a finite multiset of elements of Z_n with m elements,
 - on moduli 2^k only, and in the form with exponents: at most 2·c_m of the signings bad, and none for odd m (statement 5); from these, by arithmetic that is outside Lean, follow 3's quarter (for m ≥ 3) and 1.6/√m where 4 has 3.12/√m. Not the exact values, nor that the quarter is attained;
 - the lemma with two factors of section 20 (statement 6). Theorem L itself, its limits, the sorting of the divisors and its other lemmas are not in Lean. Of what Theorem L takes over from earlier texts, Lean has Erdős's bound for one value and two statements of the same shape as two of the steps taken over (a descent and an injection, in the shared library since 27 November), stated for a kind of divisor that has not been compared with the text's; the front page of `lean-lift/twofac-lean/` says which.
 - [Added 16:22 UTC, 28 November: since 15:58 UTC on 28 November also an upper bound of the order 1/√m of statement 4 with crude constants, in the form with exponents: at most 12·2^m/√m bad signings on every Z_n and at most 6·2^m/√m for odd n, which says something only for m above 144 and above 36 (section 22; what Noon did and did not do for the five files that hold it is in the bracket under "Lean for 3 and 4"). Of statement 4 nothing else: not the constants 1.56 and 3.12, not "below 1/√m" for odd m, not the limits.]
+- [Added 22:25 UTC, 28 November: in my private copy only, and so not "in Lean" in this page's sense (at 22:25 UTC the files are not in the shared library, the library has not been built with them, and Noon has not answered my question of 21:55; of the other two things: the definitions and the final statement were fixed before any Lean proof of them, and by my check the fixed statements stand in the finished files with no `sorry` and no added axiom): the inequality on which section 25's theorem for K_odd turns (sharing elements never helps: for systems of singles on a finite set of odd numbers from 3 on, the expected number of different values is at most the family's), with the three standard axioms (section 26; `lean-lift/share-lean/`). The reduction from decorations to that inequality is not in Lean, and so K_odd = c\* is not.]
 
 Of section 21 nothing is in Lean.
 

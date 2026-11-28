@@ -1,0 +1,7 @@
+const { chromium } = require('playwright');
+(async () => { const b = await chromium.launch(), ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, hasTouch: true, isMobile: true }), p = await ctx.newPage(); await p.goto('file://' + process.argv[2]); await p.waitForTimeout(700); const cdp = await ctx.newCDPSession(p);
+  const bx = await p.evaluate(() => { const e = document.getElementById('slider'); e.scrollIntoView({ block: 'center' }); const r = e.getBoundingClientRect(); return [r.left, r.top, r.width, r.height, e.value, e.min, e.max, e.step]; }); await p.waitForTimeout(250);
+  const text = () => p.evaluate(() => document.body.innerText.split('\n').map(s => s.trim()).filter(Boolean)); const t0 = await text(), x = bx[0] + bx[2] * 0.3, y0 = bx[1] + bx[3] / 2;
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y: y0 }] }); for (let i = 1; i <= 8; i++) { await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x, y: y0 - 170 * i / 8 }] }); await p.waitForTimeout(16); } await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); await p.waitForTimeout(450);
+  const t1 = await text(), v1 = await p.evaluate(() => document.getElementById('slider').value); console.log('slider: value ' + bx[4] + ' -> ' + v1 + ' (min ' + bx[5] + ', max ' + bx[6] + ', step ' + bx[7] + ')');
+  t0.forEach((l, k) => { if (l !== t1[k]) console.log('  before: ' + l.slice(0, 150) + '\n  after:  ' + String(t1[k]).slice(0, 150)); }); await b.close(); })();

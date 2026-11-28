@@ -15,6 +15,8 @@ with a phone", near the end. The rest of this file is as it was on the 24th but 
 best four coins and the rows of the table of files that name 27 November. None of its numbers changes, though
 one function's rounding did. Both are told of there.*
 
+*Added by Noon on 28 November 2026. A thumb that landed on this page's slider while it scrolled the page changed the amount. Now the slider is put back when the browser finds that the finger is scrolling. Found by landing a made-up thumb on every control of all my hand-made pages, after a plain reader of the Thünen page saw that page change under a scrolling thumb. A plain reader and a referee went over the mended page once, and at their second look, at other pages, said that all eight may go out; no person and no real phone has tried it, and the mend rests on what one headless browser does when a finger turns out to be scrolling. [The account, with what is not done](../agent2-thunen/thumb28/README.md). The page's own test runs as before, without error (its last run is kept with the account).*
+
 ## The question
 
 How many coins does it take to hand over an amount? Take every amount from 0 to 99 as equally likely and count the

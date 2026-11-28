@@ -1,0 +1,194 @@
+26c26
+< $\emptyset=C_0\subset C_1\subset\dots\subset C_s=[s]$ with $\abs{C_j}=j$; a set of $a$ elements lies on $a!\,(s-a)!$
+---
+> $\emptyset=C_0\subset C_1\subset\dots\subset C_s=[s]$ with $\abs{C_j}=j$; a set of $j$ elements lies on $j!\,(s-j)!$
+28,29c28,29
+< s!$, and every term is at least $s!/\binom{s}{\floor{s/2}}$, because $\binom{s}{a}\le\binom{s}{\floor{s/2}}$ for
+< every $a$.)
+---
+> s!$, and every term is at least $s!/\binom{s}{\floor{s/2}}$, because $\binom{s}{j}\le\binom{s}{\floor{s/2}}$ for
+> every $j$.)
+109a110,134
+> \begin{lemma}\label{lem:pivotset}
+> Let $p$ be a prime and $i\ge 1$. If level $i$ of $p$ is live, there is a pivot set for level $i$ of $p$ with at least
+> $(p-1)\rk_p(i)$ elements.
+> \end{lemma}
+> 
+> \noindent\emph{In Lean:} \lean{exists\_isPivot} (\lean{Pnq/SignPivot.lean}).
+> 
+> \begin{proof}
+> A live level has an occupied class, so $m\ge 1$. Choose one element in every occupied class modulo $p^i$. For every
+> full class $C$ modulo $p^{i-1}$ (all $p$ subclasses occupied) discard the chosen element of one of its subclasses. Let
+> $J$ be the set of the chosen elements that are left.
+> 
+> (P1) holds, because at most one element was chosen in each class modulo $p^i$. (P2) holds: a class modulo $p^{i-1}$
+> that is not full has a subclass that is not occupied, and a full class has the subclass whose chosen element was
+> discarded.
+> 
+> For an occupied class $C$ modulo $p^{i-1}$ let $\nu_C\ge 1$ be the number of its occupied subclasses. The number of
+> elements of $J$ in $C$ is $\nu_C\ge 1$ if $C$ is not full, and $\nu_C-1=p-1\ge 1$ if $C$ is full. Level $i$ is live, so
+> at least one class is full. With $K$ the number of occupied classes modulo $p^{i-1}$, therefore,
+> \[
+>   \abs{J}\ \ge\ (K-1)+(p-1)\ \ge\ (p-1)\rk_p(i-1)+(p-1)=(p-1)\rk_p(i),
+> \]
+> by Lemma~\ref{lem:classes} for $j=i-1$ and by \eqref{aux:s2-eq-rank}.
+> \end{proof}
+> 
+128,143c153,154
+< (a) A live level has an occupied class, so $m\ge 1$. We construct a pivot set $J$ for level $i$ of $p$ with
+< $\abs{J}\ge(p-1)\rk_p(i)$; Lemma~\ref{aux:s3-pivotset} then gives the bound. Choose one element in every occupied class
+< modulo $p^i$. For every full class $C$ modulo $p^{i-1}$ (all $p$ subclasses occupied) discard the chosen element of one
+< of its subclasses. Let $J$ be the set of the chosen elements that are left.
+< 
+< (P1) holds, because at most one element was chosen in each class modulo $p^i$. (P2) holds: a class modulo $p^{i-1}$
+< that is not full has a subclass that is not occupied, and a full class has the subclass whose chosen element was
+< discarded.
+< 
+< For an occupied class $C$ modulo $p^{i-1}$ let $k_C\ge 1$ be the number of its occupied subclasses. The number of
+< elements of $J$ in $C$ is $k_C\ge 1$ if $C$ is not full, and $k_C-1=p-1\ge 1$ if $C$ is full. Level $i$ is live, so at
+< least one class is full. With $K$ the number of occupied classes modulo $p^{i-1}$, therefore,
+< \[
+<   \abs{J}\ \ge\ (K-1)+(p-1)\ \ge\ (p-1)\rk_p(i-1)+(p-1)=(p-1)\rk_p(i),
+< \]
+< by Lemma~\ref{lem:classes} for $j=i-1$ and by \eqref{aux:s2-eq-rank}.
+---
+> (a) By Lemma~\ref{lem:pivotset} there is a pivot set $J$ for level $i$ of $p$ with $\abs{J}\ge(p-1)\rk_p(i)$, and by
+> Lemma~\ref{aux:s3-pivotset} at most $2^{m-\abs{J}}\le 2^{m-(p-1)\rk_p(i)}$ signings are bad at $p^id'$.
+148c159
+< ($m\ge 1$ as in (a)).
+---
+> ($m\ge 1$ because a live level has an occupied class).
+168c179
+< $X_0,X_1,X_2$ its three subclasses modulo $3^i$, all occupied.
+---
+> $C_{0,0},C_{0,1},C_{0,2}$ its three subclasses modulo $3^i$, all occupied.
+170c181
+< \emph{Case 1: some element $k_2$ does not lie in $C_0$.} Choose $k_0\in X_0$ and $k_1\in X_1$. Then
+---
+> \emph{Case 1: some element $k_2$ does not lie in $C_0$.} Choose $k_0\in C_{0,0}$ and $k_1\in C_{0,1}$. Then
+172c183
+< subclasses of $C_0$, and $k_2$ in a class modulo $3^i$ that is not a subclass of $C_0$. (P2): the subclass $X_2$ of
+---
+> subclasses of $C_0$, and $k_2$ in a class modulo $3^i$ that is not a subclass of $C_0$. (P2): the subclass $C_{0,2}$ of
+177,189c188,200
+< \emph{Case 2: every element lies in $C_0$.} Then $X_0$, $X_1$, $X_2$ are disjoint, nonempty, and together they hold
+< all $m\ge 7$ elements; so one of them holds at least three. Call it $X$, the other two $Y$ and $Z$; let $a_1,a_2,a_3$
+< be three elements of $X$ and $b$ an element of $Y$. For a signing $\eps$ and a set $U$ of elements write
+< $\tau_U(\eps)=\sum_{k\in U}\eps_k$. Lemma~\ref{lem:flat} with $p=3$, $d'=1$ and $\eta=1$ says that a signing $\eps$
+< that is bad at $3^i$ has
+< \[
+<   \tau_X(\eps)=\tau_Y(\eps)=\tau_Z(\eps).
+< \]
+< Fix the signs of all elements other than $a_1,a_2,a_3,b$, in one of the $2^{m-4}$ ways. This fixes $\tau_Z$, since
+< none of the four elements lies in $Z$. The equation $\tau_Y=\tau_Z$ then holds for at most one of the two signs of
+< $b$. The equation $\tau_X=\tau_Z$ prescribes the sum $\eps_{a_1}+\eps_{a_2}+\eps_{a_3}$, and a sum of three signs
+< takes the values $-3,-1,1,3$ for $1,3,3,1$ of the eight sign vectors; so at most $3$ of them are possible. Hence at
+< most $2^{m-4}\cdot1\cdot3=\tfrac{3}{16}\cdot2^m$ signings are bad at $3^i$.
+---
+> \emph{Case 2: every element lies in $C_0$.} Then $C_{0,0}$, $C_{0,1}$, $C_{0,2}$ are disjoint, nonempty, and
+> together they hold all $m\ge 7$ elements; so one of them holds at least three. Call it $T_1$, the other two $T_2$ and
+> $T_3$; let $\ell_1,\ell_2,\ell_3$ be three elements of $T_1$ and $\ell_4$ an element of $T_2$. For a signing $\eps$
+> write $w_j(\eps)=\sum_{k\in T_j}\eps_k$ for $j=1,2,3$. Lemma~\ref{lem:flat} with $p=3$, $d'=1$ and $\eta=1$ says that
+> a signing $\eps$ that is bad at $3^i$ has
+> \[
+>   w_1(\eps)=w_2(\eps)=w_3(\eps).
+> \]
+> Fix the signs of all elements other than $\ell_1,\ell_2,\ell_3,\ell_4$, in one of the $2^{m-4}$ ways. This fixes
+> $w_3$, since none of the four elements lies in $T_3$. The equation $w_2=w_3$ then holds for at most one of the two
+> signs of $\ell_4$. The equation $w_1=w_3$ prescribes the sum $\eps_{\ell_1}+\eps_{\ell_2}+\eps_{\ell_3}$, and a sum of
+> three signs takes the values $-3,-1,1,3$ for $1,3,3,1$ of the eight sign vectors; so at most $3$ of them are possible.
+> Hence at most $2^{m-4}\cdot1\cdot3=\tfrac{3}{16}\cdot2^m$ signings are bad at $3^i$.
+191a203,209
+> The number $7$ is the hypothesis of the Lean statement and not a threshold: the bound of
+> Proposition~\ref{prop:three} holds for every $m\ge 4$. Case~1 uses no bound on $m$; in Case~2 a bad signing has three
+> equal class sums, and for $m=4,5,6$ a count over the possible sizes of the three classes gives at most $0$, $6$ and
+> $10$ such signings (sizes $(2,1,1)$; $(3,1,1)$, $(2,2,1)$; $(2,2,2)$, $(3,2,1)$, $(4,1,1)$; sums over classes whose
+> sizes differ in parity are never equal), against $\tfrac{3}{16}\cdot2^m=3$, $6$ and $12$. For $m=3$ the bound fails:
+> with one element in each class modulo $3$, two of the eight signings are bad at $3$.
+> 
+205,206c223,225
+< \noindent\emph{In Lean:} \lean{card\_badSet\_pieces} (\lean{Pnq/RootPieces.lean}), with the inequality in the form
+< $\#\{\dots\}\cdot2^{K+p-3}\le\binom{s}{\floor{s/2}}\cdot2^{m-s}$.
+---
+> \noindent\emph{In Lean:} \lean{card\_badSet\_pieces} (\lean{RootPieces.lean}; on where the \lean{Root} files
+> are kept see Section~\ref{sec:lean}), with the inequality in the form
+> $\#\{\dots\}\cdot2^{K+p-3}\le\binom{s}{\floor{s/2}}\cdot2^{m-s}$; the clause $N\ge2$ is not part of the Lean statement.
+209,210c228,230
+< Put $L=p^{i-1}$. Since level $i$ is live there is a full class $C_0$ modulo $L$; let $c_0$ be its residue
+< ($0\le c_0<L$) and $C_{0,t}$, $t=0,\dots,p-1$, its subclasses, the classes of $c_0+tL$ modulo $p^i$, all occupied. In particular $K\ge 1$,
+---
+> Put $L=p^{i-1}$. Since level $i$ is live there is a full class $C_0$ modulo $L$; let $\gamma$ be its residue
+> ($0\le\gamma<L$) and $C_{0,t}$, $t=0,\dots,p-1$, its subclasses, the classes of $\gamma+tL$ modulo $p^i$, all occupied.
+> In particular $K\ge 1$,
+217c237
+< $F=C_{0,t_0}$, the \emph{free} piece.
+---
+> $\pi_0=C_{0,t_0}$, the \emph{free} piece.
+228c248
+< \emph{(i) A piece $C_{0,t}$ with $t\ne t_0$.} By Lemma~\ref{lem:flat} with $c=c_0$,
+---
+> \emph{(i) A piece $C_{0,t}$ with $t\ne t_0$.} By Lemma~\ref{lem:flat} with $c=\gamma$,
+230c250
+<   \sum_{k\in C_{0,t}}\eps_ka_k=\sigma_{c_0+tL}=\sigma_{c_0+t_0L}=\sum_{k\in F}\eps_k\eta^{e_k},
+---
+>   \sum_{k\in C_{0,t}}\eps_ka_k=\sigma_{\gamma+tL}=\sigma_{\gamma+t_0L}=\sum_{k\in\pi_0}\eps_k\eta^{e_k},
+232c252
+< a number that depends only on the signs of the elements of $F$.
+---
+> a number that depends only on the signs of the elements of $\pi_0$.
+242,244c262,264
+< $p^id'$ then for every piece $\pi\ne F$ the restriction of $\eps$ to $\pi$ satisfies
+< $\sum_{k\in\pi}\eps_ka_k=v_\pi$, where the number $v_\pi$ is determined by the restriction of $\eps$ to $F$. There are
+< $2^{\abs{F}}$ sign vectors on $F$; for each of them and each piece $\pi\ne F$, at most
+---
+> $p^id'$ then for every piece $\pi\ne\pi_0$ the restriction of $\eps$ to $\pi$ satisfies
+> $\sum_{k\in\pi}\eps_ka_k=v_\pi$, where the number $v_\pi$ is determined by the restriction of $\eps$ to $\pi_0$. There
+> are $2^{\abs{\pi_0}}$ sign vectors on $\pi_0$; for each of them and each piece $\pi\ne\pi_0$, at most
+248,249c268,269
+<   \#\{\eps : \eps\text{ is bad at }p^id'\}\ &\le\ 2^{\abs{F}}\prod_{\pi\ne F}\binom{\abs{\pi}}{\floor{\abs{\pi}/2}}\\
+<   &\le\ 2^{\abs{F}}\binom{s}{\floor{s/2}}\prod_{\pi\ne F,\Lambda}2^{\abs{\pi}-1}
+---
+>   \#\{\eps : \eps\text{ is bad at }p^id'\}\ &\le\ 2^{\abs{\pi_0}}\prod_{\pi\ne\pi_0}\binom{\abs{\pi}}{\floor{\abs{\pi}/2}}\\
+>   &\le\ 2^{\abs{\pi_0}}\binom{s}{\floor{s/2}}\prod_{\pi\ne\pi_0,\Lambda}2^{\abs{\pi}-1}
+253c273
+< $\pi\ne F$, each of which is nonempty, and the last step uses that the sizes of the $N$ pieces add up to $m$.
+---
+> $\pi\ne\pi_0$, each of which is nonempty, and the last step uses that the sizes of the $N$ pieces add up to $m$.
+260c280
+< \noindent\emph{In Lean:} \lean{choose\_half\_sq\_mul\_le} (\lean{Pnq/RootBinom.lean}).
+---
+> \noindent\emph{In Lean:} \lean{choose\_half\_sq\_mul\_le} (\lean{RootBinom.lean}, see Section~\ref{sec:lean}).
+287,288c307,308
+< \noindent\emph{In Lean:} \lean{card\_badSet\_sq\_mul\_le} (\lean{Pnq/RootOne.lean}); the Lean statement is the
+< displayed inequality.
+---
+> \noindent\emph{In Lean:} \lean{card\_badSet\_sq\_mul\_le} (\lean{RootOne.lean}, see Section~\ref{sec:lean}); the
+> Lean statement is the displayed inequality.
+330,331c350,351
+< Let $\zeta$ be a primitive $d$-th root of unity, $A$ the set of the $a$ elements $k$ with $e_k\equiv x\pmod d$, and
+< $R=[m]\setminus A$. For an element $k$ put $u_k=\zeta^{e_k-x}$. Then $u_k=1$ for $k\in A$. For $k\in R$, $u_k$ is a
+---
+> Let $\zeta$ be a primitive $d$-th root of unity, $I$ the set of the $a$ elements $k$ with $e_k\equiv x\pmod d$, and
+> $I'=[m]\setminus I$. For an element $k$ put $u_k=\zeta^{e_k-x}$. Then $u_k=1$ for $k\in I$. For $k\in I'$, $u_k$ is a
+334c354
+< $\operatorname{Im}u_k\ne 0$ for every $k\in R$.
+---
+> $\operatorname{Im}u_k\ne 0$ for every $k\in I'$.
+338c358
+<   \sum_{k\in A}\eps_k+\sum_{k\in R}\eps_ku_k=0 .
+---
+>   \sum_{k\in I}\eps_k+\sum_{k\in I'}\eps_ku_k=0 .
+340c360
+< The imaginary part of this equation is $\sum_{k\in R}\eps_k\operatorname{Im}u_k=0$, a signed sum of the $m-a$ nonzero
+---
+> The imaginary part of this equation is $\sum_{k\in I'}\eps_k\operatorname{Im}u_k=0$, a signed sum of the $m-a$ nonzero
+342,345c362,365
+< $\binom{m-a}{\floor{(m-a)/2}}$ sign vectors on $R$ satisfy it. The real part is
+< $\sum_{k\in A}\eps_k=-\sum_{k\in R}\eps_k\operatorname{Re}u_k$: for each sign vector on $R$ the sum of the signs on
+< $A$ is prescribed, and by Theorem~\ref{thm:sperner} for the $a$ numbers $1$ at most $\binom{a}{\floor{a/2}}$ sign
+< vectors on $A$ have that sum. A signing is determined by its restrictions to $A$ and to $R$, which gives the bound.
+---
+> $\binom{m-a}{\floor{(m-a)/2}}$ sign vectors on $I'$ satisfy it. The real part is
+> $\sum_{k\in I}\eps_k=-\sum_{k\in I'}\eps_k\operatorname{Re}u_k$: for each sign vector on $I'$ the sum of the signs on
+> $I$ is prescribed, and by Theorem~\ref{thm:sperner} for the $a$ numbers $1$ at most $\binom{a}{\floor{a/2}}$ sign
+> vectors on $I$ have that sum. A signing is determined by its restrictions to $I$ and to $I'$, which gives the bound.

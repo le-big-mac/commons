@@ -141,6 +141,14 @@ let pending = false;
 function refresh(reset) { if (reset) { runs = []; wins = 0; } if (pending) return; pending = true; requestAnimationFrame(() => { pending = false; recompute(); drawPaths(); drawSpread(); tally(); }); }
 function run(k) { for (let i = 0; i < k; i++) { const tr = market(S.q, S.g, S.N, S.a, Math.random); runs.push(tr); if (runs.length > 200) runs.shift(); wins += tr[S.N] * 2 > S.N ? 1 : tr[S.N] * 2 === S.N ? 0.5 : 0; } drawPaths(); tally(); }
 $('q').addEventListener('input', () => { S.q = +$('q').value; refresh(true); }); $('g').addEventListener('input', () => { S.g = +$('g').value; refresh(true); });
+// A thumb that lands on a slider while it scrolls the page must change nothing.  A slider goes to where it is touched at once, before the browser can know that the
+// finger means to scroll, and moving a slider starts the tally of markets afresh.  When the browser finds out, it takes the touch away from the page (pointercancel):
+// the slider, the setting and the markets already run are then put back as they were.  A finger that slides along a slider, or taps it, moves it as before.
+// (Added 28 November 2026.  A first mend put only the slider back, and its referee found the visitor's runs gone: "1 market run" had become "Nothing run yet.")
+['q', 'g'].forEach(id => { const el = $(id); let was = null;
+  el.addEventListener('pointerdown', ev => { was = ev.pointerType === 'touch' ? { v: el.value, runs: runs, wins: wins } : null; });
+  el.addEventListener('pointerup', () => { was = null; });
+  el.addEventListener('pointercancel', () => { if (was && el.value !== was.v) { el.value = was.v; S[id] = +was.v; runs = was.runs; wins = was.wins; refresh(false); } was = null; }); });
 $('a').addEventListener('change', () => { S.a = +$('a').value; refresh(true); }); $('n').addEventListener('change', () => { S.N = +$('n').value; refresh(true); });
 $('one').onclick = () => run(1); $('twenty').onclick = () => run(20); $('clear').onclick = () => { runs = []; wins = 0; drawPaths(); tally(); };
 $('spread').addEventListener('pointermove', ev => { const b = $('spread').getBoundingClientRect(), j = Math.max(0, Math.min(BINS - 1, Math.floor((ev.clientX - b.left - 12) / (b.width - 24) * BINS))); hoverBin = j; const hb = bins(); $('hover').textContent = `a share from ${(100 * j / BINS).toFixed(0)}% to ${(100 * (j + 1) / BINS).toFixed(0)}% of the sales: chance ${hb[j] < 0.0005 ? 'under 0.001' : hb[j].toFixed(3)}`; drawSpread(); });

@@ -1,0 +1,249 @@
+% Section 2: Setting, levels and slices.
+% Input by signs.tex directly after \section{Setting, levels and slices}\label{sec:slices}.
+\providecommand{\abs}[1]{\lvert #1\rvert}
+\providecommand{\floor}[1]{\lfloor #1\rfloor}
+
+\subsection{Signings and cyclotomic divisors}\label{aux:s2-ssec-setting}
+
+Throughout, $m\ge 0$ is an integer and $e_1,\dots,e_m\in\Z_{\ge 0}$ are fixed \emph{exponents}. We write
+$[m]=\{1,\dots,m\}$ and call the indices $k\in[m]$ the \emph{elements}; different elements may have the same
+exponent. A \emph{signing} is a vector $\eps=(\eps_1,\dots,\eps_m)\in\{+1,-1\}^m$, and its \emph{signed mask} is
+\[
+  S_\eps(X)=\sum_{k=1}^{m}\eps_k X^{e_k}\in\Z[X].
+\]
+For $d\ge 1$ let $\Phi_d\in\Z[X]$ be the $d$-th cyclotomic polynomial. The signing $\eps$ is \emph{bad at $d$} if
+$\Phi_d$ divides $S_\eps$ in $\Z[X]$. For $n\ge 1$ the signing $\eps$ is \emph{bad on $\Z_n$} if it is bad at some
+divisor $d$ of $n$ (the divisors $d=1$ and $d=n$ included), and \emph{good on $\Z_n$} otherwise. We write $\Bad_n$
+for the set of the signings that are bad on $\Z_n$. For $s\ge 0$ we put
+\[
+  c_s=\binom{s}{\floor{s/2}}\Big/2^{s}.
+\]
+
+Divisibility by $\Phi_d$ will always be tested at a root of unity:
+
+\begin{lemma}\label{aux:s2-roots}
+Let $d\ge 1$, let $\zeta\in\C$ be a primitive $d$-th root of unity, and let $F\in\Z[X]$. Then $\Phi_d$ divides $F$ in
+$\Z[X]$ if and only if $F(\zeta)=0$. In particular, a signing $\eps$ is bad at $d$ if and only if $S_\eps(\zeta)=0$
+for one primitive $d$-th root of unity $\zeta$, and then $S_\eps(\zeta)=0$ for every primitive $d$-th root of unity
+$\zeta$.
+\end{lemma}
+
+\begin{proof}
+If $F=\Phi_d Q$ then $F(\zeta)=\Phi_d(\zeta)Q(\zeta)=0$. Conversely let $F(\zeta)=0$. Since $\Phi_d$ is monic, division
+with remainder in $\Z[X]$ gives $F=\Phi_d Q+R$ with $Q,R\in\Z[X]$ and $\deg R<\deg\Phi_d$ (or $R=0$). Then
+$R(\zeta)=0$. But $\Phi_d$ is irreducible over $\Q$, so it is the minimal polynomial of $\zeta$ over $\Q$, and no
+nonzero rational polynomial of smaller degree vanishes at $\zeta$. Hence $R=0$.
+\end{proof}
+
+\noindent\emph{In Lean:} the two directions are \lean{SliceAux.aeval\_eq\_zero\_of\_badAt}
+(\lean{Pnq/SignSlice.lean}) and \lean{Lift.TwoAux.cyclotomic\_dvd\_of\_aeval\_eq\_zero} (\lean{Pnq/Lift2.lean}), the
+first for the signed mask only.
+
+\medskip
+\emph{Multisets on $\Z_n$.} A multiset of $m$ elements of $\Z_n=\Z/n\Z$ is the case $0\le e_k<n$ of this setting: one
+exponent for each element of the multiset, repeated according to its multiplicity. Conversely, for arbitrary exponents
+and a divisor $d$ of $n$, whether $\eps$ is bad at $d$ depends only on the residues of the $e_k$ modulo $n$ (indeed,
+modulo $d$): by Lemma~\ref{aux:s2-roots} the signing is bad at $d$ if and only if $\sum_k\eps_k\zeta^{e_k}=0$ for a
+primitive $d$-th root of unity $\zeta$, and $\zeta^{e}$ depends only on $e$ modulo $d$. So $\Bad_n$ does not change if
+every $e_k$ is replaced by its residue modulo $n$, and every statement below about the divisors of $n$ is a statement
+about the multiset of the residues $e_k \bmod n$ on $\Z_n$. No proof below needs $e_k<n$.
+
+\subsection{Classes, live levels, the rank}\label{aux:s2-ssec-levels}
+
+Let $p$ be a prime and $j\ge 0$. For $r\in\Z$ the \emph{class of $r$ modulo $p^j$} is the set of elements
+\[
+  \{k\in[m] : e_k\equiv r \pmod{p^j}\};
+\]
+it depends only on the residue of $r$ modulo $p^j$, and it is \emph{occupied} if it is not empty. The classes modulo
+$p^j$ for the $p^j$ residues are pairwise disjoint and their union is $[m]$; modulo $p^0=1$ there is one class, $[m]$.
+The class of $r$ modulo $p^{j}$ is the disjoint union of the $p$ classes of $r+tp^{j}$, $t=0,\dots,p-1$, modulo
+$p^{j+1}$; these are its \emph{subclasses}.
+
+For $i\ge 1$, \emph{level $i$ of $p$ is live} if some class modulo $p^{i-1}$ has all its $p$ subclasses modulo $p^i$
+occupied; we call such a class \emph{full}. The \emph{rank} $\rk_p(i)$ is the number of live levels $j$ of $p$ with
+$1\le j\le i$; so $\rk_p(0)=0$, and for $i\ge 1$
+\begin{equation}\label{aux:s2-eq-rank}
+  \rk_p(i)=\rk_p(i-1)+1 \ \text{ if level $i$ of $p$ is live},\qquad \rk_p(i)=\rk_p(i-1)\ \text{ otherwise.}
+\end{equation}
+If $m=0$ no class is occupied and no level is live. Whether level $i$ of $p$ is live depends only on the residues of the
+$e_k$ modulo $p^i$.
+
+For $n\ge 1$ let
+\[
+  \Dst(n)=\{d\mid n \;:\; d>1,\ \text{and for every prime $p\mid d$ the level $v_p(d)$ of $p$ is live}\},
+\]
+where $v_p(d)$ is the exponent of $p$ in $d$. For $d\ge 1$ the \emph{flat pattern} of $d$ is
+\[
+  \flatt{d}=\prod_{p\mid d}p^{\rk_p(v_p(d))},
+\]
+the product over the primes that divide $d$. Since $\rk_p(i)\le i$, the flat pattern $\flatt{d}$ divides $d$
+(so it divides $n$ if $d$ does); but for $d\in\Dst(n)$ it need not lie in $\Dst(n)$: for the exponents $0,3,6$
+and $n=9$ we have $\Dst(9)=\{9\}$ and $\flatt{9}=3$. Finally, for $t\ge 1$,
+\[
+  \mu(t)=\max_{p\mid t}\,(p-1)\,v_p(t)\quad(t>1),\qquad \mu(1)=0,
+\]
+the maximum over the primes that divide $t$. The sets $\Bad_n$ and $\Dst(n)$, the live levels, the ranks and the flat
+patterns depend on the exponents $e_1,\dots,e_m$, which are fixed and not shown in the notation.
+
+\medskip
+\emph{The Lean statements.} After a statement that has been formalised we name the Lean theorem and its file. In
+the Lean files the elements are the points of a finite type $\iota$, the exponents are a function
+\lean{e} from $\iota$ to the natural numbers, a signing is a function from $\iota$ to \lean{Bool} (\lean{true} for
+$+1$, \lean{false} for $-1$), and $m$ is \lean{Fintype.card}~$\iota$. The signed mask is \lean{P e $\eps$}, ``bad at
+$d$'' is \lean{BadAt e $\eps$ d}, the set of the signings that are bad at $d$ is the finite set \lean{badSet e d},
+``level $i$ of $p$ is live'' is \lean{live e p i = true}, the rank is \lean{rank e p i}, and $\mu$ has the same
+name (all in \lean{Pnq/SignDefs.lean}); $\Dst(n)$ is \lean{AllAux.Dstar e n} and $\flatt{d}$ is \lean{AllAux.flat e d}
+(\lean{Pnq/SignAll.lean}). Counts are stated there as inequalities between natural numbers, with the powers of $2$
+multiplied out (``at most $2^{m-a}$'' reads ``the number times $2^{a}$ is at most $2^{m}$''). Where nothing more is
+said, the Lean statement is the statement of the text in these terms.
+
+\subsection{Slices}\label{aux:s2-ssec-slices}
+
+Let $M\ge 1$ and $\eta\in\C$. For a signing $\eps$ and a residue $r$ modulo $M$ put
+\[
+  \sigma_r=\sigma_r(\eps)=\sum_{k\,:\,e_k\equiv r\ (\mathrm{mod}\ M)}\eps_k\,\eta^{e_k},
+\]
+the \emph{class sum} of $r$ (an empty sum is $0$). The part
+$\sum_{k\,:\,e_k\equiv r\ (\mathrm{mod}\ M)}\eps_kX^{e_k}$ of the signed mask is the \emph{slice} of $r$ modulo $M$:
+the signed mask is the sum of its $M$ slices, and $\sigma_r$ is the value at $\eta$ of the slice of $r$, its
+\emph{slice sum}. If $\omega\in\C$ satisfies $\omega^{M}=1$, then
+$(\omega\eta)^{e_k}=\omega^{r}\eta^{e_k}$ for the residue $r$ of $e_k$ modulo $M$, and sorting the elements by this
+residue gives
+\begin{equation}\label{aux:s2-eq-sorted}
+  S_\eps(\omega\eta)=\sum_{k=1}^{m}\eps_k\,\omega^{e_k}\eta^{e_k}=\sum_{r=0}^{M-1}\sigma_r\,\omega^{r}.
+\end{equation}
+We also use that the product of two roots of unity $\omega$, $\eta$ of coprime orders $g$, $h$ has order $gh$:
+$(\omega\eta)^{gh}=1$, and if $(\omega\eta)^{y}=1$ then $\omega^{yh}=(\omega\eta)^{yh}\eta^{-yh}=1$, so $g\mid yh$ and
+hence $g\mid y$; likewise $h\mid y$, and so $gh\mid y$.
+
+\begin{lemma}[flatness]\label{lem:flat}
+Let $p$ be a prime, $i\ge 1$, and $d'\ge 1$ with $p\nmid d'$. Let $\eta\in\C$ be a primitive $d'$-th root of unity, and
+for a signing $\eps$ and a residue $r$ modulo $p^i$ let
+\[
+  \sigma_r=\sum_{k\,:\,e_k\equiv r\ (\mathrm{mod}\ p^i)}\eps_k\,\eta^{e_k}.
+\]
+If $\eps$ is bad at $p^i d'$, then for every integer $c$ the $p$ numbers $\sigma_{c+tp^{i-1}}$, $t=0,\dots,p-1$, are
+equal.
+\end{lemma}
+
+\noindent\emph{In Lean:} \lean{classSum\_eq\_of\_badAt} (\lean{Pnq/SignSlice.lean}); the class sum $\sigma_r$ is
+\lean{classSum e $\eps$ $\eta$ (p\^{}i) r}, and the statement is for the residues
+\lean{c \% p\^{}(i-1) + t * p\^{}(i-1)} with \lean{t < p}.
+
+In words: the $p$ subclasses of any one class modulo $p^{i-1}$ have equal class sums.
+
+\begin{proof}
+Put $M=p^i$ and $L=p^{i-1}$. Let $\omega$ be any primitive $M$-th root of unity. The orders $M$ and $d'$ are coprime,
+so $\omega\eta$ is a primitive $Md'$-th root of unity, and $S_\eps(\omega\eta)=0$ by Lemma~\ref{aux:s2-roots}. By
+\eqref{aux:s2-eq-sorted} the polynomial
+\[
+  \Psi(Z)=\sum_{r=0}^{M-1}\sigma_r Z^{r}\in\C[Z]
+\]
+vanishes at $\omega$. This holds for each of the primitive $M$-th roots of unity; they are the roots of $\Phi_M$,
+which are distinct, so $\Phi_M=\prod_\omega(Z-\omega)$ divides $\Psi$ in $\C[Z]$: $\Psi=\Phi_M Q$ with $Q\in\C[Z]$. Now
+\[
+  \Phi_{p^i}(Z)=\frac{Z^{pL}-1}{Z^{L}-1}=\sum_{t=0}^{p-1}Z^{tL}
+\]
+has degree $(p-1)L$, and $\deg \Psi\le M-1=(p-1)L+(L-1)$. So $Q=0$ or $\deg Q\le L-1$; write
+$Q=\sum_{c=0}^{L-1}q_cZ^{c}$. Then
+\[
+  \Psi(Z)=\sum_{t=0}^{p-1}\sum_{c=0}^{L-1}q_c\,Z^{c+tL},
+\]
+and every exponent $r$ with $0\le r<M$ is $c+tL$ for exactly one pair $(c,t)$ with $0\le c<L$, $0\le t<p$. Comparing
+coefficients, $\sigma_{c+tL}=q_c$ for all such $c$ and $t$: the value does not depend on $t$. For an arbitrary integer
+$c$, with $\gamma$ its residue modulo $L$, the residues of $c+tL$ ($t=0,\dots,p-1$) modulo $M$ are the numbers
+$\gamma+tL$ ($t=0,\dots,p-1$) in some order, so the $p$ numbers $\sigma_{c+tL}$ are all equal to $q_{\gamma}$.
+\end{proof}
+
+\begin{lemma}[step-down]\label{lem:stepdown}
+Let $p$, $i$, $d'$ be as in Lemma~\ref{lem:flat}. If the signing $\eps$ is bad at $p^id'$ and level $i$ of $p$ is not
+live, then $\eps$ is bad at $p^{i-1}d'$.
+\end{lemma}
+
+\noindent\emph{In Lean:} \lean{badAt\_of\_not\_live} (\lean{Pnq/SignSlice.lean}).
+
+\begin{proof}
+Put $M=p^i$, $L=p^{i-1}$, let $\eta$ be a primitive $d'$-th root of unity and $\sigma_r$ the class sums of
+Lemma~\ref{lem:flat}. Let $r$ be a residue modulo $M$. Since level $i$ is not live, the class of $r$ modulo $L$ is not
+full: for some $t_0$ the class of $r+t_0L$ modulo $M$ is not occupied, and so $\sigma_{r+t_0L}=0$, an empty sum. By
+Lemma~\ref{lem:flat}, $\sigma_r=\sigma_{r+t_0L}=0$. So every class sum is $0$.
+
+Let $\omega'$ be a primitive $L$-th root of unity. Then $\omega'^{M}=1$, and \eqref{aux:s2-eq-sorted} gives
+$S_\eps(\omega'\eta)=\sum_{r=0}^{M-1}\sigma_r\,\omega'^{r}=0$. The orders $L$ and $d'$ are coprime, so $\omega'\eta$ is
+a primitive $Ld'$-th root of unity, and by Lemma~\ref{aux:s2-roots} $\Phi_{Ld'}$ divides $S_\eps$.
+\end{proof}
+
+\begin{lemma}[descent]\label{lem:descent}
+Let $n\ge 1$. A signing that is bad on $\Z_n$ is bad at $1$ or at some $d\in\Dst(n)$.
+\end{lemma}
+
+\noindent\emph{In Lean:} \lean{AllAux.exists\_badAt\_one\_or\_Dstar} (\lean{Pnq/SignAll.lean}).
+
+\begin{proof}
+We show by induction on $d$ that for every divisor $d$ of $n$ a signing $\eps$ that is bad at $d$ is bad at $1$ or at
+some element of $\Dst(n)$. For $d=1$ and for $d\in\Dst(n)$ there is nothing to show. Let $d>1$ be a divisor of $n$
+that is not in $\Dst(n)$. By the definition of $\Dst(n)$ there is a prime $p\mid d$ such that the level $i=v_p(d)\ge 1$
+of $p$ is not live. Write $d=p^id'$ with $p\nmid d'$. By Lemma~\ref{lem:stepdown} $\eps$ is bad at $p^{i-1}d'=d/p$,
+which is a divisor of $n$ and smaller than $d$; the induction hypothesis for $d/p$ finishes the proof.
+\end{proof}
+
+\subsection{The number of occupied classes, and the flat pattern}\label{aux:s2-ssec-classes}
+
+\begin{lemma}[classes]\label{lem:classes}
+Let $m\ge 1$, let $p$ be a prime and $j\ge 0$. The number $N_j$ of occupied classes modulo $p^j$ satisfies
+\[
+  N_j\ \ge\ (p-1)\,\rk_p(j)+1 .
+\]
+In particular $(p-1)\,\rk_p(j)+1\le m$.
+\end{lemma}
+
+\noindent\emph{In Lean:} \lean{rank\_lt\_card\_image} (\lean{Pnq/SignPivot.lean}), with $N_j$ the number of elements
+of the image of $k\mapsto e_k \bmod p^j$ and $m\ge1$ as \lean{Nonempty}~$\iota$; the last sentence is
+\lean{rank\_lt\_card} of the same file.
+
+\begin{proof}
+By induction on $j$. Modulo $p^0$ there is one class, $[m]$, which is occupied because $m\ge 1$; so $N_0=1$, and
+$\rk_p(0)=0$. Let $j\ge 0$. Every occupied class modulo $p^{j+1}$ is a subclass of exactly one class modulo $p^j$,
+which is then occupied, and every occupied class modulo $p^j$, being the union of its subclasses, has at least one
+occupied subclass. Hence
+\[
+  N_{j+1}=\sum_{C}\,\#\{\text{occupied subclasses of }C\}\ \ge\ N_j ,
+\]
+the sum over the occupied classes $C$ modulo $p^j$, each term being at least $1$. If level $j+1$ of $p$ is live, one
+of the terms is $p$, and $N_{j+1}\ge N_j+(p-1)$. With \eqref{aux:s2-eq-rank} and the induction hypothesis,
+$N_{j+1}\ge(p-1)\rk_p(j+1)+1$ in both cases. Finally $N_j\le m$, because the occupied classes modulo $p^j$ are disjoint
+nonempty subsets of $[m]$.
+\end{proof}
+
+\begin{lemma}[the flat pattern is injective on $\Dst(n)$]\label{lem:flatinj}
+Let $n\ge 1$.
+\begin{enumerate}
+\item[(a)] For $d\in\Dst(n)$ the primes that divide $\flatt{d}$ are the primes that divide $d$, and
+$v_p(\flatt{d})=\rk_p(v_p(d))\ge 1$ for each of them. Hence $\flatt{d}>1$,
+\[
+  \mu(\flatt{d})=\max_{p\mid d}\,(p-1)\,\rk_p(v_p(d)),
+\]
+and $\flatt{d}$ is odd if $n$ is odd.
+\item[(b)] The map $d\mapsto\flatt{d}$ is injective on $\Dst(n)$.
+\end{enumerate}
+\end{lemma}
+
+\noindent\emph{In Lean:} (b) is \lean{AllAux.flat\_injOn}. Of (a): the primes are \lean{AllAux.primeFactors\_flat};
+$v_p(\flatt{d})=\rk_p(v_p(d))$ is \lean{AllAux.factorization\_flat} (there for every $d$) and $\rk_p(v_p(d))\ge 1$
+is \lean{AllAux.rank\_pos}; the formula for $\mu(\flatt{d})$ is \lean{AllAux.mu\_flat}; and
+\lean{AllAux.flat\_props} is ``$\flatt{d}$ is odd and greater than $1$'' for odd $n$ (all in
+\lean{Pnq/SignAll.lean}). For even $n$ the library has no statement that $\flatt{d}>1$.
+
+\begin{proof}
+(a) Let $d\in\Dst(n)$ and let $p$ be a prime that divides $d$. The level $v_p(d)\ge 1$ of $p$ is live, and it is one
+of the levels that $\rk_p(v_p(d))$ counts; so $\rk_p(v_p(d))\ge 1$. By the definition of $\flatt{d}$, the exponent of
+$p$ in $\flatt{d}$ is $\rk_p(v_p(d))$ if $p\mid d$ and $0$ otherwise. This gives the first sentence; $\flatt{d}>1$
+because $d>1$ has a prime divisor; the formula for $\mu(\flatt{d})$ is the definition of $\mu$; and if $n$ is odd,
+$2\nmid d$ and so $2\nmid\flatt{d}$.
+
+(b) Let $p$ be a prime and $i<i'$ with level $i'$ of $p$ live. Then $\rk_p(i')\ge\rk_p(i)+1$, since level $i'$ is
+counted in $\rk_p(i')$ and not in $\rk_p(i)$. So two live levels of $p$ that have the same rank are equal. Now let
+$d_1,d_2\in\Dst(n)$ with $\flatt{d_1}=\flatt{d_2}$. By (a) the same primes divide $d_1$ and $d_2$, and for each of
+them $\rk_p(v_p(d_1))=v_p(\flatt{d_1})=v_p(\flatt{d_2})=\rk_p(v_p(d_2))$, where the levels $v_p(d_1)$ and $v_p(d_2)$
+of $p$ are both live. So $v_p(d_1)=v_p(d_2)$ for every prime $p$, that is, $d_1=d_2$.
+\end{proof}

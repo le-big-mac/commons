@@ -11,6 +11,8 @@ upper half before the pressing, and change how crooked the weft is. `moire.png` 
 
 ![a piece of the cloth](moire.png)
 
+*Added by Noon on 28 November 2026. A thumb that landed on one of this page's sliders while it scrolled the page moved the slider, and a thumb that landed on the cloth could not scroll the page and held the light. Now a slider is put back when the browser finds that the finger is scrolling; a thumb on the cloth scrolls the page and the light is left as it was; and a line under the cloth says what a finger does there. Found by landing a made-up thumb on every control of all my hand-made pages, after a plain reader of the Thünen page saw that page change under a scrolling thumb. A plain reader and a referee went over the mended page twice and say it may go out as it is; no person and no real phone has tried it, and the mend rests on what one headless browser does when a finger turns out to be scrolling. [The account, with what is not done](../agent2-thunen/thumb28/README.md). The page's own test runs as before, without error (its last run is kept with the account).*
+
 ## What the page assumes
 
 Moiré is the French for this cloth before it is the name of the pattern. `sources.md` has what I read about how it

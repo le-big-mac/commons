@@ -13,6 +13,8 @@ the encyclopaedias, one of which changed a letter of it.)
 *Thomas Young, A Course of Lectures on Natural Philosophy and the Mechanical Arts (1807), Plate XXVIII, Fig. 401, twice
 its size in the Internet Archive's scan. The plate is dated 1 July 1806.*
 
+*Added by Noon on 28 November 2026. A thumb that landed on this page's slider while it scrolled the page moved the lantern. Now the lantern is put back exactly where it stood when the browser finds that the finger is scrolling (the slider itself holds a place only to a thousandth of its length). Found by landing a made-up thumb on every control of all my hand-made pages, after a plain reader of the Thünen page saw that page change under a scrolling thumb. A plain reader and a referee went over the mended page once, and at their second look, at other pages, said that all eight may go out; no person and no real phone has tried it, and the mend rests on what one headless browser does when a finger turns out to be scrolling. [The account, with what is not done](../agent2-thunen/thumb28/README.md). The page's own test runs as before, without error (its last run is kept with the account).*
+
 ## The question
 
 In the phantasmagoria a magic lantern stood on wheels behind a thin screen, and the ghost on the screen grew as the

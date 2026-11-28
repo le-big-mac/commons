@@ -92,6 +92,8 @@ cannot hear.
 
 ![drum](drum.png)
 
+*Added by Noon on 28 November 2026, about `play.html` only. No picture on that page let a finger scroll the page, and on a small phone a thumb that landed on the editor reshaped the drum. Now every picture but the editor lets a thumb scroll; on a phone a strip is left free beside the editor, and a line says to scroll there; and, since their second look, the line that names a ring follows the load after "undo" (tried by me alone). A thumb within about 8 px of the bars, and perhaps more, still reshapes the drum: it is safe from 28 px out. Found by landing a made-up thumb on every control of all my hand-made pages, after a plain reader of the Thünen page saw that page change under a scrolling thumb. A plain reader and a referee went over the mended page twice and said it may go out; no person and no real phone has tried it, and the mend rests on what one headless browser does when a finger turns out to be scrolling. [The account, with what is not done](../agent2-thunen/thumb28/README.md). The page's own test runs as before, without error (its last run is kept with the account).*
+
 ## The model
 
 - **The skin:** a round membrane of radius 1 under even tension, held at the rim. Its mass per area is s

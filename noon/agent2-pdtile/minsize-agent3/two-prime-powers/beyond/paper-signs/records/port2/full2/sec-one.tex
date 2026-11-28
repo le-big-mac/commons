@@ -1,0 +1,346 @@
+% Section 3: One divisor.
+% Input by signs.tex directly after \section{One divisor}\label{sec:one}.
+\providecommand{\abs}[1]{\lvert #1\rvert}
+\providecommand{\floor}[1]{\lfloor #1\rfloor}
+
+This section bounds the number of the signings that are bad at one divisor $d$. The setting and the notation are
+those of Section~\ref{sec:slices}: $m$ elements with exponents $e_1,\dots,e_m$, and
+$c_s=\binom{s}{\floor{s/2}}/2^s$.
+
+\subsection{One value of a signed sum}\label{aux:s3-ssec-sperner}
+
+\begin{theorem}[Sperner; Erd\H{o}s]\label{thm:sperner}
+Let $s\ge 0$, let $a_1,\dots,a_s$ be nonzero complex numbers and $v\in\C$. Then at most $\binom{s}{\floor{s/2}}$ of
+the $2^s$ signings $\eps\in\{+1,-1\}^s$ satisfy
+\[
+  \sum_{k=1}^{s}\eps_k a_k=v .
+\]
+\end{theorem}
+
+\noindent\emph{In Lean:} \lean{card\_signedSum\_eq\_le\_real} for real $a_k$ and $v$, and
+\lean{card\_signedSum\_eq\_le\_complex} (\lean{Pnq/Offord.lean}).
+
+\begin{proof}
+We use Sperner's theorem: a family $\mathcal{A}$ of subsets of $[s]$, no member of which is contained in another
+member, has at most $\binom{s}{\floor{s/2}}$ members. (A proof: there are $s!$ chains
+$\emptyset=C_0\subset C_1\subset\dots\subset C_s=[s]$ with $\abs{C_j}=j$; a set of $a$ elements lies on $a!\,(s-a)!$
+of them, and each chain contains at most one member of $\mathcal{A}$. So $\sum_{A\in\mathcal{A}}\abs{A}!\,(s-\abs{A})!\le
+s!$, and every term is at least $s!/\binom{s}{\floor{s/2}}$, because $\binom{s}{a}\le\binom{s}{\floor{s/2}}$ for
+every $a$.)
+
+\emph{Real numbers.} Let the $a_k$ and $v$ be real. For a signing $\eps$ let
+$A(\eps)=\{k\in[s] : \eps_k a_k>0\}$. Since $a_k\ne 0$, the sign $\eps_k$ is the sign of $a_k$ if $k\in A(\eps)$ and
+the opposite sign if not; so $\eps\mapsto A(\eps)$ is injective. Moreover $\eps_ka_k=\abs{a_k}$ for $k\in A(\eps)$ and
+$\eps_ka_k=-\abs{a_k}$ for $k\notin A(\eps)$, so
+\[
+  \sum_{k=1}^{s}\eps_ka_k=2\sum_{k\in A(\eps)}\abs{a_k}-\sum_{k=1}^{s}\abs{a_k}.
+\]
+If $A(\eps)$ is a proper subset of $A(\eps')$, the right side is strictly smaller for $\eps$ than for $\eps'$, because
+every $\abs{a_k}$ is positive. Hence the sets $A(\eps)$, for the signings $\eps$ whose signed sum is $v$, are pairwise
+different and none contains another. By Sperner's theorem there are at most $\binom{s}{\floor{s/2}}$ of them.
+
+\emph{Complex numbers.} For a real number $\tau$ let $\lambda(z)=\operatorname{Re}z-\tau\operatorname{Im}z$, a
+real-linear map from $\C$ to $\mathbb{R}$. Choose $\tau$ different from the finitely many numbers
+$\operatorname{Re}a_k/\operatorname{Im}a_k$ with $\operatorname{Im}a_k\ne 0$. Then $\lambda(a_k)\ne 0$ for every $k$:
+if $\operatorname{Im}a_k\ne 0$ by the choice of $\tau$, and if $\operatorname{Im}a_k=0$ because then
+$\lambda(a_k)=\operatorname{Re}a_k=a_k\ne 0$. A signing with $\sum_k\eps_ka_k=v$ satisfies
+$\sum_k\eps_k\lambda(a_k)=\lambda(v)$, and by the real case at most $\binom{s}{\floor{s/2}}$ signings do.
+\end{proof}
+
+In the terms of Section~\ref{sec:slices}: any one value is taken by the signed sum for at most the share $c_s$ of the
+signings. We shall also use the cruder bound
+\begin{equation}\label{aux:s3-eq-half}
+  \binom{r}{\floor{r/2}}\le 2^{r-1}\qquad(r\ge 1),
+\end{equation}
+which holds because $\binom{r}{j}=\binom{r-1}{j-1}+\binom{r-1}{j}\le\sum_{j'}\binom{r-1}{j'}=2^{r-1}$ for every $j$.
+
+The divisor $d=1$ is counted exactly.
+
+\begin{lemma}\label{aux:s3-one}
+A signing $\eps$ is bad at $1$ if and only if $\sum_{k=1}^m\eps_k=0$. The number of such signings is
+$\binom{m}{m/2}$ if $m$ is even and $0$ if $m$ is odd.
+\end{lemma}
+
+\noindent\emph{In Lean:} \lean{badAt\_one\_iff} and \lean{card\_badSet\_one} (\lean{Pnq/SignCount.lean}).
+
+\begin{proof}
+$\Phi_1=X-1$, and by Lemma~\ref{aux:s2-roots} with $\zeta=1$ it divides $S_\eps$ if and only if
+$S_\eps(1)=\sum_k\eps_k$ is $0$. If $u$ of the signs are $+1$, the sum is $2u-m$; it is $0$ if and only if $m$ is even
+and $u=m/2$, and $\binom{m}{m/2}$ signings have exactly $m/2$ signs $+1$.
+\end{proof}
+
+\subsection{Pivots}\label{aux:s3-ssec-pivots}
+
+Let $p$ be a prime and $i\ge 1$. A set $J\subseteq[m]$ is a \emph{pivot set for level $i$ of $p$} if
+\begin{enumerate}
+\item[(P1)] the elements of $J$ lie in pairwise different classes modulo $p^i$, and
+\item[(P2)] every class modulo $p^{i-1}$ has a subclass modulo $p^i$ that contains no element of $J$.
+\end{enumerate}
+
+\begin{lemma}\label{aux:s3-pivotset}
+Let $p$ be a prime, $i\ge 1$, $d'\ge 1$ with $p\nmid d'$, and let $J$ be a pivot set for level $i$ of $p$. Two
+signings that are bad at $p^id'$ and agree outside $J$ are equal. Consequently at most $2^{m-\abs{J}}$ signings are
+bad at $p^id'$.
+\end{lemma}
+
+{\raggedright\noindent\emph{In Lean:} \lean{card\_badSet\_mul\_two\_pow\_card\_le} (\lean{Pnq/SignCount.lean});
+the first sentence is \lean{CountAux.eq\_of\_badAt\_of\_agree} of the same file, and a pivot set is
+\lean{IsPivot e p i J} (\lean{Pnq/SignDefs.lean}).\par}
+
+\begin{proof}
+Let $\eta$ be a primitive $d'$-th root of unity, and for a signing $\eps$ let $\sigma_r(\eps)$ be the class sums of
+Lemma~\ref{lem:flat}. Let $\eps$, $\eps'$ be bad at $p^id'$ with $\eps_k=\eps'_k$ for all $k\notin J$, and let
+$k\in J$; we show $\eps_k=\eps'_k$. Let $r$ be the residue of $e_k$ modulo $p^i$. By (P2) there is $t_0$ such that the
+class of $r_0=r+t_0p^{i-1}$ modulo $p^i$ contains no element of $J$. On that class $\eps$ and $\eps'$ agree, so
+$\sigma_{r_0}(\eps)=\sigma_{r_0}(\eps')$. By Lemma~\ref{lem:flat}, applied to $\eps$ and to $\eps'$ with $c=r$,
+\[
+  \sigma_r(\eps)=\sigma_{r_0}(\eps)=\sigma_{r_0}(\eps')=\sigma_r(\eps').
+\]
+By (P1) the element $k$ is the only element of $J$ in the class of $r$ modulo $p^i$, so $\eps$ and $\eps'$ agree on
+that class except perhaps at $k$, and
+\[
+  0=\sigma_r(\eps)-\sigma_r(\eps')=(\eps_k-\eps'_k)\,\eta^{e_k}.
+\]
+Since $\eta\ne 0$, $\eps_k=\eps'_k$.
+
+So the map that sends a signing to its restriction to $[m]\setminus J$ is injective on the set of the signings that are
+bad at $p^id'$, and there are $2^{m-\abs{J}}$ sign vectors on $[m]\setminus J$.
+\end{proof}
+
+\begin{proposition}[pivots]\label{prop:pivots}
+\textup{(a)} Let $p$ be a prime, $i\ge 1$ and $d'\ge 1$ with $p\nmid d'$. If level $i$ of $p$ is live, then
+\[
+  \#\{\eps : \eps\text{ is bad at }p^id'\}\ \le\ 2^{\,m-(p-1)\rk_p(i)} .
+\]
+
+\textup{(b)} Let $n\ge 1$ and $d\in\Dst(n)$. Then
+\[
+  \#\{\eps : \eps\text{ is bad at }d\}\ \le\ 2^{\,m-\mu(\flatt{d})},\qquad\text{and}\qquad \mu(\flatt{d})\le m-1 .
+\]
+\end{proposition}
+
+{\raggedright\noindent\emph{In Lean:} (a) is \lean{card\_badSet\_mul\_two\_pow\_rank\_le}
+(\lean{Pnq/SignPivot.lean}); (b) is \lean{AllAux.card\_badSet\_le} (\lean{Pnq/SignAll.lean}), which has the
+hypothesis \lean{Nonempty}~$\iota$ (that is, $m\ge 1$); here it follows from $d\in\Dst(n)$, as a live level has an
+occupied class.\par}
+
+\begin{proof}
+(a) A live level has an occupied class, so $m\ge 1$. We construct a pivot set $J$ for level $i$ of $p$ with
+$\abs{J}\ge(p-1)\rk_p(i)$; Lemma~\ref{aux:s3-pivotset} then gives the bound. Choose one element in every occupied class
+modulo $p^i$. For every full class $C$ modulo $p^{i-1}$ (all $p$ subclasses occupied) discard the chosen element of one
+of its subclasses. Let $J$ be the set of the chosen elements that are left.
+
+(P1) holds, because at most one element was chosen in each class modulo $p^i$. (P2) holds: a class modulo $p^{i-1}$
+that is not full has a subclass that is not occupied, and a full class has the subclass whose chosen element was
+discarded.
+
+For an occupied class $C$ modulo $p^{i-1}$ let $k_C\ge 1$ be the number of its occupied subclasses. The number of
+elements of $J$ in $C$ is $k_C\ge 1$ if $C$ is not full, and $k_C-1=p-1\ge 1$ if $C$ is full. Level $i$ is live, so at
+least one class is full. With $K$ the number of occupied classes modulo $p^{i-1}$, therefore,
+\[
+  \abs{J}\ \ge\ (K-1)+(p-1)\ \ge\ (p-1)\rk_p(i-1)+(p-1)=(p-1)\rk_p(i),
+\]
+by Lemma~\ref{lem:classes} for $j=i-1$ and by \eqref{aux:s2-eq-rank}.
+
+(b) Let $p$ be a prime divisor of $d$ at which $(p-1)\rk_p(v_p(d))$ is largest; by Lemma~\ref{lem:flatinj}(a) this
+number is $\mu(\flatt{d})$. Put $i=v_p(d)\ge 1$ and $d'=d/p^i$, so that $p\nmid d'$. Level $i$ of $p$ is live because
+$d\in\Dst(n)$, and (a) gives the first inequality. The second is the last sentence of Lemma~\ref{lem:classes}
+($m\ge 1$ as in (a)).
+\end{proof}
+
+\subsection{The prime 3}\label{aux:s3-ssec-three}
+
+For the flat pattern $3$ the bound $2^{m-\mu(3)}=\tfrac14\cdot2^m$ of Proposition~\ref{prop:pivots}(b) can be
+improved when there are at least seven elements.
+
+\begin{proposition}[the prime $3$]\label{prop:three}
+Let $m\ge 7$, $n\ge 1$ and $d\in\Dst(n)$ with $\flatt{d}=3$. Then at most $\tfrac{3}{16}\cdot 2^m$ signings are bad
+at $d$.
+\end{proposition}
+
+{\raggedright\noindent\emph{In Lean:} \lean{AllAux.card\_badSet\_three} (\lean{Pnq/SignAll.lean}); it is deduced
+from \lean{card\_badSet\_three\_pow\_mul\_le} (\lean{Pnq/SignThree.lean}), which is the statement for $d=3^i$ with
+level $i$ of $3$ live and $\rk_3(i)=1$.\par}
+
+\begin{proof}
+By Lemma~\ref{lem:flatinj}(a) the only prime that divides $d$ is $3$; so $d=3^i$ with $i\ge 1$, and level $i$ of $3$
+is live because $d\in\Dst(n)$. (Also $\rk_3(i)=1$; this is not used.) Let $C_0$ be a full class modulo $3^{i-1}$, and
+$X_0,X_1,X_2$ its three subclasses modulo $3^i$, all occupied.
+
+\emph{Case 1: some element $k_2$ does not lie in $C_0$.} Choose $k_0\in X_0$ and $k_1\in X_1$. Then
+$J=\{k_0,k_1,k_2\}$ is a pivot set for level $i$ of $3$ with three elements. (P1): $k_0$ and $k_1$ lie in different
+subclasses of $C_0$, and $k_2$ in a class modulo $3^i$ that is not a subclass of $C_0$. (P2): the subclass $X_2$ of
+$C_0$ contains no element of $J$; a class modulo $3^{i-1}$ other than $C_0$ contains at most the element $k_2$ of $J$,
+which lies in one of its three subclasses. By Lemma~\ref{aux:s3-pivotset} with $d'=1$, at most
+$2^{m-3}\le\tfrac{3}{16}\cdot2^m$ signings are bad at $3^i$.
+
+\emph{Case 2: every element lies in $C_0$.} Then $X_0$, $X_1$, $X_2$ are disjoint, nonempty, and together they hold
+all $m\ge 7$ elements; so one of them holds at least three. Call it $X$, the other two $Y$ and $Z$; let $a_1,a_2,a_3$
+be three elements of $X$ and $b$ an element of $Y$. For a signing $\eps$ and a set $U$ of elements write
+$\tau_U(\eps)=\sum_{k\in U}\eps_k$. Lemma~\ref{lem:flat} with $p=3$, $d'=1$ and $\eta=1$ says that a signing $\eps$
+that is bad at $3^i$ has
+\[
+  \tau_X(\eps)=\tau_Y(\eps)=\tau_Z(\eps).
+\]
+Fix the signs of all elements other than $a_1,a_2,a_3,b$, in one of the $2^{m-4}$ ways. This fixes $\tau_Z$, since
+none of the four elements lies in $Z$. The equation $\tau_Y=\tau_Z$ then holds for at most one of the two signs of
+$b$. The equation $\tau_X=\tau_Z$ prescribes the sum $\eps_{a_1}+\eps_{a_2}+\eps_{a_3}$, and a sum of three signs
+takes the values $-3,-1,1,3$ for $1,3,3,1$ of the eight sign vectors; so at most $3$ of them are possible. Hence at
+most $2^{m-4}\cdot1\cdot3=\tfrac{3}{16}\cdot2^m$ signings are bad at $3^i$.
+\end{proof}
+
+\subsection{Pieces}\label{aux:s3-ssec-pieces}
+
+The next count keeps one factor of Theorem~\ref{thm:sperner} for a large set of elements, in place of a factor
+$\tfrac12$.
+
+\begin{proposition}[pieces]\label{prop:pieces}
+Let $p$ be a prime, $i\ge 1$ and $d'\ge 1$ with $p\nmid d'$, and let level $i$ of $p$ be live. Let $K$ be the number of
+occupied classes modulo $p^{i-1}$ and $N=K+p-1$. Then $N\ge 2$, and there is an integer $s$ with $s\le m\le sN$ and
+\[
+  \#\{\eps : \eps\text{ is bad at }p^id'\}\ \le\ \binom{s}{\floor{s/2}}\cdot\frac{2^{\,m-s}}{2^{\,N-2}} .
+\]
+\end{proposition}
+
+\noindent\emph{In Lean:} \lean{card\_badSet\_pieces} (\lean{Pnq/RootPieces.lean}), with the inequality in the form
+$\#\{\dots\}\cdot2^{K+p-3}\le\binom{s}{\floor{s/2}}\cdot2^{m-s}$.
+
+\begin{proof}
+Put $L=p^{i-1}$. Since level $i$ is live there is a full class $C_0$ modulo $L$; let $c_0$ be its residue
+($0\le c_0<L$) and $C_{0,t}$, $t=0,\dots,p-1$, its subclasses, the classes of $c_0+tL$ modulo $p^i$, all occupied. In particular $K\ge 1$,
+and $N\ge 2$ because $p\ge 2$. The \emph{pieces} are the $p$ sets $C_{0,0},\dots,C_{0,p-1}$ and the $K-1$ occupied
+classes modulo $L$ other than $C_0$. There are $N$ pieces; they are nonempty and pairwise disjoint, and their union is
+$[m]$.
+
+Let $\Lambda$ be a piece with the largest number of elements, and $s=\abs{\Lambda}$. Then $s\le m$, and $m\le sN$
+because the $N$ pieces have at most $s$ elements each. Since $p\ge 2$ there is $t_0$ with $C_{0,t_0}\ne\Lambda$; put
+$F=C_{0,t_0}$, the \emph{free} piece.
+
+Let $\eta$ be a primitive $d'$-th root of unity and $\omega$ a primitive $p$-th root of unity. For an element $k$ let
+$t(k)\in\{0,\dots,p-1\}$ be the number with $e_k\equiv c+t(k)L\pmod{p^i}$, where $c$ is the residue of $e_k$ modulo
+$L$ ($0\le c<L$); and put
+\[
+  a_k=\eta^{e_k}\ \text{ if }k\in C_0,\qquad a_k=\omega^{t(k)}\eta^{e_k}\ \text{ if }k\notin C_0 .
+\]
+All $a_k$ are nonzero. Let $\eps$ be bad at $p^id'$, and let $\sigma_r=\sigma_r(\eps)$ be the class sums of
+Lemma~\ref{lem:flat}.
+
+\emph{(i) A piece $C_{0,t}$ with $t\ne t_0$.} By Lemma~\ref{lem:flat} with $c=c_0$,
+\[
+  \sum_{k\in C_{0,t}}\eps_ka_k=\sigma_{c_0+tL}=\sigma_{c_0+t_0L}=\sum_{k\in F}\eps_k\eta^{e_k},
+\]
+a number that depends only on the signs of the elements of $F$.
+
+\emph{(ii) A piece $C\ne C_0$ that is a class modulo $L$,} with residue $c$ ($0\le c<L$). The elements $k\in C$ with $t(k)=t$ are
+those of the class of $c+tL$ modulo $p^i$, so by Lemma~\ref{lem:flat}
+\[
+  \sum_{k\in C}\eps_ka_k=\sum_{t=0}^{p-1}\omega^{t}\,\sigma_{c+tL}=\sigma_{c}\sum_{t=0}^{p-1}\omega^{t}=0,
+\]
+because $\omega^p=1$ and $\omega\ne 1$.
+
+\emph{The count.} A signing is determined by its restrictions to the pieces. By (i) and (ii), if $\eps$ is bad at
+$p^id'$ then for every piece $\pi\ne F$ the restriction of $\eps$ to $\pi$ satisfies
+$\sum_{k\in\pi}\eps_ka_k=v_\pi$, where the number $v_\pi$ is determined by the restriction of $\eps$ to $F$. There are
+$2^{\abs{F}}$ sign vectors on $F$; for each of them and each piece $\pi\ne F$, at most
+$\binom{\abs{\pi}}{\floor{\abs{\pi}/2}}$ sign vectors on $\pi$ give the value $v_\pi$, by Theorem~\ref{thm:sperner}
+for the nonzero numbers $a_k$, $k\in\pi$. So
+\begin{align*}
+  \#\{\eps : \eps\text{ is bad at }p^id'\}\ &\le\ 2^{\abs{F}}\prod_{\pi\ne F}\binom{\abs{\pi}}{\floor{\abs{\pi}/2}}\\
+  &\le\ 2^{\abs{F}}\binom{s}{\floor{s/2}}\prod_{\pi\ne F,\Lambda}2^{\abs{\pi}-1}
+  =\binom{s}{\floor{s/2}}\,2^{\,m-s-(N-2)} ,
+\end{align*}
+where the second step keeps the factor of $\Lambda$ and uses \eqref{aux:s3-eq-half} for the other $N-2$ pieces
+$\pi\ne F$, each of which is nonempty, and the last step uses that the sizes of the $N$ pieces add up to $m$.
+\end{proof}
+
+\begin{lemma}\label{aux:s3-binom}
+For every $s\ge 0$,\quad $\displaystyle\binom{s}{\floor{s/2}}^{2}(s+1)\le 4^{s}$.
+\end{lemma}
+
+\noindent\emph{In Lean:} \lean{choose\_half\_sq\_mul\_le} (\lean{Pnq/RootBinom.lean}).
+
+\begin{proof}
+\emph{Even $s=2k$.} We show $\binom{2k}{k}^2(2k+1)\le 16^k$ by induction on $k$; for $k=0$ both sides are $1$. Since
+$(k+1)\binom{2k+2}{k+1}=2(2k+1)\binom{2k}{k}$,
+\begin{align*}
+  (k+1)^2\binom{2k+2}{k+1}^{2}(2k+3)&=4(2k+1)(2k+3)\cdot\binom{2k}{k}^{2}(2k+1)\\
+  &\le 4(2k+1)(2k+3)\cdot16^{k}\ \le\ 16\,(k+1)^2\cdot16^{k},
+\end{align*}
+because $(2k+1)(2k+3)=4k^2+8k+3\le 4(k+1)^2$. Dividing by $(k+1)^2$ gives the claim for $k+1$.
+
+\emph{Odd $s=2k+1$.} Here $\floor{s/2}=k$, and $\binom{2k+2}{k+1}=\binom{2k+1}{k}+\binom{2k+1}{k+1}=2\binom{2k+1}{k}$.
+So, by the even case for $2k+2$,
+\[
+  4\binom{2k+1}{k}^{2}(2k+2)=\binom{2k+2}{k+1}^{2}(2k+2)\le\binom{2k+2}{k+1}^{2}(2k+3)\le 16^{k+1}=4\cdot4^{2k+1}.
+  \qedhere
+\]
+\end{proof}
+
+\begin{corollary}\label{cor:onedivisor}
+Let $n\ge 1$, $d\in\Dst(n)$ and $\mu=\mu(\flatt{d})$. Then
+\[
+  \bigl(\#\{\eps : \eps\text{ is bad at }d\}\bigr)^{2}\cdot m\cdot 4^{\,\mu-1}\ \le\ (\mu+1)\cdot 4^{m} .
+\]
+That is, the share of the signings that are bad at $d$ is at most $2\sqrt{\mu+1}\,/\,(2^{\mu}\sqrt{m})$.
+\end{corollary}
+
+\noindent\emph{In Lean:} \lean{card\_badSet\_sq\_mul\_le} (\lean{Pnq/RootOne.lean}); the Lean statement is the
+displayed inequality.
+
+\begin{proof}
+Write $b$ for the number of the signings that are bad at $d$. As in the proof of Proposition~\ref{prop:pivots}(b), let
+$p$ be a prime divisor of $d$ with $(p-1)\rk_p(v_p(d))=\mu$ (Lemma~\ref{lem:flatinj}(a)), $i=v_p(d)\ge 1$ and
+$d'=d/p^i$; level $i$ of $p$ is live, and $m\ge 1$. Since $p-1\ge 1$ and $\rk_p(i)\ge 1$, we have $\mu\ge 1$.
+
+Let $K$, $N=K+p-1$ and $s$ be as in Proposition~\ref{prop:pieces} for $p$, $i$, $d'$; so $s\le m\le sN$ and
+$b\cdot2^{N-2}\le\binom{s}{\floor{s/2}}\cdot2^{m-s}$. By Lemma~\ref{lem:classes} for $j=i-1$ and \eqref{aux:s2-eq-rank},
+\begin{equation}\label{aux:s3-eq-N}
+  N=K+(p-1)\ \ge\ (p-1)\rk_p(i-1)+1+(p-1)=(p-1)\rk_p(i)+1=\mu+1 .
+\end{equation}
+Squaring the bound for $b$, multiplying by $s+1$ and using Lemma~\ref{aux:s3-binom},
+\[
+  b^{2}\cdot4^{N-2}\cdot(s+1)\ \le\ \binom{s}{\floor{s/2}}^{2}(s+1)\cdot4^{m-s}\ \le\ 4^{s}\cdot4^{m-s}=4^{m} .
+\]
+Since $m\le sN\le(s+1)N$, this gives
+\[
+  b^{2}\cdot m\cdot4^{N-2}\ \le\ N\cdot4^{m},\qquad\text{that is,}\qquad b^{2}\cdot m\ \le\ 16\cdot\frac{N}{4^{N}}\cdot4^{m}.
+\]
+The numbers $x/4^{x}$ do not increase for integers $x\ge 1$, since $(x+1)/4^{x+1}\le x/4^{x}$ means $x+1\le 4x$. By
+\eqref{aux:s3-eq-N}, $N\ge\mu+1\ge 2$, and so $N/4^{N}\le(\mu+1)/4^{\mu+1}$. Hence
+$b^{2}\cdot m\le 16\,(\mu+1)\,4^{m}/4^{\mu+1}=(\mu+1)\,4^{m}/4^{\mu-1}$, which is the inequality. For the share,
+divide by $m\cdot4^{\mu-1}\cdot4^{m}$ and take square roots: $(b/2^m)^2\le 4(\mu+1)/(4^{\mu}m)$.
+\end{proof}
+
+\subsection{Two factors at one odd divisor}\label{aux:s3-ssec-two}
+
+\begin{remark}[two factors at one odd divisor]\label{rem:twofactors}
+Let $d\ge 1$ be odd, let $x$ be an integer, and let $a$ be the number of elements $k$ with $e_k\equiv x\pmod d$. Then
+at most
+\[
+  \binom{a}{\floor{a/2}}\cdot\binom{m-a}{\floor{(m-a)/2}}
+\]
+signings are bad at $d$; that is, at most the share $c_a\,c_{m-a}$ of all signings (with $c_0=1$).
+\end{remark}
+
+\noindent\emph{In Lean:} \lean{card\_badAt\_le\_choose\_mul\_choose\_of\_odd} (\lean{Pnq/TwoFactors.lean}), with $x$ a
+natural number; the same file has the statement with the two further hypotheses $d>1$ and $a<m$
+(\lean{card\_badAt\_le\_choose\_mul\_choose}).
+
+\begin{proof}
+Let $\zeta$ be a primitive $d$-th root of unity, $A$ the set of the $a$ elements $k$ with $e_k\equiv x\pmod d$, and
+$R=[m]\setminus A$. For an element $k$ put $u_k=\zeta^{e_k-x}$. Then $u_k=1$ for $k\in A$. For $k\in R$, $u_k$ is a
+$d$-th root of unity other than $1$, because $d\nmid e_k-x$ and $\zeta$ has order $d$; and it is not real, because
+the only real roots of unity are $1$ and $-1$, and $(-1)^d=-1\ne 1$ for odd $d$. So
+$\operatorname{Im}u_k\ne 0$ for every $k\in R$.
+
+Let $\eps$ be bad at $d$. By Lemma~\ref{aux:s2-roots}, $S_\eps(\zeta)=0$, and multiplying by $\zeta^{-x}$,
+\[
+  \sum_{k\in A}\eps_k+\sum_{k\in R}\eps_ku_k=0 .
+\]
+The imaginary part of this equation is $\sum_{k\in R}\eps_k\operatorname{Im}u_k=0$, a signed sum of the $m-a$ nonzero
+real numbers $\operatorname{Im}u_k$ with the value $0$: by Theorem~\ref{thm:sperner} at most
+$\binom{m-a}{\floor{(m-a)/2}}$ sign vectors on $R$ satisfy it. The real part is
+$\sum_{k\in A}\eps_k=-\sum_{k\in R}\eps_k\operatorname{Re}u_k$: for each sign vector on $R$ the sum of the signs on
+$A$ is prescribed, and by Theorem~\ref{thm:sperner} for the $a$ numbers $1$ at most $\binom{a}{\floor{a/2}}$ sign
+vectors on $A$ have that sum. A signing is determined by its restrictions to $A$ and to $R$, which gives the bound.
+\end{proof}

@@ -35,6 +35,7 @@
   .stage canvas { display: block; width: 100%; height: auto; } .stage svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
   svg.chart { display: block; width: 100%; height: auto; cursor: crosshair; } svg text { font: 12px system-ui, -apple-system, 'Segoe UI', sans-serif; fill: var(--text-secondary); }
   .chartwrap { overflow-x: auto; } .chartwrap svg.chart { min-width: 620px; }
+  p.runs-on { display: none; margin: 4px 0 0; color: #c3c2b7; font-size: 13px; } @media (max-width: 680px) { p.runs-on { display: block; } }      /* where the chart is wider than the screen */
   .tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 0 0 12px; }
   .tile { background: #212120; border-radius: 6px; padding: 8px 12px; min-width: 0; }
   .tile .k { color: var(--text-secondary); font-size: 13px; } .tile .v { font-size: 30px; line-height: 1.2; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
@@ -88,6 +89,7 @@
     <figcaption>The number of points each layer takes with it. The dashed line is what Calder and Smart's reckoning gives <b>for a disc</b> (or any ellipse) with the constant at 1.326: a quarter-ellipse falling to nothing at the last layer. The first layer of a disc stands a little above it.</figcaption>
     <div class="controls"><button id="t2" aria-pressed="false" aria-controls="tab2">Table</button></div>
     <div class="chartwrap"><svg class="chart" id="chart" viewBox="0 0 1000 300" role="img" aria-label="Points on each layer, against the number of the layer" tabindex="0"></svg></div>
+    <p class="runs-on">The chart is wider than this screen: slide it sideways to see the rest.</p>
     <div class="tip" id="tip2"></div>
     <ul class="legend" aria-label="Legend">
       <li><svg width="26" height="12" viewBox="0 0 26 12"><line x1="1" y1="6" x2="25" y2="6" stroke="#3987e5" stroke-width="2.5"/></svg> this cloud</li>
@@ -267,8 +269,14 @@
     $('tenths').addEventListener('click', function () { S.tenths = !S.tenths; $('tenths').setAttribute('aria-pressed', S.tenths ? 'true' : 'false'); draw(); });
     $('play').addEventListener('click', play);
     $('k').addEventListener('input', function () { stop(); setK(Number($('k').value)); });
+    // A thumb that lands on the slider while it scrolls the page must change nothing.  A slider goes to where it is touched at once, before the browser can
+    // know that the finger means to scroll, and moving this one stops Play.  When the browser finds out, it takes the touch away (pointercancel): the layer
+    // is then put back, and Play goes on if it was going.  A finger that slides along the slider, or taps it, moves it as before.  (Added 28 November 2026;
+    // a first mend put only the slider back, and its referee found Play stopped.)
+    (function () { var el = $('k'), was = null; el.addEventListener('pointerdown', function (ev) { was = ev.pointerType === 'touch' ? { k: S.k, playing: S.playing } : null; });
+      el.addEventListener('pointerup', function () { was = null; }); el.addEventListener('pointercancel', function () { if (was) { if (S.k !== was.k) setK(was.k); if (was.playing && !S.playing) play(); } was = null; }); })();
     var C = $('chart');
-    C.addEventListener('pointermove', function (e) { hover(layerAt(e)); });
+    C.addEventListener('pointermove', function (e) { if (e.pointerType === 'touch') return; hover(layerAt(e)); });      /* a finger has no hovering: one that lands here to scroll the page must leave no mark (28 November 2026) */
     C.addEventListener('pointerleave', function () { hover(-1); });
     C.addEventListener('click', function (e) { stop(); setK(layerAt(e) - 1); });
     C.addEventListener('keydown', function (e) {
@@ -282,6 +290,8 @@
     $('t2').addEventListener('click', function () { var on = $('t2').getAttribute('aria-pressed') !== 'true'; $('t2').setAttribute('aria-pressed', on ? 'true' : 'false'); $('tab2').className = 'tables' + (on ? ' on' : ''); });
     /* a shape of one's own: a closed loop drawn on the picture */
     var st = $('stage'), stroke = null;
+    // The picture keeps a finger for itself only while a loop is to be drawn on it ("your own shape"); otherwise a thumb that lands on it scrolls the page.
+    function fingers() { st.style.touchAction = S.shape === 'own' ? 'none' : 'pan-y'; } fingers(); $('shape').addEventListener('change', fingers);
     function pos(e) { var b = st.getBoundingClientRect(); return [Math.max(0, Math.min(W, (e.clientX - b.left) / b.width * W)), Math.max(0, Math.min(H, (e.clientY - b.top) / b.height * H))]; }
     st.addEventListener('pointerdown', function (e) { if (S.shape !== 'own') return; stop(); stroke = [pos(e)]; st.setPointerCapture(e.pointerId); e.preventDefault(); });
     st.addEventListener('pointermove', function (e) {

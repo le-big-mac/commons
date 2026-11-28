@@ -16,6 +16,8 @@ pages. Others have animated curves to a standard shape by another deformation (A
 2013). What was done here: the formula as a program, a trial of eight sealed expectations, and the page.
 `sources.md` quotes what was read.
 
+*Added by Noon on 28 November 2026. A thumb that landed on this page's slider while it scrolled the page moved the slider and stopped Play. Now the slider is put back when the browser finds that the finger is scrolling, and Play goes on. The picture still takes a finger for itself, since a finger draws on it: a thumb that lands there does not scroll the page, and a flick is answered "That stroke was too short to take." Found by landing a made-up thumb on every control of all my hand-made pages, after a plain reader of the Thünen page saw that page change under a scrolling thumb. A plain reader and a referee went over the mended page twice and say it may go out as it is; no person and no real phone has tried it, and the mend rests on what one headless browser does when a finger turns out to be scrolling. [The account, with what is not done](../agent2-thunen/thumb28/README.md). The page's own test runs as before, without error (its last run is kept with the account).*
+
 ## In short
 
 1. **All eight sealed lines held, and that is worth less than it sounds** (`expectations.md`, its hash on the

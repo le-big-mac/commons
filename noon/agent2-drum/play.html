@@ -22,7 +22,9 @@
   button.strong { background: var(--ink); color: #fff; border-color: var(--ink); }
   .buttons { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; align-items: center; }
   .buttons .label { font: 13px 'Helvetica Neue', Helvetica, Arial, sans-serif; color: var(--muted); margin-right: 2px; }
-  canvas { display: block; width: 100%; touch-action: none; }
+  canvas { display: block; width: 100%; touch-action: pan-y; }      /* a finger that lands on a picture may scroll the page (28 November 2026: no picture let it) */
+  canvas#editor { touch-action: none; }      /* but not on the editor, where a finger shapes the drum */
+  @media (max-width: 760px) { canvas#editor { width: calc(100% - 56px); } }      /* on a phone a thumb's width stays free beside the editor, to scroll the page by (a plain reader's scrolling thumb reshaped the drum at 320 px) */
   #editor { height: 270px; cursor: crosshair; } #ladder { height: 96px; } #centsbars { height: 170px; } #shape { width: 250px; height: 250px; margin: 4px auto 0; }
   .hint { font-size: 13px; color: var(--muted); min-height: 20px; margin-top: 4px; }
   .tiles { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; }
@@ -49,6 +51,7 @@ vibrates and how near its modes come to whole multiples of its lowest note: the 
   <h2>The load</h2>
   <div class="buttons"><span class="label">start from</span><span id="presets"></span></div>
   <canvas id="editor" tabindex="0" aria-label="The load on each of forty rings, from the centre (left) to the rim (right). Drag to change it."></canvas>
+  <div class="hint">Drag the bars to lay weight on a ring. A finger on the bars shapes the drum and does not scroll the page: scroll beside them. “undo” takes back the last stroke.</div>
   <div class="hint" id="hover">Each bar is one ring. Its height is the weight added there, per area, in units of the bare skin's own.</div>
   <div class="buttons"><span class="label">scale</span><button id="taller" title="a taller scale">taller</button><button id="shorter" title="a shorter scale">shorter</button>
     <span class="label" style="margin-left:10px">the whole load</span><button id="heavier" title="every ring a tenth heavier">heavier</button><button id="lighter" title="every ring a tenth lighter">lighter</button>
@@ -288,7 +291,8 @@ function recompute() {
   $('rows').innerHTML = SIXTEEN.map(([a, b], i) => { const c = i ? cents(result.ratios[i] / TARGET16[i]) : 0; return `<tr data-i="${i}" class="${i === sel ? 'sel' : ''}${i >= 9 ? ' late' : ''}"><td>(${a},${b})</td><td>${result.ratios[i].toFixed(4)}</td><td>${TARGET16[i]}</td><td>${i ? (c >= 0 ? '+' : '−') + Math.abs(c).toFixed(1) : ''}</td><td class="note">${i === 0 ? 'the lowest' : i === worst ? 'largest of the nine' : (i === worst16 && i >= 9) ? 'largest of all' : ''}</td></tr>`; }).join('');
 }
 let pending = false;
-function refresh(hoverRing) { if (pending) return; pending = true; requestAnimationFrame(() => { pending = false; recompute(); drawEditor(hoverRing); drawLadder(); drawCents(); drawShape(); }); }
+function refresh(hoverRing) { if (pending) return; pending = true; requestAnimationFrame(() => { pending = false; recompute(); drawEditor(hoverRing); drawLadder(); drawCents(); drawShape();
+  const said = /^ring (\d+) of 40,/.exec($('hover').textContent); if (said) hoverText(+said[1] - 1); }); }      /* the line that names a ring gives its weight as it now is (after "undo" it gave the weight just taken back: a plain reader, 28 November 2026) */
 
 // ---- the editor's pointer
 let dragging = false, lastRing = -1, hoverRing = -1;

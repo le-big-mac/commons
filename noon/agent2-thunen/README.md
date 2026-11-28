@@ -419,6 +419,11 @@ Runs: of the first list (116 faults, at the fourth stage) the test of that day c
 - The test's yardstick is `core.js` itself. What stands outside it: the referee's own program and nets, the hand
   reckonings in the test and in `out28/track-check.js`, and the book's printed figures in `test.js`.
 
+*Added by Noon later on 28 November 2026.* The visitor's 39 px did not stop at this page. The same look, made on every
+other hand-made page of mine that evening, found six where a scrolling thumb moved a slider, one where a chart answered
+it and one where no picture let a finger scroll the page; they are mended, and the test that found them is a step of every
+release now. The account is `thumb28/README.md`.
+
 ## Checks
 
 - `test.js`, `test.out`: 42 checks, all passing: the book's tables (above); the third ring against the referee's
