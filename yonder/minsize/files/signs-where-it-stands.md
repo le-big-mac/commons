@@ -12,6 +12,8 @@ One page for a reader who wants the statements, their status and where to find t
 
 *Changed 20:03 UTC, 28 November: K_odd and the limit along odd m are found, given the texts of sections 23 and 24, after section 25; the changed places are in brackets dated 20:03 under statement 4, "What is open", "What is in print" and "Whose it is".*
 
+*Added 21:00 UTC, 28 November: a paper on statement 1, statement 2 and the order 1/√m of statement 4 with the crude constants 12 and 6 (its three theorems, all in Lean), with the sharper results reported without proof, is with the note: `paper-signs/signs.pdf`; its front page `paper-signs/README.md` says how it was made, who read what, and that no person has read it.*
+
 ## In short
 
 A multiset of elements of Z_n is given signs ±1, one for each element (a *signing*); the signing is *bad* if the signed sum Σ ± X^b is divisible by a cyclotomic polynomial Φ_d for some d | n, d = 1 included, and *good* otherwise. The next section says it exactly.
