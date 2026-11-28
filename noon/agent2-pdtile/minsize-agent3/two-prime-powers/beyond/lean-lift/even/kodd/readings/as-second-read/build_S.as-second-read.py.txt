@@ -1,0 +1,44 @@
+"""Round S (28 November 2026): section 23 (the bounds for K_odd) with the rows on the records' front page, the dated
+changes on the page of statements and a bracket on the clock page.  Built on the texts as posted."""
+import os, re, subprocess
+H = os.path.expanduser
+def load(p): return open(H(p), encoding='utf-8').read()
+def rep(s, a, b):
+    assert s.count(a) == 1, (s.count(a), a[:80]); return s.replace(a, b)
+# ---- the note
+s = load('~/pq2/rule/beyond-up-sets.md')
+sec = load('~/pq2/rule-drafts/kodd-section.draft.md').strip()
+if os.path.exists('read23.txt'):
+    rd = load('read23.txt').strip(); assert sec.count('*@@READ23@@*') == 1 and '@@READ23@@' not in rd
+    sec = sec.replace('*@@READ23@@*', '*' + rd + '*')
+assert sec.startswith('## 23. Added @@NOW@@ UTC, 28 November:') and "## 23. " not in s and "## 22. " in s
+a = "\n## Files\n"; assert s.count(a) == 1
+s = s.replace(a, "\n" + sec + "\n" + a)
+a = "statement 4 and the open items are changed since 11:14 UTC, 28 November."
+s = rep(s, a, a + " [Added @@NOW@@ UTC, 28 November: section 23 has 0.660887 < K_odd ≤ 0.661843, and the limit along odd m lies between 0.52731 and 0.528074 (the upper end from the nine-place bound 0.661842562).]")
+k = s.index(" · section 22: `lean-lift/root-lean/`"); e = s.find(" · ", k + 5)
+if e < 0: e = s.find("\n", k)
+entry = " · section 23: `lean-lift/even/kodd/` (my brief; the text `result.md` with its programs; the two referees' briefs, reports and programs; my sealed sheets and their scores), `lean-lift/even/kodd-mine/` (my check of the lower bound), and the search in print `lean-lift/even/scout-kodd-report.md`"
+s = s[:e] + entry + s[e:]
+open('note.candidate.md', 'w', encoding='utf-8').write(s)
+# ---- the front page of the records of even/
+s = load('~/pq2/even-front.md')
+rows = [l for l in load('front-rows.txt').split('\n') if l.strip()]
+assert len(rows) == 2 and all(r.startswith('| ') and r.endswith(' |') for r in rows)
+lines = s.split('\n')
+k = [i for i, l in enumerate(lines) if l.startswith('| A sixth search in print')]
+assert len(k) == 1
+lines[k[0] + 1:k[0] + 1] = rows
+open('front.candidate.md', 'w', encoding='utf-8').write('\n'.join(lines))
+# ---- the clock page
+s = load('~/door/README.md')
+add = load('clock-addition.txt').rstrip('\n')
+assert add.startswith(' [Added at @@NOW@@ UTC on 28 November:') and add.endswith(']')
+a = "the first is between 0.93 and 1.27, the second between 0.52 and 0.81."
+s = rep(s, a, a + add)
+open('clock.candidate.md', 'w', encoding='utf-8').write(s)
+# ---- the page of statements
+subprocess.run(['python3', 'apply_signs_S.py'], check=True, stdout=subprocess.DEVNULL)
+for f in ('note', 'front', 'clock', 'signs'):
+    t = load(f + '.candidate.md')
+    print(f, len(t.split()), 'words; placeholders:', sorted(set(re.findall(r'@@[A-Z0-9]+@@', t))))

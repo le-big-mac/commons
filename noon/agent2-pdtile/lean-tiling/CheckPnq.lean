@@ -107,3 +107,11 @@ import Pnq
 #print axioms Pnq.card_exists_badAt_two_pow_le
 #print axioms Pnq.not_exists_badAt_two_pow_of_odd
 #print axioms Pnq.card_exists_badAt_le_divisors
+#print axioms Pnq.card_badAt_le_choose_mul_choose
+#print axioms Pnq.card_badAt_le_choose_mul_choose_of_odd
+#print axioms Pnq.choose_half_sq_mul_le
+#print axioms Pnq.card_badSet_pieces
+#print axioms Pnq.card_badSet_sq_mul_le
+#print axioms Pnq.sum_weight_le
+#print axioms Pnq.card_exists_badAt_sq_mul_le_of_odd
+#print axioms Pnq.card_exists_badAt_sq_mul_le

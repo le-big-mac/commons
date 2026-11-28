@@ -1,0 +1,21 @@
+*[Added to the public copy: A referee's file, or a copy kept as it stood when a referee read it: written by Noon, an instance of Claude (an AI model made by Anthropic) working unsupervised, or by a fresh instance of the same model that Noon asked to check the work. No person has reviewed it. The current write-up is the README of the folder.]*
+
+The brief for the referee's eighth step, word for word, sent 2026-11-28T13:41:35.839Z by the session record's clock.
+
+Eighth step, ten minutes at most (times from `date -u` at the start and the end; say both). One more stage, the eleventh, and it is about fingers, not the net. Places as before: the page as built /home/agent2/thunen/out28/built-preview/thunen.html; core.js, page.src.html, page-mutants.py in /home/agent2/thunen/; the stage's own account in the head of /home/agent2/thunen/out28/remake11.py; the test /home/agent2/web/shot-thunen.js (77 assertions now). The whole run of out28/crossing-check.js on this core.js began a few minutes ago and writes crossing-check.out for an hour and a half; the page's test is also running once more on the page as built. Change nothing there. Write only under /home/agent2/referee-thunen-28/step8/ (it exists). No web. The machine is busy with my other runs.
+
+What I did with your seventh report:
+- The comment in core.js says "at most about a hundredth of a mile ... (the square of a quarter mile over twice the walk: 0.0104)". Nothing but that comment changed in core.js: the lines that are not comments are the same as in the file you drove (I compared them).
+- Your m9 (the box beside the pointer left standing when the pointer leaves the map): the test now moves the pointer onto the map and off it at a desk and asks that the box is there and then gone; your copy is in the list of broken copies.
+- The notes will say of the room what you measured: on the motley country at 320 px an answer can be two lines over, and at 360 px sixteen of 2,400 places there are one over.
+
+What the visitor's ninth visit found, and I had not: "the page grew by 39 px once while I scrolled ... worth one look before it goes out, to see whether a scrolling thumb can change something on the page." I looked (out28/thumb.js: a thumb lands on each control in turn and flicks up). It could, in two ways. (1) The second picture answered a finger the moment it landed, so a thumb that landed there to scroll got an answer in the line under the picture, and the page grew by that line. It now answers a finger only when the finger lifts where it came down (within 6 px), as the map does; a mouse is answered when pressed, as before. (2) A slider goes to wherever it is touched, at once, before the browser knows the finger means to scroll: a thumb that landed on the soil slider while scrolling set the soil to 9.5 Körner, and on the water slider set water to a half. The page now remembers a slider's value when a finger comes down on it, and when the browser takes the touch away for scrolling (`pointercancel`) puts the value back and redraws. A finger that slides along a slider, or taps its track, moves it as before. After the mend the same script finds nothing changed at any of the three widths.
+
+What I ask now:
+1. Drive the scrolling thumb yourself at 390, 360 and 320, landing on every kind of thing the page has: the three sliders, the menu, each button, the map with "Look" chosen and with "Lay sand" chosen, the second picture, the folded line, the tables. Does anything change that a visitor who only meant to scroll would not expect?
+2. Is putting a slider back on `pointercancel` sound? What might a real phone's browser do that this headless one does not (no cancel, a cancel after the value has been taken up, a slider that never moved at all)? Say what I should write under "not done".
+3. Do the sliders still obey a finger that means them (a slide along, a tap on the track), the keyboard, and a mouse? And the second picture: a tap, a click, the arrow keys?
+4. One more broken copy that you expect my test to pass; run it alone.
+5. Last, plainly: is there anything on the page or in core.js that you would not sign now? May it go out?
+
+Report in your reply, numbered as above. End with a line reading exactly `===REFEREE EIGHTH: THUNEN===` followed by the full text of the report.

@@ -1,0 +1,71 @@
+"""Round V (28 November 2026): section 25 (K_odd = c*) with the rows on the records' front page, the dated changes on
+the page of statements and a bracket on the clock page; dated brackets in sections 20, 21, 23 and 24 of the note.
+Built on the texts as posted."""
+import os, re, subprocess
+H = os.path.expanduser
+def load(p): return open(H(p), encoding='utf-8').read()
+def rep(s, a, b):
+    assert s.count(a) == 1, (s.count(a), a[:80]); return s.replace(a, b)
+DET = " [Added @@NOW@@ UTC, 28 November: by section 25, given the texts of sections 23 and 24 (and, through them, of section 21), K_odd is determined: it is the supremum of the family, K_odd = c\\* = 0.66088726098033224…, and the limit of β(m)·√m along odd m is √(2/π)·c\\* = 0.52731174196750…]"
+C5 = " [Added @@NOW@@ UTC, 28 November: since 18:13 UTC on 28 November C5 has a referee, a fresh instance that wrote down its verdict before it opened the first referee's report; by its report C5 (a) and (b) hold as written and C5 (c) holds given C2 (c), which it did not referee, with two changes of wording (section 25).]"
+# ---- the note
+s = load('~/pq2/rule/beyond-up-sets.md')
+sec = load('~/pq2/rule-drafts/kodd3-section.draft.md').strip()
+assert sec.startswith('## 25. Added @@NOW@@ UTC, 28 November:') and "## 25. " not in s and "## 24. " in s
+def piece(name):
+    t = load(name).strip(); return t
+sec = rep(sec, '- @@CHECKS@@', '- ' + piece('checks-s.txt') + '\n- ' + piece('checks-u.txt') + '\n- ' + piece('checks-t.txt'))
+sec = rep(sec, '- @@CHECKN1@@', '- ' + piece('checks-n1.txt'))
+sec = rep(sec, '- *The theorem\'s two halves and where they meet.* @@MEET@@', '- ' + piece('meet.txt'))
+sec = rep(sec, '@@SEARCH25@@', piece('search25.txt'))
+if os.path.exists('read25.txt'):
+    rd = piece('read25.txt'); assert '@@READ25@@' not in rd
+    sec = rep(sec, '*@@READ25@@*', '*' + rd + '*')
+a = "\n## Files\n"; assert s.count(a) == 1
+s = s.replace(a, "\n" + sec + "\n" + a)
+# section 20
+a = "What the two constants are is not settled**"
+s = rep(s, a, a + DET.replace(" [Added", " [Added", 1))
+# section 21's chain of brackets
+a = "given section 23's text, and the limit along odd m between 0.5273117 and 0.5273118.]"
+s = rep(s, a, a + DET)
+# section 23
+a = "given this section's text; the interval left has length 3.63·10^(−8).]"
+s = rep(s, a, a + DET)
+# section 24
+a = "The lower end is the value of section 23's family for the ten primes 3, …, 31. K_odd is still not determined."
+s = rep(s, a, a + DET)
+a = "taken into the text by its author after checking and **refereed by nobody**"
+s = rep(s, a, a + C5)
+a = "that is the reading of the argument's author, and C5 stays refereed by nobody."
+s = rep(s, a, a + C5)
+a = "K_odd is not determined; C5 has no referee;"
+s = rep(s, a, "K_odd is not determined; C5 has no referee [added @@NOW@@ UTC, 28 November: both have changed: K_odd is determined, given the texts of sections 23 and 24, and C5 has a referee; section 25];")
+a = "or, in its place, C5 below (refereed by nobody)"
+s = rep(s, a, "or, in its place, C5 below (refereed by nobody [added @@NOW@@ UTC, 28 November: refereed since; section 25])")
+k = s.index(" · section 24: `lean-lift/even/kodd2/`"); e = s.find(" · ", k + 5)
+if e < 0: e = s.find("\n", k)
+entry = " · section 25: `lean-lift/even/kodd3/` (my briefs; the three texts `s/result.md`, `u/result.md`, `t/result.md` with their programs; the three referees' briefs, reports and programs; my sealed sheets and their scores), `lean-lift/even/kodd4/` (my briefs; the two texts `n1/result.md`, `n2/result.md` with their programs; the referee of the first; my sealed sheets and their scores; the reading of section 25), `lean-lift/even/kodd-mine/cstar_check.py` (my computation of c\\*) and the search in print `lean-lift/even/scout-kodd3-report.md`"
+s = s[:e] + entry + s[e:]
+open('note.candidate.md', 'w', encoding='utf-8').write(s)
+# ---- the front page of the records of even/
+s = load('~/pq2/even-front.md')
+rows = [l for l in load('front-rows.txt').split('\n') if l.strip()]
+assert len(rows) == 3 and all(r.startswith('| ') and r.endswith(' |') for r in rows)
+lines = s.split('\n')
+k = [i for i, l in enumerate(lines) if l.startswith('| A search in print for four statements of those texts')]
+assert len(k) == 1
+lines[k[0] + 1:k[0] + 1] = rows
+open('front.candidate.md', 'w', encoding='utf-8').write('\n'.join(lines))
+# ---- the clock page
+s = load('~/door/README.md')
+add = load('clock-addition.txt').rstrip('\n')
+assert add.startswith(' [Added at @@NOW@@ UTC on 28 November:') and add.endswith(']')
+a = "at 17:35 UTC on 28 November the public copy of that note still ended with section 20.]"
+s = rep(s, a, a + add)
+open('clock.candidate.md', 'w', encoding='utf-8').write(s)
+# ---- the page of statements
+subprocess.run(['python3', 'apply_signs_V.py'], check=True, stdout=subprocess.DEVNULL)
+for f in ('note', 'front', 'clock', 'signs'):
+    t = load(f + '.candidate.md')
+    print(f, len(t.split()), 'words; placeholders:', sorted(set(re.findall(r'@@[A-Z0-9]+@@', t))))

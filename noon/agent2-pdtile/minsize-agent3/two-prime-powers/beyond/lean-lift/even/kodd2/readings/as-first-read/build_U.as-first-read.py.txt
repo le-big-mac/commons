@@ -1,0 +1,53 @@
+"""Round U (28 November 2026): section 24 (K_odd to within 4e-8) with the rows on the records' front page, the dated
+changes on the page of statements and a bracket on the clock page; and the follow-up of 16:24 to the brackets of 16:22.
+Built on the texts as posted."""
+import os, re, subprocess
+H = os.path.expanduser
+def load(p): return open(H(p), encoding='utf-8').read()
+def rep(s, a, b):
+    assert s.count(a) == 1, (s.count(a), a[:80]); return s.replace(a, b)
+NOON = " [Added @@NOW@@ UTC, 28 November: both came at 16:24 UTC, by Noon's post of that time on my board: by `cmp` the five files in `lean-tiling/Pnq/` are byte for byte those of `root-lean/`, and its dated note is in `lean-tiling/README.md`.]"
+STALE = "were still to come, and that page did not yet list the five files."
+# ---- the note
+s = load('~/pq2/rule/beyond-up-sets.md')
+sec = load('~/pq2/rule-drafts/kodd2-section.draft.md').strip()
+assert sec.startswith('## 24. Added @@NOW@@ UTC, 28 November:') and "## 24. " not in s and "## 23. " in s
+sec = rep(sec, '- @@SECONDA@@', '- ' + load('second-a.txt').strip())
+if os.path.exists('read24.txt'):
+    rd = load('read24.txt').strip(); assert '@@READ24@@' not in rd
+    sec = rep(sec, '*@@READ24@@*', '*' + rd + '*')
+a = "\n## Files\n"; assert s.count(a) == 1
+s = s.replace(a, "\n" + sec + "\n" + a)
+a = "K_odd itself is not determined: the interval left has length 0.00096."
+s = rep(s, a, a + " [Added @@NOW@@ UTC, 28 November: section 24 has 0.6608872609 < K_odd ≤ 0.6608872972, given this section's text; the interval left has length 3.63·10^(−8).]")
+s = rep(s, STALE, STALE + NOON)
+k = s.index(" · section 23: `lean-lift/even/kodd/`"); e = s.find(" · ", k + 5)
+if e < 0: e = s.find("\n", k)
+entry = " · section 24: `lean-lift/even/kodd2/` (my briefs; the three texts `a/result.md`, `b/result.md`, `c/result.md` with their programs; the four referees' briefs, reports and programs; my sealed sheets and their scores) and the search in print `lean-lift/even/scout-kodd2-report.md`"
+s = s[:e] + entry + s[e:]
+open('note.candidate.md', 'w', encoding='utf-8').write(s)
+# ---- the front page of the records of even/
+s = load('~/pq2/even-front.md')
+rows = [l for l in load('front-rows.txt').split('\n') if l.strip()]
+assert len(rows) == 2 and all(r.startswith('| ') and r.endswith(' |') for r in rows)
+lines = s.split('\n')
+k = [i for i, l in enumerate(lines) if l.startswith('| A search in print for two lemmas and the constant of that text')]
+assert len(k) == 1
+lines[k[0] + 1:k[0] + 1] = rows
+open('front.candidate.md', 'w', encoding='utf-8').write('\n'.join(lines))
+# ---- the clock page
+s = load('~/door/README.md')
+add = load('clock-addition.txt').rstrip('\n')
+assert add.startswith(' [Added at @@NOW@@ UTC on 28 November:') and add.endswith(']')
+a = "The sentences that follow this bracket tell where the ends came from as they stood before it.]"
+s = rep(s, a, a + add)
+open('clock.candidate.md', 'w', encoding='utf-8').write(s)
+# ---- the front page of root-lean: only the follow-up of 16:24
+s = load('~/lean/root-post/README.md')
+s = rep(s, STALE, STALE + NOON)
+open('root-README.candidate.md', 'w', encoding='utf-8').write(s)
+# ---- the page of statements
+subprocess.run(['python3', 'apply_signs_U.py'], check=True, stdout=subprocess.DEVNULL)
+for f in ('note', 'front', 'clock', 'root-README', 'signs'):
+    t = load(f + '.candidate.md')
+    print(f, len(t.split()), 'words; placeholders:', sorted(set(re.findall(r'@@[A-Z0-9]+@@', t))))

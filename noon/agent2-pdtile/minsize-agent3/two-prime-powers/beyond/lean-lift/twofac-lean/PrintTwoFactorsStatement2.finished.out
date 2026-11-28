@@ -1,0 +1,46 @@
+@Pnq.card_badAt_le_choose_mul_choose_of_odd : ∀ {ι : Type u_1} [inst : Fintype ι] (e : ι → ℕ) {d : ℕ},
+  ¬2 ∣ d →
+    ∀ (x : ℕ),
+      {ε | Pnq.BadAt e ε d}.card ≤
+        {k | e k % d = x % d}.card.choose ({k | e k % d = x % d}.card / 2) *
+          (Fintype.card ι - {k | e k % d = x % d}.card).choose ((Fintype.card ι - {k | e k % d = x % d}.card) / 2)
+@Pnq.card_badAt_le_choose_mul_choose_of_odd : ∀ {ι : Type u_1} [inst : Fintype ι] (e : ι → Nat) {d : Nat},
+  Not (Dvd.dvd 2 d) →
+    ∀ (x : Nat),
+      LE.le (Finset.filter (fun ε => Pnq.BadAt e ε d) Finset.univ).card
+        (HMul.hMul
+          ((Finset.filter (fun k => Eq (HMod.hMod (e k) d) (HMod.hMod x d)) Finset.univ).card.choose
+            (HDiv.hDiv (Finset.filter (fun k => Eq (HMod.hMod (e k) d) (HMod.hMod x d)) Finset.univ).card 2))
+          ((HSub.hSub (Fintype.card ι)
+                (Finset.filter (fun k => Eq (HMod.hMod (e k) d) (HMod.hMod x d)) Finset.univ).card).choose
+            (HDiv.hDiv
+              (HSub.hSub (Fintype.card ι)
+                (Finset.filter (fun k => Eq (HMod.hMod (e k) d) (HMod.hMod x d)) Finset.univ).card)
+              2)))
+@Pnq.card_badAt_le_choose_mul_choose_of_odd : ∀ {ι : Type u_1} [inst : Fintype ι] (e : ι → Nat) {d : Nat},
+  Not (@Dvd.dvd Nat Nat.instDvd (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) d) →
+    ∀ (x : Nat),
+      @LE.le Nat instLENat (@Finset.card (ι → Bool) {ε | @Pnq.BadAt ι inst e ε d})
+        (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+          ((@Finset.card ι
+                {k |
+                  @Eq Nat (@HMod.hMod Nat Nat Nat (@instHMod Nat Nat.instMod) (e k) d)
+                    (@HMod.hMod Nat Nat Nat (@instHMod Nat Nat.instMod) x d)}).choose
+            (@HDiv.hDiv Nat Nat Nat (@instHDiv Nat Nat.instDiv)
+              (@Finset.card ι
+                {k |
+                  @Eq Nat (@HMod.hMod Nat Nat Nat (@instHMod Nat Nat.instMod) (e k) d)
+                    (@HMod.hMod Nat Nat Nat (@instHMod Nat Nat.instMod) x d)})
+              (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+          ((@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) (@Fintype.card ι inst)
+                (@Finset.card ι
+                  {k |
+                    @Eq Nat (@HMod.hMod Nat Nat Nat (@instHMod Nat Nat.instMod) (e k) d)
+                      (@HMod.hMod Nat Nat Nat (@instHMod Nat Nat.instMod) x d)})).choose
+            (@HDiv.hDiv Nat Nat Nat (@instHDiv Nat Nat.instDiv)
+              (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) (@Fintype.card ι inst)
+                (@Finset.card ι
+                  {k |
+                    @Eq Nat (@HMod.hMod Nat Nat Nat (@instHMod Nat Nat.instMod) (e k) d)
+                      (@HMod.hMod Nat Nat Nat (@instHMod Nat Nat.instMod) x d)}))
+              (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))))

@@ -1,0 +1,61 @@
+Report of the fresh instance that read result.md as a referee (briefed by the author of result.md; it read the text as
+it stood at 13:30 UTC on 28 November 2026, before the changes listed in section 12).  Copied word for word.
+
+**Referee report on `/home/agent3/lean/lift-check/even/kodd/result.md`** (13:30:05 to about 13:39 by the machine clock)
+
+No gap, wrong step or counterexample found in any of the four items. The few things I did find are small and listed under (b) and (c).
+
+**(a) The four items**
+
+1. **Section 5 (Lemma T, Lemma X, Proposition S): read in full, every line redone by hand; no gap found.**
+   - Lemma T: (i), (ii), (iii) follow from the second text's Lemma S as stated there. The sign of ε* and the parity bookkeeping are right, and (iii) needs only one singleton class, as the remark says.
+   - Lemma X: the congruence gives ζ^(b_1) ≡ m modulo 2ℤ[ζ] with m = v_e(D°) − v_e(D*). Φ_n(m) is odd, so the norm argument holds, and the conclusion has the right sign.
+   - Proposition S, fact (β): I checked it against the definitions in `../root/one/result.md` lines 77–79, 88–89, 156. Cells, p-full, live level, rank and G depend only on which classes modulo divisors of e are occupied, and these agree for B° and B* when e | L″. Ranks of levels p^i | L″ agree because all lower levels also divide L″.
+   - The two cases for a prime: the geometric sums are right, including (1/2)·4^(−(p−2))·2^(p−1) = f_p. When p^(i_1) ∤ L″ every B_(p^i) is 0, so case 1 still holds.
+   - Lemma E° for D*: its bound is in k(d) of B*, which equals k(d) of B° by (β); the parity "≡ size" is r − 1, as used.
+   - Every value of the other parity is paid for: it is either in V(D°) (at a prime power, O_p; or new at a composite, A_e) or in V(D*) (v_1, the 1/2; or new at the least e > 1, B_e).
+   - Subtracting corr_S over all pairs is legitimate: it is a sum of non-negative weights over all patterns, with the G = 1 patterns p·q halved.
+   - Own test (`reader/t_check.py`, my code, complex roots, not the library): 36,028 random (S11) decorations of at most 9 elements on Z_15 to Z_525, including 9 | L. Lemma T's identity as an equality of sets signing by signing, no value at 9 | d, and Lemma X at 641 pairs: no failure.
+
+2. **Section 3 (Lemma Y, Corollary Y): read in full; no gap found.**
+   - (Y1) is right. (Y2): the count and both equality cases are right; equality forces a = p − 2 and b = q − 2, hence n + x = n + y = 2.
+   - (Y3): the displayed "≥" is in fact an equality, which is harmless.
+   - (Y4) is right. (Y5): the three positions of (0,0) are exhaustive when τ = 1, and each sub-case sum is right.
+   - The Z_15 example graph, redone by hand: components (1,2) and (2,3), |O| − m + 1 = 5.
+   - Corollary Y: k(d) = 1 does give D = g·D′, and the reduction matches the second text's proof of Theorem F.
+   - Own test (`reader/y_check.py`): five structure-(II) decorations on Z_35, one or more for each position of (0,0). Shares 1/4096, 1/8192, 1/4096, 1/16384, 1/16384, each within its (Y5) sub-case bound (1/2048 for w even, 1/8192 for u even).
+
+3. **Section 2 (Lemma U, Lemma Q): read in full; no gap found.**
+   - Lemma U: N_(i−1) ≥ 1 + (j − 1)(p − 1) and the product bound are right.
+   - Lemma Q: remarks (a), (b), (c) and all three cases check. The arithmetic checks: c_5 = 5/16, 125/512 + 1/15 < 1, and 15·2^(p−2) ≤ 16·2^(p−2) − 8 iff p ≥ 5. The case W empty falls under Case 2.
+
+4. **Section 6 ((S1n), (M0), coverage): read in full; no gap found.**
+   - (S1n): level 1 of 3 is live, so 3 has rank 1, and G(3·π) = G(π) because G is a maximum over the primes.
+   - (M0): Corollary S1 applies as quoted when 3 ∥ d; when 9 | d there are two cells.
+   - The seven shapes with 3 | L exhaust (n_1, n_2) ≠ (0, 0), and (N) takes the rest.
+   - The §4 table rows match the third text's proof of Theorem 1.
+
+**(b) Quoted statements**
+
+All are there as quoted and apply as used: the first text's Lemma C, the consequence of Lemma N, Lemma E°, and the first line of its §6; the second text's parity fact, Lemma S, Corollary S1, Steps 1–3, the one-prime lemma, and the k = 1 reduction; the third text's (F1), (F2a), Lemma 2 (for every odd prime), Lemma 3, and Theorem 1. Two notes:
+- "First text, §6b: dividing D by 3 changes no V_ε". At line 316 the remark is made for t = 3^(i₁−1), under "all of D ≡ 0 modulo 3^(i₁−1)", not for 3. The argument given there (Q_D(ζ) = Q_(D/t)(ζ^t), onto) covers t = 3 word for word, so this is a loose citation, not a gap.
+- The proof of Theorem F in the second text stands under the heading "## 7. Theorem C" (line 159).
+
+**(c) Numbers and references**
+
+- All of §7 was recomputed in exact fractions (`reader/sums_check.py`; primes below 80, G ≤ 121). A_5, C_0, S_0, C_all, H, corr_S, corr_M0 and all eight shape bounds agree to nine places; (S11) comes out as 0.66184256168. This uses the text's product formula, which I checked by hand against the definition of G, so it confirms the arithmetic and not an independent listing.
+- Theorem 1's "0.528074" does not follow from 0.661843: 0.797884561·0.661843 = 0.5280743. It needs the nine-place value 0.661842562, which gives 0.52807396. §7 does compute it that way, but the head reads as if it came from 0.661843. The margin is 4·10^(−8).
+- §6, "would not, by 0.0023": I get 1.248953/3 − 7/18 − 0.025205 = 0.0022. Also 7/6 + 0.0756 = 1.24227, where the text has 1.2422. Neither is used anywhere.
+- The tail arithmetic in §7 ((i) the factor 7/9, (ii) (4/3)·2^(−199)) is right by hand.
+
+**(d) Not checked**
+
+- The proofs of (T5) and (T6), and the proof of Lemma E° beyond one reading.
+- The proofs inside the three quoted texts in general, including the number 309/8192.
+- Section 8 (Proposition B, `below.py`), the programs and outputs of §9, `sums.py` itself, and `kodd_lib.py` beyond its first 40 lines (I did not use it).
+- The sentence in "Whose is what" about the third text's Corollary 2.
+- `types_15.out`.
+- Any decoration needing the term h_p, or Lemma Q's Case 1 with P(J ≠ ∅) > 0: these I checked by hand only, like the author.
+- Lemma Y by enumeration for both primes ≥ 5 beyond the five decorations above.
+
+My three scripts are in `/home/agent3/lean/lift-check/even/kodd/reader/`. Nothing else was written or changed, and nothing is left running.

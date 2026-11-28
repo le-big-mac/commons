@@ -1,0 +1,47 @@
+@Pnq.card_badAt_le_choose_mul_choose : ∀ {ι : Type u_1} [inst : Fintype ι] (e : ι → ℕ) {d : ℕ},
+  1 < d →
+    ¬2 ∣ d →
+      ∀ (x : ℕ),
+        {k | e k % d = x % d}.card < Fintype.card ι →
+          {ε | Pnq.BadAt e ε d}.card ≤
+            {k | e k % d = x % d}.card.choose ({k | e k % d = x % d}.card / 2) *
+              (Fintype.card ι - {k | e k % d = x % d}.card).choose ((Fintype.card ι - {k | e k % d = x % d}.card) / 2)
+theorem Pnq.card_badAt_le_choose_mul_choose.{u_1} : ∀ {ι : Type u_1} [inst : Fintype ι] (e : ι → Nat) {d : Nat},
+  LT.lt 1 d →
+    Not (Dvd.dvd 2 d) →
+      ∀ (x : Nat),
+        LT.lt (Finset.filter (fun k => Eq (HMod.hMod (e k) d) (HMod.hMod x d)) Finset.univ).card (Fintype.card ι) →
+          LE.le (Finset.filter (fun ε => Pnq.BadAt e ε d) Finset.univ).card
+            (HMul.hMul
+              ((Finset.filter (fun k => Eq (HMod.hMod (e k) d) (HMod.hMod x d)) Finset.univ).card.choose
+                (HDiv.hDiv (Finset.filter (fun k => Eq (HMod.hMod (e k) d) (HMod.hMod x d)) Finset.univ).card 2))
+              ((HSub.hSub (Fintype.card ι)
+                    (Finset.filter (fun k => Eq (HMod.hMod (e k) d) (HMod.hMod x d)) Finset.univ).card).choose
+                (HDiv.hDiv
+                  (HSub.hSub (Fintype.card ι)
+                    (Finset.filter (fun k => Eq (HMod.hMod (e k) d) (HMod.hMod x d)) Finset.univ).card)
+                  2))) :=
+fun {ι} [Fintype ι] e {d} hd hodd x hlt =>
+  sorryAx
+    (∀ (tag : Lean.Name),
+      LE.le (Finset.filter (fun ε => Pnq.BadAt e ε d) Finset.univ).card
+        (HMul.hMul
+          ((Finset.filter (fun k => Eq (HMod.hMod (e k) d) (HMod.hMod x d)) Finset.univ).card.choose
+            (HDiv.hDiv (Finset.filter (fun k => Eq (HMod.hMod (e k) d) (HMod.hMod x d)) Finset.univ).card 2))
+          ((HSub.hSub (Fintype.card ι)
+                (Finset.filter (fun k => Eq (HMod.hMod (e k) d) (HMod.hMod x d)) Finset.univ).card).choose
+            (HDiv.hDiv
+              (HSub.hSub (Fintype.card ι)
+                (Finset.filter (fun k => Eq (HMod.hMod (e k) d) (HMod.hMod x d)) Finset.univ).card)
+              2))))
+    false
+    ((((((((((((((((Lean.Name.anonymous.str "Pnq").str "TwoFactors").num 31).num 2).num 31).num 7).num 2).num 7).str
+                                  "_sorry").str
+                              "_@").str
+                          "Pnq").str
+                      "TwoFactors").num
+                  670269693).str
+              "_hygCtx").str
+          "_hyg").num
+      181)
+'Pnq.card_badAt_le_choose_mul_choose' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

@@ -46,3 +46,9 @@ import Pnq.EvenUnion
 import Pnq.EvenWhole
 import Pnq.Offord
 import Pnq.OffordBad
+import Pnq.TwoFactors
+import Pnq.RootBinom
+import Pnq.RootPieces
+import Pnq.RootOne
+import Pnq.RootSum
+import Pnq.RootFinal

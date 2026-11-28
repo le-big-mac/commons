@@ -1,0 +1,72 @@
+@Pnq.card_badAt_le_choose_mul_choose : ∀ {ι : Type u_1} [inst : Fintype ι] (e : ι → Nat) {d : Nat},
+  @LT.lt Nat instLTNat (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) d →
+    Not (@Dvd.dvd Nat Nat.instDvd (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) d) →
+      ∀ (x : Nat),
+        @LT.lt Nat instLTNat
+            (@card ι
+              (@filter ι
+                (fun k =>
+                  @Eq Nat (@HMod.hMod Nat Nat Nat (@instHMod Nat Nat.instMod) (e k) d)
+                    (@HMod.hMod Nat Nat Nat (@instHMod Nat Nat.instMod) x d))
+                (fun a =>
+                  instDecidableEqNat (@HMod.hMod Nat Nat Nat (@instHMod Nat Nat.instMod) (e a) d)
+                    (@HMod.hMod Nat Nat Nat (@instHMod Nat Nat.instMod) x d))
+                (@univ ι inst)))
+            (@Fintype.card ι inst) →
+          @LE.le Nat instLENat
+            (@card (ι → Bool)
+              (@filter (ι → Bool) (fun ε => @Pnq.BadAt ι inst e ε d)
+                (fun a => Classical.propDecidable (@Pnq.BadAt ι inst e a d))
+                (@univ (ι → Bool)
+                  (@Pi.instFintype ι (fun a => Bool) (fun a b => Classical.propDecidable (@Eq ι a b)) inst fun a =>
+                    Bool.fintype))))
+            (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+              ((@card ι
+                    (@filter ι
+                      (fun k =>
+                        @Eq Nat (@HMod.hMod Nat Nat Nat (@instHMod Nat Nat.instMod) (e k) d)
+                          (@HMod.hMod Nat Nat Nat (@instHMod Nat Nat.instMod) x d))
+                      (fun a =>
+                        instDecidableEqNat (@HMod.hMod Nat Nat Nat (@instHMod Nat Nat.instMod) (e a) d)
+                          (@HMod.hMod Nat Nat Nat (@instHMod Nat Nat.instMod) x d))
+                      (@univ ι inst))).choose
+                (@HDiv.hDiv Nat Nat Nat (@instHDiv Nat Nat.instDiv)
+                  (@card ι
+                    (@filter ι
+                      (fun k =>
+                        @Eq Nat (@HMod.hMod Nat Nat Nat (@instHMod Nat Nat.instMod) (e k) d)
+                          (@HMod.hMod Nat Nat Nat (@instHMod Nat Nat.instMod) x d))
+                      (fun a =>
+                        instDecidableEqNat (@HMod.hMod Nat Nat Nat (@instHMod Nat Nat.instMod) (e a) d)
+                          (@HMod.hMod Nat Nat Nat (@instHMod Nat Nat.instMod) x d))
+                      (@univ ι inst)))
+                  (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+              ((@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) (@Fintype.card ι inst)
+                    (@card ι
+                      (@filter ι
+                        (fun k =>
+                          @Eq Nat (@HMod.hMod Nat Nat Nat (@instHMod Nat Nat.instMod) (e k) d)
+                            (@HMod.hMod Nat Nat Nat (@instHMod Nat Nat.instMod) x d))
+                        (fun a =>
+                          instDecidableEqNat (@HMod.hMod Nat Nat Nat (@instHMod Nat Nat.instMod) (e a) d)
+                            (@HMod.hMod Nat Nat Nat (@instHMod Nat Nat.instMod) x d))
+                        (@univ ι inst)))).choose
+                (@HDiv.hDiv Nat Nat Nat (@instHDiv Nat Nat.instDiv)
+                  (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) (@Fintype.card ι inst)
+                    (@card ι
+                      (@filter ι
+                        (fun k =>
+                          @Eq Nat (@HMod.hMod Nat Nat Nat (@instHMod Nat Nat.instMod) (e k) d)
+                            (@HMod.hMod Nat Nat Nat (@instHMod Nat Nat.instMod) x d))
+                        (fun a =>
+                          instDecidableEqNat (@HMod.hMod Nat Nat Nat (@instHMod Nat Nat.instMod) (e a) d)
+                            (@HMod.hMod Nat Nat Nat (@instHMod Nat Nat.instMod) x d))
+                        (@univ ι inst))))
+                  (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))))
+ZMod.natCast_eq_natCast_iff' : ∀ (a b c : ℕ), ↑a = ↑b ↔ a % c = b % c
+Polynomial.cyclotomic_zero ℤ : Polynomial.cyclotomic 0 ℤ = 1
+Polynomial.cyclotomic_one ℤ : Polynomial.cyclotomic 1 ℤ = Polynomial.X - 1
+
+real	0m4.708s
+user	0m2.733s
+sys	0m2.216s

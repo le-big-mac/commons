@@ -1,0 +1,80 @@
+import Pnq.RootFinal
+open Pnq
+
+/-! Scratch checks for the audit: they pin the reading down and prove nothing about the six theorems. -/
+
+-- 1. μ on explicit arguments
+#eval (μ 0, μ 1, μ 2, μ 3, μ 4, μ 9, μ 15, μ 27, μ 45, μ 105, μ 225)
+
+-- 2. live, rank, Dstar, flat on explicit small families (ι = Fin k, e k = the listed exponent)
+def e3 : Fin 3 → ℕ := fun k => (k : ℕ)                 -- 0, 1, 2
+def e3' : Fin 3 → ℕ := fun k => (k : ℕ) + 9 * (k : ℕ)   -- 0, 10, 20: residues 0, 1, 2 mod 3, exponents above 9
+def e9 : Fin 5 → ℕ := ![0, 3, 6, 1, 2]                  -- classes 0, 3, 6 mod 9 (cell 0 mod 3 full), and 1, 2
+def e0 : Fin 0 → ℕ := fun _ => 0
+#eval (live e3 3 0, live e3 3 1, live e3 3 2, live e3' 3 1, live e3' 3 2, live e0 3 1, live e3 2 1, live e3 2 2)
+#eval (live e9 3 1, live e9 3 2, live e9 3 3, rank e9 3 0, rank e9 3 1, rank e9 3 2, rank e9 3 3)
+#eval (AllAux.Dstar e3 9, AllAux.Dstar e9 27, AllAux.Dstar e9 0, AllAux.Dstar e0 9, AllAux.Dstar e3 6)
+#eval (AllAux.flat e9 9, AllAux.flat e9 3, AllAux.flat e3 3, AllAux.flat e3 9, AllAux.flat e3 0, AllAux.flat e3 1)
+#eval (μ (AllAux.flat e9 9), μ (AllAux.flat e3 3), μ (AllAux.flat e3 2))
+-- the number K of the pieces statement, for i = 1 (p ^ (1 - 1) = 1) and i = 2
+#eval ((Finset.univ.image fun k => e9 k % 3 ^ (1 - 1)).card, (Finset.univ.image fun k => e9 k % 3 ^ (2 - 1)).card,
+  (Finset.univ.image fun k => e0 k % 3 ^ (1 - 1)).card)
+
+-- 3. truncated subtraction and natural division, as they occur
+example : (0 : ℕ) - 1 = 0 := rfl
+example : (1 + 2 - 3 : ℕ) = 0 := rfl
+example : (5 : ℕ) / 2 = 2 := rfl
+example : Nat.choose 5 (5 / 2) = 10 := by decide
+example : Nat.choose 0 (0 / 2) ^ 2 * (0 + 1) = 4 ^ 0 := by decide     -- equality at s = 0
+
+-- 4. Φ_0 = 1 in Mathlib: every signing is "bad at 0"; and with no element every signing is bad at every d
+example {ι : Type*} [Fintype ι] (e : ι → ℕ) (ε : ι → Bool) : BadAt e ε 0 := by
+  simp [BadAt]
+example (e : Fin 0 → ℕ) (ε : Fin 0 → Bool) (d : ℕ) : BadAt e ε d := by
+  simp [BadAt, P]
+
+-- 5. the weight of the sum, at t = 3 and t = 15
+example : ((μ 3 : ℚ) + 5) / 2 ^ (μ 3 + 1) = 7 / 8 := by
+  rw [AllAux.mu_three]; norm_num
+
+-- 6. the statements once more with every instance shown (which Decidable instance the filters use)
+set_option pp.explicit true in
+set_option pp.notation false in
+set_option pp.funBinderTypes true in
+#check @Pnq.card_exists_badAt_sq_mul_le
+set_option pp.explicit true in
+set_option pp.notation false in
+#print Pnq.badSet
+set_option pp.explicit true in
+set_option pp.notation false in
+#check @Pnq.card_exists_badAt_le
+
+-- 7. the instances in the final statements are the classical ones; the statement with any other instances follows
+example {ι : Type*} [Fintype ι] [DecidableEq ι] (e : ι → ℕ) {n : ℕ} (hn : n ≠ 0)
+    (inst : DecidablePred fun ε : ι → Bool => ∃ d, d ∣ n ∧ BadAt e ε d) :
+    (@Finset.filter _ (fun ε : ι → Bool => ∃ d, d ∣ n ∧ BadAt e ε d) inst Finset.univ).card ^ 2 * Fintype.card ι
+      ≤ 144 * 4 ^ Fintype.card ι := by
+  convert card_exists_badAt_sq_mul_le e hn using 4
+  ext ε
+  simp
+
+-- 7'. `1 ≤ i` in the pieces statement follows from the other hypotheses: no level 0 is live for a prime
+example {ι : Type*} [Fintype ι] (e : ι → ℕ) {p : ℕ} (hp : p.Prime) : live e p 0 = false := by
+  rw [← Bool.not_eq_true, live_iff]
+  rintro ⟨c, hc, h⟩
+  obtain ⟨k, hk⟩ := h 1 hp.one_lt
+  simp [Nat.mod_one] at hc hk
+
+-- 8. what is finished and what is not, in this copy
+#print axioms Pnq.card_exists_badAt_le
+#print axioms Pnq.AllAux.card_badSet_le
+#print axioms Pnq.AllAux.exists_badAt_one_or_Dstar
+#print axioms Pnq.SumAux.a_le
+#print axioms Pnq.card_exists_badAt_sq_mul_le
+
+-- 9. the final statement used at a concrete family, to see its shape after instantiation
+example : True := by
+  have h := card_exists_badAt_sq_mul_le e3 (n := 9) (by decide)
+  simp only [Fintype.card_fin] at h
+  trace_state
+  trivial

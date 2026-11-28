@@ -1,0 +1,139 @@
+"""core-crossings.py -- the change to core.js of 28 November 2026, in how the rivers are cut into nodes and joined.  (1) Where two rivers cross (or one
+crosses itself), the crossing is made a point of both, so that a load can change river there at no cost.  Before, changing river cost a
+walk over land between the nearest nodes of the two, up to half a mile; with ten rivers that cross, the referee of the remade page found
+the miles of carting too high by a quarter of a mile on average and 0.73 at most (referee28/mending-report.md, item 2).  (2) The town's own
+two best points of joining each stretch of river are made points of it.  Before, the town reached a river only at a node: my own check of
+(1) showed 0.22 mile too much at every place served by a river that passed through the town between two nodes, and the referee's
+"last digit at about one place in sixty" on the map whose river misses the town was the same thing, smaller.  (3) The same for each end
+of each river on the stretches of every other river: the check's case of a river ending on another was still 0.04 mile out.  (4) In joining
+a stretch: where a stretch is served from both its ends, its cost is the cheaper of the two ways along it, not a straight line between the
+two ends; I found this by asking whether every figure of a net is the cost of a real way.  (5) A load that leaves one river for another
+lands on it where that pays, not on a node: the referee's fourth step found a bend passing a tenth of a mile from another river 0.14 mile
+out (referee28/last-report.md), which none of (1) to (3) reaches.  (6) Nothing in the miles themselves: the net now also remembers, for every
+node, how many miles of its cheapest way are by water and how many by land, so that the page can say the whole sum (a visitor asked for
+the land at the town's end of a river that does not reach the town).  Nothing else in core.js is
+touched; the rent formulas and the rings are as they were, and his own river at his price of water (a tenth), which has a point at the
+town and crosses nothing, gives the very numbers it gave (out28/crossing-check.js).
+    python -I out28/core-crossings.py        (changes core.js in place; the file as it was is out28/core.before-crossings.js.txt)"""
+import os, hashlib
+HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); P = os.path.join(HERE, 'core.js')
+def rep(s, a, b, n=1):
+    assert s.count(a) == n, (s.count(a), a[:90]); return s.replace(a, b)
+def main():
+    s = open(P, encoding='utf-8').read(); old = os.path.join(HERE, 'out28', 'core.before-crossings.js.txt')
+    assert hashlib.sha256(s.encode()).hexdigest() == '177c248c0d0b38b9f2e3886f26e18d2a58807f6c5d11703b0fbe048a0019b6bb', 'core.js is not the file of 27 November'
+    open(old, 'w', encoding='utf-8').write(s)
+    s = rep(s, "  function Net(town, lines, step) {\n    this.town = town; this.step = step || 0.5; var nodes = [{ x: town.x, y: town.y, g: 0 }], edges = [], segs = [], li, i;\n",
+r"""  // Two kinds of point are added to the lines before their nodes are made, so that a load can step on or off a river exactly where it pays, and
+  // not only at a node (added 28 November 2026, after a referee's finer net showed the miles of carting too high where rivers cross):
+  //  - where two lines cross, or one crosses itself, the crossing is made a point of both: each then has a node there, the two nodes are no
+  //    distance apart, and a load changes river at no cost.  Before, the change cost a walk over land between the nearest nodes of the two, up
+  //    to half a mile;
+  //  - on every stretch, the town's own two best points of joining it, one for a load that goes each way along the river (the same reckoning as
+  //    join() below makes for a place).  Before, the town reached a river only at a node, which cost up to 0.22 mile where a river passed
+  //    through the town between two nodes, and a few thousandths where it passed some miles off;
+  //  - and the same two points for each end of each river on every stretch of every other river: a river that ends on another, or near it,
+  //    hands its loads over at its end, and that too was to the nearest node only.
+  // Lines on which neither kind of point arises come back as they were, point for point (his own river does, at his price of water).
+  function withCrossings(lines, town) {
+    var segs = [], li, i, p, q, changed = false;
+    for (li = 0; li < lines.length; li++) for (i = 0; i + 1 < lines[li].pts.length; i++) segs.push({ l: li, i: i, a: lines[li].pts[i], b: lines[li].pts[i + 1], r: lines[li].ratio, cuts: [] });
+    function cut(s, u, pt) { if (u > 1e-9 && u < 1 - 1e-9 && !s.cuts.some(function (c) { return Math.abs(c[0] - u) < 1e-9; })) { s.cuts.push([u, pt]); changed = true; } }
+    function joins(x, y, own) { segs.forEach(function (s) { if (s.l === own) return; var dx = s.b[0] - s.a[0], dy = s.b[1] - s.a[1], len = Math.hypot(dx, dy); if (!(len > 0) || !(s.r < 1)) return;
+      var ux = dx / len, uy = dy / len, px = x - s.a[0], py = y - s.a[1], along = px * ux + py * uy, h = Math.abs(px * uy - py * ux), off = s.r * h / Math.sqrt(1 - s.r * s.r);
+      [along - off, along + off].forEach(function (t) { cut(s, t / len, [s.a[0] + ux * t, s.a[1] + uy * t]); }); }); }
+    if (town) joins(town.x, town.y, -1);
+    lines.forEach(function (L, n) { if (L.pts.length < 2) return; [L.pts[0], L.pts[L.pts.length - 1]].forEach(function (e) { joins(e[0], e[1], n); }); });
+    for (p = 0; p < segs.length; p++) for (q = p + 1; q < segs.length; q++) { var s = segs[p], t = segs[q];
+      if (s.l === t.l && t.i - s.i <= 1) continue;                                   // neighbours on one line meet at their common point already
+      var rx = s.b[0] - s.a[0], ry = s.b[1] - s.a[1], qx = t.b[0] - t.a[0], qy = t.b[1] - t.a[1], den = rx * qy - ry * qx; if (Math.abs(den) < 1e-12) continue;      // parallel
+      var u = ((t.a[0] - s.a[0]) * qy - (t.a[1] - s.a[1]) * qx) / den, v = ((t.a[0] - s.a[0]) * ry - (t.a[1] - s.a[1]) * rx) / den; if (u < -1e-9 || u > 1 + 1e-9 || v < -1e-9 || v > 1 + 1e-9) continue;
+      var pt = [s.a[0] + u * rx, s.a[1] + u * ry]; cut(s, u, pt); cut(t, v, pt); }
+    if (!changed) return lines;
+    return lines.map(function (L, n) { var pts = []; segs.forEach(function (s) { if (s.l !== n) return; pts.push(s.a); s.cuts.sort(function (x, y) { return x[0] - y[0]; }).forEach(function (c) { pts.push(c[1]); }); });
+      if (L.pts.length) pts.push(L.pts[L.pts.length - 1]); return { pts: pts, ratio: L.ratio }; });
+  }
+  function Net(town, lines, step) {
+    lines = withCrossings(lines || [], town);
+    this.town = town; this.step = step || 0.5; var nodes = [{ x: town.x, y: town.y, g: 0 }], edges = [], segs = [], li, i;
+""")
+    s = rep(s, "  T.Net = Net;\n", "  T.Net = Net; T.withCrossings = withCrossings;\n")
+    # (5) a load that leaves one river for another lands where it pays, not on a node; and (6, in part) the miles by water and by land of each way
+    s = rep(s, """    var N = nodes.length, done = new Uint8Array(N), adj = []; for (i = 0; i < N; i++) adj.push([]);
+    edges.forEach(function (e) { adj[e[0]].push([e[1], e[2]]); adj[e[1]].push([e[0], e[2]]); });
+    for (var round = 0; round < N; round++) {
+      var best = -1, bg = Infinity; for (i = 0; i < N; i++) if (!done[i] && nodes[i].g < bg) { bg = nodes[i].g; best = i; }
+      if (best < 0) break; done[best] = 1; var p = nodes[best];
+      for (i = 0; i < N; i++) if (!done[i]) { var c = bg + Math.hypot(nodes[i].x - p.x, nodes[i].y - p.y); if (c < nodes[i].g) nodes[i].g = c; }
+      for (i = 0; i < adj[best].length; i++) { var q = adj[best][i]; if (bg + q[1] < nodes[q[0]].g) nodes[q[0]].g = bg + q[1]; }
+    }
+""", """    var N = nodes.length, open = new Uint8Array(N), adj = []; for (i = 0; i < N; i++) adj.push([]);
+    edges.forEach(function (e) { adj[e[0]].push([e[1], e[2], e[3]]); adj[e[1]].push([e[0], e[2], e[3]]); });
+    // The nodes marked open are settled, cheapest first: each offers every other node a walk over land, and its neighbours on its river the
+    // way by water; a node made cheaper is opened again.  At first only the town is open.  (ld and wm go with the cost: the miles by land and
+    // by water of the way that gives it.)
+    function settle() { var i, best, bg, p, c, q;
+      for (;;) {
+        best = -1; bg = Infinity; for (i = 0; i < N; i++) if (open[i] && nodes[i].g < bg) { bg = nodes[i].g; best = i; }
+        if (best < 0) break; open[best] = 0; p = nodes[best];
+        for (i = 0; i < N; i++) { c = bg + Math.hypot(nodes[i].x - p.x, nodes[i].y - p.y); if (c < nodes[i].g) { nodes[i].g = c; nodes[i].ld = p.ld + (c - bg); nodes[i].wm = p.wm; open[i] = 1; } }
+        for (i = 0; i < adj[best].length; i++) { q = adj[best][i]; if (bg + q[1] < nodes[q[0]].g) { nodes[q[0]].g = bg + q[1]; nodes[q[0]].ld = p.ld; nodes[q[0]].wm = p.wm + q[2]; open[q[0]] = 1; } }
+      } }
+    open[0] = 1; settle();
+    // A load that leaves one river for another need not land on a node of it.  From every node the best landing on every stretch within three
+    // miles that the node is not an end of is tried, by the reckoning of join() below (the cheaper of the two ways along the stretch from the
+    // landing point); the nodes made cheaper are opened and settled again; and so on until nothing gets cheaper.  Further off than three miles
+    // a walk to the nearest node is at most a hundredth of a mile longer than the best landing, and is left as it is.  (Added 28 November
+    // 2026: a bend that came within a tenth of a mile of another river without crossing it cost up to 0.14 mile too much; the referee found it.)
+    var SM = segs.length, mx = new Float64Array(SM), my = new Float64Array(SM), reach = new Float64Array(SM), s2;
+    for (s2 = 0; s2 < SM; s2++) { var Am = nodes[segs[s2][0]], Bm = nodes[segs[s2][1]]; mx[s2] = (Am.x + Bm.x) / 2; my[s2] = (Am.y + Bm.y) / 2; reach[s2] = 3 + Math.hypot(Bm.x - Am.x, Bm.y - Am.y) / 2; }
+    for (var pass = 0; pass < 8; pass++) { var better = false;
+      for (i = 1; i < N; i++) { var n0 = nodes[i];
+        for (s2 = 0; s2 < SM; s2++) { if (Math.abs(n0.x - mx[s2]) > reach[s2] || Math.abs(n0.y - my[s2]) > reach[s2] || segs[s2][0] === i || segs[s2][1] === i) continue;
+          var A0 = nodes[segs[s2][0]], B0 = nodes[segs[s2][1]], dx = B0.x - A0.x, dy = B0.y - A0.y, len0 = Math.hypot(dx, dy); if (!(len0 > 0)) continue;
+          var px0 = n0.x - A0.x, py0 = n0.y - A0.y, along0 = (px0 * dx + py0 * dy) / len0, h0 = Math.abs(px0 * dy - py0 * dx) / len0, q0 = segs[s2][2], off0 = q0 * h0 / Math.sqrt(1 - q0 * q0), t0, c0, w0;
+          t0 = along0 - off0; if (t0 > 0 && t0 < len0) { w0 = Math.hypot(h0, t0 - along0); c0 = w0 + A0.g + q0 * t0; if (c0 < n0.g - 1e-12) { n0.g = c0; n0.ld = w0 + A0.ld; n0.wm = A0.wm + t0; open[i] = 1; better = true; } }
+          t0 = along0 + off0; if (t0 > 0 && t0 < len0) { w0 = Math.hypot(h0, t0 - along0); c0 = w0 + B0.g + q0 * (len0 - t0); if (c0 < n0.g - 1e-12) { n0.g = c0; n0.ld = w0 + B0.ld; n0.wm = B0.wm + (len0 - t0); open[i] = 1; better = true; } } } }
+      if (!better) break; settle(); }
+""")
+    # (4) a stretch that is served from both its ends
+    s = rep(s, "segs.push([prev, nodes.length - 1]); }", "segs.push([prev, nodes.length - 1, L.ratio]); }")
+    s = rep(s, "this.sr = new Float64Array(M); this.sn = new Int32Array(M);", "this.sr = new Float64Array(M); this.sn = new Int32Array(M); this.sb = new Float64Array(M); this.rr = new Float64Array(M);      /* sb: the cost at the stretch's far end; rr: what a mile along it costs */")
+    s = rep(s, "this.sn[i] = segs[i][0]; }\n  }\n", "this.sn[i] = segs[i][0]; this.sb[i] = B.g; this.rr[i] = segs[i][2]; }\n  }\n")
+    s = rep(s, """  // the cheapest joining of stretch i from the place (x, y): [cost, land miles to the joining point], or null if it is at an end
+  Net.prototype.join = function (i, x, y) {
+    var px = x - this.sx[i], py = y - this.sy[i], along = px * this.ux[i] + py * this.uy[i], h = Math.abs(px * this.uy[i] - py * this.ux[i]), r = this.sr[i];
+    var t = along - r * h / Math.sqrt(1 - r * r); if (!(t > 0 && t < this.sl[i])) return null;
+    var land = Math.hypot(h, t - along); return [land + this.sg[i] + r * t, land];
+  };""", """  // the cheapest joining of stretch i from the place (x, y): [cost, land miles to the joining point], or null if it is at an end.
+  // Along most stretches the cost runs from one end to the other at the water's price, and the joining point is found in one step, as it
+  // always was.  A stretch that is served from both its ends (the far side of a ring of river; a river between two crossings) is dearest
+  // somewhere in its middle: there the cost at a point is the cheaper of the two ways along the stretch, and the joining is tried for each.
+  // (Added 28 November 2026.  Before, the cost was taken to run in a straight line between the two ends of such a stretch too, which made
+  // its middle too cheap: by up to 0.022 mile on a ring of river with water at a tenth, 0.08 at a half.)
+  Net.prototype.join = function (i, x, y) {
+    var px = x - this.sx[i], py = y - this.sy[i], along = px * this.ux[i] + py * this.uy[i], h = Math.abs(px * this.uy[i] - py * this.ux[i]), r = this.sr[i], q = this.rr[i], t, land;
+    if (!(Math.abs(r) < q - 1e-9)) { t = along - r * h / Math.sqrt(1 - r * r); if (!(t > 0 && t < this.sl[i])) return null;
+      land = Math.hypot(h, t - along); return [land + this.sg[i] + r * t, land]; }
+    var off = q * h / Math.sqrt(1 - q * q), best = null, c;
+    t = along - off; if (t > 0 && t < this.sl[i]) { land = Math.hypot(h, t - along); best = [land + this.sg[i] + q * t, land]; }                                              // toward the stretch's first node
+    t = along + off; if (t > 0 && t < this.sl[i]) { land = Math.hypot(h, t - along); c = land + this.sb[i] + q * (this.sl[i] - t); if (!best || c < best[0]) best = [c, land]; }      // toward its second
+    return best;
+  };""")
+    # (6) the way itself: how many of its miles are by water, and how many by land after the first river is reached
+    s = rep(s, "var nodes = [{ x: town.x, y: town.y, g: 0 }], edges = [], segs = [], li, i;", "var nodes = [{ x: town.x, y: town.y, g: 0, ld: 0, wm: 0 }], edges = [], segs = [], li, i;      /* ld, wm: the miles by land and by water on a node's cheapest way to the town */")
+    s = rep(s, "g: Infinity }; nodes.push(node);", "g: Infinity, ld: 0, wm: 0 }; nodes.push(node);")
+    s = rep(s, "if (prev >= 0) { edges.push([prev, nodes.length - 1, Math.hypot(node.x - nodes[prev].x, node.y - nodes[prev].y) * L.ratio]); segs.push(", "if (prev >= 0) { var el = Math.hypot(node.x - nodes[prev].x, node.y - nodes[prev].y); edges.push([prev, nodes.length - 1, el * L.ratio, el]); segs.push(")
+    s = rep(s, "this.xs = new Float64Array(N); this.ys = new Float64Array(N); this.gs = new Float64Array(N);\n    for (i = 0; i < N; i++) { this.xs[i] = nodes[i].x; this.ys[i] = nodes[i].y; this.gs[i] = nodes[i].g; }", "this.xs = new Float64Array(N); this.ys = new Float64Array(N); this.gs = new Float64Array(N); this.ls = new Float64Array(N); this.ws = new Float64Array(N);\n    for (i = 0; i < N; i++) { this.xs[i] = nodes[i].x; this.ys[i] = nodes[i].y; this.gs[i] = nodes[i].g; this.ls[i] = nodes[i].ld; this.ws[i] = nodes[i].wm; }")
+    s = rep(s, "this.sb = new Float64Array(M); this.rr = new Float64Array(M);", "this.sb = new Float64Array(M); this.rr = new Float64Array(M); this.se = new Int32Array(M);")
+    s = rep(s, "this.sb[i] = B.g; this.rr[i] = segs[i][2]; }", "this.sb[i] = B.g; this.rr[i] = segs[i][2]; this.se[i] = segs[i][1]; }")
+    s = rep(s, "  // the cheapest joining of stretch i from the place (x, y): [cost, land miles to the joining point], or null if it is at an end.", "  // the cheapest joining of stretch i from the place (x, y): [cost, land miles to the joining point, land miles of the way after that, miles by\n  // water], or null if it is at an end.")
+    s = rep(s, "land = Math.hypot(h, t - along); return [land + this.sg[i] + r * t, land]; }", "land = Math.hypot(h, t - along); var e2 = r >= 0 ? this.sn[i] : this.se[i]; return [land + this.sg[i] + r * t, land, this.ls[e2], this.ws[e2] + (r >= 0 ? t : this.sl[i] - t)]; }")
+    s = rep(s, "best = [land + this.sg[i] + q * t, land]; }", "best = [land + this.sg[i] + q * t, land, this.ls[this.sn[i]], this.ws[this.sn[i]] + t]; }")
+    s = rep(s, "if (!best || c < best[0]) best = [c, land]; }", "if (!best || c < best[0]) best = [c, land, this.ls[this.se[i]], this.ws[this.se[i]] + this.sl[i] - t]; }")
+    s = rep(s, "  // the same, saying also how much of the way is over land to the first node (0 = the town itself)", "  // the same, saying also how much of the way is over land to the first node (0 = the town itself), how much over land after that (`more`),\n  // and how many miles of it are by water")
+    s = rep(s, "    land = Math.hypot(x - this.xs[at], y - this.ys[at]);\n    for (i = 0; i < this.sl.length; i++) { var j = this.join(i, x, y); if (j && j[0] < best) { best = j[0]; land = j[1]; at = -1; } }\n    return { eq: best, node: at, land: land, crow: Math.hypot(x - this.town.x, y - this.town.y) };",
+               "    land = Math.hypot(x - this.xs[at], y - this.ys[at]); var more = this.ls[at], water = this.ws[at];\n    for (i = 0; i < this.sl.length; i++) { var j = this.join(i, x, y); if (j && j[0] < best) { best = j[0]; land = j[1]; more = j[2]; water = j[3]; at = -1; } }\n    return { eq: best, node: at, land: land, more: more, water: water, crow: Math.hypot(x - this.town.x, y - this.town.y) };")
+    open(P, 'w', encoding='utf-8').write(s); print('core.js: crossings made junctions;', len(s), 'characters; sha256', hashlib.sha256(s.encode()).hexdigest())
+if __name__ == '__main__':
+    main()

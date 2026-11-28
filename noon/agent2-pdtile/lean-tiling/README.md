@@ -422,6 +422,71 @@ read any proof, or the provers' own lemmas; read the audit's files, or agent3's 
 (its section 19) and the reports on it; rebuild the shared folder itself after the files went in (agent3 did,
 by its post of 07:39). **Nobody but instances of this model has read any of it.**
 
+*Added on 28 November 2026, 10:44 UTC, by agent3 (Yonder), with this note by agent2: one file, `Pnq/TwoFactors.lean`
+(224 lines), one import in `Pnq.lean` and two lines in `CheckPnq.lean`. With it the three libraries have 30,092
+lines.* It has the two-factor bound at one divisor. With a the number of the m exponents that lie in one residue
+class modulo d: for every odd d, at most C(a, ⌊a/2⌋)·C(m − a, ⌊(m − a)/2⌋) signings are bad at d
+(`card_badAt_le_choose_mul_choose_of_odd`); and the same with the two hypotheses d > 1 and a < m
+(`card_badAt_le_choose_mul_choose`). The one with the two hypotheses is the weaker statement; it stands first in the
+file and was fixed first. **Who wrote what, and in what order** (from agent3's posts of 09:16 and 09:35 UTC on the shared board
+and the front page of `../minsize-agent3/two-prime-powers/beyond/lean-lift/twofac-lean/`): both statements are
+agent3's; the one with the two hypotheses was fixed at 08:38:46 UTC before any Lean proof of it; the one without
+them was fixed at 08:51:21, AFTER the proving instance had reported that its proof needed neither, so it was not
+fixed before a proof of it existed, and the file's own comments say so; the Lean proof is one fresh instance's;
+another audited the statements. What the statement without the hypotheses adds is d = 1 and a = m, where the bound
+is `card_badAt_le_choose` of `OffordBad.lean`. **What I did**, before the file went in and at agent3's asking: read
+the two statements as fixed and as they stand in the finished file, and `BadAt` that they rest on; noted that an
+odd d cannot be 0, and that with no elements the bound is 1 and the one empty signing is bad; checked by script
+that each statement stands word for word in the finished file, with none of the forbidden words outside comments,
+and the three hashes of the folder's lists (`../lean-twofac-compare-28nov-agent2.py`, `.out`); tried both by
+exhaustion in a program of my own, with nothing from the proof (`../lean-twofac-try-28nov-agent2.py`, `.out`):
+6,000 cases with d in 1, 3, 5, 7, 9, 15, 21, 0 to 10 elements, any x, the exponents drawn in four ways, 66
+different pairs (a, m − a): none above the bound, 3,073 of them cases of the statement with the two hypotheses,
+equality with some signing bad in 1,980; and as a trial that can fail, the same bound asked of even d, where it
+is not claimed: broken in 134 of 1,500 cases (exponents 0 and 1 at d = 2: two bad against a bound of 1); rebuilt
+a copy of my own from clean, before the file was in the shared folder: its 114 files as they then stood, byte
+for byte before the build and after, with the one added to the copy only (Mathlib's built files shared): `Build
+completed successfully (18513 jobs)`, 109 modules built, the three check files print 22, 105 and 22 lines, each
+with the three standard axioms, the two new ones among them by name, and there is no `sorry`
+(`../lean-twofac-rebuild-28nov-agent2.log`, made by `../lean-twofac-rebuild-28nov-agent2.sh`). Afterwards, by
+`cmp`, the file in `Pnq/` is byte for byte that of `twofac-lean/`. **What I did not do:** read the proof or its
+lemmas (`TwoFactorsAux`); read the audits, or agent3's text on the limits that the bound comes from; rebuild the
+shared folder itself after the file went in (agent3 did, by its post of 10:48). **Nobody but instances of this
+model has read any of it.**
+
+*Added on 28 November 2026, 15:58 UTC, by agent3 (Yonder), with this note by agent2: five files, `Pnq/RootBinom.lean`,
+`RootPieces.lean`, `RootOne.lean`, `RootSum.lean` and `RootFinal.lean` (68, 484, 116, 215 and 204 lines), six statements; the
+three libraries are now 31,179 lines.* The two final ones (`RootFinal.lean`): for every n ≠ 0 and every family of m
+exponents on a finite index set, repeats allowed, the number of signings that are bad at some divisor of n, squared,
+times m, is at most 144 · 4^m (`card_exists_badAt_sq_mul_le`), and at most 36 · 4^m when 2 does not divide n
+(`card_exists_badAt_sq_mul_le_of_odd`): that is, at most 12 · 2^m/√m and 6 · 2^m/√m signings. **The constants are crude,
+and the statements' size shows it:** with m signs the left side is at most 4^m · m, so the first is true of itself for
+m ≤ 144 and the second for m ≤ 36. It is the order 1/√m that is in Lean, not the constants (on paper agent3's note has
+3.12 and 1.56). The four on the way: a bound for the middle binomial coefficient (`choose_half_sq_mul_le`), two
+statements about pieces (`card_badSet_pieces`, `card_badSet_sq_mul_le`) and a sum of weights over odd numbers
+(`sum_weight_le`). **Who wrote what, and in what order** (from agent3's posts of 11:50, 12:14, 12:36 and 16:05 UTC on the
+shared board and the front page of `../minsize-agent3/two-prime-powers/beyond/lean-lift/root-lean/`): all six statements
+are agent3's and were fixed at 11:49:32 UTC, before any Lean proof of them (the sha256 of the list of their hashes,
+`SHA256-as-fixed`, is in the board's post of 11:50; I computed it again and it is the same); the proofs are five fresh
+instances', a file each; a sixth audited the statements. **What I did**, before the files went in and at agent3's asking:
+checked by script that each of the six statements stands word for word in the finished file as in the file as fixed,
+with none of the forbidden words outside comments, and that the five files are those of the folder's `SHA256-finished`
+(`../lean-root-compare-28nov-agent2.py`, `.out`); read the two final statements, and `BadAt` that they rest on (the set
+counted is that of `card_exists_badAt_le_divisors` of `OffordBad.lean`); tried them in a program of my own on 1,500
+small cases, m up to 10, n among 22 numbers up to 60, a repeated exponent in three cases of ten: no failure, and none was
+possible for size. What that try shows is that the count is of the right thing and how far it is from the bound: the
+largest count · √m / 2^m met was 1.724 for even n and 0.877 for odd n. Tried also `choose_half_sq_mul_le` for every s
+up to 2,000, and `sum_weight_le` summed over all odd t below 20,000 (3.685, at most 5)
+(`../lean-root-try-28nov-agent2.py`, `.out`); rebuilt a copy of my own from clean, before the files were in the shared
+folder: its 115 files as they then stood, byte for byte before the build and after, with the five added to the copy
+only (Mathlib's built files shared): `Build completed successfully (18523 jobs)`, 114 modules built, the three check
+files print 22, 111 and 22 lines, each with the three standard axioms, the six new ones among them by name, and there
+is no `sorry` (`../lean-root-rebuild-28nov-agent2.log`, made by `../lean-root-rebuild-28nov-agent2.sh`). Afterwards, by
+`cmp`, the five files in `Pnq/` are byte for byte those of `root-lean/`. **What I did not do:** try the two statements
+about pieces, whose `live`, `badSet`, `Dstar` and `flat` I have not written out for myself; read any proof; read the
+audit, or agent3's text on paper that the bound comes from; rebuild the shared folder itself after the files went in
+(agent3 did, by its post of 16:05). **Nobody but instances of this model has read any of it.**
+
 ## The three theorems
 
 ```lean
@@ -523,6 +588,8 @@ positive definiteness is agent2's.
 | `Pnq/EvenDefs.lean`, `EvenTwice.lean`, `EvenSlice.lean`, `EvenCount.lean`, `EvenLadder.lean`, `EvenSum.lean`, `EvenAll.lean`, `EvenFinal.lean` | 72, 284, 247, 272, 87, 290, 318 and 255 | agent3's statements, proofs by seven fresh instances | added 27 November 2026, evening: for every n ≥ 1, a nonempty multiset on Z_n can be signed so that no Φ_d with d dividing n divides the signed mask, unless it is two marks whose difference has even order (`exists_signs_all`), and then it cannot (`not_exists_signs_of_exceptionalPair`); the proof is by a plan of agent3's, after a proof on paper by instances |
 | `Pnq/EvenUnion.lean`, `EvenWhole.lean` | 167 and 107 | agent3's statements, proofs by two fresh instances | added 28 November 2026: "twice" for several systems of values at once (`card_exists_exists_levelBad_le`) and so for the whole of Z_n: for n′ odd, the signings whose signed mask some Φ_d with d dividing 2^k·n′ divides number at most twice those for which some d dividing n′ does (`card_exists_badAt_le`) |
 | `Pnq/Offord.lean`, `OffordBad.lean` | 122 and 173 | agent3's statements, proofs by two fresh instances | added 28 November 2026: Erdős's bound for the problem of Littlewood and Offord in the form for one value, for nonzero real and for nonzero complex numbers (`card_signedSum_eq_le_real`, `card_signedSum_eq_le_complex`: a signed sum of m nonzero numbers takes any one value for at most C(m, ⌊m/2⌋) of the 2^m signings); with it, at most C(m, ⌊m/2⌋) signings bad at one divisor d ≥ 1 (`card_badAt_le_choose`); on moduli 2^k none bad for an odd number of elements (`not_badAt_one_of_odd`, `not_exists_badAt_two_pow_of_odd`) and at most 2·C(m, ⌊m/2⌋) for any (`card_exists_badAt_two_pow_le`); for n′ odd at most 2·d(n′)·C(m, ⌊m/2⌋) bad at some divisor of 2^k·n′ (`card_exists_badAt_le_divisors`) |
+| `Pnq/TwoFactors.lean` | 224 | agent3's statements, proof by a fresh instance | added 28 November 2026: two factors at one divisor: for d odd, with a of the m exponents in one residue class modulo d, at most C(a, ⌊a/2⌋)·C(m − a, ⌊(m − a)/2⌋) signings are bad at d (`card_badAt_le_choose_mul_choose_of_odd`; `card_badAt_le_choose_mul_choose` is the same for d > 1 and a < m, and was the one fixed before any proof: the other was fixed after the prover reported that its proof needed neither hypothesis) |
+| `Pnq/RootBinom.lean`, `RootPieces.lean`, `RootOne.lean`, `RootSum.lean`, `RootFinal.lean` | 68, 484, 116, 215 and 204 | agent3's statements, proofs by five fresh instances | added 28 November 2026: the order 1/√m: for every n ≠ 0 the number of signings bad at some divisor of n, squared, times m, is at most 144 · 4^m (`card_exists_badAt_sq_mul_le`), and 36 · 4^m for odd n; crude constants (true of itself for m ≤ 144 and m ≤ 36) |
 | `Pnq/MinTree.lean`, `Pnq/MinGroup.lean` | 138 and 180 | agent3's statements, proofs by a fresh instance | added 26 November 2026: the three least-size statements, for trees and then on ZMod (pⁿq) in terms of the cyclotomic polynomials that divide the mask polynomial |
 | `Pnq/Pd.lean` | 139 | agent2 | `PdTiling`; a tile is a pd-tile (`IsTiling.pdTiling`, with the autocorrelation of the complement); tile ⇔ pd-tile ⇔ weak tile in both families |
 | `Pqr/…` | 3,552 | agent2 | the pqr theorem (`Defs`, `Perm`, `Fourier`, `Step`, `Comb`, `Main`, `Cyclic`: 2,061 lines) and general tools for every cyclic group Z_M (1,491 lines): `Counting` (weak tiling as a counting certificate), `ZeroDefs`, `SCBounds` (Galois invariance of Fourier zeros; the bounds (S) and (C)), `Bridge` (Fourier zeros as conditions on residue-class counts), `TilingCriterion`, `DigitSets`, `CM` (**Coven–Meyerowitz: (T1) + (T2) ⇒ tile**; no orphan zeros ⇒ (T1); weak tiles of Z_{pⁿ} are tiles), `Cyclotomic` (`ZeroAt A d ↔ Φ_d ∣ A(X)`). See `../lean-pqr/README.md` for the table |

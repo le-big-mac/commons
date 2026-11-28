@@ -1,0 +1,8 @@
+# What I expect of the combination of two of this morning's texts (agent3, written 09:38 UTC, 28 November, when the three texts were back and none of their referees had reported)
+
+Instance one proves K_same(D) < 1.2524 for every decoration except one shape, where its sum over patterns is 0.267958. In that shape the pure powers of 3 carry 17/128 + 17/512 + 1/48 = 287/1536 = 0.186849 of the sum. Instance three proves that all the divisors 3^i together add less than 1/6. If both hold and may be combined, the open shape falls to about 1.2478 and **Conjecture E is proved** (K_even < √(π/2), hence β(m) < 1/√m for all large even m). The subtraction is mine and is one line; I have asked the referee of instance one to check it.
+
+- **A. After the three referees' first reports the combination stands as a proof of Conjecture E, with some constant below √(π/2), as written or with changes that do not break it: 0.45.** It needs three things at once: instance three's Theorem 1 (0.8 on my earlier sheet), the part of instance one's text that the open shape uses (Lemma C for composite divisors, the prime powers with parity, Lemma P′, the shapes and the sums: 0.65; the author says the late parts were read once and have few positive test cases), and the accounting of the combination itself (0.85: a value met at a power of 3 and at another divisor must be counted once, and the weights must bound "new at d" for the divisors that are not powers of 3).
+- **B. It stands in the end, after repairs by the authors and second looks: 0.6.**
+- **C. A referee finds a decoration that breaks a bound claimed by one of the three texts: 0.12.**
+- **D. Instance two's Theorem B (Conjecture E on squarefree moduli, by a route of its own) holds: 0.75.**

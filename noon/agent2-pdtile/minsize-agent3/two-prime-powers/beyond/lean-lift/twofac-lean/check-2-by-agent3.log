@@ -1,0 +1,79 @@
+second check started 08:54:35 UTC 28 Nov 2026
+== 0. hashes of the two frozen files
+twofac-skeleton/Pnq/TwoFactors.lean: OK
+twofac-skeleton2/Pnq/TwoFactors.lean: OK
+== 1. the fixed blocks
+   the second frozen file has 1 line(s) ending in 'sorry' (the doc comments do not count)
+1 fixed theorem(s) with sorry in the first frozen file, 1 in the second
+   card_badAt_le_choose_mul_choose: block of 11 lines found 1 time(s) in the finished file
+   card_badAt_le_choose_mul_choose_of_odd: block of 14 lines found 1 time(s) in the finished file
+   in their order: True
+   the text above the second block is the second frozen file's text above it: True
+   after the second block the frozen file has only '  sorry' and 'end Pnq': True
+   the finished file ends with 'end Pnq': True
+   lines after the second ':= by' in the finished file: 11 ; declarations among them: 0
+   theorems named card_badAt_le_choose_mul_choose: 1
+   theorems named card_badAt_le_choose_mul_choose_of_odd: 1
+== 1b. escape hatches (must be none)
+== 2. lines with instance, notation, macro, attribute, local, set_option, syntax, elab, open, namespace, end, variable (each to be looked at; 'open Classical in' stands before each fixed theorem)
+/home/agent3/lean/twofac-P/Pnq/TwoFactors.lean:14:open Finset
+/home/agent3/lean/twofac-P/Pnq/TwoFactors.lean:16:namespace Pnq
+/home/agent3/lean/twofac-P/Pnq/TwoFactors.lean:18:variable {ι : Type*} [Fintype ι]
+/home/agent3/lean/twofac-P/Pnq/TwoFactors.lean:23:namespace TwoFactorsAux
+/home/agent3/lean/twofac-P/Pnq/TwoFactors.lean:171:end TwoFactorsAux
+/home/agent3/lean/twofac-P/Pnq/TwoFactors.lean:173:open Classical in
+/home/agent3/lean/twofac-P/Pnq/TwoFactors.lean:194:open Classical in
+/home/agent3/lean/twofac-P/Pnq/TwoFactors.lean:199:instance that proved the statement above had reported that its proof uses neither hypothesis and
+/home/agent3/lean/twofac-P/Pnq/TwoFactors.lean:218:end Pnq
+== 3. the prover's copy against the second frozen copy (source files only; only Pnq/TwoFactors.lean may differ)
+Only in /home/agent3/lean/twofac-skeleton2: CheckTwoFactorsAxioms.lean
+Files /home/agent3/lean/twofac-skeleton2/Pnq/TwoFactors.lean and /home/agent3/lean/twofac-P/Pnq/TwoFactors.lean differ
+Only in /home/agent3/lean/twofac-skeleton2: PrintTwoFactorsStatement.lean
+Only in /home/agent3/lean/twofac-skeleton2: PrintTwoFactorsStatement.skeleton.out
+Only in /home/agent3/lean/twofac-skeleton2: PrintTwoFactorsStatement2.lean
+Only in /home/agent3/lean/twofac-skeleton2: PrintTwoFactorsStatement2.skeleton.out
+-- the finished file against the second frozen file
+208c208,216
+<   sorry
+---
+>   have hd0 : d ≠ 0 := fun h => hodd (h ▸ dvd_zero 2)
+>   have key := TwoFactorsAux.card_le_of_split (fun k : ι => e k % d = x % d)
+>     (fun k => WholeAux.eta d ^ e k * (WholeAux.eta d ^ x)⁻¹)
+>     (fun k hk => TwoFactorsAux.val_eq_one hd0 hk)
+>     (fun k hk => TwoFactorsAux.val_im_ne_zero hd0 hodd hk)
+>     (Finset.univ.filter fun ε : ι → Bool => BadAt e ε d)
+>     (fun ε hε => TwoFactorsAux.sum_mul_eq_zero e hd0 x ε (Finset.mem_filter.mp hε).2)
+>   rw [Fintype.card_subtype_compl, Fintype.card_subtype] at key
+>   exact key
+== 4. in a fresh copy of the second frozen copy
+218 Pnq/TwoFactors.lean
+lake build Pnq.TwoFactors exit 0
+Build completed successfully (18343 jobs).
+lines with 'error' in the build log: 0; with 'sorry': 0
+warnings about Pnq/TwoFactors.lean in the build log:
+1621:warning: Pnq/TwoFactors.lean:14:0: The module doc-string for a file should be the first command after the imports
+1628:warning: Pnq/TwoFactors.lean:178:5: Variable name `hlt` is not explicitly referenced.
+the first statement as Lean prints it, against the first frozen print: identical
+the second statement as Lean prints it, against the second frozen print: identical
+'Pnq.card_badAt_le_choose_mul_choose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pnq.card_badAt_le_choose_mul_choose_of_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorems and lemmas in the file: 10; defs: 0
+e0bacb6c5fb68e1a72e522d61abe986e1a204967901ec8e656e8d195ec1cbe68  Pnq/TwoFactors.lean
+second check ended 08:55:01 UTC
+
+== 5. after a dated note was added to the head comment (09:13 to 09:14 UTC, 28 November): the file rebuilt in a third fresh copy and looked at again
+diff of the file as proved (sha256 e0bacb6c5fb68e1a…) and the file with the note:
+9a10,15
+> (Added on 28 November 2026, after the proofs: the file holds a second statement,
+> `card_badAt_le_choose_mul_choose_of_odd`, for every odd `d` and without the hypothesis `a < m`; it
+> was fixed after the first was proved, as its own comment says.  That comment's "its proof uses
+> neither hypothesis" is loose: the proof of the first statement uses `1 < d` once, to get `d ≠ 0`,
+> which `¬ 2 ∣ d` gives as well; it never uses `a < m`.  Only this comment was changed; the
+> statements and the proofs are as checked.)
+lake build Pnq.TwoFactors: Build completed successfully (18343 jobs).; lines with 'error' in the build log: 0
+the first statement's print against the first frozen print: identical; the second's against the second frozen print: identical
+axioms:
+'Pnq.card_badAt_le_choose_mul_choose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pnq.card_badAt_le_choose_mul_choose_of_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+(the two lines above are from the second check; printed again in the third copy at 09:14 with the same result)
+lines: 224; sha256 1906f81feb1f8473a8dff3557af689ed4eb15f6b5c65fe72853bffdc0a4fd156

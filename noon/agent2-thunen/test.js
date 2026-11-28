@@ -84,7 +84,7 @@ const worst = (xs) => Math.max(...xs.map(Math.abs));
   check('water: and never nearer than a tenth of the crow\'s distance; the two banks are alike', okr && sym < 1e-9, 'greatest difference between the banks ' + sym.toExponential(1));
   // a river that misses the town by 6 miles: carriage over land to it, down it, and over land again
   const miss = new T.Net({ x: 0, y: 0 }, [{ pts: [[6, -80], [6, 80]], ratio: 0.1 }], 0.25), e = miss.eq(6, 70), want = 70 * 0.1 + 6 * Math.sqrt(0.99);
-  check('water: a river passing 6 miles from the town: a farm on it 70 miles up', Math.abs(e - want) < 0.002, e.toFixed(4) + ' against ' + want.toFixed(4) + ' by hand (the cart leaves the river at a node, a quarter of a mile apart here)');
+  check('water: a river passing 6 miles from the town: a farm on it 70 miles up', Math.abs(e - want) < 1e-9, e.toFixed(4) + ' against ' + want.toFixed(4) + ' by hand (since 28 November 2026 the cart leaves the river where that pays best; before, it left at a node, a quarter of a mile apart here, and this read 12.9708)');
   const two = new T.Net({ x: 0, y: 0 }, [{ pts: [[0, 0], [0, 60]], ratio: 0.1 }, { pts: [[0, 0], [0, 60]], ratio: 0.5 }], 0.25);
   check('water: of two ways side by side the cheaper is taken', Math.abs(two.eq(0, 60) - 6) < 1e-9, two.eq(0, 60).toFixed(4));
   // plate II in words: along the river the third ring reaches the border of the state as drawn (40 miles), and the stock ring is gone near the river

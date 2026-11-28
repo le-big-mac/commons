@@ -1,0 +1,75 @@
+(0, 0, 1, 2, 2, 4, 4, 6, 4, 6, 8)
+(false, true, false, true, false, false, true, true)
+(true, true, false, 0, 1, 2, 2)
+({3}, {3, 9}, ∅, ∅, {2, 3, 6})
+(9, 3, 3, 3, 1, 1)
+(4, 2, 1)
+(1, 3, 0)
+@card_exists_badAt_sq_mul_le : ∀ {ι : Type u_1} [inst : Fintype ι] (e : ι → Nat) {n : Nat},
+  @Ne Nat n (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) →
+    @LE.le Nat instLENat
+      (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+        (@HPow.hPow Nat Nat Nat (@instHPow Nat Nat (@NPow.toPow Nat (@Monoid.toNPow Nat Nat.instMonoid)))
+          (@Finset.card (ι → Bool)
+            (@Finset.filter (ι → Bool)
+              (fun (ε : ι → Bool) =>
+                @Exists Nat fun (d : Nat) => And (@Dvd.dvd Nat Nat.instDvd d n) (@BadAt ι inst e ε d))
+              (fun (a : ι → Bool) =>
+                Classical.propDecidable
+                  (@Exists Nat fun (d : Nat) => And (@Dvd.dvd Nat Nat.instDvd d n) (@BadAt ι inst e a d)))
+              (@Finset.univ (ι → Bool)
+                (@Pi.instFintype ι (fun (a : ι) => Bool) (fun (a b : ι) => Classical.propDecidable (@Eq ι a b)) inst
+                  fun (a : ι) => Bool.fintype))))
+          (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+        (@Fintype.card ι inst))
+      (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) (@OfNat.ofNat Nat (nat_lit 144) (instOfNatNat (nat_lit 144)))
+        (@HPow.hPow Nat Nat Nat (@instHPow Nat Nat (@NPow.toPow Nat (@Monoid.toNPow Nat Nat.instMonoid)))
+          (@OfNat.ofNat Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) (@Fintype.card ι inst)))
+def Pnq.badSet.{u_1} : {ι : Type u_1} → [Fintype ι] → (ι → Nat) → Nat → Finset (ι → Bool) :=
+fun {ι} [inst : Fintype ι] e d =>
+  @Finset.filter (ι → Bool) (fun ε => @BadAt ι inst e ε d) (fun a => Classical.propDecidable (@BadAt ι inst e a d))
+    (@Finset.univ (ι → Bool)
+      (@Pi.instFintype ι (fun a => Bool) (fun a b => Classical.propDecidable (@Eq ι a b)) inst fun a => Bool.fintype))
+@card_exists_badAt_le : ∀ {ι : Type u_1} [inst : Fintype ι] (e : ι → Nat) (k : Nat) {n' : Nat},
+  Not (@Dvd.dvd Nat Nat.instDvd (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) n') →
+    @LE.le Nat instLENat
+      (@Finset.card (ι → Bool)
+        (@Finset.filter (ι → Bool)
+          (fun ε =>
+            @Exists Nat fun d =>
+              And
+                (@Dvd.dvd Nat Nat.instDvd d
+                  (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                    (@HPow.hPow Nat Nat Nat (@instHPow Nat Nat (@NPow.toPow Nat (@Monoid.toNPow Nat Nat.instMonoid)))
+                      (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) k)
+                    n'))
+                (@BadAt ι inst e ε d))
+          (fun a =>
+            Classical.propDecidable
+              (@Exists Nat fun d =>
+                And
+                  (@Dvd.dvd Nat Nat.instDvd d
+                    (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                      (@HPow.hPow Nat Nat Nat (@instHPow Nat Nat (@NPow.toPow Nat (@Monoid.toNPow Nat Nat.instMonoid)))
+                        (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) k)
+                      n'))
+                  (@BadAt ι inst e a d)))
+          (@Finset.univ (ι → Bool)
+            (@Pi.instFintype ι (fun a => Bool) (fun a b => Classical.propDecidable (@Eq ι a b)) inst fun a =>
+              Bool.fintype))))
+      (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+        (@Finset.card (ι → Bool)
+          (@Finset.filter (ι → Bool)
+            (fun ε => @Exists Nat fun d => And (@Dvd.dvd Nat Nat.instDvd d n') (@BadAt ι inst e ε d))
+            (fun a =>
+              Classical.propDecidable (@Exists Nat fun d => And (@Dvd.dvd Nat Nat.instDvd d n') (@BadAt ι inst e a d)))
+            (@Finset.univ (ι → Bool)
+              (@Pi.instFintype ι (fun a => Bool) (fun a b => Classical.propDecidable (@Eq ι a b)) inst fun a =>
+                Bool.fintype)))))
+'Pnq.card_exists_badAt_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pnq.AllAux.card_badSet_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pnq.AllAux.exists_badAt_one_or_Dstar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pnq.SumAux.a_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pnq.card_exists_badAt_sq_mul_le' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+h : {ε | ∃ d, d ∣ 9 ∧ BadAt e3 ε d}.card ^ 2 * 3 ≤ 144 * 4 ^ 3
+⊢ True

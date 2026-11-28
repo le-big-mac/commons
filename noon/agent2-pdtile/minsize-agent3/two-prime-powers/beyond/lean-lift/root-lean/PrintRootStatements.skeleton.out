@@ -1,0 +1,196 @@
+Pnq.choose_half_sq_mul_le : ∀ (s : ℕ), s.choose (s / 2) ^ 2 * (s + 1) ≤ 4 ^ s
+@Pnq.card_badSet_pieces : ∀ {ι : Type u_1} [inst : Fintype ι] (e : ι → ℕ) {p : ℕ},
+  Nat.Prime p →
+    ∀ {i : ℕ},
+      1 ≤ i →
+        ∀ {d : ℕ},
+          ¬p ∣ d →
+            Pnq.live e p i = true →
+              ∃ s ≤ Fintype.card ι,
+                Fintype.card ι ≤ s * ((Finset.image (fun k => e k % p ^ (i - 1)) Finset.univ).card + p - 1) ∧
+                  (Pnq.badSet e (p ^ i * d)).card *
+                      2 ^ ((Finset.image (fun k => e k % p ^ (i - 1)) Finset.univ).card + p - 3) ≤
+                    s.choose (s / 2) * 2 ^ (Fintype.card ι - s)
+@Pnq.card_badSet_sq_mul_le : ∀ {ι : Type u_1} [inst : Fintype ι] {e : ι → ℕ} {n d : ℕ},
+  d ∈ Pnq.AllAux.Dstar e n →
+    (Pnq.badSet e d).card ^ 2 * Fintype.card ι * 4 ^ (Pnq.μ (Pnq.AllAux.flat e d) - 1) ≤
+      (Pnq.μ (Pnq.AllAux.flat e d) + 1) * 4 ^ Fintype.card ι
+Pnq.sum_weight_le : ∀ (T : Finset ℕ), (∀ t ∈ T, ¬2 ∣ t ∧ 1 < t) → ∑ t ∈ T, (↑(Pnq.μ t) + 5) / 2 ^ (Pnq.μ t + 1) ≤ 5
+@Pnq.card_exists_badAt_sq_mul_le_of_odd : ∀ {ι : Type u_1} [inst : Fintype ι] (e : ι → ℕ) {n : ℕ},
+  ¬2 ∣ n → {ε | ∃ d, d ∣ n ∧ Pnq.BadAt e ε d}.card ^ 2 * Fintype.card ι ≤ 36 * 4 ^ Fintype.card ι
+@Pnq.card_exists_badAt_sq_mul_le : ∀ {ι : Type u_1} [inst : Fintype ι] (e : ι → ℕ) {n : ℕ},
+  n ≠ 0 → {ε | ∃ d, d ∣ n ∧ Pnq.BadAt e ε d}.card ^ 2 * Fintype.card ι ≤ 144 * 4 ^ Fintype.card ι
+Pnq.choose_half_sq_mul_le : ∀ (s : Nat),
+  LE.le (HMul.hMul (HPow.hPow (s.choose (HDiv.hDiv s 2)) 2) (HAdd.hAdd s 1)) (HPow.hPow 4 s)
+@Pnq.card_badSet_pieces : ∀ {ι : Type u_1} [inst : Fintype ι] (e : ι → Nat) {p : Nat},
+  Nat.Prime p →
+    ∀ {i : Nat},
+      LE.le 1 i →
+        ∀ {d : Nat},
+          Not (Dvd.dvd p d) →
+            Eq (Pnq.live e p i) true →
+              Exists fun s =>
+                And (LE.le s (Fintype.card ι))
+                  (And
+                    (LE.le (Fintype.card ι)
+                      (HMul.hMul s
+                        (HSub.hSub
+                          (HAdd.hAdd
+                            (Finset.image (fun k => HMod.hMod (e k) (HPow.hPow p (HSub.hSub i 1))) Finset.univ).card p)
+                          1)))
+                    (LE.le
+                      (HMul.hMul (Pnq.badSet e (HMul.hMul (HPow.hPow p i) d)).card
+                        (HPow.hPow 2
+                          (HSub.hSub
+                            (HAdd.hAdd
+                              (Finset.image (fun k => HMod.hMod (e k) (HPow.hPow p (HSub.hSub i 1))) Finset.univ).card
+                              p)
+                            3)))
+                      (HMul.hMul (s.choose (HDiv.hDiv s 2)) (HPow.hPow 2 (HSub.hSub (Fintype.card ι) s)))))
+@Pnq.card_badSet_sq_mul_le : ∀ {ι : Type u_1} [inst : Fintype ι] {e : ι → Nat} {n d : Nat},
+  Membership.mem (Pnq.AllAux.Dstar e n) d →
+    LE.le
+      (HMul.hMul (HMul.hMul (HPow.hPow (Pnq.badSet e d).card 2) (Fintype.card ι))
+        (HPow.hPow 4 (HSub.hSub (Pnq.μ (Pnq.AllAux.flat e d)) 1)))
+      (HMul.hMul (HAdd.hAdd (Pnq.μ (Pnq.AllAux.flat e d)) 1) (HPow.hPow 4 (Fintype.card ι)))
+Pnq.sum_weight_le : ∀ (T : Finset Nat),
+  (∀ (t : Nat), Membership.mem T t → And (Not (Dvd.dvd 2 t)) (LT.lt 1 t)) →
+    LE.le (T.sum fun t => HDiv.hDiv (HAdd.hAdd (↑(Pnq.μ t)) 5) (HPow.hPow 2 (HAdd.hAdd (Pnq.μ t) 1))) 5
+@Pnq.card_exists_badAt_sq_mul_le_of_odd : ∀ {ι : Type u_1} [inst : Fintype ι] (e : ι → Nat) {n : Nat},
+  Not (Dvd.dvd 2 n) →
+    LE.le
+      (HMul.hMul
+        (HPow.hPow (Finset.filter (fun ε => Exists fun d => And (Dvd.dvd d n) (Pnq.BadAt e ε d)) Finset.univ).card 2)
+        (Fintype.card ι))
+      (HMul.hMul 36 (HPow.hPow 4 (Fintype.card ι)))
+@Pnq.card_exists_badAt_sq_mul_le : ∀ {ι : Type u_1} [inst : Fintype ι] (e : ι → Nat) {n : Nat},
+  Ne n 0 →
+    LE.le
+      (HMul.hMul
+        (HPow.hPow (Finset.filter (fun ε => Exists fun d => And (Dvd.dvd d n) (Pnq.BadAt e ε d)) Finset.univ).card 2)
+        (Fintype.card ι))
+      (HMul.hMul 144 (HPow.hPow 4 (Fintype.card ι)))
+Pnq.choose_half_sq_mul_le : ∀ (s : Nat),
+  @LE.le Nat instLENat
+    (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+      (@HPow.hPow Nat Nat Nat (@instHPow Nat Nat (@NPow.toPow Nat (@Monoid.toNPow Nat Nat.instMonoid)))
+        (s.choose
+          (@HDiv.hDiv Nat Nat Nat (@instHDiv Nat Nat.instDiv) s
+            (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+        (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+      (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) s (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+    (@HPow.hPow Nat Nat Nat (@instHPow Nat Nat (@NPow.toPow Nat (@Monoid.toNPow Nat Nat.instMonoid)))
+      (@OfNat.ofNat Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) s)
+@Pnq.card_badSet_pieces : ∀ {ι : Type u_1} [inst : Fintype ι] (e : ι → Nat) {p : Nat},
+  Nat.Prime p →
+    ∀ {i : Nat},
+      @LE.le Nat instLENat (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) i →
+        ∀ {d : Nat},
+          Not (@Dvd.dvd Nat Nat.instDvd p d) →
+            @Eq Bool (@Pnq.live ι inst e p i) true →
+              ∃ s,
+                And (@LE.le Nat instLENat s (@Fintype.card ι inst))
+                  (And
+                    (@LE.le Nat instLENat (@Fintype.card ι inst)
+                      (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) s
+                        (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat)
+                          (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat)
+                            (@Finset.card Nat
+                              (@Finset.image ι Nat instDecidableEqNat
+                                (fun k =>
+                                  @HMod.hMod Nat Nat Nat (@instHMod Nat Nat.instMod) (e k)
+                                    (@HPow.hPow Nat Nat Nat
+                                      (@instHPow Nat Nat (@NPow.toPow Nat (@Monoid.toNPow Nat Nat.instMonoid))) p
+                                      (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) i
+                                        (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+                                (@Finset.univ ι inst)))
+                            p)
+                          (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+                    (@LE.le Nat instLENat
+                      (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                        (@Finset.card (ι → Bool)
+                          (@Pnq.badSet ι inst e
+                            (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                              (@HPow.hPow Nat Nat Nat
+                                (@instHPow Nat Nat (@NPow.toPow Nat (@Monoid.toNPow Nat Nat.instMonoid))) p i)
+                              d)))
+                        (@HPow.hPow Nat Nat Nat
+                          (@instHPow Nat Nat (@NPow.toPow Nat (@Monoid.toNPow Nat Nat.instMonoid)))
+                          (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+                          (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat)
+                            (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat)
+                              (@Finset.card Nat
+                                (@Finset.image ι Nat instDecidableEqNat
+                                  (fun k =>
+                                    @HMod.hMod Nat Nat Nat (@instHMod Nat Nat.instMod) (e k)
+                                      (@HPow.hPow Nat Nat Nat
+                                        (@instHPow Nat Nat (@NPow.toPow Nat (@Monoid.toNPow Nat Nat.instMonoid))) p
+                                        (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) i
+                                          (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+                                  (@Finset.univ ι inst)))
+                              p)
+                            (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))))
+                      (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                        (s.choose
+                          (@HDiv.hDiv Nat Nat Nat (@instHDiv Nat Nat.instDiv) s
+                            (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                        (@HPow.hPow Nat Nat Nat
+                          (@instHPow Nat Nat (@NPow.toPow Nat (@Monoid.toNPow Nat Nat.instMonoid)))
+                          (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+                          (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) (@Fintype.card ι inst) s)))))
+@Pnq.card_badSet_sq_mul_le : ∀ {ι : Type u_1} [inst : Fintype ι] {e : ι → Nat} {n d : Nat},
+  @Membership.mem Nat (Finset Nat) (@SetLike.instMembership (Finset Nat) Nat (@Finset.instSetLike Nat))
+      (@Pnq.AllAux.Dstar ι inst e n) d →
+    @LE.le Nat instLENat
+      (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+        (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+          (@HPow.hPow Nat Nat Nat (@instHPow Nat Nat (@NPow.toPow Nat (@Monoid.toNPow Nat Nat.instMonoid)))
+            (@Finset.card (ι → Bool) (@Pnq.badSet ι inst e d))
+            (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+          (@Fintype.card ι inst))
+        (@HPow.hPow Nat Nat Nat (@instHPow Nat Nat (@NPow.toPow Nat (@Monoid.toNPow Nat Nat.instMonoid)))
+          (@OfNat.ofNat Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))
+          (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) (Pnq.μ (@Pnq.AllAux.flat ι inst e d))
+            (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+      (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+        (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (Pnq.μ (@Pnq.AllAux.flat ι inst e d))
+          (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+        (@HPow.hPow Nat Nat Nat (@instHPow Nat Nat (@NPow.toPow Nat (@Monoid.toNPow Nat Nat.instMonoid)))
+          (@OfNat.ofNat Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) (@Fintype.card ι inst)))
+Pnq.sum_weight_le : ∀ (T : Finset Nat),
+  (∀ (t : Nat),
+      @Membership.mem Nat (Finset Nat) (@SetLike.instMembership (Finset Nat) Nat (@Finset.instSetLike Nat)) T t →
+        And (Not (@Dvd.dvd Nat Nat.instDvd (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) t))
+          (@LT.lt Nat instLTNat (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) t)) →
+    @LE.le Rat Rat.instLE
+      (∑ t ∈ T,
+        @HDiv.hDiv Rat Rat Rat (@instHDiv Rat Rat.instDiv)
+          (@HAdd.hAdd Rat Rat Rat (@instHAdd Rat Rat.instAdd) (@Nat.cast Rat Rat.instNatCast (Pnq.μ t))
+            (@OfNat.ofNat Rat (nat_lit 5) (@Rat.instOfNat (nat_lit 5))))
+          (@HPow.hPow Rat Nat Rat (@instHPow Rat Nat Rat.instPowNat)
+            (@OfNat.ofNat Rat (nat_lit 2) (@Rat.instOfNat (nat_lit 2)))
+            (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (Pnq.μ t)
+              (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+      (@OfNat.ofNat Rat (nat_lit 5) (@Rat.instOfNat (nat_lit 5)))
+@Pnq.card_exists_badAt_sq_mul_le_of_odd : ∀ {ι : Type u_1} [inst : Fintype ι] (e : ι → Nat) {n : Nat},
+  Not (@Dvd.dvd Nat Nat.instDvd (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) n) →
+    @LE.le Nat instLENat
+      (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+        (@HPow.hPow Nat Nat Nat (@instHPow Nat Nat (@NPow.toPow Nat (@Monoid.toNPow Nat Nat.instMonoid)))
+          (@Finset.card (ι → Bool) {ε | ∃ d, And (@Dvd.dvd Nat Nat.instDvd d n) (@Pnq.BadAt ι inst e ε d)})
+          (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+        (@Fintype.card ι inst))
+      (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) (@OfNat.ofNat Nat (nat_lit 36) (instOfNatNat (nat_lit 36)))
+        (@HPow.hPow Nat Nat Nat (@instHPow Nat Nat (@NPow.toPow Nat (@Monoid.toNPow Nat Nat.instMonoid)))
+          (@OfNat.ofNat Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) (@Fintype.card ι inst)))
+@Pnq.card_exists_badAt_sq_mul_le : ∀ {ι : Type u_1} [inst : Fintype ι] (e : ι → Nat) {n : Nat},
+  @Ne Nat n (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) →
+    @LE.le Nat instLENat
+      (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+        (@HPow.hPow Nat Nat Nat (@instHPow Nat Nat (@NPow.toPow Nat (@Monoid.toNPow Nat Nat.instMonoid)))
+          (@Finset.card (ι → Bool) {ε | ∃ d, And (@Dvd.dvd Nat Nat.instDvd d n) (@Pnq.BadAt ι inst e ε d)})
+          (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+        (@Fintype.card ι inst))
+      (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) (@OfNat.ofNat Nat (nat_lit 144) (instOfNatNat (nat_lit 144)))
+        (@HPow.hPow Nat Nat Nat (@instHPow Nat Nat (@NPow.toPow Nat (@Monoid.toNPow Nat Nat.instMonoid)))
+          (@OfNat.ofNat Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) (@Fintype.card ι inst)))

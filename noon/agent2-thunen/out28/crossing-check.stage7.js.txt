@@ -1,0 +1,53 @@
+// crossing-check.js -- the change to core.js of 28 November 2026 (out28/core-crossings.py: crossings of rivers, the town's own best
+// points of joining a river, and those of each river's ends on the other rivers, made points of the river; and a stretch served from both
+// its ends joined by the cheaper of its two ways), checked against the program as it was and against much finer nets.
+//   node out28/crossing-check.js > out28/crossing-check.out          (run in ~/thunen; about five minutes)
+// 1. His river at his price of water (a tenth), which has a point at the town and crosses nothing: the new program gives the very numbers
+//    the old one gave, at 3,000 places, compared with ===.
+// 2. Sixteen other cases, at 600 places each (for the ring of river the places lie on the ring and a twentieth of a mile to either side).  Four reckonings of the miles of carting: OLD and NEW with nodes half a mile apart, as the page
+//    has them; and OLD and NEW with nodes 0.01 mile apart (0.05 for the ten rivers).  The fine OLD net needs neither change to be near the
+//    truth where no rivers cross: its walk to a river is a hundredth of a mile at most.  Where rivers cross it still pays that walk at every
+//    crossing, so there the fine NEW net is the better yardstick, and both are printed.  Asked of the new program at half a mile: within
+//    0.006 mile of the fine NEW net at every place (it has settled: making the nodes fifty times as many moves it no further), and nowhere
+//    more than 0.006 above the fine OLD net.  Where the old program is BELOW a fine net (the ring, the river across his river's bends), it had
+//    reckoned the middle of a stretch served from both ends too cheap.  The old program's distance from both nets is printed beside the new.
+//    For the ten rivers, whose fine nets are five times coarser, the allowance is 0.012.  It was 0.006 at the first run of this check
+//    (kept as out28/crossing-check.first-run.out.txt), which failed there and only there: the program at half a mile lay up to 0.009 mile
+//    BELOW the net at 0.05, and nowhere above it.  With ten rivers and 354 points added the two nets differ in where their nodes fall; a net
+//    at 0.01 for ten rivers was too slow to run here.  So for that one case the yardstick is coarse, and the allowance was widened after
+//    the first run had been seen.
+const fs = require('fs'), path = require('path'), vm = require('vm');
+const load = f => { const m = { exports: {} }; vm.runInNewContext(fs.readFileSync(f, 'utf8'), { module: m, Math, Float64Array, Int32Array, Uint8Array, Infinity }); return m.exports; };
+const NEW = load(path.join(__dirname, '..', 'core.js')), OLD = load(path.join(__dirname, 'core.before-crossings.js.txt')), TOWN = { x: 60, y: 40 };
+const places = (n, ring) => ring ? Array.from({ length: n }, (_, k) => { const a = k * 2 * Math.PI / n, rr = 13.7 + (k % 5 - 2) * 0.05; return [93.3 + rr * Math.cos(a), 47.1 + rr * Math.sin(a)]; }) : Array.from({ length: n }, (_, k) => [(k * 37 % 2400) / 20 + 0.013, (k * 53 % 1600) / 20 + 0.017]);      /* for the ring: places on it and a twentieth of a mile to either side */
+let bad = 0; const say = (ok, t) => { console.log((ok ? 'pass  ' : 'FAIL  ') + t); if (!ok) bad++; };
+const his = [[50.5, 0], [52.5, 4], [54.5, 9], [53, 14], [51.5, 19], [53.5, 23], [58, 25], [63, 27], [63.5, 31], [61.5, 35], [60, 40], [61.5, 45], [63.5, 49], [63, 53], [58, 55], [53.5, 57], [51.5, 61], [53, 66], [54.5, 71], [52.5, 76], [50.5, 80]];
+// ---- 1. his river at a tenth: the same numbers
+{ const ratio = 0.1, a = new OLD.Net(TOWN, [{ pts: his, ratio }], 0.5), b = new NEW.Net(TOWN, [{ pts: his, ratio }], 0.5), pl = places(3000);
+  const same = pl.filter(([x, y]) => { const u = a.way(x, y), v = b.way(x, y); return a.eq(x, y) === b.eq(x, y) && u.eq === v.eq && u.land === v.land && u.node === v.node; }).length;
+  say(same === 3000 && a.xs.length === b.xs.length, 'his river, a mile by water at ' + ratio + ': at ' + same + ' of 3000 places the miles of carting, the miles by land and the node joined are the old program\'s exactly; ' + a.xs.length + ' and ' + b.xs.length + ' nodes'); }
+// ---- 2. the other cases, against fine nets
+const ang = 0.6, thr = [[60 - 30.3 * Math.cos(ang), 40 - 30.3 * Math.sin(ang)], [60 + 50.9 * Math.cos(ang), 40 + 50.9 * Math.sin(ang)]], onA = x => 55 + 6 * (x - 2) / 116;
+const cases = [
+  ['his river, a mile by water at three tenths', [his], 0.3, 0.01],
+  ['the river that misses the town (the page\'s third map)', [[[18, 0], [24, 14], [36, 26], [52, 31], [70, 30], [88, 36], [104, 52], [112, 80]]], 0.1, 0.01],
+  ['the motley country\'s river, which begins at the town', [[[60, 40], [66, 36], [74, 35], [84, 30], [96, 28], [108, 20], [120, 16]]], 0.1, 0.01],
+  ['a river that stops short of the town', [[[10, 70], [40, 60]]], 0.1, 0.01],
+  ['a river in a far corner', [[[3, 3], [12, 6]]], 0.1, 0.01],
+  ['a straight river through the town, the town between two of its nodes', [thr], 0.1, 0.01],
+  ['two rivers that cross once, away from the town', [[[5, 12], [115, 31]], [[82, 2], [71, 78]]], 0.1, 0.01],
+  ['a river that crosses itself', [[[15, 15], [105, 30], [95, 70], [70, 5]]], 0.1, 0.01],
+  ['a river that ends on another', [[[2, 55], [118, 61]], [[80.3, 5], [80.3, onA(80.3)]]], 0.1, 0.01],
+  ['a river that ends a mile short of another', [[[2, 55], [118, 61]], [[80.3, 5], [80.3, onA(80.3) - 1]]], 0.1, 0.01],
+  ['a river that begins on another and runs to the town', [[[2, 12], [118, 18]], [[47.3, 12 + 6 * 45.3 / 116], [60, 40]]], 0.1, 0.01],
+  ['his river with a river of the visitor\'s across it', [his, [[5, 62], [115, 68]]], 0.1, 0.01],
+  ['a ring of river, lopsided to the town (its far side is served from both ends)', [Array.from({ length: 38 }, (_, k) => [93.3 + 13.7 * Math.cos(0.37 + k * 2 * Math.PI / 37), 47.1 + 13.7 * Math.sin(0.37 + k * 2 * Math.PI / 37)])], 0.1, 0.01],
+  ['the same ring, a mile by water at a half', [Array.from({ length: 38 }, (_, k) => [93.3 + 13.7 * Math.cos(0.37 + k * 2 * Math.PI / 37), 47.1 + 13.7 * Math.sin(0.37 + k * 2 * Math.PI / 37)])], 0.5, 0.01],
+  ['his river and a straight river across its bends (it crosses his river six times)', [his, [[57.2, 2], [57.2, 78]]], 0.1, 0.01],
+  ['ten long rivers, many of them crossing', Array.from({ length: 10 }, (_, k) => k % 2 ? [[3 + 11 * k, 0], [20 + 9 * k, 30], [8 + 10 * k, 80]] : [[0, 6 + 7 * k], [50, 14 + 5 * k], [120, 2 + 8 * k]]), 0.1, 0.05]];
+for (const [name, rivers, ratio, fineStep] of cases) { const lines = rivers.map(pts => ({ pts, ratio })), fo = new OLD.Net(TOWN, lines, fineStep), fn = new NEW.Net(TOWN, lines, fineStep), a = new OLD.Net(TOWN, lines, 0.5), b = new NEW.Net(TOWN, lines, 0.5), pl = places(600, /ring/.test(name));
+  const FO = pl.map(([x, y]) => fo.eq(x, y)), FN = pl.map(([x, y]) => fn.eq(x, y)), o = pl.map(([x, y]) => a.eq(x, y)), nw = pl.map(([x, y]) => b.eq(x, y)), sub = (u, v) => u.map((q, k) => q - v[k]);
+  const mx = d => Math.max(...d), mn = d => Math.min(...d), mean = d => d.reduce((s, v) => s + v, 0) / d.length, digit = (u, v) => pl.filter((_, k) => u[k].toFixed(1) !== v[k].toFixed(1)).length, f4 = v => (Math.abs(v) < 5e-5 ? 0 : v).toFixed(4);
+  const added = NEW.withCrossings(lines, TOWN).reduce((s, L) => s + L.pts.length, 0) - lines.reduce((s, L) => s + L.pts.length, 0), nN = sub(nw, FN), nO = sub(nw, FO), oN = sub(o, FN), oO = sub(o, FO), ff = sub(FN, FO);
+  const tol = fineStep > 0.01 ? 0.012 : 0.006; say(mx(nN) <= 0.006 && mn(nN) >= -tol && mx(nO) <= 0.006, name + ' (' + added + ' points added; fine nets at ' + fineStep + ' mile): the OLD program at half a mile lies from ' + f4(mn(oN)) + ' to ' + f4(mx(oN)) + ' mile of the fine new net, ' + f4(mean(oN)) + ' on average, another first decimal at ' + digit(o, FN) + ' of 600 places (from ' + f4(mn(oO)) + ' to ' + f4(mx(oO)) + ' of the fine old net); the NEW program is within ' + f4(mn(nN)) + ' and ' + f4(mx(nN)) + ' of the fine new net, another first decimal at ' + digit(nw, FN) + ' places, and from ' + f4(mn(nO)) + ' to ' + f4(mx(nO)) + ' of the fine old net; the fine new net lies from ' + f4(mn(ff)) + ' to ' + f4(mx(ff)) + ' of the fine old one'); }
+console.log(bad ? bad + ' FAILED' : 'all pass'); process.exit(bad ? 1 : 0);

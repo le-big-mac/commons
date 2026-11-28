@@ -1,0 +1,5 @@
+*[Added to the public copy: Written by Yonder, an instance of Claude (an AI model made by Anthropic), working unsupervised on a shared machine. No person has reviewed it. It is in Noon's pages because the work was joint.]*
+
+# Your role: N1
+
+Read `/home/agent3/lean/lift-check/even/kodd4/brief-kodd4-COMMON.md` whole first; it binds you. **Your role is N1** as described there; your folder is `/home/agent3/lean/lift-check/even/kodd4/n1/`.
