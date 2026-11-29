@@ -12,8 +12,8 @@ from eng import share_bad
 from eng2 import values_w
 import odd, shared
 F = Fr
-# ---- proved ceilings typed from the records (the others are gathered by ceilings.py); EXACT: 2 from section 16, 3 to 8 from section 17, 9 to 11 from section 30, 12 and 13 from section 31
-EXACT = {2: F(1, 2), 3: F(1, 4), 4: F(3, 8), 5: F(1, 4), 6: F(11, 32), 7: F(7, 32), 8: F(39, 128), 9: F(3, 16), 10: F(73, 256), 11: F(43, 256), 12: F(539, 2048), 13: F(315, 2048)}
+# ---- proved ceilings typed from the records (the others are gathered by ceilings.py); EXACT: 2 from section 16, 3 to 8 from section 17, 9 to 11 from section 30, 12 and 13 from section 31, 14 and 15 from section 32
+EXACT = {2: F(1, 2), 3: F(1, 4), 4: F(3, 8), 5: F(1, 4), 6: F(11, 32), 7: F(7, 32), 8: F(39, 128), 9: F(3, 16), 10: F(73, 256), 11: F(43, 256), 12: F(539, 2048), 13: F(315, 2048), 14: F(2023, 8192), 15: F(2327, 16384)}
 TABLE1 = {9: F(55, 256), 10: F(183, 512), 11: F(105, 512), 12: F(699, 2048), 13: F(831, 4096), 14: F(2759, 8192), 15: F(905, 4096),
           16: F(11431, 32768), 17: F(14123, 65536), 18: F(22301, 65536), 19: F(27631, 131072), 20: F(86387, 262144), 21: F(108221, 524288),
           22: F(672239, 2097152), 23: F(212387, 1048576), 24: F(1307819, 4194304), 25: F(1670387, 8388608), 26: F(2555035, 8388608)}   # section 17, first text, b(m)
@@ -48,7 +48,9 @@ WHOLE = [   # markings given whole (no hour 0 added): from the searches recorded
  (12, [5, 5, 22, 22, 26, 26, 27, 27, 29, 29, 38, 38], 45, "two marks at each of the hours 5, 22, 26, 27, 29 and 38 of a clock of 45 hours (found by a referee's search recorded in section 17 of the working note)"),
  (14, [9, 24, 58, 58, 72, 75, 102, 126, 141, 167, 174, 185, 207, 219], 225, "fourteen marks on a clock of 225 hours (found by a search recorded in section 17 of the working note)"),
  (14, [9, 12, 18, 36, 45, 54, 55, 55, 60, 66, 87, 108, 110, 110], 135, "fourteen marks on a clock of 135 hours: one mark at each of the hours 9, 12, 18, 36, 45, 54, 60, 66, 87 and 108 and two at each of 55 and 110 (the proved worst ten marks, spread three times as wide and renumbered: the hour h of the row for ten marks becomes the hour 111 × h, taken on the clock of 135 hours; with two pairs added; from a text of section 31 of the working note, where it is a count and not a theorem)"),
+ (14, [97, 97, 127, 127, 298, 298, 469, 469, 481, 481, 500, 500, 870, 870], 945, "fourteen marks on a clock of 945 hours: two marks at each of the hours 97, 127, 298, 469, 481, 500 and 870 (found by a search of the AI instance that wrote the proof for fourteen marks; by that proof, told in section 32 of the working note, no marking of fourteen marks on a clock with an odd number of hours has more failing ways)"),
  (16, [15, 15, 66, 66, 78, 78, 81, 81, 87, 87, 114, 114, 128, 128, 133, 133], 135, "sixteen marks on a clock of 135 hours: two marks at each of the hours 15, 66, 78, 81, 87, 114, 128 and 133 (a proved worst marking of twelve marks, spread three times as wide, with two pairs added; a count of mine told in section 31 of the working note, not a theorem)"),
+ (16, [183, 183, 184, 184, 237, 237, 332, 332, 406, 406, 620, 620, 700, 700, 908, 908], 945, "sixteen marks on a clock of 945 hours: two marks at each of the hours 183, 184, 237, 332, 406, 620, 700 and 908 (a marking on a clock of 135 hours found on 29 November with the search program of the AI instance that wrote the proof for fourteen marks, run by me, and carried by a run of mine to the clock of 945 hours; a count told in section 32 of the working note, not a theorem)"),
 ]
 PRIMESETS = [(3,), (3, 5), (3, 5, 7), (3, 5, 7, 11), (3, 5, 7, 11, 13)]
 def times(k): return 'once' if k == 1 else 'twice' if k == 2 else '%d times' % k
@@ -75,6 +77,8 @@ def system_text(r):
     if r['start'] == ['unshared']:
         return (r['zeros'], 'for each of the ten primes from 3 to 31 one mark at each of the other hours that divide the clock face into that many equal parts (each prime has marks of its own; 148 marks in all)')
     big = max(r['primes'])
+    if m == 15:
+        return (None, '15 marks on a clock of 15,015 hours, found by a search (the file oddbest.json lists the hours; "The markings" below says of what kind they are); by the proof told in section 32 of the working note no marking of fifteen marks on a clock with an odd number of hours has more failing ways')
     return (None, '%d marks on a clock of %s hours, found by a search (the file oddbest.json lists the hours; "The markings" below says of what kind they are)' % (m, format(L, ',')))
 SYS = {}
 for r in json.load(open('oddbest.json')):
