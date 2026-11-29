@@ -1,0 +1,36 @@
+    if EXTRA2:
+        # second look: the sums and exact values that Proposition 4 (c) and Corollary 5 state
+        tot = K["tot"]
+        if 11 in Nq and Nq[11].any():
+            chk(set(np.abs(tot[Nq[11]]).astype(int)) == {11}, "X2: sums on N_11", B, n); bump(st, "X2:N_11 nonempty, sums checked")
+        if 13 in Nq and Nq[13].any():
+            chk(set(np.abs(tot[Nq[13]]).astype(int)) == {13}, "X2: sums on N_13", B, n); bump(st, "X2:N_13 nonempty, sums checked")
+        if h5 and yq[11]:
+            chk(set(np.abs(tot[Yq[11]]).astype(int)) == {3} and yq[11] == 2 and nq[11] == 0, "X2: Y_11 under heavy at 5", B, n); bump(st, "X2:Y_11 nonempty under heavy at 5, sums checked")
+        a13 = vp(n, 13); want13 = 0
+        if h13:
+            want13 = 6
+        else:
+            for i in range(2, a13 + 1):
+                g = {}
+                for t in idx:
+                    g.setdefault(B[t] % 13 ** (i - 1), []).append(t)
+                for cls in g.values():
+                    if len(cls) == 13 and len({B[t] % 13 ** i for t in cls}) == 13:
+                        o = [t for t in idx if t not in cls]
+                        if (B[o[0]] - B[o[1]]) % 13 ** i == 0:
+                            want13 = 4
+        chk(nq[13] == want13, "X2: |N_13| = %d, by structure %d" % (nq[13], want13), B, n)
+        bump(st, "X2:|N_13| = %d as the structure says" % want13)
+        s33 = struct0(B, idx, 11, vp(n, 11), [3, 3] + [1] * 9)
+        chk((nq[11] == 20) == (h11 is not None) and (nq[11] == 18) == (s33 is not None) and (h11 is not None or s33 is not None or nq[11] <= 12), "X2: |N_11| = %d against structure" % nq[11], B, n)
+        bump(st, "X2:|N_11| = %s" % (nq[11] if nq[11] in (20, 18) else "at most 12 (largest %s)" % ("12" if nq[11] == 12 else "below 12")))
+        if h5 and h7:
+            S5y = [c[0] for c in h5[1][1:]]; S7y = [c[0] for c in h7[1][1:]]
+            vi2 = len(set(S5y) | set(S7y) | {u1, u2}) == 12
+            want = vi2 and ((h13 is not None and s33 is not None) or (h11 is not None and want13 == 4))
+            chk((cnt == 4652) == want, "X2: Corollary 5, count %d" % cnt, B, n)
+            bump(st, "X2:Corollary 5 compared, heavy at 5 and 7")
+            if cnt == 4652: bump(st, "X2:exactly 4652, kind %s" % ("(v) with (3,3,1^9)" if h13 else "(iv) with ((1^13);2)"))
+        else:
+            chk(cnt != 4652, "X2: Corollary 5, 4652 without (ii), (iii)", B, n)

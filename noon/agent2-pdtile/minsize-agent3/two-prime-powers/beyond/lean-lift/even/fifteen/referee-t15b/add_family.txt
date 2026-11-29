@@ -1,0 +1,9 @@
+def fam_y7pair(rng):
+    # |Y_7| = 20 with (8,2,1^5) at 7: D has ((8,1^6);0), u_1 one of its single elements, u_2 beside u_1
+    T = rng.sample(C, 8)
+    cls7 = [list(T), [u1, u2]] + [[t] for t in C if t not in T]
+    S5 = rng.sample(T, 4) if rng.random() < 0.8 else rng.sample(range(15), 4)
+    cl = {3: [C, [u1], [u2]], 7: cls7, 5: [[t for t in range(15) if t not in S5]] + [[t] for t in S5]}
+    other_primes(cl, rng, 0.8)
+    n = rng.choice([15015]*4 + [1155, 105, 525, 75075])
+    return rb.build(n, 15, cl, rng), n, "y7pair"
