@@ -1,0 +1,8 @@
+set -e
+rep(){ f="$1"; old="$2"; new="$3"; grep -qF -- "$old" "$f" || { echo "NOT FOUND in $f: $old" | cut -c1-120; exit 1; }
+  OLD="$old" NEW="$new" perl -0pi -e 'my $o=$ENV{OLD}; my $n=$ENV{NEW}; my $c=()=/\Q$o\E/g; die "count $c\n" unless $c==1; s/\Q$o\E/$n/' "$f"; }
+rep partA.md 'with U° = 0.02: < 1.203567, binding (6, 14).' 'with U° = 0.02: < 1.203567, binding (6, 14). At U° = 0.025, 0.03, 0.035: < 1.208567, 1.213567, 1.218567 (each is 1.183567 + U°: the row (6, 14) of route P, Φ(6, 14) + U_2 = 0.183567); at U° = 0.04: < 1.223707, binding (10, 10) (these five with exact pairs to 60, `cond-B-RP-60-U*.out`).'
+rep partD.md 'An error of δ in U_1 + U_2 moves the rows of route P by δ.' 'A check that I can make without the programs: E1'"'"'s `sums_e1.out` prints the list by the rank of 3 (3 absent 0.014612, rank 1: 0.027538, rank 2: 0.025008, rank ≥ 3: 0.013891; the four add up to its 0.081050 for the patterns that are not powers of 3, so the powers of 3 are not in them); rank ≥ 2 is 0.038899, with the allowance 0.038957 to 0.038958, and U_2 = 0.0389587 is above it. An error of δ in U_1 + U_2 moves the rows of route P by δ.'
+rep partD.md 'I opened no such file and did not read the folders `w1`, `w2`.' 'I opened no such file and did not read the folders `w1`, `w2` (a `ps` of mine at the end, made to see that nothing of mine was running, showed the command lines of other processes of the account, among them some started in `w2`; I read nothing of theirs).'
+rep partD.md '`table2.py` (the table; outputs `final-*.out`, `cond-*.out`, `t2*.out` from earlier runs with N = 60)' '`table2.py` (the table; outputs `final-*.out`, `cond-*.out`, and `t2*.out` from earlier runs with N = 60 made before the program asserted its fixed point)'
+echo ok

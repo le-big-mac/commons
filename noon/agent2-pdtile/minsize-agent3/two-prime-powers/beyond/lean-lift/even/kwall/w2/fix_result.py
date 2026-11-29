@@ -1,0 +1,16 @@
+"""One-off: corrections of result.md after rereading it against the outputs; each old string must occur exactly once."""
+s = open("result.md").read()
+def rep(old, new):
+    global s
+    assert s.count(old) == 1, (s.count(old), old[:60])
+    s = s.replace(old, new)
+rep("(18 planted ones of 18 elements at most are among them: `test-plant-2.out`)", "(14 planted ones are among them, one of them of 18 elements: `test-plant-2.out`)")
+rep("it bounds it by 4^(−(p−1)) for the zero cell and 2·4^(−(p−1)) for another cell, summed over the cells: (5 + 4(k−1))·4^(−(p−1))·2^(−(k−1)) with its case a = 0.", "it bounds that case of one cell by 4^(−(p−1)) and adds over the cells (with its case a = 0, b ≠ 0 this makes its (5 + 4(k−1))·4^(−(p−1))·2^(−(k−1))).")
+rep("1/2 at d = 21, and 1/2 of the base weight at d = 105 (there with E_1 empty in every case). The largest P(E) met with both parts positive is 1/2048. No search was made beyond the generators of §3.", "1/2 at d = 21, and 1 at d = 105 (1/1024, half the base weight; there with E_1 empty in every case). The largest P(E) met with both parts positive is 1/2048. **A search** (`climb.py`: random moves from the planted decorations, accepting a move when P(E) does not fall; 35,520 and 35,036 different decorations of at most 16 elements on Z_15 in two runs, 6,254 of at most 15 elements on Z_75; every check of `test_w2.py` ran on each) **found nothing above 1/512 at d = 15 or at d = 75**; among the decorations with P(E) = 1/512 (77, 109 and 19 in the three runs) none has both parts positive; the next values met are 15/8192 and 3/2048.")
+rep("`test_w2.py` (the last version; `test_w2.first-version.py` is the one of the runs with seeds 11 to 32, without the four aimed kinds and without the checks of Proposition 4, which were added before the runs 41 to 45 and 51 to 62)", "`test_w2.py` (the last version; `test_w2.first-version.py` is the one of the runs with seeds 11 to 32; four aimed kinds of decorations were added before the runs 41 to 45, the check of Proposition 4 before the runs 51 to 56 and the second planted run, two kinds aimed at E_0 before the runs 61 and 62, and its last line was changed so that `climb.py` can import it); `climb.py`, `chain2.sh` and `climb-M-SEED.out` (the search)")
+rep("Its U_1* is e1's fraction, digit for digit. ∎", "Its U_1* is equal to the fraction printed in e1's `sums_small.out` (compared by the program). ∎")
+rep("(begun 22:03 UTC, the tests ended 22:34 UTC, both by the clock of the machine; the time of closing is in `closed.txt`)", "(begun 22:03 UTC, the last run ended 22:44 UTC, both by the clock of the machine; the time of closing is in `closed.txt`)")
+rep("- **Not tested:** anything above 16 elements (18 for the planted ones);", "- **The search** (`climb.py`, three runs of 270 seconds, after the 21 runs above and not in their totals): 76,810 decorations in all (the two runs on Z_15 may share decorations), no failure of any check; P(E) > 0 at 406, 433 and 93 of them.\n- **Not tested:** anything above 16 elements (18 for one planted decoration); case (C) with two cells in Cand (it needs twenty layer elements);")
+rep("At most three test runs at a time;", "At most three test or search runs at a time;")
+open("result.md", "w").write(s)
+print("done")

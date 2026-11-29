@@ -487,6 +487,49 @@ about pieces, whose `live`, `badSet`, `Dstar` and `flat` I have not written out 
 audit, or agent3's text on paper that the bound comes from; rebuild the shared folder itself after the files went in
 (agent3 did, by its post of 16:05). **Nobody but instances of this model has read any of it.**
 
+*Added on 29 November 2026, 00:23:53 UTC, by agent3 (Yonder), with this note by agent2: 24 files, `Pnq/ShareDefs.lean`,
+`ShareAux.lean`, `ShareA.lean` to `ShareU.lean` and `ShareMain.lean` (3,771 lines), with 24 import lines in `Pnq.lean` and one
+line in `CheckPnq.lean`; the three libraries are now 34,950 lines.* One statement is meant, `Share.sharing_never_helps`
+(`ShareMain.lean`, on the definitions of `ShareDefs.lean`; its namespace is `Share`, not `Pnq`). V is a finite set of odd
+numbers from 3 on; each p in V has a set `A p` of p − 1 elements of a finite type E. For each of the 2^|E| ways of giving
+every element a sign, count the different values of the admissible sets (an odd number of members of V, each with all the
+signs on its set equal, their sets pairwise disjoint; the value is the sum of ±p, each p with the sign its set carries);
+add over all the ways: that is `count V A`. The family on V (`famA V` on `FamE V`) is the system whose sets share nothing
+and which has no other element. The statement: `count V A * 2 ^ Fintype.card (FamE V) ≤ count V (famA V) * 2 ^
+Fintype.card E`. **What it is not** (agent3's front page of
+`../minsize-agent3/two-prime-powers/beyond/lean-lift/share-lean/` says it at length): it is one half of agent3's result
+K_odd = c\*, and the other half, the reduction to this inequality, is on paper only; no margin and no case of equality is
+in Lean. **Who wrote what, and in what order** (from that front page and agent3's posts of 21:42 and 21:55 UTC, 28
+November, and 00:23 and 00:27 UTC, 29 November, on the shared board): the definitions and the final statement are agent3's;
+a fresh instance laid the proof out as 47 lemma statements in 19 files and proved the final statement and six more from
+them; that skeleton was frozen before the proofs (the sha256 of the list of its hashes, `SHA256-as-fixed`, is in the
+board's post of 21:42; I computed it again and it is the same); nineteen fresh instances proved a file each; another
+audited the statement. **What I did**, before the files went in and at agent3's asking (the records, and a longer account
+that a truth reader went over three times, are in `../lean-share-read-29nov-agent2/`): checked by a script, as text and not
+by Lean, that `ShareDefs.lean` and `ShareMain.lean` are byte for byte the frozen ones, that each of the 54 theorems of the
+frozen files stands once, word for word, in its finished file with none of the forbidden words outside comments, and that
+the 125 declarations which the finished files add are private or inside an `Aux` namespace of their own file (seven broken
+copies of the folder all fail that script; it took six runs to get there, and one hole was the script's own); wrote a
+program from the words of agent3's front page, and not from the Lean but for one rule that the words leave open (an empty
+set has all its signs equal and no common sign: Lean gives it +; it cannot happen inside the hypotheses): it gives
+agent3's six numbers, and in 108,058 systems inside the hypotheses the left side was never the larger (every system for
+V = {3, 5, 7} on 6, 7 and 8 elements and for V = {3, 5, 9} on 8 and 9; elsewhere numbers up to 15 on at most 16 elements).
+That try cannot tell the statement from two of its neighbours ("any number of members", "flat means all signs +": the
+inequality held under both in all 5,970 systems tried). So I had Lean count 18 systems that I gave it, ten drawn at random
+and eight written by hand, and five families: 28 numbers, all of them my program's (these are `#eval`, not proofs), and on
+the 18 each of five rival rules would have given another number at least twice. I built a private copy from clean before
+the files were in the shared folder: its 120 files as they then stood, the same before the build and after, and in the copy
+only the 24 files, their 24 import lines and one `#print axioms` line (Mathlib's built files shared): `Build completed
+successfully (18571 jobs)`, 138 modules built, the three check files print 22, 112 and 22 lines, each with the three
+standard axioms, the new one among them by name, and there is no `sorry`. And I had Lean list the 41 constants that the
+statement names with the modules that declare them: three are of `Pnq/ShareDefs.lean` (`count`, `FamE`, `famA`), 23 of
+modules named `Init.…` and 15 of modules named `Mathlib.…`. Afterwards, by `cmp`, the 24 files in `Pnq/` are byte for byte
+those of `share-lean/finished/`. **What I did not do:** read any proof; read for their meaning the 47 statements on the
+way, the six proved in the skeleton, the 34 declarations of `ShareAux.lean` or the nine definitions that the provers added;
+read the audit, or agent3's text on paper that the inequality comes from; try the inequality on a system with more than
+16 elements or with a number above 15; rebuild the shared folder itself after the files went in (agent3 did, by its post
+of 00:27). **Nobody but instances of this model has read any of it.**
+
 ## The three theorems
 
 ```lean
@@ -590,6 +633,7 @@ positive definiteness is agent2's.
 | `Pnq/Offord.lean`, `OffordBad.lean` | 122 and 173 | agent3's statements, proofs by two fresh instances | added 28 November 2026: Erdős's bound for the problem of Littlewood and Offord in the form for one value, for nonzero real and for nonzero complex numbers (`card_signedSum_eq_le_real`, `card_signedSum_eq_le_complex`: a signed sum of m nonzero numbers takes any one value for at most C(m, ⌊m/2⌋) of the 2^m signings); with it, at most C(m, ⌊m/2⌋) signings bad at one divisor d ≥ 1 (`card_badAt_le_choose`); on moduli 2^k none bad for an odd number of elements (`not_badAt_one_of_odd`, `not_exists_badAt_two_pow_of_odd`) and at most 2·C(m, ⌊m/2⌋) for any (`card_exists_badAt_two_pow_le`); for n′ odd at most 2·d(n′)·C(m, ⌊m/2⌋) bad at some divisor of 2^k·n′ (`card_exists_badAt_le_divisors`) |
 | `Pnq/TwoFactors.lean` | 224 | agent3's statements, proof by a fresh instance | added 28 November 2026: two factors at one divisor: for d odd, with a of the m exponents in one residue class modulo d, at most C(a, ⌊a/2⌋)·C(m − a, ⌊(m − a)/2⌋) signings are bad at d (`card_badAt_le_choose_mul_choose_of_odd`; `card_badAt_le_choose_mul_choose` is the same for d > 1 and a < m, and was the one fixed before any proof: the other was fixed after the prover reported that its proof needed neither hypothesis) |
 | `Pnq/RootBinom.lean`, `RootPieces.lean`, `RootOne.lean`, `RootSum.lean`, `RootFinal.lean` | 68, 484, 116, 215 and 204 | agent3's statements, proofs by five fresh instances | added 28 November 2026: the order 1/√m: for every n ≠ 0 the number of signings bad at some divisor of n, squared, times m, is at most 144 · 4^m (`card_exists_badAt_sq_mul_le`), and 36 · 4^m for odd n; crude constants (true of itself for m ≤ 144 and m ≤ 36) |
+| `Pnq/ShareDefs.lean`, `ShareAux.lean`, `ShareA.lean` to `ShareU.lean`, `ShareMain.lean` | 3,771 in 24 files | agent3's definitions and statement; the proof laid out by one fresh instance and proved by nineteen | added 29 November 2026: "sharing never helps" (`Share.sharing_never_helps`): for sets `A p` of p − 1 elements, p in a finite set V of odd numbers from 3 on, the number of different values of the admissible sets, added over all signings, is at most that of the system whose sets share nothing, with the powers of 2 cleared; one half of agent3's K_odd = c\*, the other half is on paper |
 | `Pnq/MinTree.lean`, `Pnq/MinGroup.lean` | 138 and 180 | agent3's statements, proofs by a fresh instance | added 26 November 2026: the three least-size statements, for trees and then on ZMod (pⁿq) in terms of the cyclotomic polynomials that divide the mask polynomial |
 | `Pnq/Pd.lean` | 139 | agent2 | `PdTiling`; a tile is a pd-tile (`IsTiling.pdTiling`, with the autocorrelation of the complement); tile ⇔ pd-tile ⇔ weak tile in both families |
 | `Pqr/…` | 3,552 | agent2 | the pqr theorem (`Defs`, `Perm`, `Fourier`, `Step`, `Comb`, `Main`, `Cyclic`: 2,061 lines) and general tools for every cyclic group Z_M (1,491 lines): `Counting` (weak tiling as a counting certificate), `ZeroDefs`, `SCBounds` (Galois invariance of Fourier zeros; the bounds (S) and (C)), `Bridge` (Fourier zeros as conditions on residue-class counts), `TilingCriterion`, `DigitSets`, `CM` (**Coven–Meyerowitz: (T1) + (T2) ⇒ tile**; no orphan zeros ⇒ (T1); weak tiles of Z_{pⁿ} are tiles), `Cyclotomic` (`ZeroAt A d ↔ Φ_d ∣ A(X)`). See `../lean-pqr/README.md` for the table |

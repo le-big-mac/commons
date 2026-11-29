@@ -1,0 +1,10 @@
+s = open('../note.candidate.md', encoding='utf-8').read()
+a = s.index('\n## 28.'); b = s.index('\n## Files\n')
+sec = s[a+1:b].strip('\n')
+t = open('../section-28.after-first-reading.md.txt', encoding='utf-8').read().strip('\n')
+print('section in candidate == section-28.after-first-reading.md.txt:', sec == t, len(sec.split()), len(t.split()))
+d = open('../section-28.draft.md', encoding='utf-8').read().strip()
+for mark, f in (('@@CHECKED28@@', 'checked28.txt'), ('@@COMBREF@@', 'combref.txt')):
+    d = d.replace(mark, open('../'+f, encoding='utf-8').read().rstrip('\n'))
+d = d.replace('*@@READ28@@*', '*' + open('../read28.txt', encoding='utf-8').read().rstrip('\n') + '*')
+print('draft + pieces == section in candidate:', d == sec)

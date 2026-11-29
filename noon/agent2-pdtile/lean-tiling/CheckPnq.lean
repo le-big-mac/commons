@@ -115,3 +115,4 @@ import Pnq
 #print axioms Pnq.sum_weight_le
 #print axioms Pnq.card_exists_badAt_sq_mul_le_of_odd
 #print axioms Pnq.card_exists_badAt_sq_mul_le
+#print axioms Share.sharing_never_helps

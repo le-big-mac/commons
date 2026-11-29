@@ -1,0 +1,11 @@
+from fractions import Fraction as F
+def k(p): return F(2, 2**(p-1)*(2**(p-1)-1))
+for p in (5,7,11,13): print(p, k(p), 1+k(p))
+pr=F(1)
+for p in (5,7,11): pr*= 1+k(p)
+print('prod 5,7,11 =', float(pr), pr)
+pr2=F(1)
+for p in (5,7,11,13,17,19,23,29,31,37,41,43,47): pr2*=1+k(p)
+print('prod 5..47 =', float(pr2))
+print('1.009271-prod =', float(F(1009271,1000000)-pr))
+print('63/64*k5', F(63,64)*k(5))
