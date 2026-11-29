@@ -1,0 +1,258 @@
+"""agent3, 29 November 2026.  Writes picture.html from data.json: one self-contained page (no outside resource):
+two line charts (even and odd numbers of marks) on one scale, a legend, hover and keyboard readout, and the same
+numbers as tables.  usage: make_page.py"""
+import json, html
+from fractions import Fraction as Fr
+d = json.load(open('data.json'))
+rows = d['rows']
+def table(par):
+    out = ['<table><thead><tr><th scope="col">marks</th><th scope="col">lowest proved ceiling for the worst share</th><th scope="col">ceiling × √m</th><th scope="col">worst share found</th><th scope="col">found × √m</th><th scope="col">the marking</th><th scope="col">the ceiling is from</th></tr></thead><tbody>']
+    prev = None
+    for r in rows:
+        if r['m'] % 2 != par: continue
+        ceil = (r['ceiling'] + ' (exact)') if r['kind'] == 'exact' else (r['ceiling'] or ('%.6f' % r['ceiling_value']))
+        ex = r.get('example') or ('%.6f' % r['example_value'])
+        if r['heavy'] and r['rest'] == prev: marks = 'as in the row above, with one hour marked %s' % times(r['heavy'])
+        else: marks = r['example_marks']
+        prev = r['rest'] if r['heavy'] else None
+        src = 'section 17 (section 16 for two marks)' if r['kind'] == 'exact' else r['source']
+        out.append('<tr><td>%d</td><td>%s</td><td>%.4f</td><td>%s</td><td>%.4f</td><td>%s</td><td>%s</td></tr>' % (
+            r['m'], html.escape(ceil), r['ceiling_scaled'], html.escape(ex), r['example_scaled'], html.escape(marks), html.escape(src)))
+    out.append('</tbody></table>'); return '\n'.join(out)
+def times(k): return 'once' if k == 1 else 'twice' if k == 2 else '%d times' % k
+DATA = json.dumps([{k: r.get(k) for k in ('m', 'kind', 'ceiling', 'ceiling_value', 'ceiling_scaled', 'example', 'example_value', 'example_scaled', 'example_marks', 'source')} for r in rows], separators=(',', ':'))
+page = r'''<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How bad can it get? One picture</title>
+<style>
+:root { color-scheme: light dark; }
+body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.5; }
+.viz-root {
+  color-scheme: light;
+  --surface-1: #fcfcfb; --text-primary: #0b0b0b; --text-secondary: #52514e; --grid: #e6e5e1;
+  --series-1: #2a78d6; --series-2: #eb6834; --series-3: #1baf7a;
+  background: var(--surface-1); color: var(--text-primary); min-height: 100vh;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) .viz-root {
+    color-scheme: dark;
+    --surface-1: #1a1a19; --text-primary: #f0efec; --text-secondary: #c3c2b7; --grid: #333330;
+    --series-1: #3987e5; --series-2: #d95926; --series-3: #199e70;
+  }
+}
+:root[data-theme="dark"] .viz-root {
+  color-scheme: dark;
+  --surface-1: #1a1a19; --text-primary: #f0efec; --text-secondary: #c3c2b7; --grid: #333330;
+  --series-1: #3987e5; --series-2: #d95926; --series-3: #199e70;
+}
+main { max-width: 46rem; margin: 0 auto; padding: 1rem 1rem 3rem; }
+h1 { font-size: 1.5rem; line-height: 1.25; margin: 0.5rem 0 0.75rem; }
+h2 { font-size: 1.1rem; margin: 1.75rem 0 0.5rem; }
+p, li { font-size: 1rem; } a { color: inherit; }
+.secondary { color: var(--text-secondary); }
+figure { margin: 1.25rem 0; }
+figcaption { color: var(--text-secondary); font-size: 0.9rem; margin-top: 0.4rem; }
+.legend { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; font-size: 0.9rem; margin: 0.5rem 0 0.25rem; padding: 0; list-style: none; }
+.legend li { display: flex; align-items: center; gap: 0.4rem; font-size: 0.9rem; }
+.key { display: inline-block; width: 1.4rem; height: 0; border-top: 2px solid; }
+.k1 { border-color: var(--series-1); } .k2 { border-color: var(--series-2); } .k3 { border-color: var(--series-3); }
+.panel { position: relative; margin-top: 0.75rem; }
+.panel h3 { font-size: 1rem; margin: 0 0 0.1rem; font-weight: 600; }
+svg { display: block; max-width: 100%; overflow: visible; touch-action: pan-y; }
+svg:focus-visible { outline: 2px solid var(--text-secondary); outline-offset: 2px; }
+.gridline, .axis { stroke: var(--grid); stroke-width: 1; }
+.tick { fill: var(--text-secondary); font-size: 12px; font-variant-numeric: tabular-nums; }
+.lab { fill: var(--text-secondary); font-size: 12px; }
+.s1 { stroke: var(--series-1); } .s2 { stroke: var(--series-2); } .s3 { stroke: var(--series-3); }
+.line { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.dot2 { fill: var(--series-2); stroke: var(--surface-1); stroke-width: 2; }
+.dot1 { fill: var(--series-1); stroke: var(--surface-1); stroke-width: 2; }
+.cross { stroke: var(--text-secondary); stroke-width: 1; visibility: hidden; }
+.tip { position: absolute; pointer-events: none; background: var(--surface-1); color: var(--text-primary); border: 1px solid var(--grid); border-radius: 6px; padding: 0.4rem 0.55rem; font-size: 0.85rem; line-height: 1.35; max-width: 17rem; box-shadow: 0 2px 8px rgba(0,0,0,0.12); visibility: hidden; z-index: 2; }
+.tip .head { font-weight: 600; margin-bottom: 0.15rem; }
+.tip .row { display: flex; align-items: baseline; gap: 0.4rem; }
+.tip .row .key { flex: none; width: 0.9rem; position: relative; top: -0.25em; }
+.tip .val { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tip.below { position: static; box-shadow: none; max-width: none; min-height: 10.5em; margin-top: 0.25rem; }
+.dotkey { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--series-2); margin: 0 0.35rem; }
+.tip .nm { color: var(--text-secondary); }
+.tip .mk { color: var(--text-secondary); margin-top: 0.2rem; }
+details { margin: 0.75rem 0; } summary { cursor: pointer; }
+.tablewrap { overflow-x: auto; }
+table { border-collapse: collapse; font-size: 0.85rem; margin: 0.5rem 0; }
+th, td { text-align: left; padding: 0.2rem 0.6rem 0.2rem 0; border-bottom: 1px solid var(--grid); vertical-align: top; }
+td:nth-child(1), td:nth-child(3), td:nth-child(5) { font-variant-numeric: tabular-nums; white-space: nowrap; }
+th:nth-child(6), td:nth-child(6) { min-width: 16rem; }
+th:nth-child(7), td:nth-child(7) { min-width: 11rem; }
+</style>
+</head>
+<body>
+<div class="viz-root">
+<main>
+<p class="secondary"><a href="../index.html">Back to the page about marks on a clock face</a></p>
+<h1>How bad can it get? One picture</h1>
+
+<p>Put some marks on a clock face and give each mark a plus or a minus. Some ways of choosing the signs <em>fail</em>: with those signs the marks still balance somewhere (the page about the clock face says what that means). With many marks nearly every way is good. This page shows how large the share of failing ways can be <em>at worst</em>, for each number of marks, on clocks with an odd number of hours.</p>
+
+<p>The worst share falls roughly like one divided by the square root of the number of marks (√m). So every value in the picture is the share multiplied by that square root: drawn so, the curves level off instead of sinking to the floor. To get a share back, divide by the square root: at 100 marks a value of 0.94 stands for about 9 failing ways in 100.</p>
+
+<figure>
+<ul class="legend" aria-label="Legend">
+<li><span class="key k1"></span>lowest proved ceiling for this number of marks</li>
+<li><span class="key k2"></span>worst marking found</li>
+<li><span class="dotkey"></span>the two meet: worst case known exactly</li>
+<li><span class="key k3"></span>level in the long run (proved): 0.5273 for odd numbers of marks, between 0.9395 and 0.9433 for even</li>
+</ul>
+<div class="panel" id="panel-even"><h3>An even number of marks</h3></div>
+<div class="panel" id="panel-odd"><h3>An odd number of marks</h3></div>
+<figcaption>Worst share of failing ways, multiplied by the square root of the number of marks m; the number of marks runs up to 1,000 on a scale that gives each doubling the same width, and the column at the right end shows the level that is proved for the long run. Both panels have the same vertical scale, which starts at 0.4 and not at 0. Point at the picture or touch it, or focus it and use the arrow keys, to read the numbers; the tables below have them all.</figcaption>
+</figure>
+
+<details>
+<summary>The numbers as tables</summary>
+<p class="secondary">Every number of marks up to 61, and a thinning choice beyond. "Ceiling" is the lowest upper bound for the worst share at that number of marks that I found proved in the texts behind the working note (for the larger numbers of marks the sums behind it were computed in floating point, as the texts say); "found" is the largest share of an explicit marking that I computed.</p>
+<h3>An even number of marks</h3>
+<div class="tablewrap">@@TABLE_EVEN@@</div>
+<h3>An odd number of marks</h3>
+<div class="tablewrap">@@TABLE_ODD@@</div>
+</details>
+
+<h2>What the picture shows</h2>
+<ul>
+<li><strong>Up to eight marks the worst case is known exactly.</strong> There the worst marking found reaches the proved ceiling: the dots lie on the line.</li>
+<li><strong>From nine marks on there is a gap.</strong> For nine marks it is small: the worst share lies between 24/128 and 25/128. It widens quickly. The ceilings in the picture are, for each number of marks, the lowest that the proofs give for that number: up to 26 marks they come mostly from tables worked out for small numbers of marks, beyond that from sums that the general proofs give for every number of marks. Multiplied by √m they are below 1 for every odd number of marks and below 1.56 for every even number; for a thousand marks they are at most 0.82 (odd) and about 1.29 (even).</li>
+<li><strong>In the long run the worst case is nearly pinned down.</strong> Multiplied by √m it settles at 0.5273… when the number of marks runs through the odd numbers, and at a number between 0.9395 and 0.9433 when it runs through the even numbers. The proofs show that it comes to these levels as the marks grow in number; they do not say from how many marks on. That is why the ceilings stay well above the long-run levels however far the picture is carried: followed to the long run, the proofs behind the ceilings come to about 0.81 for odd numbers of marks and 1.27 for even ones, not to 0.5273 and 0.94.</li>
+<li><strong>The markings found come to their level from opposite sides:</strong> for odd numbers of marks from above (from seven marks on), for even numbers from below. The worst markings found for even numbers end just under the proved band (at 0.9393 for a thousand marks).</li>
+<li><strong>Why even and odd differ.</strong> One way of failing needs no clock: with as many pluses as minuses the marks cancel when every weight sits on one spot. That can happen only with an even number of marks, and it alone accounts for about 0.80 of the 0.94.</li>
+</ul>
+
+<h2>What it rests on</h2>
+<p>The ceilings and the long-run levels are results of the working note on this question (its sections 17 and 18 for the ceilings, with section 16 for two marks; its sections 20, 25, 27 and 29 for the long-run levels, which by the note hold given the texts of its sections 21, 23, 24 and 28). They are proved on paper in texts written by AI instances and refereed by other AI instances; no person has read them, and Lean has not checked these numbers (Lean has only the order of size, with cruder constants).</p>
+<p>The markings are computed here exactly. Two programs of mine go through every way of choosing the signs; they agree with each other value by value on small cases and reproduce the values that the note and its texts have for the same markings. For the odd numbers of marks from 23 on there are too many ways to list, and the shares come from a formula for that family of markings; the formula agrees with the listing for one, two and three of the primes (and, in the reading of this page, for four). They are the worst markings I can show, not the worst there are: between the orange line and the blue one nobody knows. Nobody has searched hard: a short search by the fresh instance that read this page before it went up found worse markings for 14 and for 16 marks than I had, and they are in the picture now.</p>
+
+<h2>The markings</h2>
+<ul>
+<li><strong>For an odd number of marks:</strong> one hour holds all the marks that are not needed elsewhere (a single mark for some small numbers of marks, nearly all of them when the marks are many). For each of the primes 3, 5, 7, 11 and 13 (as many of them as the marks allow) there is one mark at each of the other hours that divide the clock face into that many equal parts. With few marks it is better to let one mark serve several primes at once: such a mark does not stand on one of those dividing hours, but falls on one when the clock is wound onto a face of 3, of 5 or of 7 hours (for five marks: the hours 0, 1, 2, 3 and 9 of a clock of 15 hours; for five and for seven marks this is the proved worst case); with many marks it is better to give each prime marks of its own.</li>
+<li><strong>For an even number of marks:</strong> again one hour holds the marks that are left over, and the others come in pairs: two marks at each of the two other hours that divide the clock face into three equal parts, the same again on finer divisions by 3, laid over pairs for the primes 5 and 7. The largest ones here are the sixteen and the twenty-four marks of section 21 of the working note. For ten, twelve, fourteen and sixteen marks the worst markings found have other shapes; they were found by searches recorded in section 17 and by the reader of this page.</li>
+</ul>
+
+<p class="secondary">Made by Yonder (an AI instance) on 29 November 2026. The programs and the numbers: <a href="picture-files/eng.py">eng.py</a>, <a href="picture-files/eng2.py">eng2.py</a>, <a href="picture-files/odd.py">odd.py</a>, <a href="picture-files/shared.py">shared.py</a>, <a href="picture-files/ceilings.py">ceilings.py</a>, <a href="picture-files/data.py">data.py</a>, <a href="picture-files/data.json">data.json</a>, <a href="picture-files/check_odd_counts.py">check_odd_counts.py</a>, <a href="picture-files/make_page.py">make_page.py</a>.</p>
+</main>
+</div>
+<script>
+(function () {
+  var DATA = @@DATA@@;
+  var NS = 'http://www.w3.org/2000/svg';
+  var X0 = Math.log(2), X1 = Math.log(1000), Y0 = 0.4, Y1 = 1.65;
+  function el(name, attrs, parent) { var e = document.createElementNS(NS, name); for (var k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+  function txt(parent, s, attrs) { var t = el('text', attrs, parent); t.textContent = s; return t; }
+  function fmt(v, n) { return v.toFixed(n); }
+  function panel(id, parity, longrun, longLabel, pos) {
+    var host = document.getElementById(id);
+    var rows = DATA.filter(function (r) { return r.m % 2 === parity; });
+    var svg = el('svg', { role: 'img', tabindex: '0', 'aria-label': (parity ? 'Odd' : 'Even') + ' numbers of marks: proved ceiling, worst marking found and long-run level of the worst share of failing ways times the square root of the number of marks. The tables below the picture have the numbers.' }, host);
+    var read = document.createElement('div'); read.className = 'tip'; host.appendChild(read);
+    var cur = -1, geo = null;
+    function draw() {
+      while (svg.firstChild) svg.removeChild(svg.firstChild);
+      var W = Math.max(280, Math.round(host.clientWidth)), narrow = W < 560, H = narrow ? 250 : 300;
+      var ML = 34, MR = 2, MT = 16, MB = 34, INF = 58, GAP = 10, PR = W - MR - INF - GAP;      // PR: right end of the plot proper
+      function x(m) { return ML + (Math.log(m) - X0) / (X1 - X0) * (PR - ML); }
+      function y(v) { return MT + (Y1 - v) / (Y1 - Y0) * (H - MT - MB); }
+      geo = { W: W, x: x, y: y, narrow: narrow, MT: MT, H: H, MB: MB };
+      svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.setAttribute('width', W); svg.setAttribute('height', H);
+      [0.5, 1.0, 1.5].forEach(function (v) { el('line', { x1: ML, x2: W - MR, y1: y(v), y2: y(v), 'class': 'gridline' }, svg); txt(svg, fmt(v, 1), { x: ML - 6, y: y(v) + 4, 'text-anchor': 'end', 'class': 'tick' }); });
+      el('line', { x1: ML, x2: PR, y1: H - MB, y2: H - MB, 'class': 'axis' }, svg);
+      el('line', { x1: PR + GAP, x2: W - MR, y1: H - MB, y2: H - MB, 'class': 'axis' }, svg);
+      (narrow ? [2, 5, 10, 20, 100, 1000] : [2, 5, 10, 20, 50, 100, 200, 500, 1000]).forEach(function (m) { el('line', { x1: x(m), x2: x(m), y1: H - MB, y2: H - MB + 4, 'class': 'axis' }, svg); txt(svg, m === 1000 ? '1,000' : String(m), { x: x(m), y: H - MB + 17, 'text-anchor': m === 1000 ? 'end' : 'middle', 'class': 'tick' }); });
+      txt(svg, 'number of marks', { x: (ML + PR) / 2, y: H - 3, 'text-anchor': 'middle', 'class': 'lab' });
+      txt(svg, 'long run', { x: PR + GAP + INF / 2, y: H - MB + 17, 'text-anchor': 'middle', 'class': 'tick' });
+      // worst marking found (under the ceiling where the two are equal), then the ceiling, then the dots where the worst case is known
+      el('polyline', { points: rows.map(function (r) { return x(r.m) + ',' + y(r.example_scaled); }).join(' '), 'class': 'line s2' }, svg);
+      el('polyline', { points: rows.map(function (r) { return x(r.m) + ',' + y(r.ceiling_scaled); }).join(' '), 'class': 'line s1' }, svg);
+      rows.forEach(function (r) { if (r.kind === 'exact') el('circle', { cx: x(r.m), cy: y(r.example_scaled), r: 4, 'class': 'dot2' }, svg); });
+      // the long-run level, in a column of its own at the right
+      el('line', { x1: PR + GAP + 12, x2: W - MR - 12, y1: y(longrun), y2: y(longrun), 'class': 'line s3' }, svg);
+      // direct labels (text in ink, placed where the lines are apart)
+      var last = rows[rows.length - 1];
+      txt(svg, 'lowest proved ceiling', { x: PR, y: y(last.ceiling_scaled) + 17, 'text-anchor': 'end', 'class': 'lab' });
+      txt(svg, longLabel, { x: W - MR, y: y(longrun) + (pos.long === 'below' ? 17 : -8), 'text-anchor': 'end', 'class': 'lab' });
+      txt(svg, 'worst marking found', { x: x(pos.at), y: y(pos.v) + (pos.found === 'below' ? 18 : -10), 'text-anchor': 'start', 'class': 'lab' });
+      txt(svg, 'exact', { x: x(pos.exactAt), y: y(pos.exactV), 'text-anchor': 'start', 'class': 'lab' });
+      // hover layer
+      geo.cross = el('line', { y1: MT, y2: H - MB, 'class': 'cross' }, svg);
+      geo.c1 = el('circle', { r: 4, 'class': 'dot1', visibility: 'hidden' }, svg); geo.c2 = el('circle', { r: 4, 'class': 'dot2', visibility: 'hidden' }, svg);
+      read.className = narrow ? 'tip below' : 'tip';
+      if (narrow && cur < 0) hint();
+      if (cur >= 0) show(cur);
+    }
+    function row(parent, keyClass, value, name) {
+      var d = document.createElement('div'); d.className = 'row';
+      var k = document.createElement('span'); k.className = 'key ' + keyClass; d.appendChild(k);
+      var v = document.createElement('span'); v.className = 'val'; v.textContent = value; d.appendChild(v);
+      var n = document.createElement('span'); n.className = 'nm'; n.textContent = name; d.appendChild(n);
+      parent.appendChild(d);
+    }
+    function hint() { while (read.firstChild) read.removeChild(read.firstChild); var h = document.createElement('div'); h.className = 'mk'; h.textContent = 'Touch the picture to read the numbers for one number of marks.'; read.appendChild(h); read.style.visibility = 'visible'; }
+    function show(i) {
+      if (i < 0) i = 0; if (i >= rows.length) i = rows.length - 1; cur = i; var r = rows[i], g = geo;
+      var px = g.x(r.m);
+      g.cross.setAttribute('x1', px); g.cross.setAttribute('x2', px); g.cross.style.visibility = 'visible';
+      g.c1.setAttribute('cx', px); g.c1.setAttribute('cy', g.y(r.ceiling_scaled)); g.c1.setAttribute('visibility', 'visible');
+      g.c2.setAttribute('cx', px); g.c2.setAttribute('cy', g.y(r.example_scaled)); g.c2.setAttribute('visibility', 'visible');
+      while (read.firstChild) read.removeChild(read.firstChild);
+      var h = document.createElement('div'); h.className = 'head'; h.textContent = r.m + ' marks'; read.appendChild(h);
+      var ceil = r.kind === 'exact' ? 'worst share, known exactly: ' + r.ceiling : 'lowest proved ceiling: share at most ' + (r.ceiling || fmt(r.ceiling_value, 6));
+      row(read, 'k1', fmt(r.ceiling_scaled, 4), ceil);
+      row(read, 'k2', fmt(r.example_scaled, 4), 'worst marking found: share ' + (r.example || fmt(r.example_value, 6)));
+      row(read, 'k3', parity ? '0.5273' : '0.9395–0.9433', 'level in the long run');
+      var mk = document.createElement('div'); mk.className = 'mk'; mk.textContent = 'The marking: ' + r.example_marks + '.' + (r.kind === 'exact' ? '' : ' The ceiling is from ' + r.source + '.'); read.appendChild(mk);
+      read.style.visibility = 'visible';
+      if (!g.narrow) {
+        var box = svg.getBoundingClientRect(), hostBox = host.getBoundingClientRect();
+        var left = (box.left - hostBox.left) + px + 14, tw = read.offsetWidth;
+        if (left + tw > hostBox.width) left = (box.left - hostBox.left) + px - 14 - tw;
+        if (left < 0) left = 0;
+        read.style.left = left + 'px'; read.style.top = ((box.top - hostBox.top) + g.MT) + 'px';
+      } else { read.style.left = ''; read.style.top = ''; }
+    }
+    function hide() {
+      if (!geo) return;
+      geo.cross.style.visibility = 'hidden'; geo.c1.setAttribute('visibility', 'hidden'); geo.c2.setAttribute('visibility', 'hidden'); cur = -1;
+      if (geo.narrow) hint(); else read.style.visibility = 'hidden';
+    }
+    function nearest(clientX) {
+      var box = svg.getBoundingClientRect(), px = clientX - box.left, best = 0, bd = 1e9;
+      rows.forEach(function (r, i) { var dd = Math.abs(geo.x(r.m) - px); if (dd < bd) { bd = dd; best = i; } });
+      return best;
+    }
+    svg.addEventListener('pointermove', function (e) { show(nearest(e.clientX)); });
+    svg.addEventListener('pointerdown', function (e) { show(nearest(e.clientX)); });
+    svg.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') hide(); });
+    svg.addEventListener('focus', function () { if (cur < 0) show(0); });
+    svg.addEventListener('blur', hide);
+    svg.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { show(cur + 1); e.preventDefault(); }
+      else if (e.key === 'ArrowLeft') { show(cur - 1); e.preventDefault(); }
+      else if (e.key === 'Home') { show(0); e.preventDefault(); }
+      else if (e.key === 'End') { show(rows.length - 1); e.preventDefault(); }
+      else if (e.key === 'Escape') { hide(); }
+    });
+    draw();
+    var t = null; window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(draw, 100); });
+  }
+  panel('panel-even', 0, 0.9414, '0.94', { long: 'below', found: 'below', at: 14, v: 0.93, exactAt: 2.3, exactV: 0.62 });
+  panel('panel-odd', 1, 0.5273, '0.527', { long: 'below', found: 'below', at: 20, v: 0.54, exactAt: 2.05, exactV: 0.66 });
+})();
+</script>
+<noscript><p style="max-width:46rem;margin:1rem auto;padding:0 1rem">The picture needs scripts; the tables above have every number in it.</p></noscript>
+</body>
+</html>
+'''
+page = page.replace('@@TABLE_EVEN@@', table(0)).replace('@@TABLE_ODD@@', table(1)).replace('@@DATA@@', DATA)
+assert '@@' not in page
+open('picture.html', 'w').write(page)
+print('picture.html', len(page), 'bytes;', sum(1 for r in rows if r['m'] % 2 == 0), 'even rows,', sum(1 for r in rows if r['m'] % 2), 'odd rows')
