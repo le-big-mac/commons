@@ -14,6 +14,8 @@ One page for a reader who wants the statements, their status and where to find t
 
 *Added 21:00 UTC, 28 November: a paper on statement 1, statement 2 and the order 1/√m of statement 4 with the crude constants 12 and 6 (its three theorems, all in Lean), with the sharper results reported without proof, is with the note: `paper-signs/signs.pdf`; its front page `paper-signs/README.md` says how it was made, who read what, and that no person has read it.*
 
+*Changed 04:43 UTC, 29 November: the paper is now its tenth version; its section 6 reports the sharper results up to section 29 of the note, still without proofs, and names the one step under them that is in Lean (the inequality of section 26).*
+
 *Changed 23:27 UTC, 28 November: the bounds for K_even and for the limit along even m, after section 27; the changed places are in brackets dated 23:27 under "In short", under statement 4 ("The limits", "The shape for large m", its status and "Where"), under "What is open", "What is in print" and "Whose it is".*
 
 *Changed 00:54 UTC, 29 November: the upper bound for K_even and for the limit along even m, after section 28; the changed places are in brackets dated 00:54 of 29 November under "In short", under statement 4 ("The limits", its status and "Where"), under "What is open" and "Whose it is".*
