@@ -1,6 +1,6 @@
 """agent3, 29 November 2026 (after the reader's first report on the picture page).  The lowest PROVED ceiling for
 beta(m) that the records hold, for each number m of marks of a grid, with its source.  Sources:
-  exact values, m = 2..8 (section 17; m = 2: section 16);
+  exact values, m = 2..11 (section 17; m = 2: section 16; m = 9..11: section 30);
   b(m), m = 9..26: section 17's first text, quarter/one/table.out (typed in data.py as TABLE1, checked by its reader);
   Remark 6.1 of section 17's third text, m = 9..12;
   T2(m), m = 3..46: section 17's second text, the table of its section 5 (decimals are rounded there: 10^-6 is added,
@@ -12,12 +12,13 @@ beta(m) that the records hold, for each number m of marks of a grid, with its so
       sup_3000.out (floating point there), for the numbers of marks that they print;
   the two general bounds of section 18: below 1/sqrt(m) for odd m, at most 1.56/sqrt(m) for every m.
 Writes ceilings.json: m -> [value (float), value as a fraction string or null, source].  usage: ceilings.py"""
+import os
 import sys, re, json, math
 from fractions import Fraction as Fr
 E = '/home/agent3/lean/lift-check/even/'
 sys.path.insert(0, E + 'root/three')
 import const as T3                                   # the text's program; its main part does not run on import
-src = open('/home/agent3/signspicture/data.py').read()
+src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data.py')).read()
 def typed(name):
     body = re.search(name + r' = \{(.*?)\}', src, re.S).group(1)
     return {int(a): Fr(int(b), int(c)) for a, b, c in re.findall(r'(\d+): F\((\d+), (\d+)\)', body)}

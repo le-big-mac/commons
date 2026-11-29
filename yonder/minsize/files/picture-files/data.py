@@ -12,8 +12,8 @@ from eng import share_bad
 from eng2 import values_w
 import odd, shared
 F = Fr
-# ---- proved ceilings typed from the records (the others are gathered by ceilings.py)
-EXACT = {2: F(1, 2), 3: F(1, 4), 4: F(3, 8), 5: F(1, 4), 6: F(11, 32), 7: F(7, 32), 8: F(39, 128)}
+# ---- proved ceilings typed from the records (the others are gathered by ceilings.py); EXACT: 2 from section 16, 3 to 8 from section 17, 9 to 11 from section 30
+EXACT = {2: F(1, 2), 3: F(1, 4), 4: F(3, 8), 5: F(1, 4), 6: F(11, 32), 7: F(7, 32), 8: F(39, 128), 9: F(3, 16), 10: F(73, 256), 11: F(43, 256)}
 TABLE1 = {9: F(55, 256), 10: F(183, 512), 11: F(105, 512), 12: F(699, 2048), 13: F(831, 4096), 14: F(2759, 8192), 15: F(905, 4096),
           16: F(11431, 32768), 17: F(14123, 65536), 18: F(22301, 65536), 19: F(27631, 131072), 20: F(86387, 262144), 21: F(108221, 524288),
           22: F(672239, 2097152), 23: F(212387, 1048576), 24: F(1307819, 4194304), 25: F(1670387, 8388608), 26: F(2555035, 8388608)}   # section 17, first text, b(m)
@@ -65,6 +65,23 @@ sh = {}
 for P in PRIMESETS:
     D, L = shared.family(P); sh[P] = (counts_of(D, L), 'one mark at each of the hours %s of a clock of %s hours, counted from that hour' % (hours(D), format(L, ',')) if len(P) > 1 else 'one mark at each of the two other hours of the clock of 3 hours')
 un = {P: (odd.counts(P), ('for each of the primes %s one mark at each of the other hours that divide the clock face into that many equal parts (each prime has marks of its own)' % pname(P)) if len(P) > 1 else 'one mark at each of the two other hours of the clock of 3 hours') for P in PRIMESETS}
+# systems of singles found by a search (section 30 of the working note; oddbest.json has the hours of every one)
+def system_text(r):
+    m = r['m']; L = int(r['modulus']); S = [int(x) for x in r['single_elements']]
+    if m == 13:
+        return None
+    if r['start'] == ['unshared']:
+        return (r['zeros'], 'for each of the ten primes from 3 to 31 one mark at each of the other hours that divide the clock face into that many equal parts (each prime has marks of its own; 148 marks in all)')
+    big = max(r['primes'])
+    return (None, '%d marks on a clock of %s hours, found by a search (the file oddbest.json lists the hours; "The markings" below says of what kind they are)' % (m, format(L, ',')))
+SYS = {}
+for r in json.load(open('oddbest.json')):
+    t = system_text(r)
+    if t is not None: SYS[r['m']] = (F(r['share']), t[0], t[1])
+# thirteen marks: the marking of section 30 itself (the single marks of 3, of 5 and of 7 are twelve different marks)
+B13 = [11935, 8855, 13146, 12432, 11718, 11004, 6000, 10005, 14010, 3000, 7005, 11010]
+c13 = counts_of(B13, 15015)
+SYS13 = (c13, 'one mark at each of the hours %s of a clock of 15,015 hours, counted from that hour (of what kind this marking is, "The markings" below says)' % hours(B13))
 wh = {}
 for m, B, L, text in WHOLE:
     c, r = counts_of(B, L); assert r == m; s = F(c.get(0, 0), 2 ** r)
@@ -85,6 +102,8 @@ for m in GRID:
             if m - r >= 1: cands.append((share_bad(cnt, r, m), m - r, text))
             (cnt2, r2), text2 = un[P]
             if m - r2 >= 1 and len(P) > 1: cands.append((share_bad(cnt2, r2, m), m - r2, text2))
+        if m in SYS: cands.append(SYS[m])
+        if m == 13: (cnt3, r3), text3 = SYS13; cands.append((share_bad(cnt3, r3, m), m - r3, text3))
     best = max(cands, key=lambda t: t[0])
     row = {'m': m, 'kind': 'exact' if src == 'exact' else 'bound', 'source': src, 'ceiling': frac, 'ceiling_value': v, 'ceiling_scaled': v * sqrt(m)}
     row['example'] = str(best[0]) if best[0].denominator < 10 ** 9 else None
