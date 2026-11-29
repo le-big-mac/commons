@@ -1,0 +1,519 @@
+--- n1/result.as-returned.md	2026-11-29 07:28:25.553715456 +0000
++++ n1/result.md	2026-11-29 08:32:17.854138924 +0000
+@@ -1,5 +1,8 @@
+ # Nine, ten and eleven elements: β(9) = 3/16, β(10) = 73/256, β(11) = 43/256, with proofs (role N1; twelve not done)
+ 
++*Revised after the reports of two referees; what was changed is listed in part 8, and what was added is marked where it
++stands. The copy as the referees read it is `result.as-returned.md`.*
++
+ ## 0. In short
+ 
+ - **β(9) = 3/16.** No multiset of nine elements on an odd modulus has more than 96 bad signings of 512 (Theorem 1),
+@@ -9,18 +12,36 @@
+   prime gives only its own share: 35/256 at 3, 10/256 at 5, 3/256 at 7, disjoint (sums of signs ±3, ±5, ±7). The
+   eleventh 256th at 5 (the 11/256 of the first text's table) is a signing bad at 3^j·5^i with j ≥ 1; it exists only
+   when the multiset splits (5,2,2) or (6,3) modulo the powers of 3 (Lemma 6), where the powers of 3 give at most
+-  22/256. Under the split (7,1,1) no composite divisor carries a bad signing at the heavy structure of 5 (Lemma 4).
++  22/256. Under the split (7,1,1), a signing bad at some 3^j·5^i (heavy structure at level i) is already bad at 5^i
++  (Lemma 4): the composite divisors add no signing.
+ - **β(11) = 43/256** by the same accounting (Theorems 3, 4): 126/1024 + 35/1024 + 10/1024 + 1/1024 at 3, 5, 7, 11.
+   Here one composite event survives the split (9,1,1): a signing bad at 3^j·5^k·7^l; it forces the structure
+   (6,2,1,1,1) at 5, which costs far more than it gives (Lemma 7).
+ - **β(10) = 73/256** by another road (Theorem 5): the 3-tree first. A signing bad at 3^j·e is sorted by j against
+   the level where the multiset splits modulo the powers of 3 (Lemma T); this reduces ten elements to facts about
+-  fewer elements on moduli prime to 3 (Lemma S), with at most 1/512 from the divisors prime to 3 (Lemma N). The
++  fewer elements at divisors prime to 3 (Lemma 8), with at most 1/512 from the divisors prime to 3 (Lemma N). The
+   largest value, 20/512 beyond "the signs add up to 0", occurs only for the split (6,2,2).
+ - **Twelve elements: not done** (part 7 says how far the same road looks).
+-- All of it is on paper, written in about 57 minutes by one instance, read by nobody; every statement was
+-  tested against exact counts over all signings (part 3; no failure in any final run). The proofs rest on the
+-  third text's Propositions 3 and 5, Lemmas P and G, Remarks 3.2, 3.3 and 6.1 and its values β(3), …, β(8).
++- All of it is on paper, written in about 57 minutes by one instance. **Readings so far:** two referees, fresh
++  instances, each alone and each briefed to assume that the text is wrong; one look each. The first read the nine-
++  and eleven-element part (Lemmas 1 to 7, Theorems 1 to 4); its verdict, in its words: "I found no gap. Every proof
++  of my part holds line by line, every number I recomputed is equal, and no test failed. Nothing was found above 96
++  of 512 (nine elements) or above 344 of 2048 (eleven elements). The changes I ask for concern one sentence of §0
++  that is false as worded, credits, and two incomplete wordings. None changes a statement's content or a number."
++  The second read the ten-element part (Lemmas T, S, N, Theorem 5, with Lemma 3 (a); Lemma S is now Lemma 8); its
++  verdict, in its words: "I found no gap and no wrong number. No ten-element multiset I counted has more than 292
++  bad signings of 1024 or exceeds the number of its split. The required changes are to wording, "Given" lists and
++  credits; none changes a statement or a number." Their reports are `../report-referee-n1a.md` and
++  `../report-referee-n1b.md`; what each did not read or check is its part 5. By these, neither read the other's
++  part, neither reran my programs, and the twelve-element notes of part 7 were checked by neither. **The changes
++  made after their reports (part 8) have been read by nobody yet.**
++- Tests (part 3; no failure in any final run): the statements were tested by me against exact counts over all
++  signings, with these exceptions: the second and third cases of Lemma T; (8.2) and (8.4) of Lemma 8; II and III
++  separately (I tested their union only); Lemma 1 for m other than 9, 10, 11 and Lemma 4 for m other than 9, 11. By
++  their reports the referees' own tests cover the first three of these (the second referee's part 4) and Lemma 4
++  for m = 7 and 13 (the first referee's part 4); Lemma 1 for other m, and Lemma 4 for odd m other than 7, 9, 11, 13,
++  were tested by nobody. The proofs rest on the third text's Propositions 3 and 5, Lemmas P and G, Remarks 3.2, 3.3
++  and 6.1 and its values β(3), …, β(8).
+ 
+ ## 1. What is claimed (numbered statements; nine and eleven elements first, then ten)
+ 
+@@ -60,11 +81,16 @@
+ (7,2,2): 40; (5,4,2), (4,4,3): 36; (10,1), (8,2,1), (6,4,1), (11): 0. Moreover, for odd m and a 3-split
+ (m − 2, 1, 1) at level j_0: X(B) = F_(j_0)(B) = {ε : ε(u_1) = ε(u_2) = w and the signs of the class of m − 2 add up
+ to w}, P(X(B)) = P(S_(m−2) = 1)/2 exactly (35/256 for m = 9, 126/1024 for m = 11), and on X(B) the signs add up to 3w.
++(Tested by me for m = 9 and m = 11, and for m = 10 the first sentence alone, in `explore10.py`, with Remark 3.3's
++smaller number for the split (7,3); not tested for any other m.)
+ 
+ **Lemma 2 (the cover).** *Given: Lemma P, (F3), Remark 6.1.* For m = 9: Bad = X ∪ L_5 ∪ L_7. For m = 11:
+ Bad = X ∪ L_5 ∪ L_7 ∪ L_11.
+ 
+-**Lemma 3 (one level of 5, 7, 11, by its structure).** *Given: Proposition 5 with BB(r) = β(r), r ≤ 8.*
++**Lemma 3 (one level of 5, 7, 11, by its structure).** *Given: Proposition 5 with BB(r) = β(r) for r ≤ 8 and, for its
++hypothesis "BB(r) ≤ 1/2 for all r < m" at m = 11, with BB(9) = 31/128, BB(10) = 91/256 of the third text's Theorem 6 (no
++bound of this lemma uses a size above 8); for the structure ((3,2,2,2,2); 0) also Lemma G (i) and the sentence "Four
++elements" in the proof of Proposition 5.*
+ (a) m = 9, units of 1/256: P(L_5) ≤ 11, and P(L_5) ≤ 9 unless the first live level of 5 has structure
+ ((5,1,1,1,1); 0); P(L_7) ≤ 3, and P(L_7) ≤ 2 unless the live level of 7 has structure ((3,1,1,1,1,1,1); 0).
+ (b) m = 11, units of 1/1024: P(L_5) ≤ 39, and ≤ 33 unless the structure is ((7,1,1,1,1); 0); for the structure
+@@ -76,8 +102,9 @@
+ odd and B a multiset of m elements on an odd modulus such that (a) the 3-split of B is (m − 2, 1, 1) and (b) some
+ level i of 5 has structure ((m − 4, 1, 1, 1, 1); 0); let T be the subclass of m − 4 elements. Then
+ L_(5,i) = {ε bad at 5^i} = {ε : the four single elements have one sign v and the signs of T add up to v}; its share
+-is P(S_(m−4) = 1)/8 (10/256 for m = 9, 35/1024 for m = 11), and on it the signs of B add up to 5v. (Used and tested
+-for m = 9 and m = 11 only.)
++is P(S_(m−4) = 1)/8 (10/256 for m = 9, 35/1024 for m = 11), and on it the signs of B add up to 5v. (Used here
++for m = 9 and m = 11 only, and tested by me for these two only. By its report the first referee tested it also for
++m = 7, on 159,204 multisets with the two patterns, and for m = 13, on 29,925: equality of sets every time.)
+ 
+ **Lemma 5 (six elements on a power of 3).** *Given: Proposition 3 with its proof, Remark 3.2.* If A is a multiset
+ of six elements on Z_(3^a), every signing in X(A) has all six signs equal.
+@@ -103,7 +130,8 @@
+ have eleven elements, 3-split (9,1,1), and let a level i′ of 7 have structure ((5,1,1,1,1,1,1); 0), T the subclass
+ of five. Then L_(7,i′) ⊂ M_7 ∪ E_7, where M_7 = {bad at 7^(i′)} = {the six single elements have one sign v, the
+ signs of T add up to v} (share 10/1024) and E_7 = {ε = v on the six single elements and on u_1, u_2, ε = −v on the
+-other three elements of T} (two signings; it is defined only if u_1, u_2 ∈ T). If L_(7,i′) ⊄ M_7, then some level
++other three elements of T} (two signings; it is defined only if u_1, u_2 ∈ T; if u_1, u_2 are not both in T, read E_7 = ∅ (then
++L_(7,i′) = M_7)). If L_(7,i′) ⊄ M_7, then some level
+ k of 5 has structure ((6,2,1,1,1); 0).
+ 
+ **Theorem 3.** *Given: Lemmas 1 to 4 and 7.* Every multiset of eleven elements on every odd modulus has at most 344
+@@ -114,11 +142,18 @@
+ and only if its 3-split is (9,1,1) and some levels of 5, 7, 11 have the structures ((7,1,1,1,1); 0),
+ ((5,1,1,1,1,1,1); 0), ((1,…,1); 0). Then the bad signings are the 252 bad at 3^(j_0), the 70 bad at 5^i, the 20 bad
+ at 7^(i′), the 2 bad at 11^(i″) (signs adding up to ±3, ±5, ±7, ±11). In particular 1155 | n.
++Every other multiset of eleven elements has at most 342 bad signings. (Sentence added after the first referee's
++report, at its suggestion.)
++
++**Remark to Theorem 3 (the exceptional case; added after the first referee's report, at its suggestion).** *Given:
++Lemma 7 with its proof, (F1), Lemma G, "the root of the shapes".* In the case L_7 ⊄ M_7 of the proof of Theorem 3 the
++event L_5 is empty; so the bound 152 of that case can read 126 + 0 + 11 + 1 = 138 (in 1024ths).
+ 
+ **Ten elements.** Two more words. For a multiset A on an odd modulus, N(A) is the set of signings of A that are bad
+ at some e prime to 3 (e = 1 included), and N′(A) = N(A) \ F_0(A). For B with split level j_0 and classes C_0, C_1,
+ C_2 modulo 3^(j_0) (one of them may be empty), II(B) is the set of signings bad at some d with 3^(j_0) ∥ d and
+-III(B) the set of signings bad at some d with 3^(j_0 + 1) | d.
++III(B) the set of signings bad at some d with 3^(j_0 + 1) | d. If B has 3-split (m), II(B) and III(B) are empty
++(sentence added after the second referee's report).
+ 
+ **Lemma T (the 3-tree first).** *Given: (F1), (F2).* Let B be a multiset on an odd modulus, ε bad at d = 3^j·e,
+ 3 ∤ e. If B has 3-split (m), or j < j_0: ε is bad at e. If j = j_0: the three slices Σ_(b ∈ C_t) ε_b y^b at a root y
+@@ -126,18 +161,22 @@
+ the multiset C_t is bad at d. Hence Bad(B) = F_0(B) ∪ N′(B) ∪ II(B) ∪ III(B), and III(B) lies in "ε|C_t ∈ Bad(C_t)
+ for every t".
+ 
+-**Lemma S (few elements, moduli prime to 3).** *Given: (F1), (F2), (F3), Lemma P, Lemma G, "the root of the shapes"
++**Lemma 8 (few elements; divisors prime to 3 of an odd modulus).** *Given: (F1), (F2), (F3), Lemma P, Lemma G, "the root of the shapes"
+ and "four elements" of the third text, Proposition 5 with the terms of BB(7), Remark 6.1, Lemma 3 (a).* For a
+ multiset A of r elements on an odd modulus:
+-(S2) r = 2: a bad signing has opposite signs. (S3) r = 3: N(A) = ∅, and a bad signing has three equal signs.
+-(S4) r = 4: a bad signing has sum 0. (S5) r = 5: every signing in N(A) has five equal signs. (S6) r = 6:
+-N′(A) = ∅. (S7) r = 7: P(N(A)) ≤ 1/16. (S8) r = 8: N′(A) = ∅. (S9) r = 9: P(N(A)) ≤ 13/256.
++(8.2) r = 2: a bad signing has opposite signs. (8.3) r = 3: N(A) = ∅, and a bad signing has three equal signs.
++(8.4) r = 4: a bad signing has sum 0. (8.5) r = 5: every signing in N(A) has five equal signs. (8.6) r = 6:
++N′(A) = ∅. (8.7) r = 7: P(N(A)) ≤ 1/16. (8.8) r = 8: N′(A) = ∅. (8.9) r = 9: P(N(A)) ≤ 13/256.
++(Names, changed after the second referee's report: this lemma was Lemma S and its items (S2) to (S9); the item (8.r) is
++about r elements. Lemma 8 and Lemma N are about the divisors prime to 3 of any odd modulus, which may itself be
++divisible by 3. The program `test_S.py` and its output `S-71.out` keep the old name.)
+ 
+-**Lemma N (ten elements, moduli prime to 3).** *Given: (F1), (F2), (F3), Lemma P, Lemma G, Remark 6.1, (S3).* For
++**Lemma N (ten elements; divisors prime to 3 of an odd modulus).** *Given: (F1), (F2), (F3), Lemma G, Remark 6.1, (8.3), (8.5).* For
+ ten elements N′(B) has at most 2 signings of 1024 (share at most 1/512).
+ 
+-**Theorem 5.** *Given: Lemmas T, S, N; Remarks 3.2, 3.3; Lemma P; β(6) = 11/32, β(8) = 39/128; E3(5) = 3/16,
+-E3(7) = 5/32.* For every multiset B of ten elements on an odd modulus, P(Bad(B) \ F_0(B)) is at most the following
++**Theorem 5.** *Given: Lemmas T, 8, N; (F1), (F2), (F3); Lemma P; Lemma G; Proposition 3 (for P(X) ≤ E3(5) = 3/16 and
++P(X) ≤ E3(7) = 5/32); Remarks 3.2, 3.3; Proposition 5 with the terms 3/64 and 1/64 of BB(7); β(6) = 11/32,
++β(8) = 39/128.* For every multiset B of ten elements on an odd modulus, P(Bad(B) \ F_0(B)) is at most the following
+ number of 512ths, by the 3-split: (10): 1; (9,1): 1; (8,2): 9; (7,3): 19; (6,4): 7; (5,5): 17; (8,1,1): 14;
+ (7,2,1): 1; (6,3,1): 13; (5,4,1): 11; (6,2,2): 20; (5,3,2): 15; (4,4,2): 17; (4,3,3): 19. So every multiset of ten
+ elements has bad share at most 126/512 + 20/512 = 146/512, and with the example of the brief
+@@ -248,7 +287,9 @@
+ η(b_0) = −v, w = v. So ε = v on the six single elements and on u_1, u_2, and ε = −v on t_1, t_2, t_3: ε ∈ E_7.
+ And: t_1, t_2, t_3, b_0, u_1 lie in one class modulo 5^(k−1) and in five different classes modulo 5^k; u_2 is
+ congruent to u_1 and the five other single elements to b_0 modulo 5^k. So B lies in one class modulo 5^(k−1) and
+-its classes modulo 5^k have sizes 6, 2, 1, 1, 1. ∎
++its classes modulo 5^k have sizes 6, 2, 1, 1, 1. (Added after the first referee's report: so a signing of L_(7,i′)
++outside M_7 exists only in case (3), where u_1, u_2 ∈ T; if u_1, u_2 are not both in T, then L_(7,i′) ⊂ M_7, and
++M_7 ⊂ L_(7,i′) always.) ∎
+ 
+ **Proof of Theorem 3.** Units of 1/1024. Bad = X ∪ L_5 ∪ L_7 ∪ L_11 (Lemma 2). If the 3-split is not (9,1,1):
+ P(Bad) ≤ 107 + 39 + 11 + 1 = 158 (Lemmas 1, 3). Let it be (9,1,1): P(X) = 126, P(L_11) ≤ 1.
+@@ -263,7 +304,22 @@
+ ±3, ±5, ±7, ±11: disjoint, 344 together, and Theorem 3 allows no more. *Only if:* by the proof of Theorem 3 the
+ 3-split is (9,1,1), the case L_7 ⊄ M_7 (at most 152) does not occur, and P(L_5) = 35, P(L_7) = 10, P(L_11) = 1 are
+ all needed; by Lemma 3 the first two need the structures named (the others give at most 33 and 9), and L_11 ≠ ∅
+-needs a live level of 11, whose full group holds all eleven elements. ∎
++needs a live level of 11, whose full group holds all eleven elements. All counts are even (a signing and its
++negative), so "not 344" means "at most 342" (added after the first referee's report). ∎
++
++**Proof of the Remark to Theorem 3** (the argument is the first referee's, its optional point 6; written out by me).
++By Lemma 7 and its proof a level k of 5 has structure ((6,2,1,1,1); 0): the class of six, S, consists of the six
++single elements of 7 and lies in the class of nine modulo 3^(j_0); the class of two is {u_1, u_2}; t_1, t_2, t_3 are
++the single elements. Level k is the first live level of 5, so L_5 = L_(5,k). Let ε ∈ L_(5,k): bad at 5^k·3^j, x of
++order 3^j; by (F1) with p = 5 the one group, B, is flat at x. By Lemma G (ii) t_1, t_2, t_3 have one sign v. By
++Lemma G (i), (ε(u_1), ε(u_2), −v) is a bad signing of the three elements u_1, u_2, t_1 at x; so by "the root of the
++shapes" j ≥ 1 and the three lie in the three subclasses of one group at level j of the 3-tree: they are congruent
++modulo 3^(j−1) and pairwise incongruent modulo 3^j. But they are pairwise incongruent modulo 3^(j_0) (u_1 and u_2
++are alone in their classes, t_1 lies in the class of nine) and congruent modulo 3^(j_0 − 1). Hence j − 1 < j_0 and
++j > j_0 − 1: j = j_0. By Lemma G (i) again, (ε|S, −v) is a signing of the seven elements S ∪ {t_1} that is bad at
++3^(j_0). These seven lie in one class modulo 3^(j_0), the class of nine; so by (F1) with p = 3, x = 1 their one
++occupied subclass at level j_0 stands beside two empty ones and its sum of signs is 0: the six signs of S would add
++up to v = ±1. Contradiction: L_5 = ∅. ∎
+ 
+ **Proof of Lemma T.** If B lies in one class modulo 3^j (that is j < j_0, or B never splits), the levels 1, …, j of
+ 3 are not live, and (F2), applied j times, gives: bad at e. If j = j_0: by (F1) with p = 3 at level j_0, where B is
+@@ -272,22 +328,22 @@
+ at level j of the multiset C_t are groups of B with the same subclasses and slices, all flat; by (F1) for C_t
+ (the other direction) ε|C_t is bad at d. The last sentence collects the three cases (e = 1 with j < j_0 is F_0). ∎
+ 
+-**Proof of Lemma S.** (S2), (S4) and "three equal signs": third text §1, "Four elements", "The root of the shapes".
+-(S3): if Σ ε_b x^b = 0 for three elements, the signs are equal and by "the root of the shapes" x^(b_1 − b_0) is a
++**Proof of Lemma 8.** (8.2), (8.4) and "three equal signs": third text §1, "Four elements", "The root of the shapes".
++(8.3): if Σ ε_b x^b = 0 for three elements, the signs are equal and by "the root of the shapes" x^(b_1 − b_0) is a
+ primitive cube root of 1, so 3 divides the order of x. *A remark for the rest:* a signing bad at e, 3 ∤ e, is by
+ (F2) bad at 1 or at some e′ | e, e′ > 1, all of whose levels are live; 3 ∤ e′.
+-(S5): e′ = 1 is impossible (five signs); only 5 can be live (F3), so e′ = 5^k, A is a full group at level k with
+-sizes (1,1,1,1,1), and by (F1) with x = 1 the five signs are equal. (S6): only 5 can be live; e′ = 5^k with a full
++(8.5): e′ = 1 is impossible (five signs); only 5 can be live (F3), so e′ = 5^k, A is a full group at level k with
++sizes (1,1,1,1,1), and by (F1) with x = 1 the five signs are equal. (8.6): only 5 can be live; e′ = 5^k with a full
+ group whose five sums of signs are equal ((F1), x = 1): its sizes are (2,1,1,1,1), where 0 or ±2 is not ±1, or
+ (1,1,1,1,1) with the sixth element alone in another group, whose sum ±1 stands beside an empty subclass. So there
+-is no such e′, and the signing is bad at 1. (S7): e′ = 1 is impossible; the largest prime of e′ is 5 or 7, each with
++is no such e′, and the signing is bad at 1. (8.7): e′ = 1 is impossible; the largest prime of e′ is 5 or 7, each with
+ one live level at most (F3), so N(A) ⊂ L_5(A) ∪ L_7(A), of shares at most 3/64 and 1/64 (Proposition 5; the terms
+-of BB(7) in Theorem 6). (S8): if the largest prime of e′ is 5, e′ = 5^i and by (F1) with x = 1 every group at
++of BB(7) in Theorem 6). (8.8): if the largest prime of e′ is 5, e′ = 5^i and by (F1) with x = 1 every group at
+ level i has five equal sums; the full group has sizes of one parity, (1,1,1,1,1) or (3,1,1,1,1) (five even sizes
+ need ten elements), leaving 3 or 1 elements for groups that are not full, where every sum is 0 and every subclass
+ has an even size: impossible. If it is 7: the full group has sizes (2,1,…,1) (with (1,…,1) one element is left
+ alone in a group that is not full); the six single elements have one sign v and (ε|T, −v) is a bad signing of
+-three elements at a root of order prime to 3: impossible by (S3). So the signing is bad at 1. (S9): e′ = 1 is
++three elements at a root of order prime to 3: impossible by (8.3). So the signing is bad at 1. (8.9): e′ = 1 is
+ impossible. If the largest prime of e′ is 7 the signing is in L_7(A): share at most 3/256 (Lemma 3 (a)). If it is
+ 5, e′ = 5^i with i the first live level (Remark 6.1), and the signing is bad at 5^i: for the structure
+ ((5,1,1,1,1); 0) this event is "the single elements have one sign v, the five add up to v", of share 10/256
+@@ -304,11 +360,11 @@
+ *Largest prime 7:* e′ = 7^l·5^k, x of order 5^k; by (F1) with p = 7 every group at level l is flat at x. A group
+ with a single element and an empty subclass is not flat, so the structure is not (…; 1). ((3,2,1,…,1); 0),
+ ((2,2,2,1,1,1,1); 0), ((2,1,…,1); 2): a subclass T of two elements and a single element b_0 with sign v give a bad
+-signing (ε|T, −v) of three elements at x: impossible by (S3). ((1,…,1); 3): the three outside elements lie in a
+-group that is not full, all slices 0, none alone: one subclass U of three with Σ_U ε_b x^b = 0: impossible by (S3).
++signing (ε|T, −v) of three elements at x: impossible by (8.3). ((1,…,1); 3): the three outside elements lie in a
++group that is not full, all slices 0, none alone: one subclass U of three with Σ_U ε_b x^b = 0: impossible by (8.3).
+ ((4,1,…,1); 0): the six single elements have one sign v and the same x^b (Lemma G (ii)), and (ε|T, −v) is a signing
+-of the five elements T ∪ {b_0} bad at 5^k; by (S5) its five signs are equal: ε = v on the six, −v on T: two
+-signings; and T ∪ {b_0} is a full group at level k of 5 (k ≥ 1, and by (F1) with p = 5, x = 1 at level k: if no group
++of the five elements T ∪ {b_0} bad at 5^k; by (8.5) its five signs are equal: ε = v on the six, −v on T: two
++signings; and T ∪ {b_0} is a full group at level k of 5 (k ≥ 1 because five signs do not add up to 0; and by (F1) with p = 5, x = 1 at level k: if no group
+ of the five were full, all sums, and the sum of the five signs, would be 0), while the six single elements are
+ congruent modulo 5^k: level k of 5 has structure ((6,1,1,1,1); 0).
+ The two cases exclude each other: a level with structure ((6,1,1,1,1); 0) is the first live level of 5 and is
+@@ -319,19 +375,22 @@
+ Three facts used below: (α) for seven elements Bad = X ∪ L_5 ∪ L_7 with shares at most 5/32, 3/64, 1/64, and on
+ X the sum is ±3 (Lemma P, (F3), Proposition 3, the terms of BB(7), Remark 3.3); (β) for five elements
+ Bad = X ∪ L_5, P(X) ≤ 3/16 with sum ±3 on X (Remark 3.2), and L_5 ⊂ "all five signs equal" (Lemma G (ii)), of share
+-1/16; (γ) if two classes have bad signings with sums ±3 and ±3 (or ±5 and ±5), negating one class maps the event
+-onto itself and exchanges "sum 0" with "sum ±6" (±10): half of it lies in F_0(B). In II, equal slices of two
++1/16; (γ) Let E, E′ be events on the signs of two different classes, each closed under negating all signs of its
++class, with sum ±3 on each (or ±5 on each), and let the other signs add up to 0 on the event considered. Then
++exactly half of E ∩ E′ lies in F_0(B). (The reason, as before: negating all signs of one of the two classes maps the
++event onto itself and exchanges "sum 0" with "sum ±6" (±10). Where there are other signs, read "E ∩ E′" as the event
++considered, on which they add up to 0.) In II, equal slices of two
+ classes T, T′ make (ε|T, −ε|T′) a signing of T ∪ T′ that is bad at e, so in N(T ∪ T′) (Lemma G (i)); a slice 0 makes
+ ε|T ∈ N(T) (Lemma G (iii)).
+ - (10): Bad = N(B): 1.
+ - (9,1): II: the third class is empty, so all slices are 0, but the slice of u is not: ∅. III: Bad(u) = ∅. Sum 1.
+-- (8,2): II: slices 0; ε|C_8 ∈ N(C_8) ⊂ F_0(C_8) by (S8) and ε|P has opposite signs: inside F_0(B). III: ε|P opposite
++- (8,2): II: slices 0; ε|C_8 ∈ N(C_8) ⊂ F_0(C_8) by (8.8) and ε|P has opposite signs: inside F_0(B). III: ε|P opposite
+   (1/2) and ε|C_8 ∈ Bad(C_8) \ F_0(C_8) (at most β(8) − c(8) = 4/128): 8. Sum 9.
+-- (7,3): II: ε|C_3 ∈ N(C_3) = ∅ (S3). III: ε|C_3 has equal signs (1/4, sum ±3); ε|C_7 ∈ X(C_7): by (γ) at most
++- (7,3): II: ε|C_3 ∈ N(C_3) = ∅ (8.3). III: ε|C_3 has equal signs (1/4, sum ±3); ε|C_7 ∈ X(C_7): by (γ) at most
+   (5/32)(1/4)/2 = 10 outside F_0; ε|C_7 ∈ L_5(C_7) ∪ L_7(C_7): (4/64)(1/4) = 8. Sum 19.
+-- (6,4): II: ε|C_6 ∈ N(C_6) ⊂ F_0(C_6) (S6), σ(C_4) = 0 (S4): inside F_0(B). III: σ(C_4) = 0 (3/8) and
++- (6,4): II: ε|C_6 ∈ N(C_6) ⊂ F_0(C_6) (8.6), σ(C_4) = 0 (8.4): inside F_0(B). III: σ(C_4) = 0 (3/8) and
+   ε|C_6 ∈ Bad(C_6) \ F_0(C_6) (at most β(6) − c(6) = 1/32): 6. Sum 7.
+-- (5,5), classes C, C′: II lies in "both classes have five equal signs" (S5), which is counted under "both L" below.
++- (5,5), classes C, C′: II lies in "both classes have five equal signs" (8.5), which is counted under "both L" below.
+   III: by (β) each of ε|C, ε|C′ has sum ±3 (type X) or five equal signs (type L). Both X: (3/16)²/2 = 9 by (γ). Both
+   L: (1/16)²/2 = 1 by (γ). Mixed: let d = 3^j·e be the common divisor, k = v_5(d); the primes ≥ 7 of d are not live
+   for five elements, so by (F2) both signings are bad at 3^j·5^k. If ε|C′ has five equal signs, C′ has a live level
+@@ -341,24 +400,24 @@
+   needs i < i′ or none in C′, while each needs the live level of the class of type L: only one of the two orders
+   can occur for a given B: at most (3/16)(1/16) = 6. Sum 9 + 1 + 6 + 1 = 17.
+ - (8,1,1): III = ∅. II: ε(u_1) = ε(u_2) = w (Lemma G (ii); share 1/2) and (ε|C_8, −w) ∈ N(C_8 ∪ {u_1}), nine
+-  elements: given w at most 13/256 (S9; N is closed under negation). 13. Sum 14.
++  elements: given w at most 13/256 (8.9; N is closed under negation). 13. Sum 14.
+ - (7,2,1): III = ∅. II: (ε|P, −ε(u)) ∈ N(three elements) = ∅. Sum 1.
+-- (6,3,1): III = ∅. II, with w = ε(u): σ(C_3) = w by (S4) (3/8) and (ε|C_6, −w) ∈ N(seven elements) (at most 1/16
+-  given w, (S7)): 12. Sum 13.
+-- (5,4,1): III = ∅. II, with w = ε(u): (ε|C_4, −w) ∈ N(five elements): ε = −w on C_4 (S5; 1/16); (ε|C_5, −w) ∈ N(six
+-  elements) ⊂ F_0: σ(C_5) = w (S6; 10/32): 10. Sum 11.
+-- (6,2,2), classes C_6, P, P′: II: (ε|C_6, −ε|P) ∈ N(eight elements) ⊂ F_0 (S8) and (ε|P, −ε|P′) has sum 0 (S4): the
++- (6,3,1): III = ∅. II, with w = ε(u): σ(C_3) = w by (8.4) (3/8) and (ε|C_6, −w) ∈ N(seven elements) (at most 1/16
++  given w, (8.7)): 12. Sum 13.
++- (5,4,1): III = ∅. II, with w = ε(u): (ε|C_4, −w) ∈ N(five elements): ε = −w on C_4 (8.5; 1/16); (ε|C_5, −w) ∈ N(six
++  elements) ⊂ F_0: σ(C_5) = w (8.6; 10/32): 10. Sum 11.
++- (6,2,2), classes C_6, P, P′: II: (ε|C_6, −ε|P) ∈ N(eight elements) ⊂ F_0 (8.8) and (ε|P, −ε|P′) has sum 0 (8.4): the
+   three sums σ(C_6), σ(P), σ(P′) are equal; outside F_0(B) they are all 2 or all −2: 2·P(S_6 = 2)·(1/4)² = 15.
+   III: both pairs have opposite signs (1/4), so the sum of B is σ(C_6), and ε|C_6 ∈ Bad(C_6) \ F_0(C_6) (at most
+   1/32): 4. Sum 15 + 4 + 1 = 20.
+-- (5,3,2): II: (ε|C_3, −ε|P) ∈ N(five elements): ε = s on C_3 and −s on P (S5; share 1/16); (ε|C_5, −ε|P) ∈ N(seven
+-  elements): N has at most 8 of the 128 signings (S7), by negation at most 4 with the two signs (s, s) on P: share
++- (5,3,2): II: (ε|C_3, −ε|P) ∈ N(five elements): ε = s on C_3 and −s on P (8.5; share 1/16); (ε|C_5, −ε|P) ∈ N(seven
++  elements): N has at most 8 of the 128 signings (8.7), by negation at most 4 with the two signs (s, s) on P: share
+   at most 4/32 of the signings of C_5: (1/16)(1/8) = 4. III: ε|P opposite (1/2), ε|C_3 equal signs (1/4, sum ±3),
+   ε|C_5 of type X: (1/2)(1/4)(3/16)/2 = 6 by (γ); of type L: (1/2)(1/4)(1/16) = 4. Sum 4 + 10 + 1 = 15.
+ - (4,4,2): II: (ε|C_4, −ε|P) ∈ N(six elements) ⊂ F_0 for both classes of four: three equal sums, outside F_0 all 2
+-  or all −2: 2·(1/4)³ = 16. III: σ = 0 on both fours (S4) and on P: inside F_0. Sum 17.
++  or all −2: 2·(1/4)³ = 16. III: σ = 0 on both fours (8.4) and on P: inside F_0. Sum 17.
+ - (4,3,3), classes C_4, C_3, C_3′: II: (ε|C_4, −ε|C_3) ∈ N(seven elements): at most 1/16 of the signings of
+-  C_4 ∪ C_3 (S7; the map is a bijection); (ε|C_3, −ε|C_3′) ∈ N(six elements) ⊂ F_0: σ(C_3′) = σ(C_3), at most 3/8
++  C_4 ∪ C_3 (8.7; the map is a bijection); (ε|C_3, −ε|C_3′) ∈ N(six elements) ⊂ F_0: σ(C_3′) = σ(C_3), at most 3/8
+   given the rest: 12. III: σ(C_4) = 0 (3/8), equal signs in C_3 and in C_3′, outside F_0 the same sign in both:
+   (3/8)(1/16)(1/2) = 6. Sum 19.
+ These are all partitions of 10 into at most three parts. ∎
+@@ -413,9 +472,11 @@
+ Together 349755 multisets of eleven elements. `eng.values` agreed on 20 further multisets in each run.
+ 
+ **Ten elements, Theorem 5** (`test10b.py`, where it is still called Theorem 9; asserted on every multiset: Lemma T, first case (a signing bad at 3^j·e with
+-1 ≤ j < j_0 is bad at a divisor prime to 3); Lemma N (N′ has at most 2 signings); (II ∪ III) \ F_0 and Bad \ F_0 against
+-the numbers of Theorem 5 for the 3-split (for (5,3,2) the first six runs asserted the weaker 19, the last three the 15 of
+-the text); at most 146/512).
++1 ≤ j < j_0 is bad at a divisor prime to 3); Lemma N (N′ has at most 2 signings); (II ∪ III) \ F_0 against
++the sum of the two numbers that the PROOF of Theorem 5 gives for II and for III (the theorem's number less 1), and
++Bad \ F_0 against the number of Theorem 5 for the 3-split (for (5,3,2) the first six runs asserted the weaker 19, the last
++three the 15 of the text); at most 146/512). Not asserted by this program: the second and third cases of Lemma T, and II
++and III separately; by its report the second referee tested these (its part 4).
+ 
+ | run | kind of multisets | multisets | with N′ ≠ ∅ | failures |
+ |---|---|---|---|---|
+@@ -431,7 +492,7 @@
+ 
+ Together 2068870 multisets of ten elements. By 3-split, over the nine runs (signings of 1024; Theorem 5 in the same unit):
+ 
+-| 3-split | multisets | largest (II ∪ III) \ F_0 met | Theorem 5 allows for it | largest Bad \ F_0 met | Theorem 5 allows | largest N′ met |
++| 3-split | multisets | largest (II ∪ III) \ F_0 met | the proof of Theorem 5 allows for it (its numbers for II and III together) | largest Bad \ F_0 met | Theorem 5 allows | largest N′ met |
+ |---|---|---|---|---|---|---|
+ | (10) | 149841 | 0 | 0 | 2 | 2 | 2 |
+ | (9,1) | 32005 | 0 | 0 | 2 | 2 | 2 |
+@@ -450,9 +511,15 @@
+ 
+ The bound of Theorem 5 for Bad \ F_0 was attained for the splits (10), (9,1), (8,2), (6,4), (7,2,1), (5,4,1), (4,4,2); for (6,2,2) it is
+ attained by the example of the brief on Z_45 (40 signings beyond the 252 with sum 0) and in `ten-unif-32.out`, not in
+-these nine runs; for the others it is not shown to be sharp.
++these nine runs; for the others, (7,3), (5,5), (8,1,1), (6,3,1), (5,3,2), (4,3,3), it is not shown to be attained, neither in
++my runs nor, by the table of its report, in the second referee's. (Changed after the second referee's report.) Two
++multisets of the second referee, recounted here (`recount.py`, `recount.out`), go beyond what my runs met:
++[15, 30, 66, 102, 33, 69, 35, 35, 35, 70] on Z_105, of split (6,3,1), has II \ F_0 = 24, which is the proof's number for II exactly,
++III \ F_0 = 0 and Bad \ F_0 = 24 (allowed 26; my runs met 18); [36, 27, 18, 9, 10, 40, 25, 20, 5, 35] on Z_45, of split
++(4,3,3), has II \ F_0 = 18, III \ F_0 = 12 and Bad \ F_0 = 30 (allowed 38; my runs met 26). By its report the referee also
++met 18 for (5,3,2) (allowed 30; my runs met 16).
+ 
+-**Lemma S directly** (`test_S.py`; N(A) counted from the definition for multisets of r = 3, 5, 6, 7, 8, 9 elements: all
++**Lemma 8 directly** (`test_S.py`, which keeps the lemma's former name; N(A) counted from the definition for multisets of r = 3, 5, 6, 7, 8, 9 elements: all
+ multisets containing 0 on Z_5 and Z_7, then tree-shaped random ones on 25, 35, 49, 125, 175, 245, 1225 and on 15, 21, 45,
+ 75, 105, 315, 525, 735): multisets by r: r = 3: 70549, r = 5: 70786, r = 6: 71094, r = 7: 142146, r = 8: 143058, r = 9: 144510;
+ with N ≠ ∅: r = 3: 0, r = 5: 29761, r = 7: 65415, r = 9: 39870.
+@@ -468,8 +535,23 @@
+ of 1024, 344 of 2048.
+ 
+ **Failures in all the runs named in this part: 0.** Earlier trial runs of 20 to 25 seconds (not kept) had none either.
+-Not tested by a program: the proofs themselves; of Lemma S, (S2) and (S4), which are sentences of the
+-third text (its `test_small.py` tested the second, by its account).
++Not tested by a program of mine: the proofs themselves; of Lemma 8, (8.2) and (8.4), which are sentences of the
++third text (its `test_small.py` tested the second, by its account); the second and third cases of Lemma T; II and III
++separately; Lemma 1 for m other than 9, 10, 11; Lemma 4 for m other than 9, 11.
++
++**Added after the referees' reports** (two short programs of mine; exact, all signings, "bad at d" from the definition as
++above).
++`recount.py` (`recount.out`): the first referee's example for its change 1, [3, 168, 15, 117, 123, 51, 213, 213, 69] on Z_315:
++3-split (7,1,1) at level 2, classes (5,1,1,1,1) modulo 5 and (3,1,1,1,1,1,1) modulo 7; 96 bad signings of 512: 70 bad at 9,
++20 at 5, 6 at 7, three disjoint sets; the 20 bad at 15 are the same set as those bad at 5, the 6 bad at 21 the same set
++as those bad at 7; no signing is bad at 45, 105 or 315. So composite divisors do carry bad signings there, and add none.
++The same program recounted the second referee's two ten-element multisets (above).
++`test11b.py` (`eleven-b-91.out`), for the Remark to Theorem 3 and "at most 342": 8715 multisets of eleven elements on 105, 315,
++525, 1155, 1575, 3465 (built for Lemma 7, about 7 in 10; the four patterns with near misses; tree-shaped random). The
++exceptional case (3-split (9,1,1), heavy structure at 7, L_7 not inside M_7) occurred in 4188 of them: L_5 was empty in
++all 4188, and the largest count met there was 138 of 1024 (allowed 138; met in 648 of them). 469 multisets had the four
++patterns; the largest count met without them was 171 of 1024, that is 342 of 2048. Failures: 0, also of the assertions
++of `test11.py` on the same multisets.
+ 
+ 
+ ## 4. What is used from the texts, and whether I read its proof
+@@ -483,33 +565,74 @@
+   and the exact values β(5) = 1/4, β(6) = 11/32, β(7) = 7/32, β(8) = 39/128 — I read the proofs of β(6) and β(8)
+   once and did not check them line by line; β(3) = 1/4, β(4) = 3/8 as stated there. Remark 6.1 — proof read and
+   followed step by step. "The root of the shapes" — read. How much each result needs: Theorem 1 needs only
+-  β(3), β(4), β(5) and β(6) ≤ 3/8; Theorem 3 needs β(6) = 11/32 exactly (structure ((5,3,1,1,1); 0)), β(7), and
+-  β(8) ≤ 11/32; Theorem 5 needs β(6) = 11/32 and β(8) = 39/128 exactly (splits (6,2,2), (8,2)) and for nine
+-  elements only (S9), which is proved here from Lemma 3 (a).
++  β(3), β(4), β(5) and β(6) ≤ 3/8; Theorem 3 needs β(6) = 11/32 exactly (structure ((5,3,1,1,1); 0)), β(7) only as
++  β(7) ≤ 17/32 (the first referee's remark: 126 + 64·β(7) + 11 + 1 ≤ 172 in the exceptional case; the other cases
++  need less), and β(8) ≤ 11/32; in Theorem 5 the value β(10) = 73/256 needs β(6) = 11/32 exactly (row (6,2,2)), while
++  β(8) = 39/128 is needed only for the number 9 of the row (8,2): with the third text's Theorem 6 value 11/32 that
++  row would read 19, still below 20 (the second referee's remark); for nine elements Theorem 5 needs only (8.9),
++  which is proved here from Lemma 3 (a). (The two remarks were put in after the referees' reports.)
+ - **First text** (`quarter/one/result.md`): I read its head (the claims and "whose is what") and §6, §7 (Lemma R,
+   Theorem Q, the proofs of β(5), β(6), β(7), Lemma V, Theorem P). Nothing of it is used as a premise; its second
+   proof of β(6) = 11/32 stands beside the third text's. I did not read its §2 to §5.
+ - **Second text** (`quarter/two/result.md`): I read lines 75 to 111 (cells, Lemma 1, Lemma 2). Nothing is used.
+ - **`eng.py`**: read whole; my programs use its `redmat` and `divisors` to decide "bad at d" and its `values` as a
+   cross-check of the count of bad signings. `eng2.py`: not opened.
+-- Not read: the referee reports, the earlier texts behind Lemma M and L3 (not used here), any `expect` or `score`
+-  file, the folder `n2/`.
++- Not read: the referee reports on the three texts (but see the next item), the earlier texts behind Lemma M and L3
++  (not used here), any `expect` or `score` file, the folder `n2/`.
++- **Read after the two referees' reports, for the credits of part 5:** in the first text, again lines 225 to 249
++  (the chain, Lemma R with the values R_5(m) and R_7(m), the statement of Theorem Q) and 306 to 334 (Lemma V and
++  Theorem P with their proofs), lines 29 to 34 of its head and the first lines of its claim 1 (Theorem A), and
++  lines 424 to 431 of its last section (item 6, the sentence on the Z_1155 example); lines 34 to 44 of
++  `quarter/report-referee-one-2.md` (its part 2, "The m = 11 example: confirmed") and one search hit in its line 13; in
++  the second text, lines 126 to 147 (its Lemma 4 with the proof); in the third text, again lines 165 to 168 (the
++  argument after Remark 3.2), 195 to 199 (the "Consequence" of Remark 3.3) and 339 to 382 ("The root of the shapes",
++  the proofs of β(6) and β(8)). Lemma M and its proof: still not read. Of the note `even-result-2.md` I saw only
++  search hits for the names of its statements (to choose a free name for Lemma 8): five lines with "Lemma S3" and
++  its lines 154 to 158. The two referees' reports on this text I read whole; of their programs and outputs, nothing.
+ 
+ ## 5. Whose is what
+ 
+-- **The brief's (leads, unchecked there):** the road "bound the events at 3, 5, 7 jointly"; the three patterns and
+-  their shares 35/256, 11/256, 3/256; the question which configurations reach 96; the three examples that give
+-  the lower bounds (recounted here with `eng.values`: 96 of 512, 292 of 1024, 344 of 2048).
++- **The brief's (leads, unchecked there):** the road "bound the events at 3, 5, 7 jointly"; the question which
++  configurations reach 96; the three examples that give the lower bounds (recounted here with `eng.values`: 96 of
++  512, 292 of 1024, 344 of 2048). The three patterns and their shares 35/256, 11/256, 3/256 the brief gives as the
++  first text's table; they are the first text's (next item).
++- **The first text's** (item added after the first referee's report; I had read its head, §6 and §7 and should have
++  named these). (a) The three patterns and their shares: 35/256 on powers of 3 for the residues (7,1,1) (its claim
++  1, Theorem A), and, in its Lemma R, R_5(9) = 11/256 and R_7(9) = 3/256, "each at the pattern "one full group,
++  (m − q + 1, 1, …, 1)"". (b) Its Lemma V and Theorem P (a) bound one level of q ≥ 5 for odd m by 2^(2−q)·c_(m−q+1),
++  exact for residues (m − q + 1, 1, …, 1) (Theorem P (a) states the exactness for q ≤ m ≤ 2q − 3). These are the
++  shares 10/256 and 3/256 (m = 9) and 35/1024, 10/1024, 1/1024 (m = 11) of Lemma 4, of M_7 and of Theorems 2 and 4;
++  I had not cited them. (c) The first text says of its Z_1155 example that it is "built from the four patterns
++  (m − q + 1, 1, …, 1) at 3, 5, 7, 11, whose events are disjoint (the sum of the signs is ±3, ±5, ±7, ±11)", and its
++  referee's second look (`quarter/report-referee-one-2.md`) counted for that multiset "252 at 3, 70 at 5, 20 at 7,
++  2 at 11" and "Nothing more is bad at any composite d". So the disjointness device and the "if" count of Theorem 4
++  at the example are earlier. New here: the statement for every multiset with the patterns, and the upper bounds.
++  (d) Lemma 6, first inclusion L_(5,i) ⊂ M ∪ E: by the first text's §6 as it stands (the chain with Lemma M, and the
++  proof line of Lemma R), a signing bad at 3^j·5^i is 3-bad at 5^i, which for this structure is "single elements have
++  sign v, and the sum of T is v or −5v" = M ∪ E. That is the 11/256 = 10/256 + 1/256. New in Lemma 6: where E can
++  occur. (I have not read Lemma M or its proof; the wording of (b), (c), (d) follows the first referee's report.)
+ - **The third text's:** the whole accounting (Lemma P, the events L_(q,i), Lemma G, Propositions 3 and 5, Remark
+   6.1) and the method of its proof of β(8): take a signing of L_5 or L_7, apply the slice criterion for 3 to the
+   smaller multiset T ∪ {b_0}, and read off the shape of the 3-tree; its shape (S-a) is the parity argument of my
+   Lemma 4. Lemma T is the relations (R1), (R2) of its Proposition 3 with a root y of order prime to 3 in place of
+-  1; (S6) for six elements is in substance in both texts' proofs of β(6). The bound for ((3,2,2,2,2); 0) copies its
++  1; (8.6) for six elements is in substance in both texts' proofs of β(6). The bound for ((3,2,2,2,2); 0) copies its
+   argument for (3,3,2,2,2).
++  Added after the second referee's report, in its words where it gives them: (γ) for ±3 is the third text's argument
++  after Remark 3.2, and its "Consequence" of Remark 3.3 already has the 5/256 of the X part of row (7,3). (8.2), (8.3),
++  (8.4) are the third text's sentences. (8.8) is in substance in the third text's proof of β(8), which derives j ≥ 1
++  in every case, just as (8.6) is in the proofs of β(6). That (6,2,2) carries the maximum on powers of 3 (19/512) is
++  the third text's Remark 3.3.
++- **The second text's** (item added after the second referee's report): "three elements, order prime to 3:
++  impossible", the first half of (8.3), is also in the second text (`quarter/two/result.md`, lines 131 to 143: its
++  Lemma 4 (b), "z(3) = 0 if 3 ∤ g″", with the proof by the triangle).
+ - **Mine, as far as I know** (I searched nothing beyond the three texts as read above; no web): Lemma 4 (under the
+-  split (m − 2, 1, 1) the heavy structure at 5 has no bad signing at a composite divisor); Lemma 6; Lemma 7 with the
+-  exceptional signing bad at 3^j·5^k·7^l; Theorems 1 to 4; Lemma T as a tool for all divisors, Lemmas S and N,
+-  Theorem 5 and its table by splits. Lemma 5 (six elements: on X the signs are all equal) may well be in §2 to §5 of
++  split (m − 2, 1, 1), a signing bad at some 3^j·5^i (heavy structure at level i) is already bad at 5^i: the composite
++  divisors add no signing); of Lemma 6, where E can occur; Lemma 7 with the exceptional signing bad at 3^j·5^k·7^l;
++  Theorems 1 to 4, less what the first text already has by (c) above (new here: the statement for every multiset with
++  the patterns, and the upper bounds); Lemma T as a tool for all divisors; Lemmas 8 and N, less the items named above
++  under the third and the second text; Theorem 5 and its table by splits. "At most 342" in Theorem 4 and the Remark to
++  Theorem 3 are the first referee's suggestions, and the argument of the Remark is the referee's, written out by me.
++  Lemma 5 (six elements: on X the signs are all equal) may well be in §2 to §5 of
+   the first text, which carries the sum of the signs along and which I did not read.
+ 
+ ## 6. What I am least sure of, in the order in which a referee should attack
+@@ -518,9 +641,9 @@
+    splits where the proof is not sharp against the tests: (7,3), (6,3,1), (5,3,2), (4,3,3). They were written last
+    and fastest. For (5,3,2) the first six runs asserted only the weaker number 19; the last three assert the 15 of
+    the text (what was met: part 3).
+-2. **Lemma N and (S8), (S9):** the lists of structures there were made by hand (not by program); a missed structure
+-   of 5 or 7 would be a gap. The tests of Lemma N (N′ counted on every multiset of ten elements) and of (S3), (S5) to (S9)
+-   (`test_S.py`) are direct, and the bounds 8 and 26 of (S7), (S9) were attained.
++2. **Lemma N and (8.8), (8.9):** the lists of structures there were made by hand (not by program); a missed structure
++   of 5 or 7 would be a gap. The tests of Lemma N (N′ counted on every multiset of ten elements) and of (8.3), (8.5) to (8.9)
++   (`test_S.py`) are direct, and the bounds 8 and 26 of (8.7), (8.9) were attained.
+ 3. **Lemma 7**, case (2) (x = x_3·x_5 and the passage to "bad at 5^k for A") and case (3); it is tested by a family
+    built for it, on moduli 105 to 1575.
+ 4. **Lemma 3:** every bound comes from Proposition 5 through `tables.py`; I rely on Proposition 5 for all
+@@ -543,8 +666,8 @@
+   to that attempt; they remain valid tests (Lemma P for ten elements, Proposition 5 by structure, nothing above
+   146/512).
+ - **Nine elements by Lemma 6 alone** was my first proof (the extra signing at 5 forces the split (5,2,2) or
+-  (6,3)); Lemma 4 is shorter and works for every odd m, so Lemma 6 is kept only as the answer to "what does it
+-  cost".
++  (6,3)); Lemma 4 is shorter and works for every odd m ≥ 7 ("≥ 7" was missing here; corrected after the reports, found by me),
++  so Lemma 6 is kept only as the answer to "what does it cost".
+ - **Twelve elements: not done.** For the split (8,2,2) the pieces of the Lemma T road that I can count are
+   56/2048 (three equal sums ±2) + 16/2048 (pairs opposite, the eight bad and not sum 0), which
+   leaves 5/2048 of the 77/2048 that 539/2048 allows for what the divisors prime to 3 give, directly (N′(B)) and
+@@ -553,7 +676,7 @@
+   or tested. Records only, nothing claimed (`explore12.py`, outputs `twelve-*.out`; exact counts over all 4096 signings of 244820
+   multisets of twelve elements on moduli from 9 to 315, tree-shaped, split-first and uniformly random): 0 of them
+   were above 539/2048 and 0 had exactly 539/2048; the largest numbers of bad signings beyond "sum 0" met, by 3-split
+-  (signings of 4096; 539/2048 means 154): (8,2,2): 152, (6,4,2): 144, (4,4,4): 138, (6,3,3): 96, (10,1,1): 90, (10,2): 72, (9,3): 70, (7,4,1): 70; the largest N′ met had 8 signings. A proof needs the analogue of Lemma N for twelve elements, of Lemma S up to eleven, and nineteen
++  (signings of 4096; 539/2048 means 154): (8,2,2): 152, (6,4,2): 144, (4,4,4): 138, (6,3,3): 96, (10,1,1): 90, (10,2): 72, (9,3): 70, (7,4,1): 70; the largest N′ met had 8 signings. A proof needs the analogue of Lemma N for twelve elements, of Lemma 8 up to eleven, and nineteen
+   splits.
+ - **Thirteen elements and beyond: not tried.** Lemma 4 holds for every odd m ≥ 7, but the bounds for the other
+   structures need β(9), …, β(12) and a second nonempty level of 5 becomes possible at m = 13.
+@@ -564,7 +687,42 @@
+   by itself. Everything else ran through the cap script, at most three processes at a time, each under fifteen
+   minutes. I wrote only in my folder and did not open `n2/` or any `expect` or `score` file. Nothing is left
+   running (checked by command at the end).
++- **Process of the revision after the referees' reports.** Two test programs ran through the cap script, one at a
++  time (`recount.py`; `test11b.py`, 200 seconds); the text was changed by one program (`revise.py`, from the copy as
++  returned), not by hand. One slip: a search (`grep -l`) for the words "Lemma S3" ran over all `.md` files of the
++  folder `even/`, among them files whose names begin with `expect`; it prints only the names of the files that hold
++  the words (five names, none of them such a file), so I saw nothing of their content, but they should not have
++  been in the search. Nothing is left running.
+ - **Files** (all in `nine/n1/`): programs `test9.py`, `test11.py`, `test10b.py`, `test_S.py`, `explore10.py`,
+   `tables.py`, `e3check.py`, `explore12.py`; their outputs `*.out` (named in part 3); `mkpart3.py`, `assemble.py` and the `part*.md`
+   pieces from which this text was put together; small one-off patch scripts (`fixparts.py`, `addcls.py`,
+   `patch15.py`, `patch3.py`, `patch4.py`, `patch5.py`, `patch6.py`, `patch7.py`, `patch8.py`, `mk12.py`); `result.md` (this text).
++  Added in the revision: `recount.py`, `recount.out`, `test11b.py`, `eleven-b-91.out`, `revise.py` with its records
++  `rename-places.txt` and `revision-log.txt`; `result.as-returned.md` is the text as the referees read it.
++
++## 8. Changes after the two referees' reports (read by nobody yet)
++
++The reports are `../report-referee-n1a.md` (nine and eleven elements; "the first referee") and
++`../report-referee-n1b.md` (ten elements; "the second referee"). No number of the text as returned was changed and no
++statement was altered in content. Added to part 1, and marked there: in Lemma 7 the reading E_7 = ∅ when u_1, u_2 are
++not both in T; in Theorem 4 "at most 342"; the Remark to Theorem 3; before Lemma T the sentence on II and III for the
++split (m); the note on names at Lemma 8. Changed in part 1 without a mark in place: the "Given" lines of Lemma 3,
++Lemma N and Theorem 5, the notes on the scope of the tests at Lemmas 1 and 4, the names.
++
++- *First report, required changes.* 1: the sentence "no composite divisor carries a bad signing" was false as worded
++  when the split level is 2 or more; replaced in §0 and in part 5 by the referee's wording; its example recounted
++  (part 3). 2: credits to the first text, part 5, items (a) to (d). 3: Lemma 7, "read E_7 = ∅", with one sentence in its
++  proof. 4: the "Given" line of Lemma 3. 5: the scope of the tests of Lemmas 1 and 4, said at the lemmas.
++- *First report, optional points (its 6):* all three taken. β(7) ≤ 17/32 suffices for Theorem 3 (part 4). "At most
++  342" in Theorem 4, by parity. The Remark to Theorem 3 (138 in the exceptional case), with its proof written out and a
++  test (`test11b.py`).
++- *Second report, required changes.* 1: fact (γ) in the referee's words. 2: the "Given" line of Theorem 5. 3: the
++  "Given" line of Lemma N, and why k ≥ 1. 4: II(B) = III(B) = ∅ for the split (m). 5: §0 and part 3 on what was
++  tested. 6: credits to the third and the second text, part 5. 7: names: Lemma S is now Lemma 8 and its items (S2) to
++  (S9) are (8.2) to (8.9) ("(S3)" collided with "Lemma S3" of the note that the first text uses); the titles of Lemma
++  8 and Lemma N and one phrase of §0 say "divisors prime to 3" for "moduli prime to 3"; 59 places, listed in
++  `rename-places.txt`. 8: part 3 on which rows are attained, with the referee's two multisets recounted.
++- *Second report, optional point (its 9):* taken (part 4: β(8) is not needed exactly for β(10) = 73/256).
++- *Asked by the author of the brief:* §0 says what readings the text has had.
++- *Found by me while doing this:* part 7 said that Lemma 4 "works for every odd m"; it is stated and proved for odd
++  m ≥ 7 (corrected there, marked).

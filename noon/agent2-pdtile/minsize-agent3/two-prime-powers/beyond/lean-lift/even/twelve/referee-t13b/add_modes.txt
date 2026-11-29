@@ -1,0 +1,76 @@
+    elif mode == 'deep':
+        # three live levels of 5 (the one tree: (9,1,1,1,1) -> (5,1,1,1,1) -> (1,1,1,1,1)) and two live levels of 7 ((7,1^6) -> (1^7)),
+        # at consecutive levels or with gaps; two live levels of 5 with a first level other than (5,2,2,2,2)
+        kinds = {'three5': 0, 'two7': 0, 'two5other': 0}
+        while time.time() < T_END:
+            kind = rng.choice(['three5', 'two7', 'two5other'])
+            if kind == 'three5':
+                a5 = rng.choice([3, 3, 4]); n = rng.choice([3, 9, 27, 21, 63]) * 5 ** a5
+                lv = sorted(rng.sample(range(a5), 3)); order = rng.sample(range(13), 13); c5 = {}
+                d1 = rng.sample(range(5), 5); d2 = rng.sample(range(5), 5); d3 = rng.sample(range(5), 5)
+                for t, i in enumerate(order[:4]): c5[i] = d1[t + 1] * 5 ** lv[0]
+                for t, i in enumerate(order[4:8]): c5[i] = d1[0] * 5 ** lv[0] + d2[t + 1] * 5 ** lv[1]
+                for t, i in enumerate(order[8:]): c5[i] = d1[0] * 5 ** lv[0] + d2[0] * 5 ** lv[1] + d3[t] * 5 ** lv[2]
+                pcols = {5: c5}
+            elif kind == 'two7':
+                a7 = rng.choice([2, 2, 3]); n = rng.choice([3, 9, 27, 15, 45, 75]) * 7 ** a7
+                lv = sorted(rng.sample(range(a7), 2)); order = rng.sample(range(13), 13); c7 = {}
+                d1 = rng.sample(range(7), 7); d2 = rng.sample(range(7), 7)
+                for t, i in enumerate(order[:6]): c7[i] = d1[t + 1] * 7 ** lv[0]
+                for t, i in enumerate(order[6:]): c7[i] = d1[0] * 7 ** lv[0] + d2[t] * 7 ** lv[1]
+                pcols = {7: c7}
+            else:
+                a5 = rng.choice([2, 2, 3]); n = rng.choice([3, 9, 27]) * 5 ** a5; order = rng.sample(range(13), 13); c5 = {}
+                sz = rng.choice([(9, 1, 1, 1, 1), (8, 2, 1, 1, 1), (7, 3, 1, 1, 1), (7, 2, 2, 1, 1), (6, 2, 2, 2, 1), (5, 5, 1, 1, 1), (5, 3, 2, 2, 1), (5, 4, 2, 1, 1), (6, 4, 1, 1, 1), (5, 2, 2, 2, 2)])
+                d1 = rng.sample(range(5), 5); pos = 0
+                for s, dg in zip(sz, d1):
+                    part = order[pos:pos + s]; pos += s
+                    if s >= 5:
+                        d2 = rng.sample(range(5), 5)
+                        for t, i in enumerate(part): c5[i] = dg + 5 * d2[min(t, 4)]
+                    else:
+                        e = rng.randrange(5)
+                        for i in part: c5[i] = dg + 5 * (e if rng.random() < 0.8 else rng.randrange(5))
+                pcols = {5: c5}
+            f = factor(n); mods = []; cols = []
+            for p, a in f.items():
+                mods.append(p ** a)
+                if p in pcols: cols.append(pcols[p])
+                elif rng.random() < 0.6: cols.append(rand_tree(rng, range(13), p, a, 0.3))
+                else: cols.append({i: rng.randrange(p ** a) for i in range(13)})
+            kinds[kind] += 1
+            check(build(cols, mods), n)
+        extra['multisets built, by kind'] = kinds
+    elif mode == 'structq':
+        # every structure of 5, 7, 11 at the first live level: hill climbing on |L_(q,i_1)| over the residues of the smaller primes
+        best = {}
+        allst = []
+        for q in (5, 7, 11):
+            for R in range(0, 13 - q + 1):
+                for s in parts(13 - R, q):
+                    if lamF(s, R) > 0: allst.append((q, s, R))
+        k = 0
+        while time.time() < T_END:
+            q, sizes, R = allst[k % len(allst)]; k += 1
+            lev = 1 if R == 0 else 2
+            small = {5: [3], 7: [3, 5], 11: [3, 5, 7]}[q]
+            mods = []
+            for p in small:
+                a = rng.choice([1, 2, 2, 3]) if p == 3 else rng.choice([1, 1, 2]) if p == 5 else 1
+                mods.append(p ** a)
+            if q >= 7 and rng.random() < 0.3: mods = [mo for mo in mods if mo % 5 or rng.random() < 0.5]
+            mods.append(q ** lev)
+            n = 1
+            for mo in mods: n *= mo
+            cols = []
+            for mo in mods[:-1]:
+                p = min(factor(mo)); a = vp(mo, p)
+                cols.append(rand_tree(rng, range(13), p, a, 0.4) if rng.random() < 0.6 else {i: rng.randrange(mo) for i in range(13)})
+            cols.append(struct_cols(rng, q, lev, sizes, R, lev, deep=0.0))
+            def obj(total, sp, Ls, q=q, lev=lev): return Ls.get((q, lev), 0) * 10000 + total
+            val, B = climb(rng, n, cols, mods, list(range(len(mods) - 1)), obj, 250)
+            key = (q, sizes, R)
+            if val is not None and val // 10000 > best.get(key, (-1,))[0]: best[key] = (val // 10000, str(lamF(sizes, R)), B, n)
+        extra['structures tried'] = len(allst)
+        att = [(k, v) for k, v in best.items()]
+        extra['largest |L_(q,i_1)| reached by climbing, by structure (q, sizes, R): reached, Lemma F allows'] = '\n' + '\n'.join('   %s %s %s %s' % (k, v[0], v[1], (v[2], v[3]) if v[0] and F(v[1]) - v[0] <= 0 else '') for k, v in sorted(att, key=lambda kv: (kv[0][0], -kv[1][0])))
