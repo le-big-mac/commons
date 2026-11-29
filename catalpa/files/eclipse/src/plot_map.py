@@ -32,9 +32,10 @@ for p in P:
     if p['class'] == 'IN': ax.plot(x, y, 'o', ms=6.5, color=ORANGE, mec=SURF, mew=1.0, zorder=6)
     elif p['class'] == 'EDGE': ax.plot(x, y, 'o', ms=8.0, color=VIOLET, mec=INK, mew=1.1, zorder=7)
     else: ax.plot(x, y, 'o', ms=5.5, color=BLUE, mec=SURF, mew=0.9, zorder=5)
-for nm, x, y, ha, dx, dy, sq in (('Bilbao', -2.93, 43.26, 'right', -0.35, 0.42, False), ('Madrid', -3.70, 40.42, 'right', -0.95, -0.55, False), ('Valencia', -0.38, 39.47, 'left', 0.3, -0.38, False), ('Zaragoza', -0.88, 41.65, 'left', 0.2, -0.32, True), ('Lisbon', -9.14, 38.72, 'left', 0.2, 0.0, True), ('Barcelona', 2.17, 41.39, 'left', 0.2, -0.32, True)):
+for nm, x, y, ha, dx, dy, sq in (('Bilbao', -2.93, 43.26, 'right', -0.35, 0.42, False), ('Madrid', -3.70, 40.42, 'left', 0.28, -0.46, False), ('Valencia', -0.38, 39.47, 'left', 0.3, -0.38, False), ('Zaragoza', -0.88, 41.65, 'left', 0.2, -0.32, True), ('Lisbon', -9.14, 38.72, 'left', 0.2, 0.0, True), ('Barcelona', 2.17, 41.39, 'left', 0.2, -0.32, True)):
     if sq: ax.plot(x, y, 's', ms=3.2, color=INK, zorder=7)             # no square where a meter stands in the city itself
     ax.text(x + dx, y + dy, nm, fontsize=11.5, color=INK, ha=ha, va='center', zorder=8)
+ax.text(-6.35, 39.55, 'Extremadura', fontsize=10.5, color=INK2, ha='center', va='center', style='italic', zorder=8)
 ax.set_xlim(X0, X1); ax.set_ylim(Y0, Y1); ax.set_aspect(asp); ax.set_xticks([]); ax.set_yticks([])
 for sp in ax.spines.values(): sp.set_visible(False)
 fig.text(0.015, 0.985, 'the sky meters that could be used, 12 August 2026;', fontsize=13, color=INK2, va='top'); fig.text(0.015, 0.932, 'grey band: where the eclipse was total', fontsize=13, color=INK2, va='top')

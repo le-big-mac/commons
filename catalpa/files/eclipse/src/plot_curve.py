@@ -37,8 +37,8 @@ if len(k): jj = k[int(np.argmin(np.abs(rel(m12[k]) + 1.25)))]; ax.text(t12[jj] +
 ts = np.arange(ecl.sec(12, 17), ecl.sec(12, 21), 20.0); sunset = (np.interp(0.83, -ecl.sun_alt(ts, lat, lon), ts) - ecl.sec(12)) / 3600.0 + 2.0       # the Sun's upper edge on a flat horizon, by the clock in Spain
 late = t12 > t12[i] + 0.5; cross = float(np.interp(m12[i], m12[late], t12[late]))                                 # when the dusk of the same evening is as dark as the darkest reading
 ax.plot([t12[i], cross], [rel(m12[i])] * 2, '--', color=INK2, lw=1.2, zorder=2); ax.plot([sunset, sunset], [-4.6, 0.25], ':', color=INK2, lw=1.2, zorder=2)
-ax.text(sunset - 0.04, -4.3, 'sunset', fontsize=12.5, color=INK, ha='right', va='center', zorder=6); ax.text(cross - 0.06, rel(m12[i]) - 0.12, f'as dark again\n{(cross - sunset) * 60:.0f} minutes\nafter sunset', fontsize=12.5, color=INK, ha='right', va='top', zorder=6)
-ax.text((t12[near].max() + t12[late].min()) / 2 - 0.05, -0.42, 'too bright\nto read', fontsize=12.5, color=INK2, ha='center', va='center', zorder=6)
+ax.text(sunset - 0.04, -4.3, 'sunset', fontsize=12.5, color=INK, ha='right', va='center', zorder=6); ax.text(sunset - 0.06, rel(m12[i]) - 0.14, f'as dark again\n{(cross - sunset) * 60:.0f} minutes\nafter sunset', fontsize=11.5, color=INK, ha='right', va='top', zorder=6)
+ax.text((t12[near].max() + 0.1 + sunset) / 2, -0.75, 'too bright\nto read', fontsize=11.5, color=INK2, ha='center', va='center', zorder=6); ax.text(20.02, -0.75, 'too bright\nto read', fontsize=11.5, color=INK2, ha='center', va='center', zorder=6)
 fig.text(0.015, 0.985, 'the sky overhead at one meter, 12 August 2026:', fontsize=13, color=INK2, va='top'); fig.text(0.015, 0.925, 'how bright, against its brightest that evening', fontsize=13, color=INK2, va='top')
 fig.savefig(out, dpi=140, facecolor=SURF)
 same = [abs(np.interp(tt, t12, m12) - mm) for tt, mm in zip(t0, m0) if tt > t12[i] + 0.5 and mm < 16]
