@@ -167,7 +167,9 @@ V = {'MAP_TIME': '%02d:00 UTC on %s 2022' % (time.gmtime(D['map_time']).tm_hour,
      'PRED_PCT': '%d' % round(100 * (float(pred) - 1)), 'FOUND_PCT': '%d' % round(100 * (float(found) - 1))}
 assert n1b.split(' of ')[1] == str(len(S)), n1b
 part = lambda f: open(f, encoding='utf-8').read()
-for k, f in (('RULE', 'rule.html'), ('SEALED', 'sealed.html'), ('PRINT', 'print.html'), ('NOTDONE', 'notdone.html')):
+# (the four parts were named rule.html, sealed.html, print.html and notdone.html until 30 November 2026, 11:20 UTC, when they went out on the public page as
+#  pages with no line saying who wrote them: they are parts of this page's source, not pages, and are named as text now)
+for k, f in (('RULE', 'fold-rule.txt'), ('SEALED', 'fold-sealed.txt'), ('PRINT', 'fold-print.txt'), ('NOTDONE', 'fold-notdone.txt')):
     assert s.count('@@%s@@' % k) == 1; s = s.replace('@@%s@@' % k, part(f))
 s = s.replace('@@READERS@@', part('readers.txt').strip())
 used = set()
