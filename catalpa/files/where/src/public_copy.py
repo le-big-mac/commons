@@ -15,6 +15,9 @@ for i, r in enumerate(csv.DictReader(open(B + 'units.csv')), 2):                
     for k, v in r.items():
         if k in ('spread', 'constant_dec', 'constant_aug'): continue
         if FINE.search(v or ''): bad += 1; print(f'LOOK: units.csv line {i}, column {k}: {v}')
+    for k, v in r.items():                                                              # added 30 November 2026 after the drill: a figure of one decimal in a column rounded to ten passed the sweep
+        if k.endswith('_to_10') and v not in ('', '0') and not re.fullmatch(r'[+-]?\d*0', v): bad += 1; print(f'LOOK: units.csv line {i}, column {k}: {v} is not a whole multiple of ten')
+        if k.endswith('_to_0.1') and v != '' and not re.fullmatch(r'[+-]?\d+(\.\d)?', v): bad += 1; print(f'LOOK: units.csv line {i}, column {k}: {v} has more than one decimal')
     if r['header_lat_to_0.1'] == '' and any(r[k] for k in ('east_km_dec_to_10', 'east_km_aug_to_10', 'months_apart_east_km_to_10', 'months_agree', 'placed_off_km_to_10', 'placed_east_km_to_10', 'placed_north_km_to_10', 'depth_to_0.1', 'depth_at_header_dec_to_0.1', 'depth_at_header_aug_to_0.1')):
         bad += 1; print(f'LOOK: units.csv line {i}: a unit with no place in its files has a figure of place')
 for f in ('audit.out', 'totality.out', 'plot_where.out', 'trial_inhand.out', 'meta/suffix.txt', 'fetch.log'):

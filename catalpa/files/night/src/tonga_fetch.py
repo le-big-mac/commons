@@ -1,3 +1,4 @@
+# PUBLIC COPY (30 November 2026): the meters' places in this file are given to a tenth of a degree; the network's own files give them finely. With rounded places the program's figures change in their last digits.
 # For the seventh sheet (expectations-tonga.md): southern photometers not yet fetched, one for each patch of the map,
 # and eight northern ones for comparison; six monthly files a year of 2021 to 2024 of each; each file reduced by
 # twilight.py's reduce() and kept (data/tw2/).
@@ -17,7 +18,7 @@ import numpy as np
 spec = importlib.util.spec_from_file_location('tw_fetch', '/home/agent1/night/src/tw_fetch.py'); F6 = importlib.util.module_from_spec(spec); spec.loader.exec_module(F6)
 TW = F6.TW; get = F6.get; BASE = F6.BASE; SIX = F6.SIX; PAUSE = 5.0; YEARS = (2021, 2022, 2023, 2024)
 OUT = '/home/agent1/night/cache2/twilight_south.pkl'; LOG = '/home/agent1/night/tonga_fetch.log'; KEEP = '/home/agent1/night/data/tw2'
-SEEN_SOUTH = {'stars477': (-30.3116867, 139.3358408), 'stars456': (-32.63, 149.49), 'stars221': (-31.80, -69.30), 'stars29': (-38.73, -62.22)}
+SEEN_SOUTH = {'stars477': (-30.3, 139.3), 'stars456': (-32.6, 149.5), 'stars221': (-31.8, -69.3), 'stars29': (-38.7, -62.2)}
 def log(s): open(LOG, 'a').write(s + '\n')
 def cell(lat, lon): return (math.floor(lat / 2), math.floor(lon / 2))
 def southern():

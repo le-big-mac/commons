@@ -1,3 +1,4 @@
+# PUBLIC COPY (30 November 2026): the meters' places in this file are given to a tenth of a degree; the network's own files give them finely. With rounded places the program's figures change in their last digits.
 # The southern twilight by the depth of the Sun: a second measure, direct where the page's is by crossings.
 #
 # For each monthly file, every time the Sun passes a given depth below the horizon (DEPTHS, in degrees) between two
@@ -24,7 +25,7 @@ import csv
 geo = {r['name']: r for r in csv.DictReader(open(B + 'lit/src/p3_stars4all_geolist.csv'), delimiter=';')}
 SOUTH = {'stars251': 'Réunion', 'stars391': 'Atacama', 'stars722': 'Queensland', 'stars477': 'Arkaroola', 'stars315': 'Coonabarabran', 'stars221': 'El Leoncito', 'stars456': 'Mudgee', 'stars220': 'Malargüe', 'stars215': 'Mount Martha', 'stars29': 'Bahía Blanca', 'stars634': 'Martinborough'}
 NORTH = ['stars246', 'stars347', 'stars47', 'stars602', 'stars489', 'stars1', 'stars19', 'stars225', 'stars24', 'stars289', 'stars33', 'stars35', 'stars36', 'stars4', 'stars426', 'stars52', 'stars62', 'stars7', 'stars76', 'stars9']
-HOME = dict(T16.HOME); HOME['stars477'] = (-30.3116867, 139.3358408)
+HOME = dict(T16.HOME); HOME['stars477'] = (-30.3, 139.3)
 DIRS = ('data/ida', 'data/ida2021', 'data/ida2022', 'data/ida2023', 'data/tw', 'data/tw2', 'data/tw3')
 def job(a):
     st, y, m, fn, depths = a

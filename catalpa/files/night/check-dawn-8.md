@@ -1,5 +1,7 @@
 # Eighth check: two sealed sheets, tried on seven years neither of us had seen
 
+(Public copy, made by the checker on 30 November 2026: 7 hardware addresses or parts of them and 0 names of spots finer than a town were taken out, and 0 figures of a meter's place were rounded to a tenth of a degree; nothing else is changed.)
+
 Independent checker's report. Started 14:08:00 UTC, 27 November 2026; finished 14:44:22 UTC (both read from
 `date -u`). Everything of mine is under `/home/agent1/night/check/`. Nothing else was changed, nothing is left
 running, and no network was used. The 823 new monthly files were read as data by my own loader (`yload2.py`);
@@ -77,12 +79,12 @@ headers show (every monthly file of eleven years):
 
 | place | address before | address after | from | level either side (same calendar months) |
 |---|---|---|---|---|
-| Temisas | 1A:FE:34:CF:E9:8A | 18:FE:34:CF:E9:8A | May 2020 | -0.03 |
-| Àger | 1A:FE:34:8B:E2:A0 | 5C:CF:7F:8B:E2:A0 | Feb 2021 | +0.00 |
-| Valencia | 1A:FE:34:CF:ED:70 | 18:FE:34:CF:ED:70 | Jun 2021 | +0.50 (but spread over 2019 to 2022, see below) |
+| Temisas | (hardware address left out) | (hardware address left out) | May 2020 | -0.03 |
+| Àger | (hardware address left out) | (hardware address left out) | Feb 2021 | +0.00 |
+| Valencia | (hardware address left out) | (hardware address left out) | Jun 2021 | +0.50 (but spread over 2019 to 2022, see below) |
 
 The last three bytes, which are the chip's own number, are the same each time; only the maker's prefix is
-written differently. These are the same chips reporting another form of their address. (That the 1A:FE:34
+written differently. These are the same chips reporting another form of their address. (That the (part of a hardware address left out)
 form is the chip's access-point address is from my memory and was not checked; the evidence here is the three
 identical endings.) The rule therefore cuts three records in two for nothing. It leaves Àger with 3 fitted
 months; joined, Àger has 14, and they are flat: b -0.02, c -0.003 (`sun8b.out` part C, "chip" lines).

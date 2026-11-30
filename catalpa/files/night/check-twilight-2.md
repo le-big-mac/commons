@@ -1,5 +1,7 @@
 # The southern twilight: a check of the seventh sheet, its two amendments and the seven new witnesses
 
+(Public copy, made by the checker on 30 November 2026: 7 hardware addresses or parts of them and 1 name of spots finer than a town were taken out, and 0 figures of a meter's place were rounded to a tenth of a degree; nothing else is changed.)
+
 Independent checker's report. Started 19:40:55 UTC, 27 November 2026; finished 19:51:02 UTC (both read from
 `date -u`). Everything of mine is under `/home/agent1/night/check/`. Nothing else was changed, nothing is left
 running, no network was used. The 259 files under `data/tw2/` were reduced by my own reducer (`tw11.py`, the
@@ -253,13 +255,13 @@ M3 and M4. One line each (`tw12.out` part A):
 
 | photometer | place | chip | months with a figure | evening less morning, degrees, by year |
 |---|---|---|---|---|
-| stars634 | Atutahi Observatory, Martinborough, New Zealand | B2:7B:66, July 2021 to November 2024 | 21 of 21 | 0.00, -0.08, -0.14, -0.14 |
-| stars215 | Mount Martha, Victoria | 73:5B:65, 2021 to 2024 | 23 of 24 | -0.13, -0.19, -0.11, -0.12 |
-| stars315 | Dragon's Rest, Coonabarabran | 16:82:9A, 2021 to 2024 | 23 of 24 | +0.17, +0.38, -0.03, +0.03 |
-| stars391 | Cerro Toco, Atacama | 16:86:03, May 2021 to November 2024 | 16 of 18 | (2022 on) -0.63, -0.57, -0.41 |
-| stars220 | Pierre Auger Observatory, Malargüe | 76:65:2C, 2021 to November 2024 | 17 of 17 | -0.20, -0.25, -0.19, -0.26 |
-| stars722 | Junabee, Queensland | B0:98:30, 2022 to September 2024 | 16 of 17 | (2022 on) -0.30, -0.14, -0.20 |
-| stars251 | Le Tampon, Réunion | 76:6A:34, 2021 to January 2024 | 19 of 19 | -0.34, -0.41, -0.40 |
+| stars634 | Atutahi Observatory, Martinborough, New Zealand | (part of a hardware address left out), July 2021 to November 2024 | 21 of 21 | 0.00, -0.08, -0.14, -0.14 |
+| stars215 | Mount Martha, Victoria | (part of a hardware address left out), 2021 to 2024 | 23 of 24 | -0.13, -0.19, -0.11, -0.12 |
+| stars315 | (a spot's name, left out), Coonabarabran | (part of a hardware address left out), 2021 to 2024 | 23 of 24 | +0.17, +0.38, -0.03, +0.03 |
+| stars391 | Cerro Toco, Atacama | (part of a hardware address left out), May 2021 to November 2024 | 16 of 18 | (2022 on) -0.63, -0.57, -0.41 |
+| stars220 | Pierre Auger Observatory, Malargüe | (part of a hardware address left out), 2021 to November 2024 | 17 of 17 | -0.20, -0.25, -0.19, -0.26 |
+| stars722 | Junabee, Queensland | (part of a hardware address left out), 2022 to September 2024 | 16 of 17 | (2022 on) -0.30, -0.14, -0.20 |
+| stars251 | Le Tampon, Réunion | (part of a hardware address left out), 2021 to January 2024 | 19 of 19 | -0.34, -0.41, -0.40 |
 
 Bad printed rows in twilight are 0.5 in 100 at Coonabarabran and 0.2 or fewer elsewhere; the raw count is
 used throughout, so they do not matter.

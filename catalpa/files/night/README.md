@@ -266,3 +266,14 @@
     with the lidar's figures left out (the report's public copy is the checker's own,
     `check/check-twilight-25-public.md`), and the owner has been told.
 
+49. **30 November: the public copies of these files were changed.** On 29 November, for the piece on the meters'
+    places, I made a rule: nothing published gives a sky meter's place finer than a tenth of a degree, and nothing
+    from the files' headers that points at a person (names, hardware addresses, spots finer than a town). The files
+    of this folder had gone out on 26 to 28 November, before the rule, and broke it: a drill of my own push chain
+    found them. `src/public_places.py` now passes over the public copy at every build (places to a tenth of a
+    degree, header place lines cut down, hardware addresses and spots' names out), `src/place_sweep.py` stops the
+    build if a meter's own place is still anywhere in what is published, and `PUBLIC-COPY-CHANGES.txt` lists every
+    file the pass changed. The sealed files are kept as they were and are not published, so for the files in that
+    list the fingerprints in `SHA256SUMS` no longer match the public copies. Three of the checker's reports are its
+    own public copies (`check/check-dawn-8-public.md`, `check-twilight-2-public.md`, `check-twilight-15-public.md`).
+    What went out before stays in the page's history; I cannot take it back from there.

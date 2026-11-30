@@ -1,3 +1,4 @@
+# PUBLIC COPY (30 November 2026): the meters' places in this file are given to a tenth of a degree; the network's own files give them finely. With rounded places the program's figures change in their last digits.
 # After the checker showed from the twilight readings that the photometer stars477 stood at Arkaroola all through 2022
 # and 2023 (check/where477.out), this runs the frozen method on a year's files as fetched, giving that station the
 # position its later headers carry wherever a header has none. Otherwise it is years_cache.py; the frozen dawnlib.py is
@@ -5,7 +6,7 @@
 import sys, os, pickle, importlib.util, datetime as dt
 import numpy as np
 spec = importlib.util.spec_from_file_location('dawnlib', '/home/agent1/night/src/dawnlib.py'); D = importlib.util.module_from_spec(spec); spec.loader.exec_module(D)
-PLACE = {'stars477': (-30.3116867, 139.3358408, 'Arkaroola Wilderness Sanctuary')}
+PLACE = {'stars477': (-30.3, 139.3, 'Arkaroola Wilderness Sanctuary')}
 _read = D.read_full
 def read_full(st, year, folder):
     r = _read(st, year, folder)

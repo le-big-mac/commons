@@ -1,5 +1,7 @@
 # The nineteenth sheet (the darker twilight of 2019 at photometers nobody here had fetched): recomputed and attacked
 
+(Public copy, made by the checker on 30 November 2026: 0 hardware addresses or parts of them and 0 names of spots finer than a town were taken out, and 4 figures of a meter's place were rounded to a tenth of a degree; nothing else is changed.)
+
 Started 11:23:05 UTC, 28 November 2026. Finished 11:30:01 UTC (6 minutes 56 seconds). Limit 50 minutes.
 
 My programs and outputs are in `check/s28/`: `red28.py` (my reduction of the 190 files of `data/tw5`), `an28.py` (the
@@ -68,8 +70,8 @@ has seven evenings and five mornings and counts; yours, I take it, has one fewer
      2019" in print.
    - **F2 stands without them**: with Svalbard out and northern Sweden on two months the middle is +0.25 on seven
      places; with Vienna out too, +0.22 on six. F1 without Vienna is +0.328 on ten.
-4. **One place moved.** `stars226` gives its position in its own files as 39.31 north, 16.75 east in October and
-   November 2018 and as 41.62 north, 0.93 west from March 2019: Calabria, then near Zaragoza, one chip. The one
+4. **One place moved.** `stars226` gives its position in its own files as 39.3 north, 16.8 east in October and
+   November 2018 and as 41.6 north, 0.9 west from March 2019: Calabria, then near Zaragoza, one chip. The one
    chip rule does not catch that. It gives no twilight figure for F1 to F3; it is one of F4's twelve (+0.02,
    two places compared) and one of F5's nine (-0.12, sound). Without it F4 is -0.13 on eleven.
 5. **(Question 4) The three places north of 60 are fit for the autumn and not for the spring.** Northern Sweden

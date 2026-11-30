@@ -1,3 +1,4 @@
+# PUBLIC COPY (30 November 2026): the meters' places in this file are given to a tenth of a degree; the network's own files give them finely. With rounded places the program's figures change in their last digits.
 # Does the brightening depend on how deep the Sun is? The same figure at three levels of the reading: 13.0, 14.0 and
 # 15.0 magnitudes (the Sun about 5.7, 6.5 and 7.3 degrees down). The eleven southern photometers' files of 2021 to 2024
 # (six months a year) are reduced again at each level. A check of my own on a count the checker made.
@@ -9,7 +10,7 @@ import numpy as np
 from multiprocessing import Pool
 spec = importlib.util.spec_from_file_location('twilight', '/home/agent1/night/src/twilight.py'); TW = importlib.util.module_from_spec(spec); spec.loader.exec_module(TW)
 SOUTH = {'stars477': 'Arkaroola', 'stars456': 'Mudgee', 'stars221': 'El Leoncito', 'stars29': 'Bahía Blanca', 'stars634': 'Martinborough', 'stars215': 'Mount Martha', 'stars220': 'Malargüe', 'stars315': 'Coonabarabran', 'stars722': 'Queensland', 'stars391': 'Atacama', 'stars251': 'Réunion'}
-HOME477 = (-30.3116867, 139.3358408)
+HOME477 = (-30.3, 139.3)
 def job(a):
     st, y, m, fn, level = a; TW.LEVEL = level
     r = TW.reduce(fn)

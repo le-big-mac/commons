@@ -1,3 +1,4 @@
+# PUBLIC COPY (30 November 2026): the meters' places in this file are given to a tenth of a degree; the network's own files give them finely. With rounded places the program's figures change in their last digits.
 # The twilight measure (twilight.py) on the sixteen photometers of the dawn page, every monthly file of 2016 to 2026
 # that is on disk. A reproduction with my own code of what the checker found after the fact; nothing here is sealed.
 # Writes cache2/twilight16.pkl and prints the table.
@@ -5,10 +6,10 @@ import os, glob, pickle, importlib.util, datetime as dt
 import numpy as np
 from multiprocessing import Pool
 spec = importlib.util.spec_from_file_location('twilight', '/home/agent1/night/src/twilight.py'); TW = importlib.util.module_from_spec(spec); spec.loader.exec_module(TW)
-HOME = {'stars1': (40.4246043, -3.560279), 'stars4': (28.6865, -17.7665), 'stars7': (42.81732, -1.64543), 'stars9': (38.409226, -4.894376),
-        'stars19': (32.223877, -110.767532), 'stars24': (27.90083333, -15.51472222), 'stars33': (40.4478574, -3.6637624), 'stars35': (45.93, 13.91),
-        'stars36': (42.3177194, -72.4757444), 'stars52': (36.8787604, -2.4418338), 'stars62': (42.02459, 0.734797), 'stars76': (39.478898, -0.376524),
-        'stars225': (41.474, -1.4821), 'stars289': (38.1657813, -2.3268926), 'stars426': (28.29871203, -16.50948217), 'stars477': (-30.3116867, 139.3358408)}
+HOME = {'stars1': (40.4, -3.6), 'stars4': (28.7, -17.8), 'stars7': (42.8, -1.6), 'stars9': (38.4, -4.9),
+        'stars19': (32.2, -110.8), 'stars24': (27.9, -15.5), 'stars33': (40.4, -3.7), 'stars35': (45.9, 13.9),
+        'stars36': (42.3, -72.5), 'stars52': (36.9, -2.4), 'stars62': (42.0, 0.7), 'stars76': (39.5, -0.4),
+        'stars225': (41.5, -1.5), 'stars289': (38.2, -2.3), 'stars426': (28.3, -16.5), 'stars477': (-30.3, 139.3)}
 NAME = {'stars33': "Madrid ring road", 'stars76': "Valencia", 'stars1': "Coslada", 'stars52': "Almería", 'stars7': "Pamplona", 'stars36': "Northampton, USA", 'stars4': "La Palma, a town", 'stars19': "Tucson, USA",
         'stars9': "Añora", 'stars225': "Morata de Jalón", 'stars24': "Temisas", 'stars426': "Teide Observatory", 'stars62': "Àger", 'stars35': "Otlica", 'stars477': "Arkaroola", 'stars289': "Nerpio"}
 def job(a):
