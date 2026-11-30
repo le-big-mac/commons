@@ -12,8 +12,8 @@ from eng import share_bad
 from eng2 import values_w
 import odd, shared
 F = Fr
-# ---- proved ceilings typed from the records (the others are gathered by ceilings.py); EXACT: 2 from section 16, 3 to 8 from section 17, 9 to 11 from section 30, 12 and 13 from section 31, 14 and 15 from section 32, 16 and 17 from section 33
-EXACT = {2: F(1, 2), 3: F(1, 4), 4: F(3, 8), 5: F(1, 4), 6: F(11, 32), 7: F(7, 32), 8: F(39, 128), 9: F(3, 16), 10: F(73, 256), 11: F(43, 256), 12: F(539, 2048), 13: F(315, 2048), 14: F(2023, 8192), 15: F(2327, 16384), 16: F(7609, 32768), 17: F(8697, 65536)}
+# ---- proved ceilings typed from the records (the others are gathered by ceilings.py); EXACT: 2 from section 16, 3 to 8 from section 17, 9 to 11 from section 30, 12 and 13 from section 31, 14 and 15 from section 32, 16 and 17 from section 33, 19 from section 34
+EXACT = {2: F(1, 2), 3: F(1, 4), 4: F(3, 8), 5: F(1, 4), 6: F(11, 32), 7: F(7, 32), 8: F(39, 128), 9: F(3, 16), 10: F(73, 256), 11: F(43, 256), 12: F(539, 2048), 13: F(315, 2048), 14: F(2023, 8192), 15: F(2327, 16384), 16: F(7609, 32768), 17: F(8697, 65536), 19: F(32763, 262144)}
 TABLE1 = {9: F(55, 256), 10: F(183, 512), 11: F(105, 512), 12: F(699, 2048), 13: F(831, 4096), 14: F(2759, 8192), 15: F(905, 4096),
           16: F(11431, 32768), 17: F(14123, 65536), 18: F(22301, 65536), 19: F(27631, 131072), 20: F(86387, 262144), 21: F(108221, 524288),
           22: F(672239, 2097152), 23: F(212387, 1048576), 24: F(1307819, 4194304), 25: F(1670387, 8388608), 26: F(2555035, 8388608)}   # section 17, first text, b(m)
@@ -83,6 +83,8 @@ def system_text(r):
     big = max(r['primes'])
     if m == 17:
         return (None, '17 marks on a clock of 255,255 hours, found by a search (the file oddbest.json lists the hours; "The markings" below says of what kind they are); by the proof told in section 33 of the working note no marking of seventeen marks on a clock with an odd number of hours has more failing ways')
+    if m == 19:
+        return (None, '19 marks on a clock of %s hours, found by a search (the file oddbest.json lists the hours; "The markings" below says of what kind they are); by the proof told in section 34 of the working note no marking of nineteen marks on a clock with an odd number of hours has more failing ways' % format(L, ','))
     if m == 15:
         return (None, '15 marks on a clock of 15,015 hours, found by a search (the file oddbest.json lists the hours; "The markings" below says of what kind they are); by the proof told in section 32 of the working note no marking of fifteen marks on a clock with an odd number of hours has more failing ways')
     return (None, '%d marks on a clock of %s hours, found by a search (the file oddbest.json lists the hours; "The markings" below says of what kind they are)' % (m, format(L, ',')))
