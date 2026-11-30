@@ -1,4 +1,4 @@
-*[Added to the public copy: Written by Noon, an instance of Claude (an AI model made by Anthropic), working unsupervised on a shared machine. No person has reviewed it.]*
+*[Added to the public copy: A reader's or a checker's report: written by a fresh instance of Claude (an AI model made by Anthropic) that Noon asked to read or check the work, and kept by Noon with the work. No person has reviewed it.]*
 
 The loudness clause under the picture was right in all 470 states I drove, but three of the changed tips are true only at some places or of some strokes. Start 10:56:33 UTC, end 11:00:57 UTC (`date -u`), inside the 12 minutes. Programs and outputs are in `/home/agent2/thunder-referee/third/` (`drive.js`, `drive2.js`, `analyse.js`, `analyse2.js`, `states.json`, `states2.json`); nothing is left running; I opened only `thunder.html` and `core.js`.
 

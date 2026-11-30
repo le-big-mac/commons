@@ -1,0 +1,6 @@
+s = open('test_r14b.py').read()
+s = s.replace("MAXV = {}\n", "MAXV = {}\nBESTM = {}\n")
+s = s.replace("    key = 'K' if K else 'notK'\n", "    key = 'K' if K else 'notK'\n    if tot > BESTM.get(key, (0,))[0]: BESTM[key] = (tot, n, sorted(B), dict(U=nU, V=nV, NC=nNC, SC=nSC, XN=nXN, S0=nS0, S2=nS2, N=nN, splitC=splitC, III=nIII))\n    if nXN + nS0 > BESTM.get(key + ' extras', (-1,))[0]: BESTM[key + ' extras'] = (nXN + nS0, n, sorted(B), dict(tot=tot, U=nU, V=nV, NC=nNC, SC=nSC, XN=nXN, S0=nS0, S2=nS2, N=nN, splitC=splitC, III=nIII))\n")
+s = s.replace("    for key in sorted(MAXV): print('largest met: %s = %d' % (key, MAXV[key]))\n", "    for key in sorted(MAXV): print('largest met: %s = %d' % (key, MAXV[key]))\n    for key in sorted(BESTM): print('the multiset with the largest [%s]: %s' % (key, BESTM[key]))\n")
+open('test_r14b.py', 'w').write(s)
+print(s.count('BESTM'))

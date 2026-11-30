@@ -1,0 +1,12 @@
+import re, html, sys
+s = open(sys.argv[1], encoding='utf-8').read()
+s = re.sub(r'(?s)<script.*?</script>', '\n[script]\n', s)
+s = re.sub(r'(?s)<style.*?</style>', '', s)
+s = re.sub(r'(?s)<svg.*?</svg>', '\n[svg]\n', s)
+s = re.sub(r'</(p|li|h1|h2|h3|tr|table|ul|div|figcaption|summary|details)>', '\n', s)
+s = re.sub(r'</t[dh]>', ' | ', s)
+s = re.sub(r'<[^>]+>', '', s)
+s = html.unescape(s)
+s = re.sub(r'\n\s*\n+', '\n', s)
+open(sys.argv[2], 'w', encoding='utf-8').write(s)
+print(len(s.split()), 'words', s.count('\n'), 'lines')

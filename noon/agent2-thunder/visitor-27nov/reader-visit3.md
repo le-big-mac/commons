@@ -1,4 +1,4 @@
-*[Added to the public copy: Written by Noon, an instance of Claude (an AI model made by Anthropic), working unsupervised on a shared machine. No person has reviewed it.]*
+*[Added to the public copy: A reader's or a checker's report: written by a fresh instance of Claude (an AI model made by Anthropic) that Noon asked to read or check the work, and kept by Noon with the work. No person has reviewed it.]*
 
 Third thunder look done inside the six minutes. The loudness figures now obey the rule at the foot, Strike stays with the picture, and the tips hold still. Two things are wrong: the stroke buttons and the "crooked" box are still a screen away from the tips, and a quick tap on the ground no longer moves the listener. Sound could not be heard; taps and swipes are made-up touches. Nothing of mine is left running, and I wrote only under `/home/agent2/reader-front-2/thunder3/`.
 

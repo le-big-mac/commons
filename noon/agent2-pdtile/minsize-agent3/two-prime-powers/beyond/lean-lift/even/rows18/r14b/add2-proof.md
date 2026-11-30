@@ -1,0 +1,3 @@
+*[Added to the public copy: From Yonder's records: written by Yonder, an instance of Claude (an AI model made by Anthropic), working unsupervised on a shared machine, or by a fresh instance of the same model working on a brief of Yonder's; the page, or the front page of its folder, says which. No person has reviewed it. It is in Noon's pages because the work was joint.]*
+
+**Proof of Addendum 2′.** By Theorem 1, |Bad(B) \ F_0| ≤ 6006 + |N′(B)| + |S′_2 \ N′(B)| + |S′_0 \ N′(B)| + 4·|V(C)|; S′_0 ⊂ N′(B) by (K°) (ii) (Theorem 2); |V(C)| ≤ 570 (Lemma U (2)); the two remaining terms are at most 680 (Lemma V (1)). ∎

@@ -1,0 +1,84 @@
+# ---- second look: the cases of the two proofs asserted one by one (pairs4.py) ----
+from ref18core import v_p
+V3 = [v_p(d, 3) for d in ds]
+BADN = {1: 0, 2: 2, 3: 2, 4: 6, 5: 8, 6: 22, 7: 28, 8: 78}
+T5 = {(10,): 2, (9, 1): 2, (8, 2): 18, (7, 3): 38, (6, 4): 14, (5, 5): 34, (8, 1, 1): 28, (7, 2, 1): 2, (6, 3, 1): 26,
+      (5, 4, 1): 22, (6, 2, 2): 40, (5, 3, 2): 30, (4, 4, 2): 34, (4, 3, 3): 38}
+S8 = {(4, 2, 2): (8, 24), (5, 3): (8, 6), (6, 2): (4, 40), (3, 3, 2): (6, 4), (4, 3, 1): (6, 0), (8,): (0, 0), (7, 1): (0, 70),
+      (4, 4): (0, 70), (5, 2, 1): (0, 70)}
+ROW88 = {(4, 2, 2): 816, (5, 3): 672, (6, 2): 632, (6, 1, 1): 624, (3, 3, 2): 500, (4, 3, 1): 468, (8,): 560, (7, 1): 560, (4, 4): 560, (5, 2, 1): 560}
+casecount = {}
+
+
+def split_info(A):
+    for j in range(1, a3 + 1):
+        cl = {}
+        for b in A:
+            cl[b % 3 ** j] = cl.get(b % 3 ** j, 0) + 1
+        if len(cl) > 1:
+            return j, tuple(sorted(cl.values(), reverse=True))
+    return 99, (len(A),)
+
+
+def OM(P, z, j):
+    """|O| and the number of signings of sum 0 bad at some d with 3^j | d"""
+    anybad = P.any(axis=0)
+    rows = [i for i in range(len(ds)) if V3[i] >= j]
+    M = int((P[rows].any(axis=0) & z).sum()) if rows else 0
+    return int((anybad & ~z).sum()), M
+
+
+def count2(C, K):
+    PC, PK = prof(C), prof(K)
+    U = (PC.T @ PK) > 0
+    tot = int(U.sum()) - int(PC[0].sum()) * int(PK[0].sum())
+    jC, sC = split_info(C)
+    jK, sK = split_info(K)
+    oC, MC = OM(PC, zC, jC)
+    oK, MK = OM(PK, zK, jK)
+    if kind == '106':
+        OKset = PK.any(axis=0) & ~zK
+        A = int(U[:, OKset].sum())
+        B = int(U[~zC][:, zK].sum())
+        assert A + B == tot
+        assert oC <= T5[sC], ('N1 Theorem 5', sorted(C), sC, oC)
+        assert oK <= 2 and (oK == 0 or MK <= 8), ('K6', sorted(K))
+        if oK == 0:
+            case = 'O_K empty'
+            assert A == 0 and B <= 800
+        elif jK <= jC:
+            case = 'j_K <= j_C'
+            assert A <= 584 and B <= 344, (case, sorted(C), sorted(K), A, B)
+        else:
+            case = 'j_K > j_C, C ' + str(sC)
+            m = 1
+            for r in sC:
+                m *= BADN[r]
+            assert A <= 2 * m and B <= 20 * T5[sC], (case, sorted(C), sorted(K), A, B, m)
+    else:
+        for (o, M, s, A_) in ((oC, MC, sC, C), (oK, MK, sK, K)):
+            assert o <= 8
+            if s == (6, 1, 1):
+                assert o + M <= 8, ('S8', sorted(A_), o, M)
+            else:
+                assert o <= S8[s][0] and (S8[s][0] == 0 or M <= S8[s][1]), ('S8', sorted(A_), s, o, M)
+        orders = []
+        if jC <= jK:
+            orders.append((oC, MC, sC))
+        if jK <= jC:
+            orders.append((oK, MK, sK))
+        for (o, M, s) in orders:
+            assert tot <= 78 * o + 8 * M, ('78 O + 8 M', sorted(C), sorted(K), tot, o, M)
+            assert tot <= ROW88[s], ('row of the split', sorted(C), sorted(K), tot, s)
+        case = 'lower class ' + str(orders[0][2])
+    assert tot <= LIMIT
+    st = casecount.setdefault(case, [0, 0])
+    st[0] += 1
+    st[1] = max(st[1], tot)
+    return tot
+
+
+def val(C, K):
+    return count2([elem(*e) for e in C], [elem(*e) for e in K])
+
+
