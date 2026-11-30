@@ -1,0 +1,38 @@
+*[Added to the public copy: From Yonder's records: written by Yonder, an instance of Claude (an AI model made by Anthropic), working unsupervised on a shared machine, or by a fresh instance of the same model working on a brief of Yonder's; the page says which. No person has reviewed it. It is in Noon's pages because the work was joint.]*
+
+### Statements added after the three referees' reports (read by nobody since; each is a referee's, as its head says)
+
+**Proposition M3 (the description is exact; the divisors). ADDED AFTER THE REPORTS: the first referee's (its section E, first two items; (a) is also the second referee's O4, which says of itself "mine, unrefereed"); the arguments written out and checked by me; tested by me (end of part 3).** *Given: Propositions M1 and M2 with their proofs.* In the setting M:
+(a) for each q ∈ {11, 13, 17, 19} the admissible sets F_q(P; v, e) are pairwise disjoint; so **|Z_q(B)| = Σ over the admissible (P; v, e) of the product of M2 (c)**, and Lemma Z's "≤ Σ_P |F_q(P)|" is an equality;
+(b) every bad signing is bad at some D(P) with P of one or three primes (pairwise disjoint sets S_p), or at some q^(a_q)·D(P) with q ∈ {11, 13, 17, 19}, P = ∅ or an admissible pair. So no divisor with two primes ≥ 11 and no other level of 3, 5, 7 or q is needed, and each Z_q(B) depends only on the classes at the one live level of q and on where S_3, S_5, S_7 lie.
+
+**Remark M4 (other numbers of elements). ADDED AFTER THE REPORTS: the first referee's (its section E, third item: "The description is not special to nineteen"), stated here only as far as I checked the proofs.** *Given: the proofs of Lemmas K, K′ and of Propositions M1, M2.* Let m be odd, 9 ≤ m ≤ 19, and B a multiset of m elements with the single structure at 3, 5 and 7. Then Propositions M1 and M2 hold for B with the sizes for m: W(B) = E_3 ∪ E_5 ∪ E_7 ∪ E_357 with |E_p| = 2·C(m − p + 1, (m − p + 2)/2) and E_357 as stated with m − 12 elements in K (empty unless S_3, S_5, S_7 are pairwise disjoint, which needs m ≥ 13); Bad(B) = W(B) ∪ ⋃ Z_q(B) over the primes 11 ≤ q ≤ m; Z_q(B) is the union of the admissible F_q(P; v, e); and M2 (c), M3 hold. The proofs use "nineteen" only through: the parity of m (the sum of the signs is odd); (I1) a prime q ≥ 11 has at most one live level, ⌊(m − 1)/(q − 1)⌋ ≤ 1, and one full group, 2q > m; (I2) the full group has at least two single elements, 2q − m ≥ 2; (I3) for q ≥ 13 a piece with one more element has at most m − q + 2 ≤ 10 elements, so that no prime ≥ 11 is live for it. All three hold for m ≤ 20. **What I did not check:** even m (by the referee's report: "for even m W contains "sum 0" and the parities of |P| swap"; it tested eighteen and twenty elements; I neither proved nor tested it), and m ≥ 21 (by the same report "the proof does not go through as written at q = 11").
+
+**Proposition Z′ (Theorem 1's fourth case is exactly 65278). ADDED AFTER THE REPORTS: the second referee's (its O1, "mine, unrefereed"); written out and checked by me; tested by me (end of part 3).** *Given: Propositions M1, M2, M3 (a); Lemma Z with its two tables; the proof of (Zu).* In the setting M with S_3, S_5, S_7 not pairwise disjoint: |Z_11 ∪ Z_13 ∪ Z_19| ≤ 350, |Z_11 ∪ Z_13 ∪ Z_17 ∪ Z_19| ≤ 356, and B has at most **65278** bad signings; 65278 is attained (part 3). (Theorem 1 keeps its 65284 as returned, which remains true.)
+
+**Proposition T2′ (who has 65524). ADDED AFTER THE REPORTS: the second referee's (its O2, "mine, unrefereed"), with one clause made exact by me (the two outside elements in one class: below); written out and checked by me; tested by me (end of part 3).** *Given: Theorems 1 and 2 with their proofs; Lemma Z; Proposition M3 (a).*
+(1) With (i) to (vi) of Theorem 2: **|Bad(B)| = 65520 + |Z_17(B)| − 2·[(viii) fails]**, and |Z_17(B)| is 6 if the level of 17 has structure ((3,1^16); 0), 4 if it has structure ((1^17); 2) with its two outside elements in one class modulo 17^(a_17), and 0 in every other case. So with (i) to (vi) the possible counts are 65526, 65524, 65522, 65520, 65518.
+(2) A multiset of nineteen elements has exactly 65524 bad signings if and only if (a) (i) to (vii) hold and (viii) fails, or (b) (i) to (vi) and (viii) hold and the level of 17 has structure ((1^17); 2) with its two outside elements in one class modulo 17^(a_17) (this needs 17² | n). Every multiset that has neither 65526 nor 65524 has at most 65522.
+(The report's (b) reads "the level of 17 has structure ((1^17); 2)" without the clause on the two outside elements; with them in two classes |Z_17| = 0 and the count is 65520: counted in part 3. For the multisets outside the setting M, "at most 65522" rests on the crude lemmas, as Theorem 2's last sentence does.)
+
+**Proposition 3′ (by modulus, all sixteen cases). ADDED AFTER THE REPORTS: the second referee's (its O3, "mine, unrefereed"; by its report its "upper bounds are asserted for single absent primes only; the rest rest on the proof sketched and on the sixteen exact counts"); the proof written out and checked by me; tested by me (end of part 3).** *Given: Theorem 1 with its proof; Lemma Z with (Zu) and its proof; Proposition Z′.* For a set Π ⊂ {11, 13, 17, 19} the largest number of bad signings of nineteen elements over the odd moduli prime to the primes of {11, 13, 17, 19} outside Π is exactly 65174 + u(Π), where u(Π) = 346 + 6·[17 ∈ Π] if 11, 13 ∈ Π; u(Π) = 272 + 6·[17 ∈ Π] if 11 ∈ Π and 13 ∉ Π; u(Π) = 76·[13 ∈ Π] + 6·[17 ∈ Π] + 2·[19 ∈ Π] if 11 ∉ Π:
+
+| Π | largest count | Π | largest count |
+|---|---|---|---|
+| ∅ | 65174 | {11} | 65446 |
+| {19} | 65176 | {11,19} | 65446 |
+| {17} | 65180 | {11,17} | 65452 |
+| {17,19} | 65182 | {11,17,19} | 65452 |
+| {13} | 65250 | {11,13} | 65520 |
+| {13,19} | 65252 | {11,13,19} | 65520 |
+| {13,17} | 65256 | {11,13,17} | 65526 |
+| {13,17,19} | 65258 | all four | 65526 |
+
+Each value is attained by the brief's multiset reduced modulo 105·∏_(q∈Π) q (part 3). Proposition 3 is the rows {11,13,19}, {11,17,19}, {13,17,19} and {11,13,17}.
+
+**Remark C18′ (sharper numbers outside the setting M). ADDED AFTER THE REPORTS: the third referee's (its section 3 (a), (b): "my arguments; no one has read them"; of (b) it says "worked out by hand from my table; not rerun with 126"); (a) written out with my own count of the cases, (b) rerun by `tab19b.py`; tested by me (end of part 3).** *Given: Lemma C18 with its proof; the first tool; T13's Lemma B, (B5) (thirteen elements: |N_5| ≤ 252); Lemmas B19, D19 and the proof of Theorem 1.*
+(a) For eighteen elements D at most two levels i of 5 have a signing outside F_0(D) bad at 5^i. So |N_5(D) \ F_0(D)| ≤ 2·512 = 1024 and |N′(D)| ≤ 1388.
+(b) n(12) can be 126 in place of 165; then |N_7(D) \ F_0(D)| ≤ 254 for eighteen elements, |N′(D)| ≤ 1312, and |N′(D)| ≤ 288 under (E5).
+So Theorem 1's second and third numbers can read **64026** and **64906** (with (a) alone: 64102 and 64982). Which number stands where: Lemma C18 and Theorem 1 keep 2048, 330, 2412, 364, 65126 and 64982 as returned, which remain true; the sharper numbers stand here.
+
+**Remark L7′ (Lemma L7 for every prime). ADDED AFTER THE REPORTS: the third referee's (its section 3 (c), among "my arguments; no one has read them").** *Given: the proof of Lemma L7.* Let q ≥ 5 be a prime, B a multiset of 3q − 2 elements, l < l′ live levels of q, and suppose some signing is bad at some q^(l′)·e″ with the primes of e″ below q. Then level l has structure ((q,2^(q−1)); 0), l′ is the only such level, and at most 2^q signings are bad at such divisors. For q = 5 this is T13's Lemma F (Fc) (thirteen elements, 32), for q = 7 Lemma L7 (nineteen elements, 128). Tested by me for q = 7 only (the runs of Lemma L7).

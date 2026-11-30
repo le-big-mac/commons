@@ -1,0 +1,19 @@
+elif MODE == 'top':
+    types = [(v8, j, z7) for v8 in (True, False) for j in range(4) for z7 in (False, True)]
+    cycles = 0
+    done = False
+    while not done:
+        for (v8, j, z7) in types:
+            if time.time() - t0 > SECONDS:
+                done = True
+                break
+            cf = top_conf(v8, j, z7)
+            if cf is None:
+                continue
+            rec = run('(viii) %s; %d of the three free elements of T_11 in S_7; z in S_7: %s' % ('holds' if v8 else 'fails', j, z7), *cf)
+            assert rec['count'] == (65526 if v8 else 65524)
+        else:
+            cycles += 1
+    print('mode top, seed %d, %d s: (iv) to (vii) hold; types (with or without (viii); how many of the three free elements of T_11 are single elements of 7; z a single element of 7 or not): whole cycles %d' % (SEED, SECONDS, cycles))
+    for k in sorted(bykind):
+        print('    %s: %d multisets, counts %s' % (k, len(bykind[k]), sorted(set(bykind[k]))))

@@ -1,0 +1,28 @@
+def top_start():
+    """a configuration with (iv) to (vi), with or without (viii), with ((3,1^16); 0) or ((1^17); 2) at 17"""
+    S3, S5 = {0, 1}, {2, 3, 4, 5}
+    rest = list(range(6, 19))
+    rng.shuffle(rest)
+    free11, others = rest[:3], rest[3:]
+    z = rng.choice(others) if rng.random() < 0.6 else rng.choice(free11)
+    S = {3: frozenset(S3), 5: frozenset(S5), 7: frozenset(rng.sample(rest, 6))}
+    T11, T13 = frozenset(S3 | S5 | set(free11)), frozenset(S3 | S5 | {z})
+    a = rng.sample(ALL, 3)
+    if rng.random() < 0.75:
+        q17 = (1, frozenset(ALL) - frozenset(a), [frozenset(a)], [])
+    else:
+        q17 = (2, frozenset(ALL) - frozenset(a[:2]), [], [frozenset(a[:2])])
+    Q = {11: (1, frozenset(ALL) - T11, [T11], []), 13: (1, frozenset(ALL) - T13, [T13], []), 17: q17,
+         19: (1, frozenset(ALL), [], []) if rng.random() < 0.5 else None}
+    return S, Q
+
+
+if MODE == 'near':
+    while time.time() - t0 < SECONDS:
+        S, Q = top_start()
+        evaluate(S, Q)
+        stat['starts'] += 1
+        for _ in range(rng.randint(1, 8)):
+            S, Q = move(S, Q)
+            evaluate(S, Q)
+

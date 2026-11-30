@@ -1,0 +1,32 @@
+def start278():
+    """S_3 u S_5 u S_7 inside the class of nine of 11 (S_5 and S_7 share three or four elements), S_3 and S_5 inside
+    the class of seven of 13: the configurations with |Z_11| = 278 and |Z_13| = 76"""
+    S3, S5 = {0, 1}, {2, 3, 4, 5}
+    rest = list(range(6, 19))
+    rng.shuffle(rest)
+    free11, others = rest[:3], rest[3:]
+    z = rng.choice(others) if rng.random() < 0.5 else rng.choice(free11)
+    S = {3: frozenset(S3), 5: frozenset(S5), 7: frozenset(rng.sample(sorted(S5) + free11, 6))}
+    T11, T13 = frozenset(S3 | S5 | set(free11)), frozenset(S3 | S5 | {z})
+    a = rng.sample(ALL, 3)
+    Q = {11: (1, frozenset(ALL) - T11, [T11], []), 13: (1, frozenset(ALL) - T13, [T13], []),
+         17: (1, frozenset(ALL) - frozenset(a), [frozenset(a)], []), 19: (1, frozenset(ALL), [], []) if rng.random() < 0.5 else None}
+    return S, Q
+
+
+if MODE == 'near278':
+    n278 = 0
+    c278 = {}
+    while time.time() - t0 < SECONDS:
+        S, Q = start278()
+        c = evaluate(S, Q)
+        c278[c] = c278.get(c, 0) + 1
+        stat['starts'] += 1
+        for _ in range(rng.randint(0, 5)):
+            S2, Q2 = move(S, Q)
+            if disjoint(S2):
+                continue
+            S, Q = S2, Q2
+            evaluate(S, Q)
+    print('  the starts (|Z_11| = 278, |Z_13| = 76, ((3,1^16); 0) at 17): counts %s' % sorted(c278.items(), reverse=True))
+

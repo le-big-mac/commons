@@ -1,0 +1,26 @@
+def top_conf(viii, j, zin7):
+    """the conditions (iv) to (vii), with (viii) or without; j of the three elements of T_11 outside S_3, S_5 are
+    single elements of 7; z is a single element of 7 or not; T_17 any three elements"""
+    S3, S5 = {0, 1}, {2, 3, 4, 5}
+    rest = list(range(6, 19))
+    rng.shuffle(rest)
+    free11, others = rest[:3], rest[3:]
+    if viii:
+        z, pool = others[0], others[1:]
+    else:
+        z, pool = free11[0], others
+    f = [x for x in free11 if x != z]
+    need_f = j - (1 if (not viii and zin7) else 0)
+    if need_f < 0 or need_f > len(f):
+        return None
+    S7 = set(rng.sample(f, need_f)) | ({z} if zin7 else set())
+    k = 6 - len(S7)
+    if k > len(pool) or k < 0:
+        return None
+    S7 |= set(rng.sample(pool, k))
+    S = {3: frozenset(S3), 5: frozenset(S5), 7: frozenset(S7)}
+    Q = {11: top(S3 | S5 | set(free11)), 13: top(S3 | S5 | {z}), 17: top(rng.sample(ALL, 3)),
+         19: (lvl(0.1), ALL, [], []) if rng.random() < 0.5 else None}
+    return S, Q
+
+
