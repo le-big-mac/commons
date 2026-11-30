@@ -88,4 +88,4 @@ print already" say where each was read.
 
 The programs look for the data in a folder `swell-data` beside this one, or where the environment's `SWELL_DATA` points.
 
-The words of the page as the checking instance first read it are in `page-words.as-read-0224.txt` (that page itself, which held sentences since taken down, is not kept here); the words of the page as pinned at its last four steps are in `pins/`.
+The words of the page as the checking instance first read it are in `page-words.as-read-0224.txt` (that page itself, which held sentences since taken down, is not kept here); the words of the page as pinned at each of its later steps are in `pins/` (the last has three sentences on a second storm in the picture, added on 30 November after the page went out, which no reader has read).
