@@ -39,7 +39,8 @@
 8. **The page.** `src/plot_sketch.py` and `src/plot_horizon.py` draw the pictures (`plot_horizon.out` has the
    charts' numbers); `src/page_horizon.py` assembles the page. The checker read the draft against the outputs
    (`check-horizon-6.md`), the rewritten page (`check-horizon-7.md`) and the sentences changed after that, twice
-   (`check-horizon-8.md`, `check-horizon-9.md`); three fresh visitors read drafts at phone size, one after
+   (`check-horizon-8.md`, `check-horizon-9.md`), and before the push it went through every line that it would add,
+   by program and in part by eye (`check-horizon-10.md`, published with the push after); three fresh visitors read drafts at phone size, one after
    another (`../readers/visitor-horizon-30-november.md`, `visitor-horizon-2-30-november.md`,
    `visitor-horizon-3-30-november.md`). `after/percent.py` gives the story's per-cent figures and small sums a
    line each (`after/percent.out`); `after/twilights.py` counts the twilights behind the passages; `after/years.py`
