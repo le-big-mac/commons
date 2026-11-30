@@ -1,0 +1,7 @@
+def rep(f, old, new):
+    s = open(f).read(); assert s.count(old) == 1, (f, old[:70], s.count(old)); open(f, 'w').write(s.replace(old, new))
+rep('part5.md', "The case list and the numbers 828, 824, 720 are mine; I found no statement of them in T18, R10, T20 (searched for \"824\", \"828\", \"4944\", \"4968\" in the three files: 4944 stands in the brief and T20 only as the count of the brief's multiset).",
+    "The case list and the numbers 828, 824, 720 are mine; I searched T18, R10, R8, R14a, T20, R16a, R16b for 824, 828, 4944, 4968, 738 (and 5256 for the second row) by `grep`: 824 occurs once, in T18's proof of Lemma P106, as its number for the 3-split (4,4,2) of the class of ten (2·72 + 20·34, another count); the others do not occur; 4944 stands in the brief as a count of its multiset.")
+rep('part5.md', "- **Lemma A⁺**: the least divisor is R14a's Lemma U16; the padding to ten elements and the argument with the sign patterns of the three pairs are mine (found when a construction for 4968 failed: part 7).",
+    "- **Lemma A⁺**: the least divisor is R14a's Lemma U16 (by R14a's word T14's Statement N12⁺ has the like for twelve elements; I did not open it); the padding to ten elements and the argument with the sign patterns of the three pairs are mine (found when a construction for 4968 failed: part 7). The step with Fact Q on two pairs is the step of T16's injectivity argument in its row (12,2,2), which I read afterwards.")
+print('fixed')

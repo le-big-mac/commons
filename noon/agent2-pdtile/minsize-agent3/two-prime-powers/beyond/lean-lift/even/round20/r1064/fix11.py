@@ -1,0 +1,5 @@
+def rep(f, old, new):
+    s = open(f).read(); assert s.count(old) == 1, (f, old[:70], s.count(old)); open(f, 'w').write(s.replace(old, new))
+rep('part7.md', "- **The other three rows** were not touched. Lemma A's argument (types A and B, the exact levels, the count outside N′(B)) applies as it stands to a class of four beside two other classes; for (8,6,6) and (8,8,4) the class of ten is replaced by a class of eight (T16's Lemma S8 in the place of Statement O10⁺), which I did not work out. Lemma B (1), the three kinds, holds for any row with a class of four and a class of six or eight in its place only after its weights are recomputed.",
+    "- **The rows (8,6,6) and (8,8,4)** were not touched; (12,4,4) was done briefly (statements 9 and 10), with short tests. Lemma A's argument (types A and B, the exact levels, the count outside N′(B)) would apply to (8,8,4) with a class of eight in the place of the class of ten (T16's Lemma S8 in the place of Statement O10⁺); I did not work it out. For (12,4,4) I did not try for the exact number either: the brief's multiset has 33966 and the theorem 34374.")
+print('fixed')

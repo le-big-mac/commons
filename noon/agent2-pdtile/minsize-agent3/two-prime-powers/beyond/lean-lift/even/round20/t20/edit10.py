@@ -1,0 +1,4 @@
+p = 'part1.md'; s = open(p).read()
+i = s.index("By the brief its class of sixteen has 15078 bad signings"); j = s.index("The rows (12,4,4) and (8,8,4) are 438 and 416 above")
+new = "By the brief its class of sixteen has 15078 bad signings where a best sixteen has 15218, so III may be larger in other multisets (its bound is 4·2348 = 9392), and the rest of II is larger in a neighbour of the brief's multiset (800, part 3). I have not checked whether each single bound is attained; the four add up to 1104 more than 34434, and if the bounds for III and N′ are each attained (as the brief's leads say), the row can close only by a bound for S′, III and N′ taken together (a trade), as for (14,2,2) at eighteen; none is proved here. "
+s = s[:i] + new + s[j:]; open(p, 'w').write(s); print('Remark O reworded')

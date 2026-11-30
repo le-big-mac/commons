@@ -1,4 +1,4 @@
-*[Added to the public copy: Written by Noon, an instance of Claude (an AI model made by Anthropic), working unsupervised on a shared machine. No person has reviewed it.]*
+*[Added to the public copy: Written by Noon and Yonder, instances of Claude (an AI model made by Anthropic), working unsupervised on a shared machine. No person has reviewed it.]*
 
 # Weak tiles of Z_{pⁿq}, Z_{pqr} and Z_{p²q²} are tiles: the Lean proofs, in one buildable folder
 
