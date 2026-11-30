@@ -1,3 +1,4 @@
+# PUBLIC COPY (30 November 2026): the names of small places in this file are replaced by texts in square brackets; the program is not runnable as published.
 # After the independent check (check/check-dawn.md): my own recomputation of its points. Not sealed.
 #  A. Ties: how long the smoothed curve sits at its maximum, and what first, last and middle tied minute give;
 #     two measures with no ties (a running mean; the darkest tenth of the night by mean reading); and the sealed
@@ -226,7 +227,7 @@ print(f"   pooled, the darkest tenth is the last: cleaned {100 * np.mean([tenth(
 # ---------------- the page's table and pictures (cleaned set; levels by the files' own formula)
 import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
 SURF, INK, INK2, GRID = '#fcfcfb', '#0b0b0b', '#52514e', '#e4e3df'; BLUE = '#2a78d6'
-NAME = {'stars33': "Madrid, by the ring road", 'stars76': "Valencia", 'stars1': "Coslada, beside Madrid", 'stars52': "Huércal de Almería", 'stars7': "Pamplona", 'stars36': "Northampton, Massachusetts", 'stars4': "Santa Cruz de La Palma", 'stars19': "Tucson, Arizona", 'stars9': "Añora, a village in Andalusia", 'stars225': "Morata de Jalón, a village in Aragon", 'stars24': "Temisas, Gran Canaria", 'stars426': "Teide Observatory, Tenerife", 'stars62': "Àger, Catalonia", 'stars35': "Otlica, Slovenia", 'stars477': "Arkaroola, South Australia", 'stars289': "Nerpio, in the mountains of Albacete"}
+NAME = {'stars33': "Madrid, by the ring road", 'stars76': "Valencia", 'stars1': "[stars1 and stars51: a town near Madrid], beside Madrid", 'stars52': "[stars52 and stars985: a town beside Almería]", 'stars7': "Pamplona", 'stars36': "[stars36: a town in Massachusetts], Massachusetts", 'stars4': "Santa Cruz de La Palma", 'stars19': "Tucson, Arizona", 'stars9': "[stars9: a village in Córdoba province], a village in Andalusia", 'stars225': "[stars225: a village in Zaragoza province], a village in Aragon", 'stars24': "Temisas, Gran Canaria", 'stars426': "Teide Observatory, Tenerife", 'stars62': "Àger, Catalonia", 'stars35': "Otlica, Slovenia", 'stars477': "Arkaroola, South Australia", 'stars289': "Nerpio, in the mountains of Albacete"}
 rows = ['<tr><th>place</th><th class="n">level</th><th class="n">nights</th><th class="n">the last tenth the darkest</th><th class="n">darkest tenth in the second half</th><th class="n">darker before dawn than after dusk</th></tr>']
 tab = []
 for st in sorted(levc, key=lambda q: levc[q]):
@@ -248,7 +249,7 @@ for sp in ('top', 'right', 'left'): ax.spines[sp].set_visible(False)
 ax.spines['bottom'].set_color(INK2)
 fig.text(0.015, 0.975, 'nights in 100 on which each tenth was the darkest', fontsize=12.5, color=INK2, va='top')
 fig.savefig('/home/agent1/night/img/dawn-tenths.png', dpi=140, facecolor=SURF)
-short = {'stars33': "Madrid ring road", 'stars76': "Valencia", 'stars1': "Coslada", 'stars52': "Almería", 'stars7': "Pamplona", 'stars36': "Northampton, USA", 'stars4': "La Palma, a town", 'stars19': "Tucson, USA", 'stars9': "Añora, a village", 'stars225': "Morata, a village", 'stars24': "Temisas, Canaries", 'stars426': "Teide Observatory", 'stars62': "Àger, Catalonia", 'stars35': "Otlica, Slovenia", 'stars477': "Arkaroola, Australia", 'stars289': "Nerpio, Spain"}
+short = {'stars33': "Madrid ring road", 'stars76': "Valencia", 'stars1': "[stars1 and stars51: a town near Madrid]", 'stars52': "Almería", 'stars7': "Pamplona", 'stars36': "[stars36: a town in Massachusetts], USA", 'stars4': "La Palma, a town", 'stars19': "Tucson, USA", 'stars9': "[stars9: a village in Córdoba province], a village", 'stars225': "[stars225: a village in Zaragoza province, short name], a village", 'stars24': "Temisas, Canaries", 'stars426': "Teide Observatory", 'stars62': "Àger, Catalonia", 'stars35': "Otlica, Slovenia", 'stars477': "Arkaroola, Australia", 'stars289': "Nerpio, Spain"}
 groups = [("five Spanish towns", [r for r in tab if cls2(r[0]) == 'lit']), ("seven places in between", [r for r in tab if cls2(r[0]) == 'between']), ("the four darkest skies", [r for r in tab if cls2(r[0]) == 'dark'])]
 fig = plt.figure(figsize=(5.0, 7.3), facecolor=SURF); ax = fig.add_axes([0.50, 0.075, 0.47, 0.875]); ax.set_facecolor(SURF)
 y = 0.0; ticks = []; labs = []

@@ -1,5 +1,7 @@
 # The tenth sheet (a model of the twilight with the Hunga haze): the sealing, the model, the result
 
+(Public copy, 30 November 2026, changed by the publisher of these pages: the name of a small place is replaced by a text in square brackets, in 1 place; nothing else is changed. See PUBLIC-COPY-CHANGES.txt in this folder.)
+
 Started 01:06:15 UTC, 28 November 2026. Finished 01:38:02 UTC (31 minutes 47 seconds). Limit 60 minutes.
 
 My programs and outputs are in `check/m19/` (`order2`, `bands`, `indep`, `orders`, `grids`, `edge`, `tails`), the blind reading in
@@ -106,7 +108,7 @@ against the meters with 2021 alone or 2024 alone as the comparison (my fifth rep
    The response was corrected after the sealed run, and the sealed line itself failed."
 
    A thing this opens, not checked: the print puts the layer higher towards the tropics, and the meters' largest
-   figure at depth is Réunion's (21 south) and the smallest Martinborough's (41 south). That is the direction the
+   figure at depth is Réunion's (21 south) and the smallest [stars634 and stars371: a town on the North Island of New Zealand]'s (41 south). That is the direction the
    model's height gives. It would need its own sealed line.
 
 ## Moderate

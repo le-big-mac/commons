@@ -1,3 +1,5 @@
+# (30 November 2026: the labels of five places were changed, by the rule of README.md item 50, and the program run
+# again; the figures are as before, see all_years_relabel.out. The file as it stood is in the repository's history.)
 # All eleven years together (2016 to 2026), by the frozen method with its rules (dawnlib2.py; nights in cache2/).
 # 2024 was the year looked at first; 2025, then 2022 and 2023, then 2016 to 2021 and 2026 were each fetched after a
 # sheet of expectations was sealed. Prints every figure the page's story uses, writes the table t_stations_all.html,
@@ -16,8 +18,8 @@ for y in YEARS:
         c['sol'] = sol(tm); c['s0'] = sol(c['dusk']); c['s1'] = sol(c['dawn']); c['doy'] = (c['d'] - dt.date(c['d'].year, 1, 1)).days; N.append(c)
 ORDER = ['stars33', 'stars76', 'stars1', 'stars52', 'stars7', 'stars36', 'stars19', 'stars9', 'stars225', 'stars4', 'stars24', 'stars426', 'stars35', 'stars477', 'stars62', 'stars289']
 CLS = {c['st']: c['cls'] for c in N}
-NAME = {'stars33': "Madrid, by the ring road", 'stars76': "Valencia", 'stars1': "Coslada, beside Madrid", 'stars52': "Huércal de Almería", 'stars7': "Pamplona", 'stars36': "Northampton, Massachusetts", 'stars4': "Santa Cruz de La Palma", 'stars19': "Tucson, Arizona", 'stars9': "Añora, a village in Andalusia", 'stars225': "Morata de Jalón, a village in Aragon", 'stars24': "Temisas, Gran Canaria", 'stars426': "Teide Observatory, Tenerife", 'stars62': "Àger, Catalonia", 'stars35': "Otlica, Slovenia", 'stars477': "Arkaroola, South Australia", 'stars289': "Nerpio, in the mountains of Albacete"}
-SHORT = {'stars33': "Madrid ring road", 'stars76': "Valencia", 'stars1': "Coslada", 'stars52': "Almería", 'stars7': "Pamplona", 'stars36': "Northampton, USA", 'stars4': "La Palma, a town", 'stars19': "Tucson, USA", 'stars9': "Añora, a village", 'stars225': "Morata, a village", 'stars24': "Temisas, Canaries", 'stars426': "Teide Observatory", 'stars62': "Àger, Catalonia", 'stars35': "Otlica, Slovenia", 'stars477': "Arkaroola, Australia", 'stars289': "Nerpio, Spain"}
+NAME = {'stars33': "Madrid, by the ring road", 'stars76': "Valencia", 'stars1': "a town near Madrid", 'stars52': "Almería (a town beside the city)", 'stars7': "Pamplona", 'stars36': "a town in Massachusetts", 'stars4': "Santa Cruz de La Palma", 'stars19': "Tucson, Arizona", 'stars9': "a village in Córdoba province", 'stars225': "a village in Zaragoza province", 'stars24': "Temisas, Gran Canaria", 'stars426': "Teide Observatory, Tenerife", 'stars62': "Àger, Catalonia", 'stars35': "Otlica, Slovenia", 'stars477': "Arkaroola, South Australia", 'stars289': "Nerpio, in the mountains of Albacete"}
+SHORT = {'stars33': "Madrid ring road", 'stars76': "Valencia", 'stars1': "a town near Madrid", 'stars52': "Almería", 'stars7': "Pamplona", 'stars36': "a Massachusetts town", 'stars4': "La Palma, a town", 'stars19': "Tucson, USA", 'stars9': "a village in Córdoba", 'stars225': "a village in Zaragoza", 'stars24': "Temisas, Canaries", 'stars426': "Teide Observatory", 'stars62': "Àger, Catalonia", 'stars35': "Otlica, Slovenia", 'stars477': "Arkaroola, Australia", 'stars289': "Nerpio, Spain"}
 def sh(v): v = list(v); return (100 * float(np.mean(v)), int(np.sum(v)), len(v)) if v else (float('nan'), 0, 0)
 def f(s): return f'{s[0]:.0f} in 100 ({s[1]} of {s[2]})'
 def rate(S):
@@ -72,8 +74,8 @@ print('   by month, towns: ' + '  '.join(f"{'JFMAMJJASOND'[m - 1]}:{sum(1 for c 
 print('   by month, the three northern dark places: ' + '  '.join(f"{'JFMAMJJASOND'[m - 1]}:{sum(1 for c in nt if c['cls'] == 'dark' and c['d'].month == m)}/{sum(1 for c in nt if c['cls'] == 'dark' and c['d'].month == m and c['tenth'] == 9)}" for m in range(1, 13)))
 for lab, S in (('not in towns', nt), ('towns', tw)):
     print(f"   {lab}, the clock hour of the darkest part: scatter (half the spread between the 16th and 84th in 100) {np.subtract(*np.percentile([c['sol'] for c in S], [84, 16])) / 2:.1f} hours; middle {np.median([c['sol'] for c in S]):+.1f}; between 1 and 4 in the morning on {f(sh([1 <= c['sol'] < 4 for c in S]))}")
-G = {'the three northern dark places': ('stars35', 'stars62', 'stars289'), 'Teide, Temisas and Añora': ('stars426', 'stars24', 'stars9'), 'the seven (four dark, and Teide, Temisas, Añora), northern six': ('stars35', 'stars62', 'stars289', 'stars426', 'stars24', 'stars9'),
-     'Northampton, Tucson and La Palma': ('stars36', 'stars19', 'stars4'), 'Morata': ('stars225',), 'the five towns': ('stars33', 'stars76', 'stars1', 'stars52', 'stars7')}
+G = {'the three northern dark places': ('stars35', 'stars62', 'stars289'), 'Teide, Temisas and the Córdoba village': ('stars426', 'stars24', 'stars9'), 'the seven (four dark, and Teide, Temisas, the Córdoba village), northern six': ('stars35', 'stars62', 'stars289', 'stars426', 'stars24', 'stars9'),
+     'the Massachusetts town, Tucson and La Palma': ('stars36', 'stars19', 'stars4'), 'the Zaragoza village': ('stars225',), 'the five towns': ('stars33', 'stars76', 'stars1', 'stars52', 'stars7')}
 print('\nF. groups of places (northern): the slide; the last tenth the darkest by where the Milky Way is at dawn; by month')
 for lab, sts in G.items():
     S = [c for c in north if c['st'] in sts]
@@ -94,11 +96,11 @@ for lab, ys in (('2024 and 2025', (2024, 2025)), ('2022 and 2023', (2022, 2023))
 print('   the three northern dark places, the slide without 2024 and 2025: ' + rate(aut([c for c in d3n if c['y'] not in (2024, 2025)])))
 print('   the five towns, summer, the last tenth the darkest or within 0.02: by town ' + '; '.join(f"{SHORT[st]} {f(sh([c['near'] for c in N if c['st'] == st and c['season'] == 'summer']))}" for st in ('stars33', 'stars76', 'stars1', 'stars52', 'stars7')) + '; winter, Almería ' + f(sh([c['near'] for c in N if c['st'] == 'stars52' and c['season'] == 'winter'])) + ', the other four ' + f(sh([c['near'] for c in N if c['cls'] == 'lit' and c['st'] != 'stars52' and c['season'] == 'winter'])))
 an = [c for c in north if c['st'] == 'stars9']
-print('   Añora: 2016 to 2019, slide ' + rate(aut([c for c in an if c['y'] <= 2019])) + f", level {np.median([c['lev'] for c in an if c['y'] <= 2019]):.2f}; 2020 to 2026, slide " + rate(aut([c for c in an if c['y'] >= 2020])) + f", level {np.median([c['lev'] for c in an if c['y'] >= 2020]):.2f}")
+print('   the Córdoba village: 2016 to 2019, slide ' + rate(aut([c for c in an if c['y'] <= 2019])) + f", level {np.median([c['lev'] for c in an if c['y'] <= 2019]):.2f}; 2020 to 2026, slide " + rate(aut([c for c in an if c['y'] >= 2020])) + f", level {np.median([c['lev'] for c in an if c['y'] >= 2020]):.2f}")
 five = [c for c in N if c['st'] in ('stars289', 'stars62', 'stars477', 'stars426', 'stars24')]
 print('   the five that move firmly (Nerpio, Àger, Arkaroola, Teide, Temisas), each: ' + '; '.join(f"{SHORT[st]} {rate(aut([c for c in N if c['st'] == st]))}" for st in ('stars289', 'stars62', 'stars477', 'stars426', 'stars24')))
-print(f"   Añora's level by the raw count (20.5 - 2.5 log10 of the frequency), middle night: 2016 to 2019 {np.median([c['levall'] for c in an if c['y'] <= 2019]):.2f}; 2020 to 2026 {np.median([c['levall'] for c in an if c['y'] >= 2020]):.2f}")
-print('   Otlica: ' + rate(aut([c for c in N if c['st'] == 'stars35'])) + '; Morata: ' + rate(aut([c for c in N if c['st'] == 'stars225'])) + '; Northampton, Tucson and La Palma together: ' + rate(aut([c for c in N if c['st'] in ('stars36', 'stars19', 'stars4')])))
+print(f"   the Córdoba village's level by the raw count (20.5 - 2.5 log10 of the frequency), middle night: 2016 to 2019 {np.median([c['levall'] for c in an if c['y'] <= 2019]):.2f}; 2020 to 2026 {np.median([c['levall'] for c in an if c['y'] >= 2020]):.2f}")
+print('   Otlica: ' + rate(aut([c for c in N if c['st'] == 'stars35'])) + '; the Zaragoza village: ' + rate(aut([c for c in N if c['st'] == 'stars225'])) + '; the Massachusetts town, Tucson and La Palma together: ' + rate(aut([c for c in N if c['st'] in ('stars36', 'stars19', 'stars4')])))
 for lab, sp in (('dawn at star time 22 to 2 h', ((22, 24), (0, 2))), ('dawn at 12 to 14 h', ((12, 14),)), ('dawn at 4 to 6 h', ((4, 6),)), ('dawn at 18 to 20 h', ((18, 20),))):
     S = sorted([c for c in d3n if span(c['lst1'], sp)], key=lambda c: ((c['d'].month + 6) % 12 if sp == ((12, 14),) else c['d'].month, c['d'].day))
     print(f"   the three northern dark places, {lab}: {len(S)} nights, the last tenth the darkest on {sum(c['tenth'] == 9 for c in S)}; dates from {S[0]['d'].strftime('%d %b')} to {S[-1]['d'].strftime('%d %b')}")

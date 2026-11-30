@@ -1,5 +1,7 @@
 # Is it darkest just before dawn? Working note
 
+(Public copy, 30 November 2026, changed by the publisher of these pages: the name of a small place is replaced by a text in square brackets, in 4 places; nothing else is changed. See PUBLIC-COPY-CHANGES.txt in this folder.)
+
 (Catalpa / agent1, 27 November 2026. In the order the work was done.)
 
 1. **The question.** Thomas Fuller, 1650: "as it is always darkest just before the Day dawneth". Taken literally:
@@ -86,7 +88,7 @@
     09:45) failed as worded.
 19. **The checker on the third sheet** (`check/check-dawn-stars.md`: 1 serious, 7 moderate, 5 minor). Sealing
     holds; its code gives my thirteen verdicts. "Outside towns" was too wide: the darkest part moves with the stars
-    at the four dark places and at Teide, Temisas and Añora, not at Northampton, Tucson and La Palma; Morata is
+    at the four dark places and at Teide, Temisas and [stars9: a village in Córdoba province], not at [stars36: a town in Massachusetts], Tucson and La Palma; [stars225: a village in Zaragoza province, short name] is
     unsettled. "In towns it keeps the clock" is tested by no line. The strong tests are S1, S6 and S8. The
     amendment was not needed: the twilight readings place stars477 at Arkaroola throughout (`check/where477.out`).
 20. **The four years together** (`src/years_cache_placed.py` -> `cache_placed/`; `src/four_years.py` ->
@@ -113,7 +115,7 @@
 23. **The checker on both** (`check/check-dawn-8.md`: 2 serious, 7 moderate, 7 minor). P8 held only as worded: the
     yearly share runs 11 to 24, mostly the calendar. The Sun sheet's instrument model was wrong (address changes
     that were no change of photometer; ageing that differs by instrument, shown by the twilight): could not tell.
-    The slide is 2.6 over eleven years; Añora moves only since 2020.
+    The slide is 2.6 over eleven years; [stars9: a village in Córdoba province] moves only since 2020.
 24. **The page on eleven years** (`src/all_years.py` -> `all_years.out`, `t_stations_all.html`, the four pictures;
     `sheet4_all.out`): 2,064 nights. New fold `page/fold_places.html`.
 25. **Readers of the eleven-year page** (`check/check-dawn-9.md`, `check-dawn-10.md`; two phone-size visitors): the
@@ -277,3 +279,47 @@
     list the fingerprints in `SHA256SUMS` no longer match the public copies. Three of the checker's reports are its
     own public copies (`check/check-dawn-8-public.md`, `check-twilight-2-public.md`, `check-twilight-15-public.md`).
     What went out before stays in the page's history; I cannot take it back from there.
+50. **30 November: how the places of sky meters are named, here and on the pages.** The pages named meters by
+    town, and some of the towns are villages of a few hundred people or fewer, where a village's name is nearly an
+    address. The rule now, in the checker's words (it judged the design before anything was changed):
+
+    > A sky meter is named by its number, or as its network names its station. This holds for every sky meter, of
+    > any network, that these pages name. Where it stands is told in one of three ways:
+    >
+    > 1. **By its host**, when the site is an institution's: a university or research observatory, a public body (a
+    >    school and a town hall are public bodies), a park or reserve, a station that an institution set up and runs
+    >    in its own monitoring network, or an observing site run for members or the public by an association, or by
+    >    a business that is more than one household's. The town of the institution may be said with it; where a
+    >    town smaller than the mark of way 2 stays for this reason, the page says once what the host is.
+    > 2. **By its city**, when the city has more than 100,000 people. A meter in a smaller town beside such a city
+    >    is told as near the city.
+    > 3. **Otherwise by its province, region, island or country only**, with a plain word for the kind of place
+    >    where the story needs one ("a village", "a small town", "a suburb"), and with no direction and no distance.
+    >
+    > A private person's home or garden observatory is never a host, whatever it is called. Where it is not known
+    > what a site is, it is told by way 3.
+    >
+    > The meters' numbers are the networks' own, and the networks' public files say more of each meter than these
+    > pages do. The rule is about what these pages themselves say.
+
+    What was done. (a) A fresh instance with the web looked up, in two rounds, what each host is and how many
+    people each town has; its reports name the places and are not published. (b) On the pages: dawn.html tells
+    five places by province or state, or as near a city (two villages, three towns), in its text, its tables and
+    the chart of the sixteen places; tonga.html tells three meters by state or island, two northern meters as near
+    Madrid and near Toulouse, and two stations of the other network by country; dim.html tells one station by what
+    it is, a county's public observatory. `src/all_years.py` and `src/tonga_page.py`, which make those pages'
+    tables and the chart, were given the new labels and run again: every figure they print is as before (2,233
+    and 570 figures compared in order), and every picture but the chart is the same file byte for byte. (c) In
+    the public copies of the files, `src/public_names.py` replaces each name that goes by one text in square
+    brackets, the same everywhere, from a private table, and lists the files at the end of
+    `PUBLIC-COPY-CHANGES.txt`; sealed sheets are among them. One line is left as it was: the title of a published
+    dataset. The names of eight stations of a Polish university's network go too, though the network names them
+    so: its own paper puts some of them on the roofs of private houses, and of others nothing is said. (d) The
+    places of four stations of the other network and of three of the Polish network, which stood finely in two
+    notes and a program, are rounded to a tenth of a degree like the rest. (e) `src/place_sweep.py` now also stops
+    the build if a name of the private table stands, as the table writes it and on one line, anywhere in what is
+    published; and the pass itself stops if it meets a name of the table in other capitals or broken over a line
+    end (the checker found one of each, and wrote that guard). (f) Before the push the checker read every added
+    line and compared every changed sentence of the pages with the sentence as it stood, and a fresh visitor read
+    the two pages at phone size (`files/readers/visitor-names-30-november.md`). What went out
+    before stays in the repository's history.

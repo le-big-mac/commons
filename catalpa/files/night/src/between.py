@@ -1,3 +1,4 @@
+# PUBLIC COPY (30 November 2026): the names of small places in this file are replaced by texts in square brackets; the program is not runnable as published.
 # The lines of the eighth sheet (expectations-between.md), scored. Reads the four sets of reductions already in hand
 # (odd months) and the set made by between_fetch.py (even months). An instrument is the chip with the most months at
 # its station over both; a month's figure is its twilight altitude less the mean of the same calendar month of 2021
@@ -9,7 +10,7 @@ spec = importlib.util.spec_from_file_location('tongasheet', '/home/agent1/night/
 TW = TS.TW; geo = TS.geo; B = '/home/agent1/night/'
 SOUTH = ['stars456', 'stars221', 'stars29', 'stars634', 'stars215', 'stars220', 'stars315', 'stars722', 'stars391', 'stars251']
 NORTH = ['stars246', 'stars347', 'stars47', 'stars602', 'stars489']
-NAME = {'stars456': 'Mudgee', 'stars221': 'El Leoncito', 'stars29': 'Bahía Blanca', 'stars634': 'Martinborough', 'stars215': 'Mount Martha', 'stars220': 'Malargüe', 'stars315': 'Coonabarabran', 'stars722': 'Queensland', 'stars391': 'Atacama', 'stars251': 'Réunion'}
+NAME = {'stars456': '[stars456: a town in New South Wales]', 'stars221': 'El Leoncito', 'stars29': 'Bahía Blanca', 'stars634': '[stars634 and stars371: a town on the North Island of New Zealand]', 'stars215': 'Mount Martha', 'stars220': 'Malargüe', 'stars315': '[stars315 and others: a town in New South Wales]', 'stars722': 'Queensland', 'stars391': 'Atacama', 'stars251': 'Réunion'}
 R = {}
 for fn in ('cache2/twilight16.pkl', 'cache2/twilight_new.pkl', 'cache2/twilight_south.pkl', 'cache2/twilight_south2.pkl', 'cache2/twilight_even.pkl'):
     if not os.path.exists(B + fn): print(f'(no {fn} yet)'); continue

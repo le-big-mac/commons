@@ -1,3 +1,4 @@
+# PUBLIC COPY (30 November 2026): the names of small places in this file are replaced by texts in square brackets; the program is not runnable as published.
 # The eleventh sheet scored: the other make of meter (SQM) by the depth of the Sun, with the measure of the ninth sheet
 # as the eleventh sheet words it for these files:
 #   the reading (the file's own magnitude, column nsb; 0 is the file's mark for "saturated" and is left out) when the Sun
@@ -12,7 +13,7 @@ import os, glob, csv, pickle, importlib.util, datetime as dt
 import numpy as np
 B = '/home/agent1/night/'
 spec = importlib.util.spec_from_file_location('twilight', B + 'src/twilight.py'); TW = importlib.util.module_from_spec(spec); spec.loader.exec_module(TW)
-ST = {'PAOF': ('Ouro Fino, Brazil', -22.35, -46.2), 'Nrnr': ('NamibRand, Namibia', -24.94899, 16.03956), 'AHO': ('Buenos Aires, Argentina', -34.58868, -58.41320), 'Oam': ('Oamaru, New Zealand', -45.077068, 170.980597)}
+ST = {'PAOF': ('[PAOF: a town in Brazil], Brazil', -22.4, -46.2), 'Nrnr': ('NamibRand, Namibia', -24.9, 16.0), 'AHO': ('Buenos Aires, Argentina', -34.6, -58.4), 'Oam': ('[Oam: a town in New Zealand], New Zealand', -45.1, 171.0)}
 DEPTHS = [3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0]; GAP = 660.0
 def moon_up(ts, lat, lon): return TW.sky.moon_alt(TW.T2000 + dt.timedelta(seconds=float(ts)), lat, lon) > 0
 def load(code, y, m):

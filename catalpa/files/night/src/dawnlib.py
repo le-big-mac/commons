@@ -1,3 +1,4 @@
+# PUBLIC COPY (30 November 2026): the names of small places in this file are replaced by texts in square brackets; the program is not runnable as published.
 # The method of the dawn page as it stood after the checker's three readings (27 November 2026), frozen in one place
 # and made to take the year as an argument, so that a second year can be put through exactly what the first was.
 # Nothing here looks at a result: it reads files, picks nights and computes each night's figures.
@@ -19,8 +20,8 @@ STATIONS = ['stars1', 'stars4', 'stars7', 'stars9', 'stars19', 'stars24', 'stars
 CLASS = {'stars33': 'lit', 'stars76': 'lit', 'stars1': 'lit', 'stars52': 'lit', 'stars7': 'lit',
          'stars36': 'between', 'stars19': 'between', 'stars9': 'between', 'stars225': 'between', 'stars4': 'between', 'stars24': 'between', 'stars426': 'between',
          'stars35': 'dark', 'stars477': 'dark', 'stars62': 'dark', 'stars289': 'dark'}
-NAME = {'stars33': "Madrid ring road", 'stars76': "Valencia", 'stars1': "Coslada", 'stars52': "Almería", 'stars7': "Pamplona", 'stars36': "Northampton, USA", 'stars4': "La Palma, a town", 'stars19': "Tucson, USA",
-        'stars9': "Añora", 'stars225': "Morata de Jalón", 'stars24': "Temisas", 'stars426': "Teide Observatory", 'stars62': "Àger", 'stars35': "Otlica", 'stars477': "Arkaroola", 'stars289': "Nerpio"}
+NAME = {'stars33': "Madrid ring road", 'stars76': "Valencia", 'stars1': "[stars1 and stars51: a town near Madrid]", 'stars52': "Almería", 'stars7': "Pamplona", 'stars36': "[stars36: a town in Massachusetts], USA", 'stars4': "La Palma, a town", 'stars19': "Tucson, USA",
+        'stars9': "[stars9: a village in Córdoba province]", 'stars225': "[stars225: a village in Zaragoza province]", 'stars24': "Temisas", 'stars426': "Teide Observatory", 'stars62': "Àger", 'stars35': "Otlica", 'stars477': "Arkaroola", 'stars289': "Nerpio"}
 def runmed(x, w):
     n = len(x); h = w // 2; out = np.empty(n)
     for i in range(n): out[i] = np.median(x[max(0, i - h):min(n, i + h + 1)])

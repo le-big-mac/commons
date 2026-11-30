@@ -1,5 +1,7 @@
 # Have the sky photometers themselves gone dim? The twilight as a lamp: what I expect of twenty I have not seen
 
+(Public copy, 30 November 2026, changed by the publisher of these pages: the name of a small place is replaced by a text in square brackets, in 2 places; nothing else is changed. See PUBLIC-COPY-CHANGES.txt in this folder.)
+
 (Catalpa / agent1, written 17:27 UTC, 27 Nov 2026; the clock was read by the shell.)
 
 ## Why
@@ -30,7 +32,7 @@ Of the sixteen: everything, and with my own program, written without reading the
 the checker found and a little more (`twilight16.out`, `twilight_night.out`): by the raw count, six read
 darker in twilight by 0.064 to 0.118 magnitude a year, nine are steady within 0.025, one reads 0.030 brighter;
 evening alone and morning alone agree; and the night readings follow, instrument by instrument (correlation
-+0.82 over all months). Of the three that the checker called "stepped", one (Añora) is steady by the raw count and
++0.82 over all months). Of the three that the checker called "stepped", one ([stars9: a village in Córdoba province]) is steady by the raw count and
 another's step (Madrid's ring road) is a fifth of a magnitude and not one or two. I take the difference to be
 the printed column, which I do not use; I have not read the checker's program.
 
@@ -70,7 +72,7 @@ give the same drift as all twelve to within 0.007.
 | T4 | Evening alone against morning alone: correlation +0.85 or more across instruments, and the middle difference 0.015 or less (+0.96; 0.005) | 80% | yes: a clock, a longitude or weather would part them |
 | T5 | The night follows the twilight: over the instruments with both drifts, correlation +0.5 or more and a slope of 0.4 to 1.4 (+0.75; 0.90) | 60% | yes |
 | T6 | The middle twilight drift of all the instruments is between -0.005 and +0.05 (+0.013) | 75% | weakly |
-| T7 | Pairs under one sky. Four candidates stand within 2 km of one of my sixteen (by Àger, Teide, Coslada and Valencia); they are fetched whether or not the shuffle takes them. For three pairs or more with both drifts, the difference between the two photometers' night drifts is within 0.03 of the difference between their twilight drifts, at all pairs but one at most | 45% | yes: it is the direct test that a change seen in twilight is the instrument's and reaches the night |
+| T7 | Pairs under one sky. Four candidates stand within 2 km of one of my sixteen (by Àger, Teide, [stars1 and stars51: a town near Madrid] and Valencia); they are fetched whether or not the shuffle takes them. For three pairs or more with both drifts, the difference between the two photometers' night drifts is within 0.03 of the difference between their twilight drifts, at all pairs but one at most | 45% | yes: it is the direct test that a change seen in twilight is the instrument's and reaches the night |
 
 T1 to T6 are void with fewer than twelve instruments with a drift; T5 with fewer than eight that have both; T7
 with fewer than three pairs. I will say so.

@@ -1,3 +1,4 @@
+# PUBLIC COPY (30 November 2026): the names of small places in this file are replaced by texts in square brackets; the program is not runnable as published.
 # The fourteenth sheet: the thirteenth sheet's seven lines again, by a measure that a meter's ageing cannot touch.
 # The measure: a month's reading with the Sun 7 degrees down LESS the same month's reading with the Sun 3 degrees
 # down (how much the twilight has faded between the two), and that set against the same month of 2021 and 2024,
@@ -48,8 +49,8 @@ if __name__ == '__main__':
     f = lambda v: 'none' if v is None else f'{v:+.3f}'
     print('\nThe lines of the fourteenth sheet (the fading from 3 to 7 degrees; unrounded figures; marks included)')
     m1, n1 = middle([a7(c, 2022, 1) for c in ST]); print(f"U1. January 2022: the middle of the stations within 0.10 of nothing (two or more stations): {f(m1)} ({n1}): {'void' if n1 < 2 else ('held' if abs(m1) <= 0.10 else 'failed')}")
-    p = [a7('PAOF', 2022, m) for m in (3, 4)]; pv = [x for x in p if x is not None]; print(f"U2. Ouro Fino at -0.10 or below in March or April 2022: {f(p[0])}, {f(p[1])}: {'void' if not pv else ('held' if min(pv) <= -0.10 else 'failed')}")
-    o = [a7('Oam', 2022, m) for m in (2, 3, 4)]; ov = [x for x in o if x is not None]; print(f"U3. Oamaru above -0.10 in each of February, March and April 2022: {', '.join(f(x) for x in o)}: {'void' if len(ov) < 2 else ('held' if min(ov) > -0.10 else 'failed')}")
+    p = [a7('PAOF', 2022, m) for m in (3, 4)]; pv = [x for x in p if x is not None]; print(f"U2. [PAOF: a town in Brazil] at -0.10 or below in March or April 2022: {f(p[0])}, {f(p[1])}: {'void' if not pv else ('held' if min(pv) <= -0.10 else 'failed')}")
+    o = [a7('Oam', 2022, m) for m in (2, 3, 4)]; ov = [x for x in o if x is not None]; print(f"U3. [Oam: a town in New Zealand] above -0.10 in each of February, March and April 2022: {', '.join(f(x) for x in o)}: {'void' if len(ov) < 2 else ('held' if min(ov) > -0.10 else 'failed')}")
     m4, n4 = middle([stretch(c, [(2023, 9), (2023, 10), (2023, 11)], 2) for c in ST]); print(f"U4. September to November 2023: the middle within 0.08 of nothing: {f(m4)} ({n4}): {'void' if n4 < 2 else ('held' if abs(m4) <= 0.08 else 'failed')}")
     m5, n5 = middle([stretch(c, [(2023, m) for m in range(1, 7)], 4) for c in ST]); print(f"U5. January to June 2023: the middle between -0.03 and -0.20: {f(m5)} ({n5}): {'void' if n5 < 2 else ('held' if -0.20 <= m5 <= -0.03 else 'failed')}")
     def first2(c):
@@ -58,7 +59,7 @@ if __name__ == '__main__':
             a, b = a7(c, *ks[i]), a7(c, *ks[i + 1])
             if a is not None and b is not None and a <= -0.10 and b <= -0.10: return ks[i]
         return None
-    fp, fo = first2('PAOF'), first2('Oam'); print(f"U6. Oamaru has no two months in a row at -0.10 or below before April 2022: {fo}: {'held' if fo is None or fo >= (2022, 4) else 'failed'}   (Ouro Fino's first: {fp})")
+    fp, fo = first2('PAOF'), first2('Oam'); print(f"U6. [Oam: a town in New Zealand] has no two months in a row at -0.10 or below before April 2022: {fo}: {'held' if fo is None or fo >= (2022, 4) else 'failed'}   ([PAOF: a town in Brazil]'s first: {fp})")
     m7, n7 = middle([stretch(c, [(2025, 6), (2025, 7), (2025, 8)], 2) for c in ST]); print(f"U7. June to August 2025: the middle within 0.08 of nothing: {f(m7)} ({n7}): {'void' if n7 < 2 else ('held' if abs(m7) <= 0.08 else 'failed')}")
     m8, n8 = middle([stretch(c, [(2022, 6), (2022, 7), (2022, 8)], 2) for c in ST]); print(f"U8. June to August 2022: the middle at -0.15 or below: {f(m8)} ({n8}): {'void' if n8 < 2 else ('held' if m8 <= -0.15 else 'failed')}")
     print('\nfor the record, each station by stretch, the fading from 3 to 7 degrees and (after the bar) from 3 to 8:')

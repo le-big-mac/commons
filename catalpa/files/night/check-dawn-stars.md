@@ -1,5 +1,7 @@
 # Check of the third sheet: does the darkest part of the night keep time by the stars? (2022 and 2023)
 
+(Public copy, 30 November 2026, changed by the publisher of these pages: the name of a small place is replaced by a text in square brackets, in 16 places; nothing else is changed. See PUBLIC-COPY-CHANGES.txt in this folder.)
+
 Same reader as the four earlier reports, 27 Nov 2026. Started 10:02:10 UTC, finished 10:35 UTC (both from
 `date -u`). No network. I recorded the file times before opening any file of 2022 or 2023, loaded both years
 with my own loader, built the nights with my own Sun, Moon and star time, and wrote the thirteen lines from
@@ -12,10 +14,10 @@ the sheet's wording before opening `stars_sheet.py` or `stars_sheet.out`. Everyt
 
 The sealing holds, the amendment could not have helped the score, and my code gives your thirteen verdicts on
 your nights: eleven held, S3 failed, S12 void. The star-time idea is real where the sky is dark: at all four
-dark places and at Teide, Temisas and Añora the darkest part of the night moves about three minutes earlier a
+dark places and at Teide, Temisas and [stars9: a village in Córdoba province] the darkest part of the night moves about three minutes earlier a
 day in autumn, in both pairs of years, and a darkest tenth drawn at random almost never does that. But the
-summary as you put it says two things the files do not. "Outside towns" is too wide: at Northampton, Tucson
-and La Palma the darkest part does not move with the stars, and Morata is unsettled. And "in towns it keeps
+summary as you put it says two things the files do not. "Outside towns" is too wide: at [stars36: a town in Massachusetts], Tucson
+and La Palma the darkest part does not move with the stars, and [stars225: a village in Zaragoza province, short name] is unsettled. And "in towns it keeps
 the clock" is tested by no line: the towns' rate is what a tenth drawn at random gives.
 
 ## Sealing and the amendment (question 1)
@@ -58,15 +60,15 @@ nights moves as fast or faster:
 | Otlica | dark | 21.2 | −2.8, 0.3 (11) | 7 |
 | Teide | between | 21.0 | −3.1, 0.3 (35) | 0.0 |
 | Temisas | between | 20.6 | −3.7, 0.8 (18) | 0.8 |
-| Añora | between | 20.3 | −2.4, 0.3 (33) | 3 |
-| Morata | between | 20.5 | −1.6, 0.6 (29) | 15 |
+| [stars9: a village in Córdoba province] | between | 20.3 | −2.4, 0.3 (33) | 3 |
+| [stars225: a village in Zaragoza province, short name] | between | 20.5 | −1.6, 0.6 (29) | 15 |
 | La Palma | between | 20.3 | −1.2, 0.4 (13) | 25 |
 | Tucson | between | 20.1 | −0.5, 0.6 (10) | 46 |
-| Northampton | between | 19.9 | −0.9, 0.8 (13) | 42 |
+| [stars36: a town in Massachusetts] | between | 19.9 | −0.9, 0.8 (13) | 42 |
 | five towns | lit | 18.0 to 18.8 | −0.3 to −0.7 each; −0.4, 0.3 together (82) | 41 to 50 |
 
 - "Outside towns" is too wide. Seven places move with the stars: the four dark ones and Teide, Temisas and
-  Añora. Northampton, Tucson and La Palma do not, and they are towns or a city's edge. Morata gave −6.3 on 11
+  [stars9: a village in Córdoba province]. [stars36: a town in Massachusetts], Tucson and La Palma do not, and they are towns or a city's edge. [stars225: a village in Zaragoza province, short name] gave −6.3 on 11
   nights in 2022 and 2023 and −0.9 on 18 nights in 2024 and 2025; I would call it unsettled. What divides
   the places is roughly how dark the sky is (the movers read 20.3 and darker, the others 20.3 and
   brighter), not whether the place is called a town.
@@ -87,9 +89,9 @@ nights moves as fast or faster:
 ## Moderate
 
 **M1. S3 failed because "the places between" are two kinds of place.** (`stars_more.out` part 3) In 2022 and
-2023 Teide, Temisas and Añora supplied 36 of the 55 autumn nights and moved at −3.55; Morata 11 at −6.26;
-Northampton, Tucson and La Palma 8 at −0.77. In 2024 and 2025 the first three supplied 50 of 96 at −2.71,
-Morata 18 at −0.88, the lit three 28 at −0.98. The class's rate is a matter of which places had clear
+2023 Teide, Temisas and [stars9: a village in Córdoba province] supplied 36 of the 55 autumn nights and moved at −3.55; [stars225: a village in Zaragoza province, short name] 11 at −6.26;
+[stars36: a town in Massachusetts], Tucson and La Palma 8 at −0.77. In 2024 and 2025 the first three supplied 50 of 96 at −2.71,
+[stars225: a village in Zaragoza province, short name] 18 at −0.88, the lit three 28 at −0.98. The class's rate is a matter of which places had clear
 nights. Over the five columns of my table S3 fails three times and holds twice, each time by 0.1 to 0.25
 of a minute.
 
@@ -143,7 +145,7 @@ from 5.9 to 10.4 hours over the window; that lengthening alone gives nothing nea
 (`stars_run.out` part A, `stars_more.out` part 2) Sealed nights 0 of 37. Frozen rules on my nights 2 of 42
 (4.8, holds). Clear without cleaning 3 of 47 (6.4, fails). Infrared alone 4 of 59 (6.8, fails). Over four
 years, on any of my sets, six nights have the last tenth darkest with the Milky Way overhead at dawn: Tucson
-26 April 2022, Northampton 14 May 2023, Morata 16 May 2023 and 27 May 2025, Añora 1 May 2022, and Teide 23
+26 April 2022, [stars36: a town in Massachusetts] 14 May 2023, [stars225: a village in Zaragoza province, short name] 16 May 2023 and 27 May 2025, [stars9: a village in Córdoba province] 1 May 2022, and Teide 23
 September 2022, which reads 23.1 and is not the sky. None is at a dark place, at Temisas, or at Teide under
 an open sky. The five real ones are late-spring nights at lit places whose sky darkens all night.
 

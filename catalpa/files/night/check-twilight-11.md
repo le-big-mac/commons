@@ -1,5 +1,7 @@
 # The fifteenth sheet (ten years of the twilight's fading): recomputed and attacked
 
+(Public copy, 30 November 2026, changed by the publisher of these pages: the name of a small place is replaced by a text in square brackets, in 4 places; nothing else is changed. See PUBLIC-COPY-CHANGES.txt in this folder.)
+
 Started 06:55:11 UTC, 28 November 2026. Finished 07:03:21 UTC (8 minutes 10 seconds). Limit 50 minutes.
 
 My programs and outputs are in `check/s25/`: `red.py` (my reduction of the 1,084 station-months outside 2021 to
@@ -69,11 +71,11 @@ carried; and "about half" for the first half of 2023 no longer stands.
      most. The second half of 2019 is brighter at depth than the first by 0.08, which 2018 and 2020 are not; I
      cannot say that is the eruption."
 4. **The year of the smoke: brighter at depth at every place south of 30 degrees, and no more so further south.**
-   February to May 2020 less 2021: Réunion (21 south) -0.04, Coonabarabran (31) -0.24, Malargüe (35) -0.10, Mount
+   February to May 2020 less 2021: Réunion (21 south) -0.04, [stars315 and others: a town in New South Wales] (31) -0.24, Malargüe (35) -0.10, Mount
    Martha (38) -0.11, Bahía Blanca (39) -0.08; from June to December all within 0.06 of nothing. The second make's
-   Ouro Fino (22 south) has +0.02 for the year. So it is weak at 21 and 22 south and present from 31 to 39, with
-   Coonabarabran standing out; it does not grow towards 40 as the print's optical depths do. To 8 degrees the
-   middle is -0.03 and Coonabarabran changes sign, so its -0.24 is not to be leaned on.
+   [PAOF: a town in Brazil] (22 south) has +0.02 for the year. So it is weak at 21 and 22 south and present from 31 to 39, with
+   [stars315 and others: a town in New South Wales] standing out; it does not grow towards 40 as the print's optical depths do. To 8 degrees the
+   middle is -0.03 and [stars315 and others: a town in New South Wales] changes sign, so its -0.24 is not to be leaned on.
 5. **(Question 7) "About half" for the first half of 2023 no longer stands, nor "by about a quarter".** Against
    2021 alone the fading from 3 to 7 degrees is -0.449 for June to August 2022 and -0.328 for January to June
    2023: 51 and 35 per cent brighter, the second 0.69 of the first in per cent and 0.73 in magnitudes. Against

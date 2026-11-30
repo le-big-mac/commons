@@ -1,3 +1,4 @@
+# PUBLIC COPY (30 November 2026): the names of small places in this file are replaced by texts in square brackets; the program is not runnable as published.
 # The lines of the fifth sheet (expectations-sun.md): does the darkness of a dark sky follow the Sun's eleven-year cycle,
 # or do the photometers only read darker as they age?  Reads cache2/nights<YEAR>.pkl (dawnlib2.py) and the monthly
 # 10.7 cm radio flux of the Sun (data/sun/solar-cycle.json, from NOAA's Space Weather Prediction Center).
@@ -86,8 +87,8 @@ def report(N, label):
     ch = {}
     for (ins, y, m) in M: ch.setdefault(ins[0], set()).add(ins[1])
     print('   stations whose photometer changed (more than one address): ' + (', '.join(f'{NAMES.get(s, s)} ({len(v)})' for s, v in ch.items() if len(v) > 1) or 'none'))
-NAMES = {'stars33': "Madrid ring road", 'stars76': "Valencia", 'stars1': "Coslada", 'stars52': "Almería", 'stars7': "Pamplona", 'stars36': "Northampton, USA", 'stars4': "La Palma, a town", 'stars19': "Tucson, USA",
-         'stars9': "Añora", 'stars225': "Morata de Jalón", 'stars24': "Temisas", 'stars426': "Teide Observatory", 'stars62': "Àger", 'stars35': "Otlica", 'stars477': "Arkaroola", 'stars289': "Nerpio"}
+NAMES = {'stars33': "Madrid ring road", 'stars76': "Valencia", 'stars1': "[stars1 and stars51: a town near Madrid]", 'stars52': "Almería", 'stars7': "Pamplona", 'stars36': "[stars36: a town in Massachusetts], USA", 'stars4': "La Palma, a town", 'stars19': "Tucson, USA",
+         'stars9': "[stars9: a village in Córdoba province]", 'stars225': "[stars225: a village in Zaragoza province]", 'stars24': "Temisas", 'stars426': "Teide Observatory", 'stars62': "Àger", 'stars35': "Otlica", 'stars477': "Arkaroola", 'stars289': "Nerpio"}
 if sys.argv[1] == 'madeup':
     # made-up monthly levels on a likely frame: the months January to June of each year a place has on the share (the months
     # in which the northern sky overhead is far from the Milky Way), for the five dark places; scatter 0.08 a month and 0.04 a year

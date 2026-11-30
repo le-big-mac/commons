@@ -1,5 +1,7 @@
 # Second reading: the page "Is it darkest just before dawn?"
 
+(Public copy, 30 November 2026, changed by the publisher of these pages: the name of a small place is replaced by a text in square brackets, in 3 places; nothing else is changed. See PUBLIC-COPY-CHANGES.txt in this folder.)
+
 Same reader as `check-dawn.md`, 27 Nov 2026. Started 06:27:21 UTC, finished 06:39 UTC (both from `date -u`). No
 network. I read `page/dawn.src.html` (the page as it stood at 06:26:59), `dawn_recheck.out`, `t_stations.html`,
 `README.md`, the card on the index and the two pictures, and recomputed every figure with my own code on four
@@ -104,12 +106,12 @@ second by 0.002. In the middle night tenths six to nine are within 0.03 mag of t
 stops darkening about halfway and stays there; "three quarters" is the middle of that flat stretch. Kyba's
 and Posch's rates are for the evening and the hours to 2 a.m.
 
-**M5. "The evening was half as bright again" is the pooled figure.** By town: Coslada 26 in 100, the ring road
+**M5. "The evening was half as bright again" is the pooled figure.** By town: [stars1 and stars51: a town near Madrid] 26 in 100, the ring road
 28, Pamplona 39, Almería 50, Valencia 88.
 
 **M6. The fold is not quite fair about L3, L6 and L8.** (first report, M5 and M6)
 - "L3, L6 and L8 held under all of mine by margins the reader showed to be thin." I showed more than thin
-  margins. By my reconstruction of the sheet's first version, L3 fails without the amendment (Coslada 0.67).
+  margins. By my reconstruction of the sheet's first version, L3 fails without the amendment ([stars1 and stars51: a town near Madrid] 0.67).
   With the Moon kept 6 or 12 degrees below the horizon, L6 fails (1 of the 2 lit stations left). With "lit"
   drawn at 20.0, or the Moon at 12 degrees, L8 fails.
 - The fold says the amendment came before anything ran, which the file times bear out. It should also say
@@ -136,7 +138,7 @@ that neither test is fit to decide a single station's row.
   hour before dawn, which is the last half hour.
 - "When the Milky Way is furthest from overhead": four fifths is far, not furthest.
 - "Madrid's ring road has five, the observatory at Otlica eight and Tucson nine": Pamplona has seven.
-- "The rest are at villages and observatories": Northampton and Santa Cruz de La Palma are towns.
+- "The rest are at villages and observatories": [stars36: a town in Massachusetts] and Santa Cruz de La Palma are towns.
 - Bará and others write "vehicle and residential lights"; the page has "the house lights".
 - The second picture shows no night counts; four rows have five to nine nights. On the sealed set Arkaroola
   is 53, the other side of the coin-toss line.

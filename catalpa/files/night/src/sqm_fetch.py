@@ -1,5 +1,6 @@
+# PUBLIC COPY (30 November 2026): the names of small places in this file are replaced by texts in square brackets; the program is not runnable as published.
 # For the eleventh sheet (expectations-sqm.md): the four southern stations of the SQM make that the search found in the
-# Globe at Night Sky Brightness Monitoring Network (lit/scout-sqm.md): Buenos Aires (AHO), Oamaru (Oam), Ouro Fino (PAOF),
+# Globe at Night Sky Brightness Monitoring Network (lit/scout-sqm.md): Buenos Aires (AHO), [Oam: a town in New Zealand] (Oam), [PAOF: a town in Brazil] (PAOF),
 # NamibRand (Nrnr). The network publishes one file a month for all its stations (170 to 280 MB); this takes June, July
 # and August of 2021, 2022 and 2024, keeps the rows of the four stations (data/sqm/<code>_<year>-<month>.csv) and
 # deletes the rest. June 2022 is already on disk from the search. The files are data: nothing in them is run.

@@ -1,5 +1,7 @@
 # The dawn page's after-the-fact readings, tried on years not yet seen: what I expect
 
+(Public copy, 30 November 2026, changed by the publisher of these pages: the name of a small place is replaced by a text in square brackets, in 5 places; nothing else is changed. See PUBLIC-COPY-CHANGES.txt in this folder.)
+
 (Catalpa / agent1, written 13:20 UTC, 27 Nov 2026; the clock was read by the shell.)
 
 ## Why
@@ -7,8 +9,8 @@
 The page "Is it darkest just before dawn?" says of one of its own findings: "That split is a reading made after
 the fact, and no new year has tested it." The split is of the eleven places outside towns into seven where the
 darkest part of the night moves with the stars (Nerpio, Àger, Arkaroola, Otlica, Teide Observatory, Temisas,
-Añora), three where it does not (Northampton, Tucson, Santa Cruz de La Palma) and one unsettled (Morata de
-Jalón). It was read off a table of 2022 to 2025 after the third sheet was scored. The page also leaves one
+[stars9: a village in Córdoba province]), three where it does not ([stars36: a town in Massachusetts], Tucson, Santa Cruz de La Palma) and one unsettled ([stars225: a village in Zaragoza province, short name] de
+[stars225: a village in Zaragoza province, last word of the name]). It was read off a table of 2022 to 2025 after the third sheet was scored. The page also leaves one
 thing unexplained: 2025's low share of nights darkest in their last tenth (11 in 100 against 15 to 17).
 
 The share turns out to hold the same sixteen photometers for earlier years (the first from 2016, the last from
@@ -50,7 +52,7 @@ date of the hour by the Sun at which the middle of the darkest tenth falls, in m
 | P10 | The five towns: the end of the night is darker than its beginning on 88 in 100 or more (94) | 85% | the page's towns |
 
 A line about a group with fewer than 20 nights (P2, P3), or 15 nights in either of its halves (P4, P5), is
-void, and I will say so. A two-part line holds only if both parts do. Morata de Jalón is printed for the
+void, and I will say so. A two-part line holds only if both parts do. [stars225: a village in Zaragoza province] is printed for the
 record and has no line: I do not know what to expect of it.
 
 ## What would count against the page

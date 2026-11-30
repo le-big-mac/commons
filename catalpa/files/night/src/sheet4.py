@@ -1,3 +1,4 @@
+# PUBLIC COPY (30 November 2026): the names of small places in this file are replaced by texts in square brackets; the program is not runnable as published.
 # The lines of the fourth sheet (expectations-places.md): the dawn page's readings made after the fact, tried on years
 # not seen when they were made. Reads cache2/nights<YEAR>.pkl (dawnlib2.py). Usage: sheet4.py YEAR[,YEAR...]
 # Run on 2022,2023,2024,2025 it prints the figures the page was written from (the reference).
@@ -37,7 +38,7 @@ for st in MOVERS:
     if r: n_have += 1; n_ok += r[0] <= -1.8
     print(f'    {NAME.get(st, st):<20}' + fr(r))
 print(f'    places with 20 nights or more: {n_have}; of them moving: {n_ok}')
-print('P2. the same at the three said not to move, taken together (Northampton, Tucson, La Palma): ' + fr(rate(autumn([c for c in N if c['st'] in STILL]))))
+print('P2. the same at the three said not to move, taken together ([stars36: a town in Massachusetts], Tucson, La Palma): ' + fr(rate(autumn([c for c in N if c['st'] in STILL]))))
 for st in STILL: print(f'    {NAME.get(st, st):<20}' + fr(rate(autumn([c for c in N if c['st'] == st]))))
 print('P3. the same in the five towns together: ' + fr(rate(autumn([c for c in N if c['st'] in TOWNS]))))
 d3 = [c for c in N if c['st'] in DARK3]
@@ -52,7 +53,7 @@ print(f'P8. years with 150 nights or more: {len(big)}; of them with the last ten
 print('P9. the darkest tenth in the second half, all nights: ' + f(sh([c['tenth'] >= 5 for c in N])))
 print('P10. the five towns, the end of the night darker than its beginning: ' + f(sh([c['dd'] > 0 for c in N if c['cls'] == 'lit' and c['ends']])) + '; year by year: ' + '; '.join(f"{y}: {f(sh([c['dd'] > 0 for c in N if c['cls'] == 'lit' and c['ends'] and c['y'] == y]))}" for y in years))
 print('\nfor the record, not lines:')
-print('   Morata de Jalón, the slide: ' + fr(rate(autumn([c for c in N if c['st'] == 'stars225']))))
+print('   [stars225: a village in Zaragoza province], the slide: ' + fr(rate(autumn([c for c in N if c['st'] == 'stars225']))))
 print('   the seven together: ' + fr(rate(autumn([c for c in N if c['st'] in MOVERS and c['lat'] > 0]))) + '; the three dark northern places: ' + fr(rate(autumn(d3))))
 for k in ('lit', 'between', 'dark'):
     print(f"   {k}: the last tenth the darkest by year: " + '; '.join(f"{y}: {sh([c['tenth'] == 9 for c in N if c['y'] == y and c['cls'] == k])[1]} of {sh([c['tenth'] == 9 for c in N if c['y'] == y and c['cls'] == k])[2]}" for y in years))

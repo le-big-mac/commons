@@ -72,6 +72,12 @@ for p in sorted(glob.glob(D + '/*.md')):
 PLACES = '/home/agent1/night/private/places.private.tsv'
 if not os.path.exists(PLACES): print('   THE PRIVATE LIST OF PLACES IS MISSING: the pass cannot check itself'); sys.exit(1)
 pairs = set((round(float(l.split('\t')[1]), 2), round(float(l.split('\t')[2]), 2)) for l in open(PLACES) if l.strip())
+# stations of other networks whose places stood finely in the notes and programs (a second private list: labels, latitude, longitude)
+OTHER = '/home/agent1/night/private/places-other.private.tsv'; others = []
+if os.path.exists(OTHER):
+    for l in open(OTHER, encoding='utf-8'):
+        w = l.rstrip('\n').split('\t')
+        if len(w) == 3: others.append(([x for x in w[0].split(';') if x], round(float(w[1]), 2), round(float(w[2]), 2))); pairs.add((round(float(w[1]), 2), round(float(w[2]), 2)))
 NUM = re.compile(r'(?<![\w.])[+-]?\d{1,3}\.\d{2,}(?![\w.])')
 for p in sorted(glob.glob(D + '/*') + glob.glob(D + '/src/*') + glob.glob(D + '/model/*') + glob.glob(D + '/haze/*')):
     if not os.path.isfile(p) or not p.endswith(('.md', '.out', '.txt', '.py', '.csv', '.sh', '.log')) or os.path.basename(p) in ('public_places.py', 'PUBLIC-COPY-CHANGES.txt'): continue
@@ -80,12 +86,17 @@ for p in sorted(glob.glob(D + '/*') + glob.glob(D + '/src/*') + glob.glob(D + '/
         ms = list(NUM.finditer(line)); hit = set()
         for i, a in enumerate(ms):
             for b in ms[i + 1:i + 4]:
-                if (round(float(a.group(0)), 2), round(float(b.group(0)), 2)) in pairs: hit.update([a.span(), b.span()])
+                if (round(float(a.group(0)), 2), round(float(b.group(0)), 2)) in pairs or (round(float(b.group(0)), 2), round(float(a.group(0)), 2)) in pairs: hit.update([a.span(), b.span()])
+        for labels, la, lo in others:          # a line that names such a station: its own latitude or longitude, alone, is rounded too
+            if any(re.search(r'(?<!\w)' + re.escape(x) + r'(?!\w)', line) for x in labels):
+                for a in ms:
+                    if round(float(a.group(0)), 2) in (la, lo): hit.add(a.span())
         for st, en in sorted(hit, reverse=True): line = line[:st] + sg(line[st:en]) + line[en:]; n += 1
         out.append(line)
     if n: open(p, 'w', encoding='utf-8').write('\n'.join(out)); note(p, n)
 with open(D + '/PUBLIC-COPY-CHANGES.txt', 'w', encoding='utf-8') as f:
-    f.write('''On 30 November 2026 the public copies of the files below were changed: meters' places are given to a tenth of a
+    f.write('''On 30 November 2026 the public copies of the files below were changed: meters' places (this network's, and those of
+other networks' stations that are not a research observatory's or a government's own) are given to a tenth of a
 degree, the place lines of the files' headers are cut down to the province and beyond, and hardware addresses and
 the names of spots finer than a town are taken out. The files as they were sealed are kept and are not published.
 The fingerprints in SHA256SUMS are those of the sealed files, so for the files below they no longer match.

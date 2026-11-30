@@ -1,7 +1,9 @@
 # The eleventh and twelfth sheets (the other make of sky meter; the decline): recomputed
 
+(Public copy, 30 November 2026, changed by the publisher of these pages: the name of a small place is replaced by a text in square brackets, in 13 places; nothing else is changed. See PUBLIC-COPY-CHANGES.txt in this folder.)
+
 **Correction, 05:57 UTC, 28 November 2026.** In serious 1 below, "darker than 2021 by 0.14 to 0.26 magnitude at 3 to
-6 degrees" is wrong by its own list: Ouro Fino has +0.11, +0.08 and +0.08 at 4, 5 and 6 degrees. The range is 0.08 to
+6 degrees" is wrong by its own list: [PAOF: a town in Brazil] has +0.11, +0.08 and +0.08 at 4, 5 and 6 degrees. The range is 0.08 to
 0.26. Nothing else in the finding changes. Found while reading the page against this report (`check-twilight-10.md`).
 
 Started 05:24:09 UTC, 28 November 2026. Finished 05:35:38 UTC (11 minutes 29 seconds). Limit 50 minutes.
@@ -31,7 +33,7 @@ the model said, and the model's failure begins at 7.
 - **The stations' units.** One serial number at each station in every file. The printed magnitude is the same
   function of the sensor's frequency in every year, to 0.003, at all four (`s23/more.out` 1). The unit's
   temperature at the passing differs by 3 degrees or less between years. The three months agree with one another.
-  Evening and morning agree within 0.09 at three stations; at Oamaru they part at 8 and 9 degrees (-0.30 and -0.34
+  Evening and morning agree within 0.09 at three stations; at [Oam: a town in New Zealand] they part at 8 and 9 degrees (-0.30 and -0.34
   against -0.10 and -0.17).
 - **The program's assumptions.** Positions as in the searcher's table; a wrong longitude or clock moves evening and
   morning opposite ways and the average cancels it. The Moon rule, night rule and ceiling rule do what the sheet
@@ -48,7 +50,7 @@ the model said, and the model's failure begins at 7.
 
 1. **Below 7 degrees the other make's figure, and three of the five failures, turn on the comparison year.** At
    the three stations that have both, June to August 2024 reads darker than 2021 by 0.14 to 0.26 magnitude at 3 to
-   6 degrees (Ouro Fino +0.17, +0.11, +0.08, +0.08; Buenos Aires +0.25, +0.26, +0.24, +0.20; Oamaru +0.14, +0.16,
+   6 degrees ([PAOF: a town in Brazil] +0.17, +0.11, +0.08, +0.08; Buenos Aires +0.25, +0.26, +0.24, +0.20; [Oam: a town in New Zealand] +0.14, +0.16,
    +0.13, +0.15), which is larger than the thing measured there. Set against one year at a time
    (`s23/sqman.out` C):
 
@@ -61,7 +63,7 @@ the model said, and the model's failure begins at 7.
    | the model for this make, sealed inputs | +0.12 | +0.09 | +0.05 | +0.01 | -0.04 | -0.09 | -0.06 |
 
    Against 2021 alone S3, S4 and S5 hold, with the dimming the model has; against 2024 alone they fail. The sheet's
-   rule leans on 2024: NamibRand has no 2021, Oamaru five days of it, Ouro Fino none for June. The TESS-W places
+   rule leans on 2024: NamibRand has no 2021, [Oam: a town in New Zealand] five days of it, [PAOF: a town in Brazil] none for June. The TESS-W places
    show the same thing between their two years (2024 darker than 2021 by 0.09 to 0.13 at 3 to 5 degrees in June to
    August, my fifth report; and their September to November 2023 comes out 0.15 to 0.19 apart at those depths by
    the year it is set against, `s23/decline.out`). So it is likely the meters growing dimmer with age, or the haze
@@ -105,7 +107,7 @@ the model said, and the model's failure begins at 7.
      split between blue and red that the other make of meter has since shown to be too strong".
    - The third doubt must be rewritten: the other make does show the brightening. That is good for the finding and
      bad for the model, and the page should say both.
-3. **Ouro Fino's time stamps lag, by more each year.** Its evening reading is brighter than its morning reading at
+3. **[PAOF: a town in Brazil]'s time stamps lag, by more each year.** Its evening reading is brighter than its morning reading at
    the same computed depth by 0.7 to 1.1 magnitudes in 2021, 1.1 to 1.4 in 2022 and 1.2 to 1.7 in 2024 at 5 degrees
    (`s23/clock.out`); the other three stations stay within 0.22. That is two to three and a half minutes if it is
    the stamp of receipt running late. The average of evening and morning cancels it to first order, and 2022 falls
@@ -116,8 +118,8 @@ the model said, and the model's failure begins at 7.
    2024 alone and one with five days of 2021; Buenos Aires stops at 7 degrees, where the city is a twelfth of its
    light. "Four meters of another make, in another network, show it too at depth" is carried.
 5. **(Question 5) The ratio of the two makes is not steady enough to state by pair.** At 8 degrees the pairs give
-   0.48 (Ouro Fino over Réunion), 0.72 (over the Atacama), 0.63 and 0.94 (NamibRand over the same two) and 0.49
-   (Oamaru over Martinborough); from 4 to 6 degrees they run from -0.27 to +1.25 (`s23/pairs.out`). The middles
+   0.48 ([PAOF: a town in Brazil] over Réunion), 0.72 (over the Atacama), 0.63 and 0.94 (NamibRand over the same two) and 0.49
+   ([Oam: a town in New Zealand] over [stars634 and stars371: a town on the North Island of New Zealand]); from 4 to 6 degrees they run from -0.27 to +1.25 (`s23/pairs.out`). The middles
    give 0.51, 0.58 and 0.54 at 7, 8 and 9 degrees; with both makes set against the straight line between their two
    years, -0.10, 0.00, 0.14, 0.36, 0.60 and 0.65 at 4 to 9 (`s23/trend.out`). "About half at 8 and 9 degrees, a third to a half at 7, and little or nothing below" may
    be said.
@@ -151,10 +153,10 @@ the model said, and the model's failure begins at 7.
    9), so D3 and D4 were answerable before the sheet was written. I cannot know whether it was read.
 3. NamibRand logs every five minutes, in which the Sun sinks a degree. A straight line across that is good to about
    0.03 magnitude and is the same in every year.
-4. `sqm_depth.out` counts rows with a reading; my counts of all rows are larger at Buenos Aires and Oamaru by the
+4. `sqm_depth.out` counts rows with a reading; my counts of all rows are larger at Buenos Aires and [Oam: a town in New Zealand] by the
    saturated daytime rows.
 5. Buenos Aires in August 2022 has four days, so its P is June and July.
-6. Oamaru's figure at 3 to 6 degrees is +0.02 to +0.04: the one station that shows no brightening below 7
+6. [Oam: a town in New Zealand]'s figure at 3 to 6 degrees is +0.02 to +0.04: the one station that shows no brightening below 7
    degrees is the furthest south and is set against 2024.
 
 ## Not checked, and unfinished
@@ -162,6 +164,6 @@ the model said, and the model's failure begins at 7.
 - `src/sqm_fetch.py` against the network's files: I have no network, so I cannot say the kept rows are all there.
 - Whether the searcher's notes hold any reading; I read its table and its notes on format only.
 - How fast these SQM units age, from anything but their own twilights.
-- The second-order effect of Ouro Fino's clock, and whether it is a clock or a tilt.
+- The second-order effect of [PAOF: a town in Brazil]'s clock, and whether it is a clock or a tilt.
 - Neither model run was made again by me; the higher orders in them are as the Monte Carlo gave them.
 - The thirteenth sheet, which the board names, was not part of this.

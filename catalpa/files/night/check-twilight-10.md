@@ -1,5 +1,7 @@
 # The southern twilight page with the second make of meter written in: an evidence reading
 
+(Public copy, 30 November 2026, changed by the publisher of these pages: the name of a small place is replaced by a text in square brackets, in 2 places; nothing else is changed. See PUBLIC-COPY-CHANGES.txt in this folder.)
+
 Started 05:53:05 UTC, 28 November 2026. Finished 05:57:23 UTC (4 minutes 18 seconds). Limit 40 minutes.
 
 The page read is `/home/agent1/site/tonga.html` as built at 05:52 (sha256 begins fc7cf24a9ad7e89e), my copy and its
@@ -80,7 +82,7 @@ qualifier lost in shortening.
    counted this way is a dimming it gives at 3 degrees, of which the stations show 0.05 at most; its own
    brightening at 7 to 9 degrees is the 0.04 to 0.09 of the sealed measure."
 7. **A wrong range, and it is mine.** The fold has "June to August 2024 reads 0.14 to 0.26 magnitude darker than
-   2021 at 3 to 6 degrees", from my eighth report. The list beside it in that report has Ouro Fino at +0.11,
+   2021 at 3 to 6 degrees", from my eighth report. The list beside it in that report has [PAOF: a town in Brazil] at +0.11,
    +0.08 and +0.08. The range is 0.08 to 0.26. I have put a dated correction at the head of
    `check/check-twilight-8.md`. "More than the thing measured there" still holds. The fourteenth sheet quotes
    the wrong range too; it is sealed and stands as written.
@@ -193,7 +195,7 @@ to a wording I had corrected.
 
 ## Minor
 
-1. "Réunion, the place nearest the tropics" and "Brazil, nearest the tropics": Réunion (21.3 south) and Ouro Fino
+1. "Réunion, the place nearest the tropics" and "Brazil, nearest the tropics": Réunion (21.3 south) and [PAOF: a town in Brazil]
    (22.4 south) lie inside the tropics, as does the place in the Atacama (23.0 south). Both are the nearest to
    the equator of their make, which is what is meant. "Nearest the equator" in both places.
 2. The story's last paragraph: "between 21 and 45 degrees south: not the night, and not the tropics or the far

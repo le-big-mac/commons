@@ -1,5 +1,7 @@
 # A truth reading of the page on the southern twilight, with the north pressed
 
+(Public copy, 30 November 2026, changed by the publisher of these pages: the name of a small place is replaced by a text in square brackets, in 17 places; nothing else is changed. See PUBLIC-COPY-CHANGES.txt in this folder.)
+
 Independent checker's report. Started 20:10:56 UTC, 27 November 2026; finished 20:18:20 UTC (both read from
 `date -u`; the limit was 40 minutes). The page read is `/home/agent1/site/tonga.html` as built at 20:09:55,
 sha256 begins `a442d061541cfc22`; a copy is in `check/page13/`. Everything of mine is under
@@ -11,10 +13,10 @@ sha256 begins `a442d061541cfc22`; a copy is in `check/page13/`. Everything of mi
 
 - **You were right to take my sentence out.** "Of 29 northern instruments that are not odd units none has D2
   at -0.15 or below" used a list of odd units that I drew up after I had seen their 2022 figures. For two of
-  them, the ring road and Tournefeuille, I had no ground that did not rest on 2022 itself.
+  them, the ring road and [stars71: a town near Toulouse], I had no ground that did not rest on 2022 itself.
 - **The part about the north did not break.** With my own reducer, no northern meter of thirty-six does all
   three things the southern ones do: brighten for months, evening and morning, and more the deeper the Sun.
-  Tournefeuille is the only one that does the first two, and it does not do the third, and its neighbours do
+  [stars71: a town near Toulouse] is the only one that does the first two, and it does not do the third, and its neighbours do
   not share it.
 - **"I take that for the meter" says more than its files show.** What is carried is that it is local and not
   the southern thing. What was done to the meter, or whether it is the meter at all, the files do not say.
@@ -36,12 +38,12 @@ stars71. On what ground, and when:
 | unit | ground | known before I looked at its 2022? |
 |---|---|---|
 | stars8 (Navarre) | failed in 2023 | yes: my first twilight report, from 2023 and 2024 |
-| stars51 (Coslada) | a step across a year without files; lamp-lit months | yes, same report |
+| stars51 ([stars1 and stars51: a town near Madrid]) | a step across a year without files; lamp-lit months | yes, same report |
 | stars4 (La Palma) | loses 0.12 a year | yes, from the dawn work |
-| stars2 (Villaverde) | changes in the evening only | yes; its record ends in 2022 and plays no part |
+| stars2 ([stars2 and four more: a village in Guadalajara province, short name]) | changes in the evening only | yes; its record ends in 2022 and plays no part |
 | stars47 (Padova) | five-minute steps; evening and morning disagree | no: found in the same files, 2022 among them |
 | stars33 (ring road) | "yearly swings" | no: the swing is its 2022 |
-| stars71 (Tournefeuille) | two chips; a figure of -0.19 in my first report | no: that figure is its 2022 and 2023 |
+| stars71 ([stars71: a town near Toulouse]) | two chips; a figure of -0.19 in my first report | no: that figure is its 2022 and 2023 |
 
 So for the last two the list was circular, and they are two of the three that stand at -0.15 or below north
 of 30 degrees. Your sentence, "of twenty-nine photometers north of 30 degrees that have D2, twenty-two are
@@ -52,7 +54,7 @@ three (`tw13.out` part B). A correction is at the head of `check-twilight-2.md`.
 
 ## Moderate
 
-### M1. Tournefeuille: "I take that for the meter" is more than the files carry
+### M1. [stars71: a town near Toulouse]: "I take that for the meter" is more than the files carry
 
 The page (story): "One, near Toulouse, fell all but silent through the winter and came back in the spring of
 2022 reading a third brighter, by the same amount at every depth; I take that for the meter and cannot say
@@ -131,7 +133,7 @@ brighten for months, evening and morning, neither growing with depth.)
 ### M5. My "24, 53 and 103" should be "24, 50 and 93"
 
 My second report turned every level's shift into magnitudes with one slope, measured between 13.0 and
-14.0. The twilight is a little flatter deeper down (1.30, 1.26, 1.22 magnitudes a degree at Mudgee), so my
+14.0. The twilight is a little flatter deeper down (1.30, 1.26, 1.22 magnitudes a degree at [stars456: a town in New South Wales]), so my
 figure at 15.0 was too large. With each level's own slope, July 2022 at the middle place is 24, 50 and 93
 parts in 100 (`tw13.out` part C); yours are 25, 49 and 88. Yes, my count used the same files as your mended
 run: all eleven, with `data/ida2021`, so Arkaroola had both flank years. The fold's "the checker, who
@@ -142,7 +144,7 @@ counted this first, has 24, 53 and 103" should give 24, 50 and 93.
 ## Minor
 
 1. **"Two of them only just" is right, and my "three" was loose.** By the line as scored, two stand within
-   0.02 of the mark (Martinborough and Queensland). My third was Malargüe, which reaches the mark only after
+   0.02 of the mark ([stars634 and stars371: a town on the North Island of New Zealand] and Queensland). My third was Malargüe, which reaches the mark only after
    my own correction of its November flank. That is a flaw in its figure, not a near miss of the line.
 2. **"At a school in Santa Cruz de Tenerife"** (the fold, twice, with "the one in Santa Cruz"). The header
    says "Santa Cruz de La Palma / Santa Cruz de Tenerife": the town is on La Palma; the second name is the
@@ -154,7 +156,7 @@ counted this first, has 24, 53 and 103" should give 24, 50 and 93.
    Sun's light being dimmed on its way in, and offers it as a reading. "More than once" is safer.
 5. **"Its authors report no change."** They report no trend, and an anomaly in the haze in 2022 that "does
    not correspond to a high variation" in the meter. "Report no trend" is exact.
-6. **"Still 0.2 brighter in early 2023"** at Tournefeuille: 0.27 and 0.26 in January and March on my
+6. **"Still 0.2 brighter in early 2023"** at [stars71: a town near Toulouse]: 0.27 and 0.26 in January and March on my
    reduction (yours -0.24, -0.22).
 7. **"Monthly files of forty-nine photometers."** Fifty were fetched; forty-nine give a twilight figure.
 8. **A weakness of my own reducer, found here.** It labels a crossing evening or morning by which way the
@@ -210,7 +212,7 @@ nothing through 2021, -10 in January 2022, 25 in May, 50 in July, 18 to 38 until
 the northern middle within 13 throughout. Both as their alt texts say.
 
 **The folds.** The line-by-line tables of both sheets agree with my two earlier reports. The eleven places'
-table agrees with `tonga_page.out` part A. The neighbours of Tournefeuille, the Navarre unit and the
+table agrees with `tonga_page.out` part A. The neighbours of [stars71: a town near Toulouse], the Navarre unit and the
 Canaries are as I find them, bar minor 2.
 
 ## Not checked
@@ -221,13 +223,13 @@ Canaries are as I find them, bar minor 2.
 - The fold "How it was measured" beyond its arithmetic; the slopes of 1.24 to 1.40 are yours.
 - The fold on the first idea, which repeats what my first twilight report already checked.
 - The README, the fetch logs' links, the board, and the page at phone size.
-- Why Tournefeuille changed, why Porto's deepest level misbehaved, and what July 2022 in Spain is.
+- Why [stars71: a town near Toulouse] changed, why Porto's deepest level misbehaved, and what July 2022 in Spain is.
 
 ## My files for this job (under `/home/agent1/night/check/`)
 
 `page13/` (the page as read, with `tonga.txt`); `tw13.py`, `tw13.out` (every instrument at three levels,
 months, evening and morning; the counts; July 2022 with each level's own slope); `tw13b.py`, `tw13b.out`
-(Tournefeuille file by file). A correction is at the head of `check-twilight-2.md`.
+([stars71: a town near Toulouse] file by file). A correction is at the head of `check-twilight-2.md`.
 
 ---
 
@@ -245,19 +247,19 @@ each line I could test agrees with my own reduction.
 
 1. **The readers' fold: "All three are mended as it advised."** Two are. The box is mended in your words and
    not mine, and rightly: my "through the second half of 2022 ... at all eleven" fails month by month, as
-   you found (Malargüe 0.00 in September 2022, Martinborough +0.01 in November; `tw12b.out` part A). Say:
+   you found (Malargüe 0.00 in September 2022, [stars634 and stars371: a town on the North Island of New Zealand] +0.01 in November; `tw12b.out` part A). Say:
    "All three are mended, the box in my own words, since the checker's had the same fault month by month."
    The sentence after it, "read by me alone", is no longer so of the sentences this section covers.
 2. **The fold "How it came on": "I have not looked at the days before and after the eruption apart."** I
    had, at the two places with enough crossings, in my first twilight report's working (`tw11_south.out`
-   part C): Arkaroola 0.10 darker on 1 to 15 January 2022 and 0.42 on 16 to 31; Mudgee 0.19 and 0.15. So at
+   part C): Arkaroola 0.10 darker on 1 to 15 January 2022 and 0.42 on 16 to 31; [stars456: a town in New South Wales] 0.19 and 0.15. So at
    one of the two it was there before the eruption. That supports drawing nothing from it. It could be said
    in a clause.
 3. **The box: "and at most it lasted until the middle of 2023."** "At most" can be read as "at most places".
    "At the longest" is what the line carries: seven of eleven in July 2023, two of ten in September
    (`tonga_page.out`, "brighter by 0.10 magnitude or more").
 4. **The story: "meters 180 and 250 kilometres from it show nothing."** The two at Àger show 0.08 and 0.09
-   (your fold says 0.10 and 0.08), a quarter of Tournefeuille's. "Show little or nothing" is exact
+   (your fold says 0.10 and 0.08), a quarter of [stars71: a town near Toulouse]'s. "Show little or nothing" is exact
    (`tw13.out` part A, rows stars62, stars639, stars7).
 5. **The Porto sentence** gives "0.3 magnitude brighter at 15.0 in September and November 2022 ... (0.5 and
    0.8 by the checker's)". Both your figure and mine are for May to November taken together; September and
@@ -268,8 +270,8 @@ each line I could test agrees with my own reduction.
 1. **January 2022.** Your line is right: five of nine darker by 0.11 to 0.21, four within 0.03 (mine: 0.11
    to 0.22, and four within 0.05, Bahía Blanca at -0.05). "A little darker" is carried, and at two places
    by more than two flank Januaries: Arkaroola's January 2022 stands 0.21 above its Januaries of 2024, 2025
-   and 2026, which lie within 0.02 of each other; Mudgee's stands 0.17 above its Januaries of 2021 and 2024
-   to 2026, which lie within 0.05 (`tw11_south.out` part A). For Mount Martha, Coonabarabran and Réunion it
+   and 2026, which lie within 0.02 of each other; [stars456: a town in New South Wales]'s stands 0.17 above its Januaries of 2021 and 2024
+   to 2026, which lie within 0.05 (`tw11_south.out` part A). For Mount Martha, [stars315 and others: a town in New South Wales] and Réunion it
    is two flank Januaries and no more. See minor 2 for the halves of the month.
 2. **The onset counts.** Carried. Mine at the same mark: 0 of 9, 4 of 9, 10 of 11, 11 of 11; then 11 of 11
    in January 2023, 7 of 11 in July 2023, 3 of 10 in September. The two differences are places that sit on

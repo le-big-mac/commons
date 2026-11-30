@@ -1,3 +1,5 @@
+# (30 November 2026: the labels of four places were changed, by the rule of README.md item 50, and the program run
+# again; the figures are as before. The file as it stood is in the repository's history.)
 # Figures, a table and two pictures for the page on the southern twilight. Reads the four files of twilight reductions
 # (the sixteen of the dawn page, the twenty-two of the sixth sheet, and the two fetches of the seventh).
 # Every instrument: each month's twilight figure (the Sun's altitude when the raw-count reading passes 14.0, evening and
@@ -12,9 +14,9 @@ for fn in ('cache2/twilight16.pkl', 'cache2/twilight_new.pkl', 'cache2/twilight_
     X = pickle.load(open(B + fn, 'rb')); m = X.pop('meta', None); R.update(X)
     if m and 'south' in m: tested_south += list(m['south']); tested_north += list(m.get('north', []))
 SEEN_SOUTH = ['stars477', 'stars456', 'stars221', 'stars29']
-PLACE = {'stars477': 'Arkaroola, South Australia', 'stars456': 'Mudgee, New South Wales', 'stars221': 'El Leoncito, Argentina', 'stars29': 'Bahía Blanca, Argentina',
-         'stars634': 'Martinborough, New Zealand', 'stars215': 'Mount Martha, Victoria', 'stars220': 'Malargüe, Argentina', 'stars315': 'Coonabarabran, New South Wales',
-         'stars722': 'southern Queensland', 'stars391': 'San Pedro de Atacama, Chile', 'stars251': 'Réunion'}
+PLACE = {'stars477': 'Arkaroola, South Australia', 'stars456': 'New South Wales (meter 456)', 'stars221': 'El Leoncito, Argentina', 'stars29': 'Bahía Blanca, Argentina',
+         'stars634': 'North Island, New Zealand', 'stars215': 'Mount Martha, Victoria', 'stars220': 'Malargüe, Argentina', 'stars315': 'New South Wales (meter 315)',
+         'stars722': 'Queensland', 'stars391': 'Atacama Astronomical Park, Chile', 'stars251': 'Réunion'}
 def pct(mag): return 100 * (10 ** (-0.4 * mag) - 1)
 def series(st):
     chips = {}

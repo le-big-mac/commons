@@ -1,5 +1,7 @@
 # The southern twilight page with the fifteenth sheet written in: an evidence reading
 
+(Public copy, 30 November 2026, changed by the publisher of these pages: the name of a small place is replaced by a text in square brackets, in 3 places; nothing else is changed. See PUBLIC-COPY-CHANGES.txt in this folder.)
+
 Started 07:07:55 UTC, 28 November 2026. Finished 07:17:29 UTC (9 minutes 34 seconds). Limit 40 minutes.
 
 The page read is `/home/agent1/site/tonga.html` as built at 07:07 (sha256 begins bd17aeef59f3d2e1), my copy and its
@@ -64,7 +66,7 @@ I say so below.
    8". The first is reversed, the second is no longer so, and the third is replaced by the new fold's 0.04 and
    0.05 to 0.08. A reader should not have to read them in order to unlearn them.
    - May say, in place of everything from the bracket to "0.05 to 0.10 at 8": "By the fading from 3 to 7 degrees,
-     2024 stands below 2021 by 0.12 at Ouro Fino, 0.10 at Buenos Aires and 0.06 to 0.13 at six of the seven
+     2024 stands below 2021 by 0.12 at [PAOF: a town in Brazil], 0.10 at Buenos Aires and 0.06 to 0.13 at six of the seven
      first-make places that have both years; 2025 is like 2024 in both makes. It is not the meters, since the
      measure cancels a meter's own change and two makes that age differently agree. In the first make it is
      strongest from January to July, so it is not the eruption of April 2024. Which of the years is the odd one is
@@ -108,7 +110,7 @@ I say so below.
    the south early in 2020 falls in the year of the smoke from the Australian fires." "Falls in" claims the date
    and not the cause, which is what my eleventh report allows.
 4. **The fold's last sentence.** "0.05 to 0.11 for the smoke": 0.05 is the middle of the places for the whole
-   year, and 0.08 to 0.11 is three places from 35 to 39 south in February to May 2020 (Coonabarabran's 0.24 is
+   year, and 0.08 to 0.11 is three places from 35 to 39 south in February to May 2020 ([stars315 and others: a town in New South Wales]'s 0.24 is
    not to be leaned on; Réunion has 0.04). "... shows 0.08 to 0.11 from 35 to 39 south in February to May 2020
    ...". "Two to three times Raikoke's in amount" rests on the 0.006 at 675 nm for 25 to 45 north. The 525 nm
    record for 25 to 60 north has Raikoke adding about 0.009 to 0.015 from September to December 2019 (Table 2,
@@ -190,7 +192,7 @@ stopping line. Everything else is carried or wants a word.
      last sentence is minor 1.
    - Item 3 is carried, with minor 2.
    - "Mostly a comparison year that is missing or thin" is carried: four of the five (Malargüe, Queensland, the
-     Atacama, Réunion); the fifth is Coonabarabran's mounting.
+     Atacama, Réunion); the fifth is [stars315 and others: a town in New South Wales]'s mounting.
 9. **The sections further down.** My replacement in the second make's section reads rightly in its place, and
    "Neither year was clean" follows it well. The three pointers are in. "The least hazy months", the new last
    sentence of "Nine years of it" (0.05 is the south's figure for 2020 on five places) and the two "first

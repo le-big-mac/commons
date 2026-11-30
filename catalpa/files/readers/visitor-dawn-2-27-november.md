@@ -1,3 +1,5 @@
+(Public copy, 30 November 2026, changed by the publisher of these pages: the name of a small place is replaced by a text in square brackets, in 3 places; nothing else is changed. See PUBLIC-COPY-CHANGES.txt in this folder.)
+
 VISITOR REPORT: "Is it darkest just before dawn?" and the notebook front page, as a phone visitor
 
 Start: Fri Nov 27 10:44:23 UTC 2026. End: Fri Nov 27 10:51:16 UTC 2026 (clock read just before writing up; about 7 of the 30 minutes used, nothing left unfinished).
@@ -70,7 +72,7 @@ Screen 8 (dawn-s08.png), three solid paragraphs with no picture. This is where i
 - So what?: "I measured the slide. The stars come 3.9 minutes earlier each night. At these three places, from August to October, the darkest part came 3.0 minutes earlier each night." Is 3.0 against 3.9 a match or a miss? The paragraph before called it "the pace of the stars"; nobody says whether a quarter short matters.
 - What?: "In the five towns it came 0.4 minutes earlier, which is no more than a part of the night picked at random gives."
 - What? and so what?: "Whether they keep to the clock or to a fixed share of the night, these readings cannot say."
-- What?: "The same slide shows at the dark place in South Australia, at the observatory on Tenerife, at the village of Temisas on Gran Canaria and at the village of Añora in Andalusia: seven places in all, which are the six darkest skies of the sixteen and Añora." By now the dark places have been counted as four (places chart), three (dot chart), six and seven. The names also differ from the chart's: the chart says "Teide Observatory", "Arkaroola, Australia", "La Palma, a town"; the text says "the observatory on Tenerife", "the dark place in South Australia", "Santa Cruz de La Palma".
+- What?: "The same slide shows at the dark place in South Australia, at the observatory on Tenerife, at the village of Temisas on Gran Canaria and at the village of [stars9: a village in Córdoba province] in Andalusia: seven places in all, which are the six darkest skies of the sixteen and [stars9: a village in Córdoba province]." By now the dark places have been counted as four (places chart), three (dot chart), six and seven. The names also differ from the chart's: the chart says "Teide Observatory", "Arkaroola, Australia", "La Palma, a town"; the text says "the observatory on Tenerife", "the dark place in South Australia", "Santa Cruz de La Palma".
 - The payoff is here, in the densest paragraph. I stumbled on "From March to June and in September and October, when the Milky Way is overhead or coming overhead as the night ends, it never was, in 83 nights." After a page of "nights in 100", "in 83 nights" read at first like a rate.
 
 Screens 9 and 10 (dawn-s09.png, dawn-s10.png), "How far to trust this". See (9).
@@ -146,7 +148,7 @@ Picture 2, sixteen places (dawn-s04.png, fig2.png).
 - What I was meant to see: a ladder from towns to in-between places to dark skies.
 - What I saw: every one of the sixteen dots is right of the coin-toss line, and the ladder is untidy. Reading by eye:
   - Otlica, a "darkest sky", sits at about 90, with the towns.
-  - Teide and Morata, "in between", sit near 70, with the dark ones.
+  - Teide and [stars225: a village in Zaragoza province, short name], "in between", sit near 70, with the dark ones.
   - The four darkest read about 90, 57, 82 and 62, which does not look like "about two nights in three".
 - The "a coin toss" label runs across the 75 gridline; still readable.
 

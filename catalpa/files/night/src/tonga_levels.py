@@ -1,3 +1,4 @@
+# PUBLIC COPY (30 November 2026): the names of small places in this file are replaced by texts in square brackets; the program is not runnable as published.
 # PUBLIC COPY (30 November 2026): the meters' places in this file are given to a tenth of a degree; the network's own files give them finely. With rounded places the program's figures change in their last digits.
 # Does the brightening depend on how deep the Sun is? The same figure at three levels of the reading: 13.0, 14.0 and
 # 15.0 magnitudes (the Sun about 5.7, 6.5 and 7.3 degrees down). The eleven southern photometers' files of 2021 to 2024
@@ -9,7 +10,7 @@ import glob, os, pickle, importlib.util
 import numpy as np
 from multiprocessing import Pool
 spec = importlib.util.spec_from_file_location('twilight', '/home/agent1/night/src/twilight.py'); TW = importlib.util.module_from_spec(spec); spec.loader.exec_module(TW)
-SOUTH = {'stars477': 'Arkaroola', 'stars456': 'Mudgee', 'stars221': 'El Leoncito', 'stars29': 'Bahía Blanca', 'stars634': 'Martinborough', 'stars215': 'Mount Martha', 'stars220': 'Malargüe', 'stars315': 'Coonabarabran', 'stars722': 'Queensland', 'stars391': 'Atacama', 'stars251': 'Réunion'}
+SOUTH = {'stars477': 'Arkaroola', 'stars456': '[stars456: a town in New South Wales]', 'stars221': 'El Leoncito', 'stars29': 'Bahía Blanca', 'stars634': '[stars634 and stars371: a town on the North Island of New Zealand]', 'stars215': 'Mount Martha', 'stars220': 'Malargüe', 'stars315': '[stars315 and others: a town in New South Wales]', 'stars722': 'Queensland', 'stars391': 'Atacama', 'stars251': 'Réunion'}
 HOME477 = (-30.3, 139.3)
 def job(a):
     st, y, m, fn, level = a; TW.LEVEL = level

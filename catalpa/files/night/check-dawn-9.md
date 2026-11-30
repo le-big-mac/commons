@@ -1,5 +1,7 @@
 # Ninth check: a reading for truth of the dawn page rewritten on eleven years
 
+(Public copy, 30 November 2026, changed by the publisher of these pages: the name of a small place is replaced by a text in square brackets, in 11 places; nothing else is changed. See PUBLIC-COPY-CHANGES.txt in this folder.)
+
 Independent checker's report. Started 14:49:35 UTC, 27 November 2026; finished 15:02:51 UTC (both read from
 `date -u`). The page read is `/home/agent1/site/dawn.html` as built at 14:48:32, sha256
 `1a9de008eaaf202d29b2a87c609f3f94d2aaae72b22c894010dc23ce77654593`; a copy, the four pictures and the front page
@@ -134,11 +136,11 @@ Two ways to mend it, either of which would stand:
 
 ## Moderate
 
-**M1. "Seven more years bore it out except at Añora" says more than they could.** The seven years had enough
-autumn nights to test four of the seven places. Three passed (Nerpio, Àger, Teide) and Añora did not. Temisas
+**M1. "Seven more years bore it out except at [stars9: a village in Córdoba province]" says more than they could.** The seven years had enough
+autumn nights to test four of the seven places. Three passed (Nerpio, Àger, Teide) and [stars9: a village in Córdoba province] did not. Temisas
 (1.5 on 17 nights) and Otlica (0.5 on 11) were slow on too few nights, and Arkaroola had 7. The fold says
 this exactly; the story's sentence does not. Suggested: "Seven more years could test four of them and bore
-out three; the fourth was Añora."
+out three; the fourth was [stars9: a village in Córdoba province]."
 
 **M2. "With those mended the Sun's part is about 0.12" is not what the three mends give.** With the three
 records joined and each instrument given its own drift, b is still 0.17 to 0.18. It is 0.11 to 0.13 only when
@@ -151,9 +153,9 @@ way it rests on two places".
 have it:
 
 - "read darker **in twilight** by 0.06 to 0.10 magnitude a year". How much of that reaches the night reading
-  differs by place: nearly all at Nerpio and Valencia, half at Morata, none at Àger. I do not know why.
+  differs by place: nearly all at Nerpio and Valencia, half at [stars225: a village in Zaragoza province, short name], none at Àger. I do not know why.
   Without this the sentence reads as though six photometers are known to read darker at night.
-- Six and seven make thirteen. The other three changed in steps or the other way (Arkaroola, Añora, Madrid's
+- Six and seven make thirteen. The other three changed in steps or the other way (Arkaroola, [stars9: a village in Córdoba province], Madrid's
   ring road).
 - "a lamp of known brightness, the same every year": its brightness is not known, and "the same every year"
   is what seven steady photometers suggest, not a fact. One month at Nerpio (March 2022) stands half a
@@ -190,9 +192,9 @@ calendar's". The first is true and the second is S1. The fold needs only its las
 8. Four-year sentences that a reader may take as current: in "How it was done", "the page's 17" (the story
    now says 16; it is 2024's 17); in "Two more years", "On my nights the last tenth was not once the darkest
    when the Milky Way was overhead at dawn" (on eleven years it is 3 nights of 249 at northern places not in
-   towns: Añora in May 2019, Morata in September 2019, Northampton in May 2021; still none at a dark place,
+   towns: [stars9: a village in Córdoba province] in May 2019, [stars225: a village in Zaragoza province, short name] in September 2019, [stars36: a town in Massachusetts] in May 2021; still none at a dark place,
    at Teide or at Temisas). The paragraph on files whose printed magnitude departs from the formula is about
-   2024 and does not say so; over eleven years Valencia (October 2017 to February 2019), Tucson and Coslada
+   2024 and does not say so; over eleven years Valencia (October 2017 to February 2019), Tucson and [stars1 and stars51: a town near Madrid]
    do it too for a time.
 9. The front page's fold says "a sentence about one odd year undone by seven more years of readings". After
    S1 "undone" is too much: the year is no longer alone, and is still not explained.
@@ -232,7 +234,7 @@ to November, lie near the start of the night in June and July and at its end in 
 the dots.
 
 **The fold "Seven more years".** The P table's two result columns agree with `sheet4.out` and
-`sheet4_all.out` line by line. My table is copied rightly, all twelve rows. Añora's split, Morata's three
+`sheet4_all.out` line by line. My table is copied rightly, all twelve rows. [stars9: a village in Córdoba province]'s split, [stars225: a village in Zaragoza province, short name]'s three
 spans, the slide's three figures, the list of yearly shares and of monthly shares, the Madrid oddity: all as
 in my report. The one thing wrong in it is S1, and that is mine.
 

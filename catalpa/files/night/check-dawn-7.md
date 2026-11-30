@@ -1,5 +1,7 @@
 # Seventh reading: what changed since the sixth
 
+(Public copy, 30 November 2026, changed by the publisher of these pages: the name of a small place is replaced by a text in square brackets, in 3 places; nothing else is changed. See PUBLIC-COPY-CHANGES.txt in this folder.)
+
 Same reader as the six earlier reports, 27 Nov 2026. Started 10:59:46 UTC, finished 11:04 UTC (both from
 `date -u`). No network. The page I read is `site/dawn.html` as built at 10:59:17, copied to
 `check/page7/dawn.html`; sha256 `97722488cd63517c144447e34988a7bd2b725c0446f37f6777ccc8ff8c6800a3`, unchanged
@@ -28,14 +30,14 @@ late December and January.
 **M2. The cutting lost the prediction that failed.** "The predictions that were real tests of it held" is
 true: S1, S6, S8 and the pair S4 and S5. The story no longer says that of thirteen one failed and one could
 not be scored, and it is in "How far to trust this" that a reader weighs the record. The failed one, the
-in-between places, is also what the paragraph on four places, three and Morata comes from.
+in-between places, is also what the paragraph on four places, three and [stars225: a village in Zaragoza province, short name] comes from.
 
 ## Minor
 
 - "I took sixteen of them." The cut dropped "by a rule fixed beforehand". The fold has it; without it the
   story does not say the places were not picked.
 - "Far from town lights", in the box, the heading and "under the four darkest skies, far from town lights":
-  the files give the level of the sky, not the distance from a town. The slide also shows at Añora, a
+  the files give the level of the sky, not the distance from a town. The slide also shows at [stars9: a village in Córdoba province], a
   village, and at Temisas.
 - "A dark patch of sky is overhead" against "the Milky Way is overhead": in the August weeks the point
   overhead at dawn is 12 to 25 degrees from the Milky Way's plane (middle 21); in the May weeks, counted as
@@ -68,7 +70,7 @@ in-between places, is also what the paragraph on four places, three and Morata c
 | a third; none of 24 | 20 of 61; 0 of 24 |
 | 3.0 against 3.9, "most of the stars' pace" | 2.95, three quarters |
 | the towns' 0.4, "what chance gives" | 0.4; a random tenth 0.3 |
-| four more places, three not, Morata | as my fifth report; and now said to be untested |
+| four more places, three not, [stars225: a village in Zaragoza province, short name] | as my fifth report; and now said to be untested |
 | the towns "nearly the same in each of the four years" | end darker 95, 97, 93, 92; second half 90, 97, 96, 100; last tenth 21, 13, 19, 19; summer 50, 50, 63, 62 |
 | 2025: 11 against 15 to 17 | 12 against 15, 16, 17 |
 

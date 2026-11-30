@@ -1,5 +1,7 @@
 # Sixth reading: the rewritten page, four years
 
+(Public copy, 30 November 2026, changed by the publisher of these pages: the name of a small place is replaced by a text in square brackets, in 3 places; nothing else is changed. See PUBLIC-COPY-CHANGES.txt in this folder.)
+
 Same reader as the five earlier reports, 27 Nov 2026. Started 10:44:38 UTC, finished 10:53 UTC (both from
 `date -u`). No network. The page I read is `site/dawn.html` as built at 10:43:07, copied to
 `check/page6/dawn.html`; sha256 `5fdf5709de444822189cec9e6a1f4beb83166cba1aac44ae380b6c88d95341b4`. It was
@@ -77,7 +79,7 @@ what the files say. The same holds for "That says when the saying is true under 
 - The star chart's alt text: "in December and January at its very end". December yes (+5.0); January's
   middle night is +4.0, about two hours before dawn begins.
 - The chart of three and the other four: from August to October the middle hours are the same (+2.6, +1.2,
-  −0.7 at Teide, Temisas and Añora). The months differ: there July has the last tenth darkest on 10 nights
+  −0.7 at Teide, Temisas and [stars9: a village in Córdoba province]). The months differ: there July has the last tenth darkest on 10 nights
   of 32 and March to June on 4 of 73, against 1 of 21 and 0 of 57. The page keeps those statements to "the
   three places of the chart", which is right.
 - Fold on 2025: R5 "fails under every other way of choosing clear nights". My fourth report has a fifth way,
@@ -107,7 +109,7 @@ what the files say. The same holds for "That says when the saying is true under 
 | three places, August, December, January | four in ten | 24 of 64 |
 | three places, March to June, September, October | never, in 83 | 0 of 83 |
 | seven places slide, three do not, one unsettled | as my fifth report | as there |
-| the six darkest and Añora | by 2024 level | Temisas 20.54 is sixth; La Palma 20.44 |
+| the six darkest and [stars9: a village in Córdoba province] | by 2024 level | Temisas 20.54 is sixth; La Palma 20.44 |
 
 The towns' summer figure runs from 6 of 15 at Pamplona to 14 of 18 at Valencia, and from 50 to 63 in 100
 by year.
@@ -119,7 +121,7 @@ third readings also found sentences the files contradicted, which the last fold 
 
 - `dawn-tenths-4y.png`: bars at 3.8, 2.4, 2.1, 4.5, 6.9, 12.7, 14.8, 19.1, 18.7, 15.0; mine differ by 0.2 at
   most. Alt text and caption agree.
-- `dawn-places-4y.png`: sixteen dots at the values of part B; mine agree but Añora (97 against 96). Alt text
+- `dawn-places-4y.png`: sixteen dots at the values of part B; mine agree but [stars9: a village in Córdoba province] (97 against 96). Alt text
   agrees.
 - `dawn-towns.png`: 247 dots. Middle hour by month, mine: +2.9, +2.9, +2.4, +2.5, +1.3, +0.6, +2.2, +2.4,
   +2.0, +2.2, +3.5, +2.9. "Half past midnight, in June, and half past three, in November" is right. The

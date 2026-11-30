@@ -1,5 +1,7 @@
 # Ten years of the twilight's fading: which year is the odd one?
 
+(Public copy, 30 November 2026, changed by the publisher of these pages: the name of a small place is replaced by a text in square brackets, in 2 places; nothing else is changed. See PUBLIC-COPY-CHANGES.txt in this folder.)
+
 Written at 06:36 UTC on 28 November 2026, before any file of the years it asks about was reduced at these depths and before any of the southern files it names was fetched. The fifteenth sheet of the night folder.
 
 ## Why
@@ -37,11 +39,11 @@ earlier sheets are used and none is left out; the middle is what guards against 
 - **On this machine, never reduced at these depths**: northern photometers in 2016 to 2020 (four, nine,
   eleven, twelve and fifteen places) and in 2025 and 2026 (fifteen and thirteen), from the dawn page; and, from
   the page on meters going dim, every other month of El Leoncito in 2019 and of Bahía Blanca in 2020, a few months
-  of 2020 at El Leoncito and Mudgee, and of 2025 and 2026 at four southern places.
+  of 2020 at El Leoncito and [stars456: a town in New South Wales], and of 2025 and 2026 at four southern places.
 - **Seen of those files, by the page's first measure** (how deep the Sun is when the reading passes one level;
   it carries each unit's own dimming, which the fading does not): year by year, each place from its own mean
   (`twilight16.out`, `tw_sheet.out`). In the south 2020 stands 0.16, 0.12 and 0.13 magnitude *darker* at El
-  Leoncito, Bahía Blanca and Mudgee, where 2021 stands +0.01, -0.02 and +0.09 and El Leoncito's 2019 +0.03. In
+  Leoncito, Bahía Blanca and [stars456: a town in New South Wales], where 2021 stands +0.01, -0.02 and +0.09 and El Leoncito's 2019 +0.03. In
   the north most places step darker by about a tenth from 2018 to 2019 and stay there, and several step brighter
   in 2024 (the Teide Observatory by 0.12). I have also seen `between_look.out` part G (2025 and 2026 at four
   southern places by that measure: near nothing). So I am not blind on S3, and not wholly on N1, N3, N4 and S4.

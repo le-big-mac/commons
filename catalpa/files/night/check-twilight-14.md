@@ -1,5 +1,7 @@
 # The seventeenth sheet recomputed, and an evidence reading of the fold "Found on the way"
 
+(Public copy, 30 November 2026, changed by the publisher of these pages: the name of a small place is replaced by a text in square brackets, in 5 places; nothing else is changed. See PUBLIC-COPY-CHANGES.txt in this folder.)
+
 Started 08:41:35 UTC, 28 November 2026. Finished 08:49:59 UTC (8 minutes 24 seconds). Limit 40 minutes.
 
 The page was built again at 08:45:59 while I read (sha256 now begins ed10bc95aeeaeeb4). By my comparison
@@ -24,17 +26,17 @@ stratosphere at these latitudes.
   the files' fingerprints now. The data files were written from 08:14:03 to 08:17:00; the output was born at
   08:17:13. The files hold night rows only (the Sun 18.0 degrees down or more), eleven Korean stations.
 - **K1 by my reduction: -0.027 on five stations, held** (`s27/an27.out`; yours: -0.025). Station by station, mine
-  and yours: Seoul's two units -0.03 and -0.04 | -0.025 and -0.059; Yeongyang +0.07 | +0.076; Daejeon -0.28 |
+  and yours: Seoul's two units -0.03 and -0.04 | -0.025 and -0.059; [YFAO: a county in Korea] +0.07 | +0.076; Daejeon -0.28 |
   -0.279; Busan +0.10 | +0.107. The middle nights: -0.39, -0.35, -0.02, -0.48, -0.33 | -0.374, -0.377, -0.009,
   -0.491, -0.326.
 
 ## Moderate (part one)
 
 1. **K1 holds on three units at two places.** The middle of the five is one of Seoul's two units, 300 m apart.
-   Daejeon's and Busan's clear-night levels wander by more than the thing tested (minors 1 and 2). Yeongyang is a
+   Daejeon's and Busan's clear-night levels wander by more than the thing tested (minors 1 and 2). [YFAO: a county in Korea] is a
    dark place (21.6), where cloud darkens the night, so the sheet's "darker nights are the clear ones" does not
    hold there; by its brighter nights it has -0.10. What the sheet shows firmly is that Seoul's two units and
-   Yeongyang's did not lose a fifth of a magnitude.
+   [YFAO: a county in Korea]'s did not lose a fifth of a magnitude.
 2. **The cloudier autumn does not reopen the weather.** You are right that it was cloudier: by the city's own
    light, nights within 0.3 of the month's clear-night level or darker were 30 of 66 in the autumn of 2018 and 21
    of 63 in 2019 at Seoul, and 30 of 66 against 24 of 64 at Daejeon. So I took the twilights whose own night
@@ -121,7 +123,7 @@ stratosphere at these latitudes.
      magnitude darker over an unchanged city would give; the same units read 0.17 to 0.30 darker from 3 to 8
      degrees."
 3. **The seventeenth sheet's sentence should say what the line rests on.** Add: "The line rests on Seoul's two
-   units, which share a campus, and on Yeongyang; Daejeon's and Busan's clear nights wander by more than the
+   units, which share a campus, and on [YFAO: a county in Korea]; Daejeon's and Busan's clear nights wander by more than the
    thing tested."
 4. **"It is not the weather" must now meet the page's own cloudier autumn** (your output's middle nights).
    - May say: "It is not the weather, though the autumn of 2019 was the cloudier one in Korea: by the city's own
@@ -189,7 +191,7 @@ stratosphere at these latitudes.
   outputs and the page's text.
 - The Moscow paper beyond its abstract and the passages on its second and third figures.
 - `expectations-print-2019.md` and `lit/scout-north.md`: not opened.
-- Any weather record. "Clear" is by the city's own light at night, and at Yeongyang that rule does not work.
+- Any weather record. "Clear" is by the city's own light at night, and at [YFAO: a county in Korea] that rule does not work.
 - Whether the three first-make places that read darker at night are units, surroundings or sky.
 
 # The paragraph on the eighteenth sheet (build of 08:51 UTC)

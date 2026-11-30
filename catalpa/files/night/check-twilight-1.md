@@ -1,5 +1,9 @@
 # The twilight as a lamp: a check of the sixth sheet, the twenty-two new photometers and the southern four
 
+(Public copy, 30 November 2026, changed by the publisher of these pages: the name of a small place is replaced by a text in square brackets, in 24 places; nothing else is changed. See PUBLIC-COPY-CHANGES.txt in this folder.)
+
+(Public copy, made by the checker on 30 November 2026: four distances between two meters that stand closer than 10 km to each other, three in the table under M3 and one under M4, are said in words with no figure; nothing else is changed.)
+
 Independent checker's report. Started 19:04:45 UTC, 27 November 2026; finished 19:24:25 UTC (both read from
 `date -u`). Everything of mine is under `/home/agent1/night/check/`. Nothing else was changed, nothing is left
 running, no network was used. My caches were gone, so every figure here is made afresh from the monthly files
@@ -14,7 +18,7 @@ by a new reducer of my own (`tw11.py`), written before I read `src/twilight.py`.
 - **Your score reproduces.** With my own reducer, by the raw count, every instrument's twilight drift is
   within 0.006 of yours. T1 is 2 of 19 under every choice I tried but one. T2, T3, T4 and T6 hold; T1, T5 and
   T7 fail.
-- **On the sixteen you are right and my eighth report was wrong** about Añora and Madrid's ring road. I took
+- **On the sixteen you are right and my eighth report was wrong** about [stars9: a village in Córdoba province] and Madrid's ring road. I took
   the printed magnitude. At some photometers a few rows in a hundred in deep twilight print a magnitude one
   to seven magnitudes too bright for their own frequency, and those rows made my crossings. Three sentences
   that rest on this are on the live dawn page.
@@ -35,31 +39,31 @@ kinds of crossing from one reducer (`tw11_tables.out` parts D and E, `tw11_print
 
 | twilight drift, magnitudes a year, all months | raw count (mine) | raw count (yours) | printed, every crossing | printed, only the single crossing of a twilight | my eighth report |
 |---|---|---|---|---|---|
-| Añora | +0.016 ± 0.002 | +0.016 | -0.113 | +0.018 | -0.087 |
+| [stars9: a village in Córdoba province] | +0.016 ± 0.002 | +0.016 | -0.113 | +0.018 | -0.087 |
 | Madrid ring road | -0.031 ± 0.022 | -0.019 | -0.335 | -0.052 | -0.270 |
-| Coslada | +0.022 ± 0.002 | +0.023 | +0.002 | +0.021 | +0.007 |
+| [stars1 and stars51: a town near Madrid] | +0.022 ± 0.002 | +0.023 | +0.002 | +0.021 | +0.007 |
 | Teide | -0.033 ± 0.005 | -0.030 | -0.005 | +0.005 (one year far off) | -0.019 |
 
 The other twelve agree by either column to within 0.01 once the zero point behind the printed column is
 taken out.
 
-The cause. At the ring road from 2021, at Añora from 2020, at Teide from 2021 and at Coslada in 2025, between
+The cause. At the ring road from 2021, at [stars9: a village in Córdoba province] from 2020, at Teide from 2021 and at [stars1 and stars51: a town near Madrid] in 2025, between
 0.6 and 3.3 rows in every hundred in twilight carry a printed magnitude more than 0.3 from what their own
 frequency and zero point give. They sit where the frequency is 20 to 50 Hz, with the Sun 8 to 9 degrees down,
 and the printed figure is too bright by one to seven magnitudes: at the ring road in May 2024 a row with
 frequency 23.14 prints 10.38 where its formula gives 17.01. Each such row makes the printed column pass 14.0
 twice more in that twilight. At the ring road from 2022 only 11 to 19 in 100 of the printed crossings are
-the single crossing of their twilight (83 in 2020); at Añora 27 to 41 (100 before 2020). By the raw count 84
+the single crossing of their twilight (83 in 2020); at [stars9: a village in Córdoba province] 27 to 41 (100 before 2020). By the raw count 84
 to 100 are, in every year. The frequency column is sound; the printed column is not. So the middle of "all crossings"
 moved to where the bad rows are, the Sun at -8.6°, and I read that as the instrument.
 
 By the raw count:
 
-- **Añora is steady** (every yearly figure within 0.10 of its mean over eleven years; +0.016 a year).
+- **[stars9: a village in Córdoba province] is steady** (every yearly figure within 0.10 of its mean over eleven years; +0.016 a year).
 - **Madrid's ring road** read 0.27 and 0.14 magnitude darker in 2020 and 2021 than its mean and 0.18 brighter
   in 2022, then within 0.05. A fifth to a third of a magnitude, not one or two.
 - **Arkaroola's** step is real and is the southern dip (section 6).
-- Coslada reads darker by 0.022 a year and Teide brighter by 0.033. I had both as steady.
+- [stars1 and stars51: a town near Madrid] reads darker by 0.022 a year and Teide brighter by 0.033. I had both as steady.
 
 What is on the live page from this, and should be changed:
 
@@ -70,7 +74,7 @@ What is on the live page from this, and should be changed:
    are steady, and three changed in steps or the other way". By the raw count: six by 0.06 to 0.12; nine
    steady within 0.03; one, Teide, 0.03 brighter, as its two neighbours on Tenerife are. Your sheet has this
    right.
-3. The same paragraph: "nearly all of it at Nerpio and Valencia, half at Morata de Jalón, none at Àger".
+3. The same paragraph: "nearly all of it at Nerpio and Valencia, half at [stars225: a village in Zaragoza province], none at Àger".
    Valencia and Àger are both wrong; see M3. They were read from single instruments, and each has a
    neighbour that says otherwise.
 
@@ -85,16 +89,16 @@ is at the head of `check-dawn-8.md`.
 
 ### M1. "Two of nineteen" is right as computed; as a count of photometers gone dim it is one, and neither is a plain case
 
-- **stars8 (Guirguillano)** is a unit that failed or was disturbed in the summer of 2023. To May 2023 it
+- **stars8 ([stars8: a village in Navarre])** is a unit that failed or was disturbed in the summer of 2023. To May 2023 it
   lost 0.053 ± 0.010 magnitude a year, evening and morning alike (0.053 and 0.052), which is a steady loss
   like the six. From September 2023 it reads the twilight 1.2 to 2.2 magnitudes darker and the night about
   1.2 magnitudes brighter (21.1 to 19.9; 18.4 in September 2023). The sheet's +0.21 a year is that break.
-- **stars2 (Villaverde del Ducado)** changes in the evening only: +0.087 against +0.008. Its evening
+- **stars2 ([stars2 and four more: a village in Guadalajara province])** changes in the evening only: +0.087 against +0.008. Its evening
   crossing came 0.40° lower than its morning one in 2017 and 0.15° lower in 2022. That is what a time stamp
   that ran some forty seconds late and came right would do, or something to the west of it. By the sheet's
   own reasoning for T4 it is not the instrument's sensitivity. Its night meanwhile grew half a magnitude
   brighter in 2021.
-- **stars51 (Coslada, a companion)** stepped by +0.34 magnitude across a year with no files (2024), and its
+- **stars51 ([stars1 and stars51: a town near Madrid], a companion)** stepped by +0.34 magnitude across a year with no files (2024), and its
   night stepped by +0.30. Five of its months hold "clear" nights at 14.5 to 15.4, three to four magnitudes
   too bright: a lamp or a room. They pass the clear rule because they are steady.
 
@@ -116,10 +120,10 @@ lamp-lit months left out (`tw11_more.out` part 3; my rule, made after the fact):
 
 | pair, new less old | common months | twilight difference drifts | night difference drifts | share that reaches the night |
 |---|---|---|---|---|
-| Àger: stars639 less stars62 (1.1 km) | 24, 2021 to 2025 | -0.071 ± 0.008 | -0.031 ± 0.012 | about four tenths |
+| Àger: stars639 less stars62 (close by) | 24, 2021 to 2025 | -0.071 ± 0.008 | -0.031 ± 0.012 | about four tenths |
 | Valencia: stars75 less stars76 (one roof) | 47, 2017 to 2026 | -0.074 ± 0.006 | -0.024 ± 0.010 | about a third |
-| Coslada: stars51 less stars1 (1.0 km) | 36, 2019 to 2026 | +0.085 ± 0.021 (a step) | +0.094 ± 0.012 | all of it |
-| Teide: stars385 less stars426 (10 m) | 33, 2020 to 2026 | +0.006 ± 0.004 | -0.004 ± 0.004 | nothing to follow |
+| [stars1 and stars51: a town near Madrid]: stars51 less stars1 (in the same town) | 36, 2019 to 2026 | +0.085 ± 0.021 (a step) | +0.094 ± 0.012 | all of it |
+| Teide: stars385 less stars426 (side by side) | 33, 2020 to 2026 | +0.006 ± 0.004 | -0.004 ± 0.004 | nothing to follow |
 
 By T7's own measure (within 0.03) two of the four pass, as you scored. But in all three pairs where one
 photometer changed and its neighbour did not, the night reading of the one that changed moved the same way.
@@ -152,7 +156,7 @@ What can honestly be said: of 35 photometers of this make with four years or mor
 magnitude across a year without files. None of the fifteen in service since 2020 has changed. The share
 among older units lies somewhere between one in eight and one in two; these two lots do not agree well
 enough to say more. That it is the unit and not the place is shown twice: Valencia's two on one roof (+0.068
-and -0.007) and Àger's two a kilometre apart (+0.071 and -0.001 over the same months).
+and -0.007) and Àger's two close by each other (+0.071 and -0.001 over the same months).
 
 ### M5. The twilight is a fair lamp to a few hundredths in most places and years, and not in all
 
@@ -289,13 +293,13 @@ So "two of nineteen" is right under my choices. The two are always stars8 and st
 ## 3. The sixteen again
 
 All months, by the raw count, mine against yours (`tw11_tables.out` part D): Valencia +0.071 and +0.070;
-Coslada +0.022 and +0.023; Almería -0.007 and -0.007; Pamplona +0.105 and +0.106; Northampton -0.003 and
--0.002; Tucson +0.011 and +0.011; Añora +0.016 and +0.016; Morata +0.114 and +0.115; La Palma +0.118 and
+[stars1 and stars51: a town near Madrid] +0.022 and +0.023; Almería -0.007 and -0.007; Pamplona +0.105 and +0.106; [stars36: a town in Massachusetts] -0.003 and
+-0.002; Tucson +0.011 and +0.011; [stars9: a village in Córdoba province] +0.016 and +0.016; [stars225: a village in Zaragoza province, short name] +0.114 and +0.115; La Palma +0.118 and
 +0.118; Temisas -0.006 and -0.006; Teide -0.033 and -0.030; Otlica +0.009 and +0.008; Arkaroola +0.005 and
 +0.006; Àger +0.062 and +0.064; Nerpio +0.087 and +0.087; the ring road -0.031 and -0.019 (give or take
 0.02).
 
-You are right on both points, and S1 says why. Six read darker by 0.06 to 0.12; Coslada by 0.02; Teide 0.03
+You are right on both points, and S1 says why. Six read darker by 0.06 to 0.12; [stars1 and stars51: a town near Madrid] by 0.02; Teide 0.03
 brighter; the rest within 0.02.
 
 ## 4. The pairs and the three you asked about
@@ -318,7 +322,7 @@ better still with a neighbour; no for anything near 0.03 a year, and not in the 
 By my reduction, each month's figure less the mean of the same calendar month in the years outside 2022 and
 2023; hundredths of a magnitude, minus meaning a brighter twilight (`tw11_south.out`).
 
-| | Arkaroola 30.3° S | Mudgee 32.6° S | El Leoncito 31.8° S | Bahía Blanca 38.7° S |
+| | Arkaroola 30.3° S | [stars456: a town in New South Wales] 32.6° S | El Leoncito 31.8° S | Bahía Blanca 38.7° S |
 |---|---|---|---|---|
 | 2021, mean | +6 | +4 | -3 | -5 |
 | January 2022 | +21 | +17 | -8 | -13 |
@@ -339,17 +343,17 @@ By my reduction, each month's figure less the mean of the same calendar month in
 - **Real?** Yes. Four chips at four places on two continents. Yours gives -27, -21, -20 and -8.
 - **Begins:** at Arkaroola, which has every month, February to April 2022 read 0.07 to 0.13 brighter and
   May reads 0.53 brighter; half-month by half-month the drop falls between the second half of April (-4) and
-  the first half of May (-60). Mudgee: between March and May. El Leoncito: May is -21, July -50. Bahía
+  the first half of May (-60). [stars456: a town in New South Wales]: between March and May. El Leoncito: May is -21, July -50. Bahía
   Blanca, six degrees further south: July. Nothing in the two weeks after 15 January 2022: Arkaroola and
-  Mudgee read darker, not brighter, in the second half of that month.
-- **Ends:** El Leoncito and Bahía Blanca by July 2023; Mudgee by September; Arkaroola fades from July and is
+  [stars456: a town in New South Wales] read darker, not brighter, in the second half of that month.
+- **Ends:** El Leoncito and Bahía Blanca by July 2023; [stars456: a town in New South Wales] by September; Arkaroola fades from July and is
   gone by November 2023.
-- **Evening and morning:** alike. Arkaroola in 2022, -33 and -23; Mudgee -22 and -23; El Leoncito -32 and
+- **Evening and morning:** alike. Arkaroola in 2022, -33 and -23; [stars456: a town in New South Wales] -22 and -23; El Leoncito -32 and
   -22; Bahía Blanca -24 and -17.
 - **In the north:** no. The middle of twelve steady northern photometers stays within 0.13 of nothing in
   every month from 2020 to 2026, and within 0.08 in 2022. Of twenty-three northern instruments with all four
   years, twenty-one have 2022 and 2023 within 0.08 of 2021 and 2024; the two that do not are stars8 (its
-  break) and Tournefeuille (-0.19 on three calendar months). The Canaries show no such span; they have the
+  break) and [stars71: a town near Toulouse] (-0.19 on three calendar months). The Canaries show no such span; they have the
   single Novembers of M5.
 - **By latitude:** -35 at 30° S, -21 at 32° and 33°, -9 at 39°.
 

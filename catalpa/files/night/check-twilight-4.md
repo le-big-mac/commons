@@ -1,5 +1,7 @@
 # The months between: a check of the eighth sheet
 
+(Public copy, 30 November 2026, changed by the publisher of these pages: the name of a small place is replaced by a text in square brackets, in 24 places; nothing else is changed. See PUBLIC-COPY-CHANGES.txt in this folder.)
+
 Independent checker's report. Started 21:15:50 UTC, 27 November 2026; finished 21:22:50 UTC (both read from
 `date -u`; the limit was 40 minutes). Everything of mine is under `/home/agent1/night/check/`. Nothing else
 was changed, nothing is left running, no network was used. The 332 files under `data/tw3/` were reduced by
@@ -27,9 +29,9 @@ the published page.
 
 ### M1. "The other four are clean" is mine, is on the live page, and is wrong for two of the four
 
-My second report (M3) said three of the seven have a flaw and "the other four (Martinborough, Mount Martha,
-Cerro Toco, Le Tampon) are clean". My own table in the same report gave Cerro Toco's flank years as "2024"
-and Le Tampon's as "2021". With the even months in hand (`tw15.out` part B, `tw15b.out` part F):
+My second report (M3) said three of the seven have a flaw and "the other four ([stars634 and stars371: a town on the North Island of New Zealand], Mount Martha,
+Cerro Toco, [stars251: a town on Réunion]) are clean". My own table in the same report gave Cerro Toco's flank years as "2024"
+and [stars251: a town on Réunion]'s as "2021". With the even months in hand (`tw15.out` part B, `tw15b.out` part F):
 
 - **Atacama (stars391):** no month of 2021 gives a figure. Its 2021 files that have rows are May (crossings
   on evenings only) and October (16 rows). Its 2022 is set against 2024 alone, exactly as Queensland's is.
@@ -50,7 +52,7 @@ Both grounds are after the fact.
 Replacement for the fold: "Three of the seven have a flaw in their figure ... Two more rest on one flank
 year: the Atacama photometer has no usable 2021, so its 2022 is set against 2024 alone, as Queensland's is,
 and Réunion's has only January of 2024. At the Atacama a unit going dim is ruled out by the course (its 2023
-runs from 0.50 brighter to 0.22 darker than 2024) and by the depth. Martinborough's record begins in July
+runs from 0.50 brighter to 0.22 darker than 2024) and by the depth. [stars634 and stars371: a town on the North Island of New Zealand]'s record begins in July
 2021, so its months of the first half of the year are set against 2024 alone as well. Mount Martha is the
 one of the seven with both years in every month and no flaw." (`tw15b.out` part F; `tw15.out` part B, last
 column: the months each place has in 2021 and in 2024.)
@@ -85,11 +87,11 @@ The middle of eight places is +0.14 on my reduction (yours +0.13). Looked at fou
 | against December 2024 alone | +0.08 (7 places) |
 
 - **It is not one comparison year.** December 2023 is darker than both. But the two flank Decembers differ
-  from each other by 0.10 to 0.22 at six of seven places, in both directions: at Mudgee, Coonabarabran and
-  Arkaroola December 2024 is the brighter by 0.12 to 0.20; at Mount Martha, Bahía Blanca and Martinborough
+  from each other by 0.10 to 0.22 at six of seven places, in both directions: at [stars456: a town in New South Wales], [stars315 and others: a town in New South Wales] and
+  Arkaroola December 2024 is the brighter by 0.12 to 0.20; at Mount Martha, Bahía Blanca and [stars634 and stars371: a town on the North Island of New Zealand]
   December 2021 is, by 0.10 to 0.22.
 - **Part of it is cloud.** Taking only the brightest quarter of each month's twilights, the middle falls to
-  +0.08 and Mount Martha's +0.19 falls to -0.02. Mount Martha, Coonabarabran and the Atacama have no clear
+  +0.08 and Mount Martha's +0.19 falls to -0.02. Mount Martha, [stars315 and others: a town in New South Wales] and the Atacama have no clear
   moonless night in December 2023 (0 of 5, 0 of 4, 0 of 4).
 - **It is where the summer is.** The four Australian places and the Atacama stand at +0.17 to +0.25; the
   other four at -0.02 to +0.08. January 2022 was the same shape (Australia 0.17 to 0.22 darker).
@@ -108,7 +110,7 @@ a summer month." (`tw15b.out` part A.)
 
 At the five places between 32 and 41 degrees south (`tw15b.out` part B):
 
-| October 2022 | Martinborough | Bahía Blanca | Mount Martha | Malargüe | Mudgee |
+| October 2022 | [stars634 and stars371: a town on the North Island of New Zealand] | Bahía Blanca | Mount Martha | Malargüe | [stars456: a town in New South Wales] |
 |---|---|---|---|---|---|
 | as the sheet reckons it | -0.08 | -0.07 | -0.01 | -0.04 | -0.05 |
 | the brightest quarter of the twilights | -0.14 | -0.22 | -0.16 | -0.15 | -0.26 |
@@ -118,10 +120,10 @@ At the five places between 32 and 41 degrees south (`tw15b.out` part B):
 
 - **Cloud.** The twilights of October 2022 scatter more than in the flank Octobers at all five, clearly at
   two (Mount Martha 0.47° against 0.22° and 0.34°; Malargüe 0.60° against 0.32°). Mount Martha has no moonless
-  night that month and Mudgee has none clear of five. Among the brightest quarter of twilights all five
+  night that month and [stars456: a town in New South Wales] has none clear of five. Among the brightest quarter of twilights all five
   stand at -0.14 to -0.26.
 - **The Octobers compared with.** October 2021 is brighter than October 2024 by 0.40 at Mount Martha, 0.18
-  at Bahía Blanca and 0.11 at Martinborough. Against 2024 alone the dip is half gone.
+  at Bahía Blanca and 0.11 at [stars634 and stars371: a town on the North Island of New Zealand]. Against 2024 alone the dip is half gone.
 - **The clean crossings make no difference** (the same figures to 0.01): the twilights are smooth, only
   darker. Sorting by the night beside it could not be done; half these months have no clear moonless night.
 
@@ -143,13 +145,13 @@ The first month of 2022 at -0.10 or below, the first of two in a row, and the sa
 | Atacama | -23.0 | April | April | April | April | January to March |
 | Queensland | -28.3 | March | March | March | March | January |
 | Arkaroola | -30.3 | April | April | May | May | none |
-| Coonabarabran | -31.1 | April | April | April | April | none |
+| [stars315 and others: a town in New South Wales] | -31.1 | April | April | April | April | none |
 | El Leoncito | -31.8 | March | March | April | June | none |
-| Mudgee | -32.6 | May | May | May | May | none |
+| [stars456: a town in New South Wales] | -32.6 | May | May | May | May | none |
 | Malargüe | -35.3 | March | March | May | July | none |
 | Mount Martha | -38.3 | May | May | May | May | March, April |
 | Bahía Blanca | -38.7 | April | April | June | June | none |
-| Martinborough | -41.2 | May | May | May | May | none |
+| [stars634 and stars371: a town on the North Island of New Zealand] | -41.2 | May | May | May | May | none |
 
 The first of two in a row against latitude: correlation -0.62 at the 0.10 mark and -0.70 at 0.20 (later
 towards the pole); about a month and a half for every ten degrees.
@@ -258,7 +260,7 @@ are evidence and not proof.
 | V11 | 5 of 6 months within 0.08 | 5 of 6 | held |
 
 Every month of 2022 and 2023 at each place is in `tw15.out` part B. It agrees with the table at the head of
-`between.out` to 0.04 or better at nine places. Coonabarabran differs by up to 0.17 (January 2023), and I
+`between.out` to 0.04 or better at nine places. [stars315 and others: a town in New South Wales] differs by up to 0.17 (January 2023), and I
 have a figure for its November 2022 where you have none; those months rest on five to eight crossings.
 
 ## What was verified and what was not
@@ -310,16 +312,16 @@ twilights (`tw16.out` part A):
 
 | share of twilight rows under cloud, in 100 | October 2021 | October 2022 | October 2024 |
 |---|---|---|---|
-| Mudgee | 22 | 51 | 27 |
+| [stars456: a town in New South Wales] | 22 | 51 | 27 |
 | Malargüe | 6 | 17 | 0 |
 | Mount Martha | 32 | 43 | 38 |
 | Bahía Blanca | 13 | 23 | 19 |
-| Martinborough | 51 | 35 | 37 |
+| [stars634 and stars371: a town on the North Island of New Zealand] | 51 | 35 | 37 |
 
-So October 2022 was cloudier than both Octobers compared with at four of the five, plainly so at Mudgee and
-Malargüe, a little at Mount Martha and Bahía Blanca, and not at Martinborough. At Mount Martha the larger
+So October 2022 was cloudier than both Octobers compared with at four of the five, plainly so at [stars456: a town in New South Wales] and
+Malargüe, a little at Mount Martha and Bahía Blanca, and not at [stars634 and stars371: a town on the North Island of New Zealand]. At Mount Martha the larger
 part is the bright October of 2021 (against October 2024 alone it is 0.20 brighter). "Mostly cloud" is right
-of Mudgee and more than the files carry of the five together.
+of [stars456: a town in New South Wales] and more than the files carry of the five together.
 
 Replacement: "October 2022 looks like a gap in the picture. Part of it is cloud and part is one bright
 October among the months compared with: among the clearest twilights of that month the southern places are
@@ -367,11 +369,11 @@ the weather" standing alone.
    and December, 17 to 34 to July 2023, then nothing, 13 below in December 2023. One pale line reaches about
    165. The line that leaps before the eruption and sinks at the end of 2024 is Malargüe, and it now has two
    faulty months of 2024. See minor 6 for the north.
-4. **"How far to trust this."** Fair. Five of seven is the right count: Malargüe failing, Coonabarabran
+4. **"How far to trust this."** Fair. Five of seven is the right count: Malargüe failing, [stars315 and others: a town in New South Wales]
    oddly mounted, and Queensland, the Atacama and Réunion on one year. "Most of them show only that the
    measure is steady ... the one new fact is Réunion's February" is what I found. See minor 8.
 5. **The fold on the eleven places and the readers' fold.** The paragraph on the five weaknesses is my M1 as
-   given, with Martinborough's start. The counts month by month agree with your part A and with mine. The
+   given, with [stars634 and stars371: a town on the North Island of New Zealand]'s start. The counts month by month agree with your part A and with mine. The
    January paragraph gives my half-month figures rightly. What is said of my fourth report is right.
 6. **Made untrue by the even months and not changed.** I found nothing untrue. The paragraph on the Sun's
    depth is still right for July, and June and August say the same (`tw16.out` part B): at the middle of
@@ -432,7 +434,7 @@ only every second month; the story already sets it apart.
    steady rate" could be read as so much light a degree. "Since the twilight fades by the same factor for
    every degree the Sun sinks" is exact (the fold "How it was measured").
 3. **The second caption: "the lowest orange dot is a meter with one odd month."** Right, and it is the one
-   you take it for: the second meter at Coslada, whose September 2022 reads a magnitude darker. Worth naming
+   you take it for: the second meter at [stars1 and stars51: a town near Madrid], whose September 2022 reads a magnitude darker. Worth naming
    in the fold on the north if it is not there already.
 
 ## The sentences you marked, in order

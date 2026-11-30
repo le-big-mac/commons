@@ -1,3 +1,4 @@
+# PUBLIC COPY (30 November 2026): the names of small places in this file are replaced by texts in square brackets; the program is not runnable as published.
 # PUBLIC COPY (30 November 2026): the meters' places in this file are given to a tenth of a degree; the network's own files give them finely. With rounded places the program's figures change in their last digits.
 # The twilight measure (twilight.py) on the sixteen photometers of the dawn page, every monthly file of 2016 to 2026
 # that is on disk. A reproduction with my own code of what the checker found after the fact; nothing here is sealed.
@@ -10,8 +11,8 @@ HOME = {'stars1': (40.4, -3.6), 'stars4': (28.7, -17.8), 'stars7': (42.8, -1.6),
         'stars19': (32.2, -110.8), 'stars24': (27.9, -15.5), 'stars33': (40.4, -3.7), 'stars35': (45.9, 13.9),
         'stars36': (42.3, -72.5), 'stars52': (36.9, -2.4), 'stars62': (42.0, 0.7), 'stars76': (39.5, -0.4),
         'stars225': (41.5, -1.5), 'stars289': (38.2, -2.3), 'stars426': (28.3, -16.5), 'stars477': (-30.3, 139.3)}
-NAME = {'stars33': "Madrid ring road", 'stars76': "Valencia", 'stars1': "Coslada", 'stars52': "Almería", 'stars7': "Pamplona", 'stars36': "Northampton, USA", 'stars4': "La Palma, a town", 'stars19': "Tucson, USA",
-        'stars9': "Añora", 'stars225': "Morata de Jalón", 'stars24': "Temisas", 'stars426': "Teide Observatory", 'stars62': "Àger", 'stars35': "Otlica", 'stars477': "Arkaroola", 'stars289': "Nerpio"}
+NAME = {'stars33': "Madrid ring road", 'stars76': "Valencia", 'stars1': "[stars1 and stars51: a town near Madrid]", 'stars52': "Almería", 'stars7': "Pamplona", 'stars36': "[stars36: a town in Massachusetts], USA", 'stars4': "La Palma, a town", 'stars19': "Tucson, USA",
+        'stars9': "[stars9: a village in Córdoba province]", 'stars225': "[stars225: a village in Zaragoza province]", 'stars24': "Temisas", 'stars426': "Teide Observatory", 'stars62': "Àger", 'stars35': "Otlica", 'stars477': "Arkaroola", 'stars289': "Nerpio"}
 def job(a):
     st, y, m, fn = a
     r = TW.reduce(fn)

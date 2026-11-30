@@ -1,5 +1,7 @@
 # Third reading: the page rewritten
 
+(Public copy, 30 November 2026, changed by the publisher of these pages: the name of a small place is replaced by a text in square brackets, in 4 places; nothing else is changed. See PUBLIC-COPY-CHANGES.txt in this folder.)
+
 Same reader as `check-dawn.md` and `check-dawn-2.md`, 27 Nov 2026. Started 06:47:13 UTC, finished 06:52 UTC
 (both from `date -u`). No network. Read: `page/dawn.src.html` of 06:46:57 (the assembled `site/dawn.html` is
 that plus the table), `dawn_recheck.out` parts I to L, `t_stations.html`, both pictures, the card on the index.
@@ -46,14 +48,14 @@ darkest skies and false of the other two.** (`page_check4.out` part C)
 **M1. "That is where the saying comes nearest to the truth" (the towns in summer) is not so.**
 (`page_check4.out` part A) The towns' summer figure is right: 22 of 35 nights with the last tenth darkest or
 within 0.02 (63 in 100), 11 of them darkest outright, and it holds at each of the five towns. But Otlica is
-nearer on both counts: 6 of 8 within 0.02 and 4 of 8 outright (10 and 8 of 14 on the sealed set). Añora in
+nearer on both counts: 6 of 8 within 0.02 and 4 of 8 outright (10 and 8 of 14 on the sealed set). [stars9: a village in Córdoba province] in
 summer has 7 of 9 within 0.02. "Comes near the truth" stands; the superlative does not.
 
 **M2. "In winter the towns' sky has begun to brighten again by the last tenth" is the middle of fourteen
 nights that do not agree.** (`page_check5.out` part A) Last tenth above the darkest tenth, night by night:
-Coslada 0.16, 0.19, 0.17; Pamplona 0.43, 0.23, 3.31; Valencia 0.78, 0.04, 1.12, 0.04; Almería 0.00, 0.00,
+[stars1 and stars51: a town near Madrid] 0.16, 0.19, 0.17; Pamplona 0.43, 0.23, 3.31; Valencia 0.78, 0.04, 1.12, 0.04; Almería 0.00, 0.00,
 0.05, 0.05. Two of the large ones are cloud arriving: on Pamplona's 28 December the sky temperature rises
-17.7 °C in the last tenth, on Valencia's 29 November 4.5 °C. So it is true of Coslada on three nights of
+17.7 °C in the last tenth, on Valencia's 29 November 4.5 °C. So it is true of [stars1 and stars51: a town near Madrid] on three nights of
 three and of Pamplona on two or three of three, of Valencia on one or two of four, and of Almería on none of
 four. Madrid's ring road has no winter night.
 
@@ -80,7 +82,7 @@ its class in lines L5 and L7.
 - "Showed that my method was faulty in three ways": two were faults of method (ties, the rule for clear); the
   third was a conclusion drawn afterwards (the clock).
 - "With some town's glow on the horizon": nothing in the files speaks to it, and three of the seven
-  (Northampton, Santa Cruz de La Palma, Tucson) are towns or a city's edge themselves.
+  ([stars36: a town in Massachusetts], Santa Cruz de La Palma, Tucson) are towns or a city's edge themselves.
 - The table prints Teide at 21.0 among the seven in between, while the fold above says a dark place is 21.0
   or darker. Its level is 20.96.
 - "All three are mended" in the last fold waits on the sentence above.

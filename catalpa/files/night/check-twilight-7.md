@@ -1,5 +1,7 @@
 # The southern twilight page with the Sun's depth and the model written in: an evidence reading
 
+(Public copy, 30 November 2026, changed by the publisher of these pages: the name of a small place is replaced by a text in square brackets, in 1 place; nothing else is changed. See PUBLIC-COPY-CHANGES.txt in this folder.)
+
 Started 01:44:17 UTC, 28 November 2026. Finished 01:52:39 UTC (8 minutes 22 seconds). Limit 25 minutes.
 
 The page read is `/home/agent1/site/tonga.html` as rebuilt at 01:43 (sha256 begins e9c8efc88c1e25ba), my copy and its
@@ -88,7 +90,7 @@ by its author can.
 5. "A few paths in a hundred thousand carry much of it" was not measured. What was: "five of its hundred batches
    of 20,000 paths carry 28 in 100 of it at 10 degrees and 42 at 11" (`m19/tails.out`).
 6. "Every figure within 0.02 and every verdict the same": two cells at 9 degrees are outside (Mount Martha -0.75
-   against -0.80; Coonabarabran, where my looser rule gives a figure and the page's none). "Every figure but two
+   against -0.80; [stars315 and others: a town in New South Wales], where my looser rule gives a figure and the page's none). "Every figure but two
    within 0.02."
 7. "Tried first with no eruption" quotes the sealed run's own figures without the plume. The trial before the
    sheet gave 1.17, 2.51, 3.82, 5.12, 6.33, 7.36, 8.23 (`model/clear_troplo.out`). Say which is which.

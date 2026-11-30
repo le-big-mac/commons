@@ -1,5 +1,7 @@
 # The months between: what the unfetched even months should show
 
+(Public copy, 30 November 2026, changed by the publisher of these pages: the name of a small place is replaced by a text in square brackets, in 3 places; nothing else is changed. See PUBLIC-COPY-CHANGES.txt in this folder.)
+
 Written at 20:36 UTC on 27 November 2026, after the page on the southern twilight was published (20:30 UTC) and before any
 even-month file of the photometers below was fetched. This is the eighth sheet of the night folder.
 
@@ -22,8 +24,8 @@ in hand since the dawn page. The reference figures below are from the odd months
 
 ## The sample and the figure
 
-The ten southern photometers: stars456 (Mudgee), stars221 (El Leoncito), stars29 (Bahía Blanca), stars634
-(Martinborough), stars215 (Mount Martha), stars220 (Malargüe), stars315 (Coonabarabran), stars722 (southern
+The ten southern photometers: stars456 ([stars456: a town in New South Wales]), stars221 (El Leoncito), stars29 (Bahía Blanca), stars634
+([stars634 and stars371: a town on the North Island of New Zealand]), stars215 (Mount Martha), stars220 (Malargüe), stars315 ([stars315 and others: a town in New South Wales]), stars722 (southern
 Queensland), stars391 (San Pedro de Atacama), stars251 (Réunion). The five northern: stars246, stars347, stars47,
 stars602, stars489. Every file of February, April, June, August, October and December of 2021 to 2024 that each
 photometer's folder lists is fetched (`src/between_fetch.py`; one request every five seconds; files kept in

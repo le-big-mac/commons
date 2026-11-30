@@ -1,3 +1,4 @@
+# PUBLIC COPY (30 November 2026): the names of small places in this file are replaced by texts in square brackets; the program is not runnable as published.
 # For the sixth sheet (expectations-twilight.md): chooses twenty photometers of the STARS4ALL share that the dawn work
 # never touched, fetches six monthly files a year of each, and reduces each with twilight.py's reduce() (header facts,
 # twilight crossings, the moonless nights' middle readings).
@@ -10,7 +11,7 @@
 # accepted if its own folder lists files from five calendar years or more and twenty files or more among the months
 # January, March, May, July, September and November. The first twenty accepted are the sample.
 # Besides them: the four candidates that stand within 2 km of one of the dawn page's sixteen (stars639 by Àger's stars62,
-# stars385 by Teide's stars426, stars51 by Coslada's stars1, stars75 by Valencia's stars76) are fetched too, if the
+# stars385 by Teide's stars426, stars51 by [stars1 and stars51: a town near Madrid]'s stars1, stars75 by Valencia's stars76) are fetched too, if the
 # shuffle has not already taken them and they pass the same test; they are for the line about pairs only.
 # One request every five seconds. The files are data: nothing in them is run.
 import os, re, csv, sys, time, pickle, urllib.request, datetime as dt, importlib.util

@@ -1,5 +1,7 @@
 # The twentieth sheet (the second make's years before 2019): recomputed, and what the page may still say of that make
 
+(Public copy, 30 November 2026, changed by the publisher of these pages: the name of a small place is replaced by a text in square brackets, in 15 places; nothing else is changed. See PUBLIC-COPY-CHANGES.txt in this folder.)
+
 Started 12:15:46 UTC, 28 November 2026. Finished 12:25:29 UTC (9 minutes 43 seconds).
 
 My programs and outputs are in `check/s29/`: `red29.py` (my reduction of the 531 files of `data/sqm5`), `an29.py` (S,
@@ -25,7 +27,7 @@ this sheet: the city's own light as a lamp, and the same fortnight of July in Se
   on eight | -0.031. C(2016) +0.013 on eight | +0.013; C(2017) -0.003 on eight | -0.003; C(2018) -0.101 on six |
   -0.101; C(2019) +0.145 on four | +0.145.
 - **The verdicts are yours**: G1 failed (the largest +0.137); G2 failed (a margin of 0.00); G3 failed (14 of 39
-  station-years at +0.14 or above); G4 failed; G5 held at +0.067 on ELO (+0.14) and Bárduvarnok (-0.01).
+  station-years at +0.14 or above); G4 failed; G5 held at +0.067 on ELO (+0.14) and [a station of the other network: a village in Hungary] (-0.01).
 - **No station differs from you by more than 0.02**; none by more than 0.005.
 
 ## Serious
@@ -57,18 +59,18 @@ this sheet: the city's own light as a lamp, and the same fortnight of July in Se
      ELO, five in Korea, two in Hong Kong. Only ELO and Ho Koon are in all five.
    - It is in the sensor's own frequency (the middles by frequency are +0.137, +0.121, +0.058), in evenings and
      mornings alike (+0.11 and +0.13 in 2016, +0.12 and +0.15 in 2017), on the clearest tenth of the twilights
-     (+0.10, +0.12), and at every depth to 11 degrees at the dark places (ELO, Bárduvarnok, Lulin, Yeongwol).
+     (+0.10, +0.12), and at every depth to 11 degrees at the dark places (ELO, [a station of the other network: a village in Hungary], Lulin, [a station of the other network: a second county in Korea]).
    - **It does not grow smaller with the unit's age**, up to three and a half years: +0.11 at the middle of ten
      station-years of units half a year to a year and a half old, +0.14 of ten a year older, +0.13 of eight a
      year older again; three older than that have +0.06, +0.06 and +0.15. The same unit, year after year:
-     Yeongyang +0.09, +0.11, +0.06; Lulin +0.15, +0.16, +0.15; Bárduvarnok +0.06, +0.15, +0.17; Daejeon +0.12,
+     [YFAO: a county in Korea] +0.09, +0.11, +0.06; Lulin +0.15, +0.16, +0.15; [a station of the other network: a village in Hungary] +0.06, +0.15, +0.17; Daejeon +0.12,
      +0.13; ELO +0.16, +0.16 and then -0.10.
    - Over several years single units come to 0.05 to 0.15 a year. The print has 0.03 to 0.05 for this make by
      the same kind of measure (up to 0.075 at single meters), and the sheet had 0.02 to 0.09.
    - **Nothing in the old rows makes a step.** The columns are the same, the readings 30 seconds apart, the two
      clocks of a row 4 or 5 hours apart with the season, and the reading less the frequency's
-     magnitude is one constant for each unit through all six years (ELO 19.71, Yeongyang 19.88, Daejeon 19.85),
-     with one exception (minor 1). Duplicated time stamps: 803 at Yeongyang, 3 at Taipei, none elsewhere.
+     magnitude is one constant for each unit through all six years (ELO 19.71, [YFAO: a county in Korea] 19.88, Daejeon 19.85),
+     with one exception (minor 1). Duplicated time stamps: 803 at [YFAO: a county in Korea], 3 at Taipei, none elsewhere.
    - The ceiling rule drops no station that has readings. The serial rule does what the sheet says: it drops
      Macau in 2018, the iObservatory and Tsim Sha Tsui in 2019, and those two and HKU in 2020.
    - Whether it is the units going dim, I cannot prove from twilight rows. It is what a unit going dim would
@@ -81,7 +83,7 @@ this sheet: the city's own light as a lamp, and the same fortnight of July in Se
    |---|---|---|---|---|---|---|
    | Seoul, SNUO | . | . | +0.03 | +0.26 | -0.17 | yes, on one earlier year |
    | Seoul, CEOU (the same campus) | . | . | +0.01 | +0.26 | -0.17 | yes, on one earlier year |
-   | Yeongyang, YFAO | +0.10 | +0.02 | +0.05 | +0.31 | . | yes: three times its largest |
+   | [YFAO: a county in Korea], YFAO | +0.10 | +0.02 | +0.05 | +0.31 | . | yes: three times its largest |
    | Daejeon, DAO | . | +0.06 | +0.13 | +0.18 | -0.13 | hardly: 0.05 above its 2018 |
    | Busan, GYTI | . | . | . | +0.12 | . | cannot be told: installed in January 2018 |
    | Germany, ELO | +0.19 | +0.16 | -0.17 | +0.19 | -0.14 | no: the same as its 2016 and 2017 |
@@ -96,7 +98,7 @@ this sheet: the city's own light as a lamp, and the same fortnight of July in Se
      same (-0.12, -0.09, -0.09, -0.05, -0.01, -0.01). In 2016 to 2018 two station-years of thirty-one did.
    - Set between the years on either side, which takes steady ageing out: C(2019) is +0.145 by the sheet's rule
      and +0.17 at five stations outside Hong Kong if two months are allowed (Seoul +0.19 and +0.18, Daejeon
-     +0.17, Yeongwol +0.14, ELO +0.11). Of the fourteen such station-years of 2016 and 2017, thirteen lie between
+     +0.17, [a station of the other network: a second county in Korea] +0.14, ELO +0.11). Of the fourteen such station-years of 2016 and 2017, thirteen lie between
      -0.04 and +0.07 and one, ELO's 2017, at +0.14.
    - How strong: four units at three places in Korea, found after the fact, by a figure that was in hand before
      this sheet. It says that the late months of 2019 stood about 0.17 above those units' own trend. It cannot
@@ -107,7 +109,7 @@ this sheet: the city's own light as a lamp, and the same fortnight of July in Se
 4. **The timing: "the same fortnight of July at meters in Madrid, Seoul and Germany" is not carried for Germany
    and is doubtful for Seoul.** ELO was dark from January 2019. At the Korean stations that have the years, July
    2018 was the odd July, 0.28 to 0.32 brighter than July 2017 at three stations (`s29/at29.out` 4), so July
-   2019 against July 2018 is partly July 2018's own; at Yeongyang July 2019 is 0.04 brighter than July 2017.
+   2019 against July 2018 is partly July 2018's own; at [YFAO: a county in Korea] July 2019 is 0.04 brighter than July 2017.
    The within-year step (the second half's step less the first half's) is +0.12 at the middle in 2019 and
    +0.11 in 2017. At the five Korean meters it is +0.12 to +0.19 in 2019 and -0.17 to +0.08 in eight Korean
    station-years before, which is something, from September on. The dates were mine, in the thirteenth report.
@@ -119,8 +121,8 @@ this sheet: the city's own light as a lamp, and the same fortnight of July in Se
    not darken between the autumns of 2018 and 2019 while its twilight did. That clears a loss of sensitivity at
    Seoul in that year. It does not show that the ordinary steps are losses of sensitivity, since no night of
    2016 or 2017 has been fetched; and at Busan the night stepped as much as the twilight (+0.10 and +0.11), and
-   at Yeongyang by its ordinary step (+0.07). The test: where the twilight stepped +0.10 or more in an ordinary
-   year (Cheonan, Daejeon, Yeongwol, Chungju and Gokseong in 2017), did the clear night step by half as much or
+   at [YFAO: a county in Korea] by its ordinary step (+0.07). The test: where the twilight stepped +0.10 or more in an ordinary
+   year ([a station of the other network: a place in Korea, not looked up], Daejeon, [a station of the other network: a second county in Korea], [a station of the other network: another place in Korea, not looked up] and [a station of the other network: a third county in Korea] in 2017), did the clear night step by half as much or
    more? If it did not, the "ageing" is something that does not reach the night, and the line on the nights says
    nothing about 2019.
 7. **The sixteenth sheet's lines, read again.** R1's mark of +0.10 was below an ordinary year's step, so its

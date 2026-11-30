@@ -1,3 +1,4 @@
+# PUBLIC COPY (30 November 2026): the names of small places in this file are replaced by texts in square brackets; the program is not runnable as published.
 # The northern photometers that stand furthest from "no change" on the page's figure, month by month, so that the page
 # can say what each one does. Uses the same series as tonga_page.py (each month less the same month of 2021 and 2024).
 import importlib.util, io, contextlib
@@ -24,7 +25,7 @@ for st, v in sorted(D.items(), key=lambda kv: kv[1]):
 n30 = [v for s, v in D.items() if S[s]['lat'] >= 30]
 print(f'\nnorth of 30 degrees: {len(n30)} with the figure; at -0.15 or below {sum(1 for v in n30 if v <= -0.15)}; at -0.25 or below {sum(1 for v in n30 if v <= -0.25)}; within 0.10 of nothing {sum(1 for v in n30 if abs(v) < 0.10)}; middle {np.median(n30):+.3f}')
 print(f'the southern eleven for comparison: from {max(TP.ds):+.2f} to {min(TP.ds):+.2f}; at -0.25 or below {sum(1 for v in TP.ds if v <= -0.25)}')
-# ---- the record of the one northern photometer whose months look like the south's (stars71, Tournefeuille near Toulouse)
+# ---- the record of the one northern photometer whose months look like the south's (stars71, [stars71: a town near Toulouse] near Toulouse)
 import glob, re
 print('\nstars71, month by month from its files: rows; the zero point the rows print; the middle step between rows in seconds; first and last row')
 for f in sorted(glob.glob('/home/agent1/night/data/tw/stars71_202[12]-??.dat')):

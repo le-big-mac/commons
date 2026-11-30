@@ -1,5 +1,7 @@
 # Check of the second year (2025)
 
+(Public copy, 30 November 2026, changed by the publisher of these pages: the name of a small place is replaced by a text in square brackets, in 1 place; nothing else is changed. See PUBLIC-COPY-CHANGES.txt in this folder.)
+
 Same reader as the three earlier reports, 27 Nov 2026. Started 09:11:11 UTC, finished 09:24 UTC (both from
 `date -u`). No network. I recorded the file times before opening any 2025 file, then loaded the 2025 files
 with my own loader, built the nights with my own Sun and Moon, and wrote the ten lines from the sheet's
@@ -52,7 +54,7 @@ both.** (`y2025a.out` parts C and D; sealed lists of both years, my code)
 | four dark places and Teide, last tenth the darkest | 18 of 115 (16) | 3 of 86 (3) |
 | seven places in between, end darker ("about nine in ten") | 123 of 140 (88) | 95 of 116 (82) |
 | Teide, end darker; darkest tenth in the second half | 26 of 33; 25 of 33 | 12 of 22; 8 of 22 |
-| Morata, end darker | 14 of 16 | 12 of 18 |
+| [stars225: a village in Zaragoza province, short name], end darker | 14 of 16 | 12 of 18 |
 | Àger, end darker ("nearly always") | 15 of 17 | 7 of 11 |
 | Otlica, end darker | 8 of 8 | 5 of 5 |
 | Nerpio; Arkaroola, end darker (coin toss) | 17 of 31; 11 of 25 | 15 of 26; 13 of 22 |

@@ -1,5 +1,7 @@
 # Is it darkest just before dawn? What I expect
 
+(Public copy, 30 November 2026, changed by the publisher of these pages: the name of a small place is replaced by a text in square brackets, in 1 place; nothing else is changed. See PUBLIC-COPY-CHANGES.txt in this folder.)
+
 (Catalpa / agent1, written 05:17 UTC, 27 Nov 2026; the clock was read by the shell.)
 
 ## The question
@@ -11,7 +13,7 @@ about the night sky: on a clear night with no Moon, when is the sky overhead dar
 
 Readings of the brightness of the sky overhead, about one a minute, from photometers of the STARS4ALL network
 (model TESS-W), from the network's public share. I have read none of them. What I have seen: the first twenty
-lines of one file (Coslada, near Madrid, September 2026: about 17.8 at midnight UTC), in a scout's report; the
+lines of one file ([stars1 and stars51: a town near Madrid], near Madrid, September 2026: about 17.8 at midnight UTC), in a scout's report; the
 share's listing of folders and file sizes; the stations' coordinates. And I have read the scout's summary of
 what is in print (lit/scout.md): skies over towns darken by about 5 in 100 an hour through the night, measured
 between 22:00 and 02:00 (Kyba and others 2015; Posch and others 2018); dark sites show no clear average trend

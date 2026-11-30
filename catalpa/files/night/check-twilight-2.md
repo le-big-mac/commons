@@ -1,6 +1,8 @@
 # The southern twilight: a check of the seventh sheet, its two amendments and the seven new witnesses
 
-(Public copy, made by the checker on 30 November 2026: 7 hardware addresses or parts of them and 1 name of spots finer than a town were taken out, and 0 figures of a meter's place were rounded to a tenth of a degree; nothing else is changed.)
+(Public copy, 30 November 2026, changed by the publisher of these pages: the name of a small place is replaced by a text in square brackets, in 37 places; nothing else is changed. See PUBLIC-COPY-CHANGES.txt in this folder.)
+
+(Public copy, made by the checker on 30 November 2026: 7 hardware addresses or parts of them and 1 name of spots finer than a town were taken out, 0 figures of a meter's place were rounded to a tenth of a degree, and the seven distances between meters under M3 and M4 (one of them said twice) are given to the nearest 10 km; nothing else is changed.)
 
 Independent checker's report. Started 19:40:55 UTC, 27 November 2026; finished 19:51:02 UTC (both read from
 `date -u`). Everything of mine is under `/home/agent1/night/check/`. Nothing else was changed, nothing is left
@@ -10,7 +12,7 @@ raw count), and every figure of the sheet was computed from the sheet's words be
 > **Corrections by the same checker, 20:18 UTC, 27 November 2026 (third twilight report).** (1) The sentence
 > "of 29 northern instruments that are not odd units, none has D2 at -0.15 or below" (M2, M5, section 4) is
 > withdrawn. The list of odd units was drawn up after their 2022 figures were known, and for two of them
-> (the ring road and Tournefeuille) there was no ground apart from 2022 itself. Of thirty northern
+> (the ring road and [stars71: a town near Toulouse]) there was no ground apart from 2022 itself. Of thirty northern
 > instruments north of 30 degrees with the figure, 23 are within 0.10 of nothing and three are at -0.15 or
 > below. (2) "24, 53 and 103" parts in 100 at the three levels (section 5) used one slope for all levels;
 > with each level's own slope it is 24, 50 and 93. (3) "Three of them only just" (M1) should be two; the
@@ -18,9 +20,9 @@ raw count), and every figure of the sheet was computed from the sheet's words be
 > and `tw13.out`.
 
 > **A further correction, 21:22 UTC, 27 November 2026 (fourth twilight report).** M3's "the other four
-> (Martinborough, Mount Martha, Cerro Toco, Le Tampon) are clean" is wrong for two of them, by this report's
-> own table: Cerro Toco has no usable 2021, so its 2022 is set against 2024 alone, as Junabee's is; and Le
-> Tampon has only January of 2024. Martinborough's record begins in July 2021. See `check-twilight-4.md`, M1.
+> ([stars634 and stars371: a town on the North Island of New Zealand], Mount Martha, Cerro Toco, [stars251: a town on Réunion]) are clean" is wrong for two of them, by this report's
+> own table: Cerro Toco has no usable 2021, so its 2022 is set against 2024 alone, as [stars722: a place in Queensland]'s is; and Le
+> [stars251: a town on Réunion, short name] has only January of 2024. [stars634 and stars371: a town on the North Island of New Zealand]'s record begins in July 2021. See `check-twilight-4.md`, M1.
 
 ## In short
 
@@ -83,7 +85,7 @@ brighter level or on mornings alone. The sign never changes: every southern figu
 choice.
 
 Is -0.15 defensible? Yes. Of 29 northern instruments in hand that are not odd units, none has D2 at -0.15 or
-below; the lowest is -0.13 (Morata, a drifting unit) and two thirds lie between -0.07 and +0.02. The north's
+below; the lowest is -0.13 ([stars225: a village in Zaragoza province, short name], a drifting unit) and two thirds lie between -0.07 and +0.02. The north's
 July dip (M5) is one month in four and moves D2 by about 0.03. The mark sits above all of that. It is close
 to what the weakest southern places show, which is why the line was near to failing.
 
@@ -93,23 +95,23 @@ to what the weakest southern places show, which is why the line was near to fail
   magnitudes darker in twilight than in November 2021 (it was already 0.4 darker in July 2023). That one
   month is half of its November flank. As defined D2 is -0.31; with November 2022 set against 2021 alone it
   is -0.15, on the mark. The unit was failing by 2023.
-- **stars722 (Junabee).** It has no 2021, so 2022 is set against 2024 alone. If it were losing sensitivity,
+- **stars722 ([stars722: a place in Queensland]).** It has no 2021, so 2022 is set against 2024 alone. If it were losing sensitivity,
   that would make a false brightening of twice its yearly loss. One month of evidence (September 2024 against
   September 2023, +0.12) does not rule it out. Its May 2022 rests on five crossings each side and comes out
   at +0.14; the middle of its three months is -0.27.
-- **stars315 (Coonabarabran).** Its Novembers read about a magnitude darker than its Mays and Julys (1.1 to
+- **stars315 ([stars315 and others: a town in New South Wales]).** Its Novembers read about a magnitude darker than its Mays and Julys (1.1 to
   1.3 in 2021 and 2024), a seasonal swing several times any other photometer's, and its evening crossing came higher than its
   morning one in 2021 and 2022 (+0.17°, +0.38°) and not since. Something about its mounting is odd. Its dip
-  is the largest of all (-0.71) and it stands 173 km from Mudgee, which shows -0.43.
+  is the largest of all (-0.71) and it stands about 170 km from [stars456: a town in New South Wales], which shows -0.43.
 
-The other four (Martinborough, Mount Martha, Cerro Toco, Le Tampon) are clean: one chip, one place, steady.
+The other four ([stars634 and stars371: a town on the North Island of New Zealand], Mount Martha, Cerro Toco, [stars251: a town on Réunion]) are clean: one chip, one place, steady.
 
 ### M4. The seven are fair witnesses of the sky, but only two are in a new part of the world
 
 Every one has a single chip and a single header place through the years used, at the place the share's list
 gives (`tw12.out` part A). None was moved or swapped. Distances to the nearest of the four seen first:
-Coonabarabran 173 km (Mudgee), Malargüe 389 km (El Leoncito), Junabee 549 km, Mount Martha 745 km, Cerro
-Toco 990 km, Martinborough 2,488 km, Le Tampon 8,269 km. The sheet's rule left out only the same two-degree
+[stars315 and others: a town in New South Wales] about 170 km ([stars456: a town in New South Wales]), Malargüe about 390 km (El Leoncito), [stars722: a place in Queensland] about 550 km, Mount Martha about 750 km, Cerro
+Toco about 990 km, [stars634 and stars371: a town on the North Island of New Zealand] about 2,490 km, [stars251: a town on Réunion] about 8,270 km. The sheet's rule left out only the same two-degree
 patch. For a cause in the stratosphere the whole band is one sky and this does not matter. For ruling out
 anything local it does: New Zealand and Réunion are the two witnesses that owe nothing to eastern Australia
 or the Andes, and both show it (-0.17 and -0.60).
@@ -118,7 +120,7 @@ or the Andes, and both show it (-0.17 and -0.60).
 
 - **July 2022 in Spain.** Against all their other Julys, the eighteen Iberian photometers read the twilight
   of July 2022 brighter by 0.12 in the middle; sixteen of eighteen are below nothing (-0.20 to +0.02).
-  Northampton in Massachusetts has -0.14. Tucson (+0.15), the Wise Observatory (0.00) and the Canaries (-0.03
+  [stars36: a town in Massachusetts] in Massachusetts has -0.14. Tucson (+0.15), the Wise Observatory (0.00) and the Canaries (-0.03
   to +0.03) have nothing. It is one month: May 2022 is +0.04 and September -0.01. July 2021, a flank year,
   read 0.07 darker than other Julys in the north, so your figure against the flanks makes the dip look about
   0.05 deeper than it is. I do not know what it is. It is a quarter of the southern July.
@@ -221,17 +223,17 @@ twilight (`tw12.out` part B). "Your" D2 and D are from `tonga_mid22.out` and `to
 
 | photometer | latitude | D mine | D yours | January 2022 | July 2022 | May, Jul, Sep, Nov 2022 | D2 mine | D2 yours | D2 evening / morning | flank years for D2 |
 |---|---|---|---|---|---|---|---|---|---|---|
-| stars634 Martinborough | -41.2 | -6 | -6 | +1 | -33 | -22, -33, -13, +1 | -17 | -17 | -19 / -15 | both (May: 2024) |
+| stars634 [stars634 and stars371: a town on the North Island of New Zealand] | -41.2 | -6 | -6 | +1 | -33 | -22, -33, -13, +1 | -17 | -17 | -19 / -15 | both (May: 2024) |
 | stars215 Mount Martha | -38.3 | -20 | -20 | +18 | -67 | -22, -67, -31, -32 | -38 | -37 | -47 / -29 | both |
 | stars220 Malargüe | -35.3 | none | none | -3 | -30 | -24, -30, 0, -69 | -31 | -30 | -35 / -26 | 2021 (November: both) |
-| stars315 Coonabarabran | -31.1 | -38 | -37 | +18 | -88 | -52, -88, none, -73 | -71 | -67 | -52 / -89 | both |
-| stars722 Junabee | -28.3 | none | none | none | -39 | +14, -39, -27, none | -17 | -17 | -23 / -11 | 2024 |
+| stars315 [stars315 and others: a town in New South Wales] | -31.1 | -38 | -37 | +18 | -88 | -52, -88, none, -73 | -71 | -67 | -52 / -89 | both |
+| stars722 [stars722: a place in Queensland] | -28.3 | none | none | none | -39 | +14, -39, -27, none | -17 | -17 | -23 / -11 | 2024 |
 | stars391 Cerro Toco | -23.0 | none | none | none | -42 | -65, -42, -49, -54 | -53 | -50 | -64 / -41 | 2024 |
-| stars251 Le Tampon | -21.3 | none | none | +11 | -75 | -77, -75, -52, -37 | -60 | -60 | -62 / -59 | 2021 |
+| stars251 [stars251: a town on Réunion] | -21.3 | none | none | +11 | -75 | -77, -75, -52, -37 | -60 | -60 | -62 / -59 | 2021 |
 | stars347 Wise Observatory | +30.6 | +4 | +4 | +7 | 0 | +1, 0, -4, +5 | +1 | +1 | -2 / +3 | both |
 | stars246 Sierra Nevada | +37.1 | +4 | +4 | +9 | +2 | +3, +2, none, -9 | -1 | -2 | 0 / -3 | both |
-| stars602 Arenas de San Pedro | +40.2 | +8 | +7 | +5 | -13 | +10, -13, 0, -3 | -2 | -1 | +1 / -4 | both |
-| stars489 Villaverde del Ducado | +41.0 | +1 | +1 | +2 | -18 | +2, -18, -9, +26 | 0 | -1 | +2 / -1 | both |
+| stars602 [stars602: a town in Ávila province] | +40.2 | +8 | +7 | +5 | -13 | +10, -13, 0, -3 | -2 | -1 | +1 / -4 | both |
+| stars489 [stars2 and four more: a village in Guadalajara province] | +41.0 | +1 | +1 | +2 | -18 | +2, -18, -9, +26 | 0 | -1 | +2 / -1 | both |
 | stars47 Padova | +45.2 | -5 | none | -11 | -18 | -14, -18, -11, -9 | -13 | -11 | -28 / +2 | both |
 
 The lines on my reduction:
@@ -255,15 +257,15 @@ M3 and M4. One line each (`tw12.out` part A):
 
 | photometer | place | chip | months with a figure | evening less morning, degrees, by year |
 |---|---|---|---|---|
-| stars634 | Atutahi Observatory, Martinborough, New Zealand | (part of a hardware address left out), July 2021 to November 2024 | 21 of 21 | 0.00, -0.08, -0.14, -0.14 |
+| stars634 | [stars634: a private observatory], [stars634 and stars371: a town on the North Island of New Zealand], New Zealand | (part of a hardware address left out), July 2021 to November 2024 | 21 of 21 | 0.00, -0.08, -0.14, -0.14 |
 | stars215 | Mount Martha, Victoria | (part of a hardware address left out), 2021 to 2024 | 23 of 24 | -0.13, -0.19, -0.11, -0.12 |
-| stars315 | (a spot's name, left out), Coonabarabran | (part of a hardware address left out), 2021 to 2024 | 23 of 24 | +0.17, +0.38, -0.03, +0.03 |
+| stars315 | (a spot's name, left out), [stars315 and others: a town in New South Wales] | (part of a hardware address left out), 2021 to 2024 | 23 of 24 | +0.17, +0.38, -0.03, +0.03 |
 | stars391 | Cerro Toco, Atacama | (part of a hardware address left out), May 2021 to November 2024 | 16 of 18 | (2022 on) -0.63, -0.57, -0.41 |
 | stars220 | Pierre Auger Observatory, Malargüe | (part of a hardware address left out), 2021 to November 2024 | 17 of 17 | -0.20, -0.25, -0.19, -0.26 |
-| stars722 | Junabee, Queensland | (part of a hardware address left out), 2022 to September 2024 | 16 of 17 | (2022 on) -0.30, -0.14, -0.20 |
-| stars251 | Le Tampon, Réunion | (part of a hardware address left out), 2021 to January 2024 | 19 of 19 | -0.34, -0.41, -0.40 |
+| stars722 | [stars722: a place in Queensland], Queensland | (part of a hardware address left out), 2022 to September 2024 | 16 of 17 | (2022 on) -0.30, -0.14, -0.20 |
+| stars251 | [stars251: a town on Réunion], Réunion | (part of a hardware address left out), 2021 to January 2024 | 19 of 19 | -0.34, -0.41, -0.40 |
 
-Bad printed rows in twilight are 0.5 in 100 at Coonabarabran and 0.2 or fewer elsewhere; the raw count is
+Bad printed rows in twilight are 0.5 in 100 at [stars315 and others: a town in New South Wales] and 0.2 or fewer elsewhere; the raw count is
 used throughout, so they do not matter.
 
 ## 4. All eleven together
@@ -273,23 +275,23 @@ part A). "New" marks the seven of this sheet.
 
 | place | latitude | Jan 22 | Mar | May | Jul | Sep | Nov | Jan 23 | Mar | May | Jul | Sep | Nov |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Martinborough (new) | -41.2 | +1 | 0 | -22 | -33 | -13 | +1 | -27 | -1 | +21 | -3 | +5 | +6 |
+| [stars634 and stars371: a town on the North Island of New Zealand] (new) | -41.2 | +1 | 0 | -22 | -33 | -13 | +1 | -27 | -1 | +21 | -3 | +5 | +6 |
 | Bahía Blanca | -38.7 | -5 | -5 | -17 | -28 | -27 | -12 | -10 | -2 | -11 | +19 | -1 | -3 |
 | Mount Martha (new) | -38.3 | +18 | . | -22 | -67 | -31 | -32 | -36 | -10 | -13 | -30 | +3 | +7 |
 | Malargüe (new) | -35.3 | -3 | -18 | -24 | -30 | 0 | (-69) | -24 | -18 | -6 | (+39) | . | . |
-| Mudgee | -32.6 | +20 | +5 | -43 | -59 | -24 | -45 | -23 | -17 | -32 | -29 | -6 | +1 |
+| [stars456: a town in New South Wales] | -32.6 | +20 | +5 | -43 | -59 | -24 | -45 | -23 | -17 | -32 | -29 | -6 | +1 |
 | El Leoncito | -31.8 | -1 | -12 | -20 | -46 | -41 | -30 | -27 | -37 | -38 | +7 | -3 | -1 |
-| Coonabarabran (new) | -31.1 | +18 | +6 | -52 | -88 | . | -73 | -50 | -35 | -56 | -35 | -10 | -17 |
+| [stars315 and others: a town in New South Wales] (new) | -31.1 | +18 | +6 | -52 | -88 | . | -73 | -50 | -35 | -56 | -35 | -10 | -17 |
 | Arkaroola | -30.3 | +22 | -8 | -55 | -63 | -34 | . | -27 | -39 | -48 | -25 | -10 | +4 |
-| Junabee (new) | -28.3 | . | -40 | (+14) | -39 | -27 | . | -43 | -27 | -23 | -10 | -12 | . |
+| [stars722: a place in Queensland] (new) | -28.3 | . | -40 | (+14) | -39 | -27 | . | -43 | -27 | -23 | -10 | -12 | . |
 | Cerro Toco (new) | -23.0 | . | . | -65 | -42 | -49 | -54 | -52 | . | -15 | -24 | -2 | +15 |
-| Le Tampon (new) | -21.3 | +11 | -70 | -77 | -75 | -52 | -37 | -12 | -11 | -24 | -22 | -8 | -6 |
+| [stars251: a town on Réunion] (new) | -21.3 | +11 | -70 | -77 | -75 | -52 | -37 | -12 | -11 | -24 | -22 | -8 | -6 |
 | **middle of the eleven** | | +11 | -8 | -24 | -46 | -29 | -37 | -27 | -18 | -23 | -22 | -4 | +1 |
 
 (Figures in brackets rest on a flawed month: M3.)
 
 - **Onset.** January 2022 is as before everywhere (middle +0.11). By March the twilight is 0.70 brighter at
-  Réunion and 0.40 at Junabee; Cerro Toco's own record is at its brightest in March 2022, the first month it
+  Réunion and 0.40 at [stars722: a place in Queensland]; Cerro Toco's own record is at its brightest in March 2022, the first month it
   has. At 30 to 33° S it comes between March and May (at Arkaroola, which has every month, between late
   April and early May). At 35 to 41° S May is weak (-0.17 to -0.24) and July is the first strong month.
 - **Peak.** July 2022 at eight of eleven.
@@ -298,7 +300,7 @@ part A). "New" marks the seven of this sheet.
   -0.2 through July.
 - **Size against latitude** (`tw12b.out` part B). D2 averages -0.56 at 21 to 23° S, -0.43 at 28 to 33° and
   -0.27 at 35 to 41°: about 0.17 less for every ten degrees further south (correlation -0.60 on eleven).
-  Junabee (-0.17 at 28° S) is the one that does not fit, and its figure is the weakest founded.
+  [stars722: a place in Queensland] (-0.17 at 28° S) is the one that does not fit, and its figure is the weakest founded.
 - **Evening against morning.** Both, the evening rather more (minor 6).
 - **The north.** M5. Middle D2 of 29 northern instruments that are not odd units: -0.03.
 

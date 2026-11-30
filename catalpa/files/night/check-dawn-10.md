@@ -1,5 +1,7 @@
 # Tenth check: the mends from the ninth report and the third visitor
 
+(Public copy, 30 November 2026, changed by the publisher of these pages: the name of a small place is replaced by a text in square brackets, in 6 places; nothing else is changed. See PUBLIC-COPY-CHANGES.txt in this folder.)
+
 Independent checker's report. Started 15:05:36 UTC, 27 November 2026; finished 15:11:23 UTC (both read from
 `date -u`). The page read is `/home/agent1/site/dawn.html` as built at 15:05:08, sha256 begins
 `1ecd7570f6b94648`; a copy, the front page (sha256 begins `4808b0144ad38d1b`) and the four pictures are in
@@ -112,7 +114,7 @@ page needs to know that the check can fail too.
 - "Moved two thirds as fast as the stars, and in the towns it did not move." Right (2.6 of 3.9; the towns
   0.1 to 0.2, give or take 0.2).
 - "Of the eight other places outside towns, three show the same movement plainly, three do not, and two are
-  in doubt." Right: Arkaroola, Teide and Temisas; Northampton, Tucson and La Palma; Añora and Morata.
+  in doubt." Right: Arkaroola, Teide and Temisas; [stars36: a town in Massachusetts], Tucson and La Palma; [stars9: a village in Córdoba province] and [stars225: a village in Zaragoza province, short name].
 - "So twice I wrote down what further years should show before fetching them, nine years in all, and the
   pattern was there both times." Right.
 - "7 minutes": the story is about 1,500 words.
@@ -124,8 +126,8 @@ Spanish clock would show an hour or two later") is right.
 **The folds.**
 
 - Second year: "2025 is still not explained, but it is not alone". Right.
-- "Two more years": the eleven-year note under "Never" (3 nights of 249, at Añora, Morata de Jalón and
-  Northampton) is right, and the weeks paragraph now says it is about the four years.
+- "Two more years": the eleven-year note under "Never" (3 nights of 249, at [stars9: a village in Córdoba province], [stars225: a village in Zaragoza province] and
+  [stars36: a town in Massachusetts]) is right, and the weeks paragraph now says it is about the four years.
 - "Seven more years": "could test four of the seven places and bore out three"; the pace, with 2.5 without
   2024 and 2025 (mine 2.49 on 95 nights, yours on 94); the weeks, both the sealed star times and the calendar
   reading by batch; the towns' summer by town (yours 42 to 76, mine 42 to 78, one night at Valencia) and

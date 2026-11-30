@@ -1,5 +1,7 @@
 # Eighth check: two sealed sheets, tried on seven years neither of us had seen
 
+(Public copy, 30 November 2026, changed by the publisher of these pages: the name of a small place is replaced by a text in square brackets, in 32 places; nothing else is changed. See PUBLIC-COPY-CHANGES.txt in this folder.)
+
 (Public copy, made by the checker on 30 November 2026: 7 hardware addresses or parts of them and 0 names of spots finer than a town were taken out, and 0 figures of a meter's place were rounded to a tenth of a degree; nothing else is changed.)
 
 Independent checker's report. Started 14:08:00 UTC, 27 November 2026; finished 14:44:22 UTC (both read from
@@ -20,9 +22,9 @@ your programs were read, not run.
 > **Second correction by the same checker, 19:24 UTC, 27 November 2026 (eleventh job).** The twilight figures of
 > this report (S2(b), M2, M7, section 4 and `twage.out`) were made from the printed magnitude. At some
 > photometers a few rows in a hundred in deep twilight print a magnitude one to seven magnitudes too bright
-> for their own frequency, and those rows made false crossings. By the raw count: Añora is steady (not "0.7 to
+> for their own frequency, and those rows made false crossings. By the raw count: [stars9: a village in Córdoba province] is steady (not "0.7 to
 > 0.8 brighter by 2024"); Madrid's ring road changed by a fifth to a third of a magnitude (not "1.3 to 2.0",
-> and M7's "another twilight than since" is withdrawn); Coslada reads darker by 0.022 a year and Teide
+> and M7's "another twilight than since" is withdrawn); [stars1 and stars51: a town near Madrid] reads darker by 0.022 a year and Teide
 > brighter by 0.033 (neither is "steady within 0.02"). So: six read darker by 0.06 to 0.12, nine are steady
 > within 0.03, one reads 0.03 brighter; only Arkaroola "stepped", and that is the sky. Also withdrawn: that
 > the twilight loss reaches the night "about all of it" at Valencia and "none" at Àger. Against their
@@ -102,12 +104,12 @@ This is the published twilight method that your own literature note names; the t
 
 | how much darker the instrument reads in twilight, magnitudes a year | places |
 |---|---|
-| steady: within 0.02 | Northampton -0.001 ± 0.003; Temisas -0.005; Almería -0.006; Coslada +0.007; Otlica +0.009; Tucson +0.011; Teide -0.019 ± 0.005 |
-| reading darker | Àger +0.064 ± 0.004; Valencia +0.061; Nerpio +0.081 ± 0.006; Pamplona +0.087; La Palma +0.092; Morata +0.105 |
-| stepped or the other way | Arkaroola (0.2 to 0.3 brighter in 2022 and 2023 than before or after); Añora (steady to 2021, then 0.7 to 0.8 brighter by 2024); Madrid M-30 (1.3 to 2.0 darker in 2020 and 2021 than since) |
+| steady: within 0.02 | [stars36: a town in Massachusetts] -0.001 ± 0.003; Temisas -0.005; Almería -0.006; [stars1 and stars51: a town near Madrid] +0.007; Otlica +0.009; Tucson +0.011; Teide -0.019 ± 0.005 |
+| reading darker | Àger +0.064 ± 0.004; Valencia +0.061; Nerpio +0.081 ± 0.006; Pamplona +0.087; La Palma +0.092; [stars225: a village in Zaragoza province, short name] +0.105 |
+| stepped or the other way | Arkaroola (0.2 to 0.3 brighter in 2022 and 2023 than before or after); [stars9: a village in Córdoba province] (steady to 2021, then 0.7 to 0.8 brighter by 2024); Madrid M-30 (1.3 to 2.0 darker in 2020 and 2021 than since) |
 
 Evening and morning give the same drift everywhere (Nerpio +0.084 and +0.079). The seven steady instruments
-are the control: Northampton's yearly means stay within 0.02 magnitude for seven years, so the twilight itself
+are the control: [stars36: a town in Massachusetts]'s yearly means stay within 0.02 magnitude for seven years, so the twilight itself
 does not drift.
 
 What follows for the sheet (`twsun.out`):
@@ -134,7 +136,7 @@ years) and Arkaroola (15 months, five years) through a single rise of one cycle.
 
 A caution about my own finding. The twilight shows surely that an instrument changed; how much of the change
 reaches the night reading differs by place: about all of it at Nerpio (0.8) and Valencia (1.5), half at
-Morata, none at Àger (twilight +0.5 over eight years, night flat within 0.04) and none at Madrid M-30. I do
+[stars225: a village in Zaragoza province, short name], none at Àger (twilight +0.5 over eight years, night flat within 0.04) and none at Madrid M-30. I do
 not know why. I made this analysis after seeing everything, so it is an after-the-fact reading like any
 other; your literature note says no ageing rate for this make is in print, so it would need a sealed sheet on
 stations neither of us has seen, and another reader, before it is printed as a finding.
@@ -150,7 +152,7 @@ three dark northern places: new years -2.3 ± 0.4 (73 nights; your record line s
 (21 nights), which is three August nights at Nerpio and Otlica whose darkest tenth fell in the evening
 (`last8.out`); the others mostly run with the stars (`years8.out` part A).
 
-**M2. Añora moved with the stars only after its sky darkened.** 2016 to 2019: slide -0.6 ± 0.6 (29 nights; a
+**M2. [stars9: a village in Córdoba province] moved with the stars only after its sky darkened.** 2016 to 2019: slide -0.6 ± 0.6 (29 nights; a
 random tenth as fast 38 times in 100), nights against the Milky Way -0.02, darkest tenth at star time 0 to 2 h
 on 11 of 36. 2020 to 2026: -2.3 ± 0.2 (47 nights; 0.7 in 100), +0.26, 28 of 50. Its yearly level (raw
 count) was 19.8 to 20.2 in 2016 to 2019 and 20.3 to 20.6 from 2020 on; month by month the last low months are
@@ -158,10 +160,10 @@ May to August 2019 (19.6 to 19.8) and from December 2019 it reads 20.2 to 20.5 (
 `last8.out`). The chip is the same throughout. The header zero point changes in the same gap (20.50 to 20.32),
 but the twilight reading is steady through it (+26 hundredths in 2019, +28 in 2020), so it is the sky that
 darkened, not the photometer.
-P1 held because the line allowed one failure and Añora was it. Two more of the seven missed the 20-night bar
+P1 held because the line allowed one failure and [stars9: a village in Córdoba province] was it. Two more of the seven missed the 20-night bar
 and were slower than -1.8 on what they had: Temisas -1.5 ± 0.5 (17 nights), Otlica -0.5 ± 1.6 (11).
 
-**M3. Morata is still unsettled.** 2018 to 2021: -0.4 ± 1.0 (19 nights); 2022 and 2023: -6.3 ± 0.9 (11);
+**M3. [stars225: a village in Zaragoza province, short name] is still unsettled.** 2018 to 2021: -0.4 ± 1.0 (19 nights); 2022 and 2023: -6.3 ± 0.9 (11);
 2024 to 2026: -1.1 ± 0.6 (32); all: -1.1 ± 0.5 (62; a random tenth as fast 13 times in 100). Its nights do
 follow the Milky Way (+0.43; darkest tenth at star time 0 to 2 h on 28 of 58). "Partly" is the fair word.
 
@@ -208,14 +210,14 @@ included, that reads two magnitudes bright in twilight. Its night level is the s
 2. `src/run_more.sh` was written at 13:21:27, after sealing, and is not fingerprinted. It only launches the
    sealed programs.
 3. Your autumn window is day 213 to 303 of the year counted from nought; mine is 1 August to 30 October by
-   the calendar. That is the whole of the one-night differences (Nerpio 32 and 33, Añora 42 and 43).
+   the calendar. That is the whole of the one-night differences (Nerpio 32 and 33, [stars9: a village in Córdoba province] 42 and 43).
 4. One-night differences from ties: P5 14 and 13 of 278; P10 399 and 400 of 416; 2019 23.8 and 23.3; 2026
    10.8 and 11.3. No verdict turns on them.
-5. One file of the "unseen" years was on the machine before sealing: a scout's sample of Coslada, September
+5. One file of the "unseen" years was on the machine before sealing: a scout's sample of [stars1 and stars51: a town near Madrid], September
    2026, since 04:31. No line depends on one town's month, and I find no sign it was read into a figure.
 6. Pamplona's temperature columns have been broken since 2025 and its level jumped in 2026 (see M6). Five of
    its eleven sealed nights of 2026 are more than a magnitude from its eleven-year level.
-7. On my infrared-alone set P1 fails (3 of 5: Temisas reaches 20 nights there, 23, and at -1.5 joins Añora
+7. On my infrared-alone set P1 fails (3 of 5: Temisas reaches 20 nights there, 23, and at -1.5 joins [stars9: a village in Córdoba province]
    below the mark). That is my set, not yours; it shows how near the 20-night bar the verdict sat.
 
 ---
@@ -260,11 +262,11 @@ The seven new years together (`sheet8.out` part A). "Frozen rules" is your metho
 | P10 towns | 399 of 416 H | 400 of 416 H | 405 of 419 H | 453 of 482 H | 362 of 373 H | 547 of 586 H |
 | held / failed / void | 10 / 0 / 0 | 10 / 0 / 0 | 10 / 0 / 0 | 10 / 0 / 0 | 10 / 0 / 0 | 9 / 1 / 0 |
 
-P1 place by place, new years: Nerpio -2.9 (yours 32 nights, mine 33), Àger -2.3 (29), Teide -2.2 (22), Añora
+P1 place by place, new years: Nerpio -2.9 (yours 32 nights, mine 33), Àger -2.3 (29), Teide -2.2 (22), [stars9: a village in Córdoba province]
 -1.2 (42, 43); below 20 nights: Temisas -1.5 (17), Otlica -0.5 (11), Arkaroola -3.7 (7).
 
 Each year apart: section M5 and `sheet8.out` part D. All eleven years together (part C): 9 held and P8 failed
-on your nights; P1 gives 6 of 7 (Añora -1.6), and Otlica sits on the bar (-1.5 to -1.9 by set).
+on your nights; P1 gives 6 of 7 ([stars9: a village in Córdoba province] -1.6), and Otlica sits on the bar (-1.5 to -1.9 by set).
 
 ### Place by place over eleven years (your nights, my code; `years8.out` parts A and B)
 
@@ -276,16 +278,16 @@ on your nights; P1 gives 6 of 7 (Añora -1.6), and Otlica sits on the bar (-1.5 
 | Temisas | -2.7 ± 0.5 | 35 | 0.4 | +0.54 | -1.5 ± 0.5 (17) |
 | Àger | -2.6 ± 0.4 | 42 | 0.5 | +0.86 | -2.3 ± 0.5 (29) |
 | Otlica | -1.9 ± 0.8 | 22 | 8.7 | +0.80 | -0.5 ± 1.6 (11) |
-| Añora | -1.6 ± 0.3 | 76 | 3.0 | +0.21 | -1.2 ± 0.4 (43) |
-| Morata | -1.1 ± 0.5 | 62 | 13.9 | +0.43 | -0.8 ± 0.8 (33) |
+| [stars9: a village in Córdoba province] | -1.6 ± 0.3 | 76 | 3.0 | +0.21 | -1.2 ± 0.4 (43) |
+| [stars225: a village in Zaragoza province, short name] | -1.1 ± 0.5 | 62 | 13.9 | +0.43 | -0.8 ± 0.8 (33) |
 | La Palma | -1.0 ± 0.3 | 28 | 24 | +0.20 | -0.7 ± 0.3 (15) |
-| Northampton | -0.9 ± 0.7 | 18 | 39 | +0.36 | (5 nights) |
+| [stars36: a town in Massachusetts] | -0.9 ± 0.7 | 18 | 39 | +0.36 | (5 nights) |
 | Tucson | -0.5 ± 0.7 | 18 | 45 | +0.01 | -0.1 ± 1.3 (8) |
 | five towns together | -0.1 ± 0.2 | 219 | 66 | -0.05 to +0.36 | +0.1 ± 0.2 (137) |
 
 So over eleven years five places move firmly (Nerpio, Teide, Arkaroola, Temisas, Àger: -2.6 to -2.9). Otlica
-follows the Milky Way within the night as closely as they do but its slide is weak on 22 nights. Añora moves
-since 2020 (M2). Morata is unsettled (M3). Northampton, Tucson and La Palma together: -0.9 ± 0.2 (64 nights;
+follows the Milky Way within the night as closely as they do but its slide is weak on 22 nights. [stars9: a village in Córdoba province] moves
+since 2020 (M2). [stars225: a village in Zaragoza province, short name] is unsettled (M3). [stars36: a town in Massachusetts], Tucson and La Palma together: -0.9 ± 0.2 (64 nights;
 a random tenth as fast 21 times in 100), so "do not move" stands, on few nights each.
 
 ## 3. The headline year by year
@@ -314,7 +316,7 @@ The table is under S1. Further (`years8.out` part C):
 1560 monthly files in eleven years (`files8.out`). The header puts the photometer at its 2024 place in 1525,
 elsewhere in 6, and gives no position in 29. This agrees with `cache2/log*.txt`.
 
-- **Left out, rightly:** the six files where the La Palma photometer was elsewhere (Villaverde del Ducado,
+- **Left out, rightly:** the six files where the La Palma photometer was elsewhere ([stars2 and four more: a village in Guadalajara province],
   July and August 2016; the physics faculty in Madrid, October 2016 to January 2017).
 - **No position, kept by the twilight test:** Temisas May and June 2020; Arkaroola February 2021 to September
   2022 and January to May 2023. My own twilight test agrees on every one. Arkaroola January 2021 and October
@@ -329,7 +331,7 @@ elsewhere in 6, and gives no position in 29. This agrees with `cache2/log*.txt`.
 - **Photometers swapped:** none (S2a). The level steps by -0.03 at Temisas and 0.00 at Àger across the change
   of address. Valencia's +0.50 is a slow rise from 2019 to 2022, and the twilight says it is the photometer
   reading darker (+0.06 a year), not a step.
-- Yearly levels of every place are in `files8.out` part D. Coslada, Almería and Northampton are flat.
+- Yearly levels of every place are in `files8.out` part D. [stars1 and stars51: a town near Madrid], Almería and [stars36: a town in Massachusetts] are flat.
 
 None of this touches the dawn page's figures within a night: which tenth is darkest does not depend on how
 sensitive the instrument is.
@@ -387,10 +389,10 @@ and seven years, one rise of one cycle.
 
 **The split of places.** "With eleven years in hand, the darkest part of the night moves with the stars at
 five places: Nerpio, Àger, Arkaroola, Teide Observatory and Temisas. At Otlica it follows the Milky Way within
-each night but too few autumn nights are clear to measure the slide. At the village of Añora it has moved
-with the stars since 2020, when its sky became half a magnitude darker, and did not before. At Northampton,
-Tucson and the town on La Palma it does not. At Morata the years still disagree." And of the test: "I wrote
-down beforehand that at least three of four would slide; three did, and the fourth was Añora in its brighter
+each night but too few autumn nights are clear to measure the slide. At the village of [stars9: a village in Córdoba province] it has moved
+with the stars since 2020, when its sky became half a magnitude darker, and did not before. At [stars36: a town in Massachusetts],
+Tucson and the town on La Palma it does not. At [stars225: a village in Zaragoza province, short name] the years still disagree." And of the test: "I wrote
+down beforehand that at least three of four would slide; three did, and the fourth was [stars9: a village in Córdoba province] in its brighter
 years."
 
 **The slide.** "At the three dark northern places it came 2.6 minutes earlier each night over eleven years,
@@ -430,8 +432,8 @@ Not verified, or not possible here:
 
 `sealing8.out` (file times); `yload2.py`, `yload<year>.out`, `eleven.py` (my loader and nights);
 `sheet8.py`, `sheet8.out` (fourth sheet, five night sets, each year apart); `years8.py`, `years8.out` (place
-by place, Añora and Morata, the headline by year and month); `files8.py`, `files8.out` (old files, rules,
+by place, [stars9: a village in Córdoba province] and [stars225: a village in Zaragoza province, short name], the headline by year and month); `files8.py`, `files8.out` (old files, rules,
 levels by year); `tw8.py` (twilight table); `sun8.py`, `sun8a.out`, `sun8b.py`, `sun8b.out`, `sun8c.out`
 (fifth sheet, wrong Suns, variants, contrasts); `twage.py`, `twage.out`, `twtest.py`, `twtest.out`,
 `twsun.py`, `twsun.out` (the twilight as a standard lamp, its made-up test, and the Sun fit with the
-instruments taken out); `last8.py`, `last8.out` (Añora month by month; the 2026 autumn nights).
+instruments taken out); `last8.py`, `last8.out` ([stars9: a village in Córdoba province] month by month; the 2026 autumn nights).

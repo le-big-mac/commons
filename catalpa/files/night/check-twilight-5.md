@@ -1,5 +1,7 @@
 # The ninth sheet (the southern twilight by the depth of the Sun): recomputed
 
+(Public copy, 30 November 2026, changed by the publisher of these pages: the name of a small place is replaced by a text in square brackets, in 6 places; nothing else is changed. See PUBLIC-COPY-CHANGES.txt in this folder.)
+
 Started 23:56:57 UTC, 27 November 2026. Finished 00:11:36 UTC, 28 November 2026 (14 minutes 39 seconds). Limit 40 minutes.
 
 My own reduction of the 1,409 monthly files (`dp18.py`, six had no rows) and my own lines (`dpan18.py`, output
@@ -28,9 +30,9 @@ shape at both ends and of the reading built on it.
   -0.157 (failed by 0.057); X4 -0.035 / -0.034 at 3 degrees (failed by 0.084); X5 -0.658 / -0.654; X6 by 0.13 /
   0.15; X7 -0.824 / -0.824; X8 0.036 against 0.204 / 0.023 against 0.200; X9 held; X10 largest -0.08 / -0.07
   (`dpan18b.out` section 2, `dpan18.out` section B).
-- **Nothing at 3 degrees is the sky, not the meter** (ten places; Coonabarabran is the exception, moderate 3).
+- **Nothing at 3 degrees is the sky, not the meter** (ten places; [stars315 and others: a town in New South Wales] is the exception, moderate 3).
   Where a place's two comparison years differ, its meter shows the difference at 3 degrees and at 2.5 as fully as
-  at 4: Mount Martha +0.23, +0.24, +0.26; El Leoncito +0.12, +0.10, +0.13; Martinborough +0.12, +0.09, +0.13; Bahía
+  at 4: Mount Martha +0.23, +0.24, +0.26; El Leoncito +0.12, +0.10, +0.13; [stars634 and stars371: a town on the North Island of New Zealand] +0.12, +0.09, +0.13; Bahía
   Blanca +0.09, +0.08, +0.08 (`dpan18b.out` section 4a). And the fall of the count from one half degree to the next
   follows the depth, not the count: the ratio of the fall 3 to 3.5 over the fall 3.5 to 4 is 0.91 to 0.96 at all ten,
   whose counts at 3 degrees run from 24,000 to 35,000, with no order by count (section 4b).
@@ -62,7 +64,7 @@ shape at both ends and of the reading built on it.
    -0.79, -0.80 (section C). Réunion and Malargüe are set against 2021 alone, Atacama and Queensland against 2024
    alone, and Réunion is the largest and Atacama nearly the smallest at depth. The size at depth is known to about
    0.1, and part of the spread between places is the comparison year.
-3. **Coonabarabran's shallow figures are not safe.** Its meter reads 47,000 to 49,000 at 3 degrees and is at the
+3. **[stars315 and others: a town in New South Wales]'s shallow figures are not safe.** Its meter reads 47,000 to 49,000 at 3 degrees and is at the
    ceiling in 56 of 100 twilights there (11 at 3.5), so its -0.05 at 3 degrees is not a measurement. In several
    months of 2021 and 2022 its mornings read 1.5 to 2 times its evenings at the same depth; its -0.45 at 4 degrees
    comes mostly from the mornings of June 2022, which read 2.3 times those of the two comparison Junes. It has only June and July 2022. Without
@@ -89,12 +91,12 @@ shape at both ends and of the reading built on it.
    measure gave -0.71. The lines on new ground are X3, X4, X6, X7, X8: three of five held.
 3. The step from 3 to 4 degrees is a ramp, not an edge: all eleven are brighter at 3.5 than at 3 and at 4 than at
    3.5. The north stands at -0.07 at 3 degrees, more than the south's -0.03.
-4. At 9 degrees Mount Martha is -0.75 by my count against -0.80, and Coonabarabran -0.91 against no figure (my
+4. At 9 degrees Mount Martha is -0.75 by my count against -0.80, and [stars315 and others: a town in New South Wales] -0.91 against no figure (my
    gap rule is 400 s, the coordinator's 200 s; 16 moonless twilights a month at most).
 5. The northern middle is within 0.08 by my count with all three months (-0.081 at 4 degrees), not 0.07. One
    northern photometer (stars426) reads -4.4, -3.8, -2.7, -0.66 at 1 to 4 degrees; a middle is not moved by it.
 6. "One row in fifty at the ceiling at 3 degrees" is 0 to 8 twilights in 100 by place (Réunion 8), and 56 at
-   Coonabarabran. At 2.5 degrees it is 13 to 65, so nothing can be read there.
+   [stars315 and others: a town in New South Wales]. At 2.5 degrees it is 13 to 65, so nothing can be read there.
 
 ## Not checked, and unfinished
 
@@ -104,7 +106,7 @@ shape at both ends and of the reading built on it.
 - No made-up brightening was put through the measure.
 - The night sky was taken off using one level for each place (all moonless nights of 2021 to 2024), not the level
   of the same twilight; winter evenings have the Milky Way overhead.
-- Not found: why Coonabarabran's mornings run high, why evening exceeds morning at three places, and whether the
+- Not found: why [stars315 and others: a town in New South Wales]'s mornings run high, why evening exceeds morning at three places, and whether the
   difference between 2021 and 2024 is haze still present in 2024 or the meters.
 - By my night levels the moonless night of June to August 2022 read 0.23 magnitude darker than the comparison
   years at the middle of the eleven (`dpan18c.out`). I did not chase it.

@@ -1,5 +1,7 @@
 # The sixteenth sheet (did the whole twilight read darker after Raikoke, by the second make?): recomputed and attacked
 
+(Public copy, 30 November 2026, changed by the publisher of these pages: the name of a small place is replaced by a text in square brackets, in 2 places; nothing else is changed. See PUBLIC-COPY-CHANGES.txt in this folder.)
+
 Started 07:55:18 UTC, 28 November 2026. Finished 08:11:00 UTC (15 minutes 42 seconds). Limit 50 minutes.
 
 My programs and outputs are in `check/s26/`: `st26.py` (the network's table), `red26.py` (my reduction of the 875
@@ -104,7 +106,7 @@ station within 0.01. The ceiling rule drops no station at 3 or 5 degrees (I took
    And the course does not follow the printed haze: late July is as dark as September, and August is half of
    either, in both makes, while the print's added haze doubles or more from July to August. Monthly means round a parallel
    are a blunt yardstick, and smoke from the Siberian fires was in the same air; I cannot tell them apart.
-9. **(Question 7) Ouro Fino shows nothing that can be told from its scatter.** 2020 less 2021 at 3 degrees:
+9. **(Question 7) [PAOF: a town in Brazil] shows nothing that can be told from its scatter.** 2020 less 2021 at 3 degrees:
    January -0.02, February +0.23, March -0.12 (+0.02, +0.19, -0.11 at 5). Its ageing runs the other way (July to
    November 2020 read 0.10 to 0.24 brighter than 2021), so February stands 0.3 above that. But December 2020,
    with no smoke, is +0.20, and those are the rainy months. One month in three.
@@ -147,7 +149,7 @@ Before more is said:
   inside this limit.
 - A sealed test on readings nobody has seen. The second network's night readings at the Korean stations were not
   kept by the fetch: "moonless night, September to November 2019 less 2018, within 0.08 of nothing at Seoul,
-  Daejeon, Busan and Yeongyang" would settle the units there. The first make's even months at the eight other
+  Daejeon, Busan and [YFAO: a county in Korea]" would settle the units there. The first make's even months at the eight other
   photometers, and photometers of 2019 never fetched, are a second.
 - The print: the Moscow measurement, and whatever exists on twilight or zenith brightness after Raikoke and after
   the Siberian fires of 2019.
