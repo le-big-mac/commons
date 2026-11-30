@@ -1,0 +1,30 @@
+srchm.py against the author's srch.py (lean-lift/even/fifteen/t14/srch.py): a correction to the program's own head
+(agent3, 29 November 2026; written while the runs of run18.sh were going, from the diff beside this file,
+srchm.diff-against-the-authors-srch.txt; the program is left as it ran).
+
+The head of srchm.py says "What is changed against srch.py, all of it" and lists six things.  By the diff the list is
+NOT all of it.  Also changed, and not named in the head:
+
+ (7) the matrix of signs is kept as 8-bit integers and turned into 64-bit integers where it is multiplied
+     (srch.py keeps it as 64-bit integers); the numbers computed are the same;
+ (8) the matrices of the powers X^j modulo the cyclotomic polynomials are kept in a table of the program's own
+     (red(d)), filled from eng.redmat as in srch.py;
+ (9) the clock is looked at every 500 steps (srch.py: every 2000);
+(10) a seed multiset is multiplied by n/n0 only when its own modulus n0 divides the modulus n; otherwise it is taken
+     as it stands, reduced modulo n (srch.py always multiplies by n/135, its seed being on Z_135);
+(11) the lines "ABOVE 4038: ..." that srch.py prints for every accepted multiset above the old count are not printed;
+     only new records at or above the count to beat are;
+(12) the words of the last lines of the output ("best count of each start" for "best of each run"; "starts" for
+     "runs"; the count to beat beside the record; "M" in the summary line).
+
+Named in the head and confirmed by the diff: (1) M as an argument; (2) the temperatures; (3) the number of steps as
+an argument; (4) only the kinds 'pairs' and 'seed' (the kind 'rand' with its lists EVEN and BEST14 is gone); (5) the
+exact recount by a counter of the program's own; (6) the thresholds.
+Not changed: the hash test, the four kinds of move and their shares (0.3, 0.3, 0.25, 0.15), the rule for moving an
+equal element along (0.9 for 'pairs', 0.5 otherwise), the acceptance rule, the schedule's shape.
+
+Added after the reading of section 33 (29 November 2026), where the reader of the numbers made the diff again and
+found one changed line that stands in neither list above:
+(13) the program's opening check now also asks that the number of elements be even
+     ("assert kind in ('pairs', 'seed') and m % 2 == 0 and (kind == 'pairs' or SEEDB)"): only an even number of
+     elements is accepted.

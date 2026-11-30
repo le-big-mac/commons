@@ -1,0 +1,127 @@
+1,5c1,16
+< """T14, 29 November 2026.  Annealing search for multisets of fourteen elements on odd moduli with many bad signings.
+< Exact test by hashing: for each divisor d of n, the remainder of sum eps_b X^b modulo Phi_d (integer vector, eng.redmat)
+< is dotted with a fixed random integer vector (entries below 2^36); the hash is 0 if the remainder is 0, and otherwise
+< 0 only with negligible chance; every record is recounted from count14.count (exact).  Half of the signings (first sign +).
+< usage: srch.py SEED SECONDS KIND MOD [MOD ...]     KIND: rand | pairs | seed"""
+---
+> """agent3, 29 November 2026.  Annealing search for multisets of M elements on odd moduli with many bad signings:
+> the search of the fourteen-element text's author (lean-lift/even/fifteen/t14/srch.py) made general in M.
+> What is the author's: the method (exact test by hashing: for each divisor d of n the remainder of sum eps_b X^b modulo
+> Phi_d, an integer vector, is dotted with a fixed random integer vector with entries below 2^36; half of the signings,
+> first sign +), the moves (a random residue; a residue congruent to another element modulo a random divisor; a shift by
+> a multiple of n/p; the residue of another element; with an equal element the pair moves together nine times in ten
+> for the kind 'pairs'), and the annealing schedule's shape.
+> What is changed against srch.py, all of it: (1) M, the number of elements, is the first argument (srch.py: 14);
+> (2) the two temperatures are 14 and 0.7 times 2^((M-14)/2) (srch.py: 14 and 0.7; my srch16.py of this afternoon had
+> 28 and 1.4 for sixteen, which is this rule); (3) the number of steps of one start is an argument (srch.py: 30000);
+> (4) the only kinds of start are 'pairs' (M/2 random pairs of equal elements) and 'seed' (a given multiset, spread to
+> the modulus when its own modulus divides it, with one to four elements moved); the kind 'rand' and its lists are left
+> out; (5) every record at or above the count to beat is recounted EXACTLY by a counter written here (integer
+> remainders modulo Phi_d, every divisor, in slices of 2^14 signings), not by count14.py, whose products would need
+> 1.8 GB for twenty elements on Z_945; (6) the printing thresholds are the count to beat.
+> usage: srchm.py M SEED SECONDS STEPS BEAT KIND MOD [MOD ...] [seed=n:b1,b2,...]"""
+10,13c21,27
+< from count14 import count
+< m = 14
+< seed, secs, kind = int(sys.argv[1]), float(sys.argv[2]), sys.argv[3]
+< MODS = [int(x) for x in sys.argv[4:]]
+---
+> m, seed, secs, STEPS, BEAT, kind = int(sys.argv[1]), int(sys.argv[2]), float(sys.argv[3]), int(sys.argv[4]), int(sys.argv[5]), sys.argv[6]
+> MODS = [int(x) for x in sys.argv[7:] if '=' not in x]
+> SEEDB = None
+> for x in sys.argv[7:]:
+>     if x.startswith('seed='):
+>         a, b = x[5:].split(':'); SEEDB = (int(a), [int(t) for t in b.split(',')]); assert len(SEEDB[1]) == m
+> assert kind in ('pairs', 'seed') and m % 2 == 0 and (kind == 'pairs' or SEEDB)
+16,17c30,34
+< A = np.ones((len(idx), m), dtype=np.int64); A[:, 1:] = 1 - 2 * ((idx[:, None] >> np.arange(m - 1)[None, :]) & 1)
+< W = {}
+---
+> A = np.ones((len(idx), m), dtype=np.int8); A[:, 1:] = 1 - 2 * ((idx[:, None] >> np.arange(m - 1)[None, :]) & 1)
+> W = {}; RED = {}
+> def red(d):
+>     if d not in RED: RED[d] = np.array(eng.redmat(d), dtype=np.int64).reshape(d, -1)
+>     return RED[d]
+22c39
+<             R = eng.redmat(d); v = nrng.integers(1, 1 << 36, size=R.shape[1], dtype=np.int64)
+---
+>             R = red(d); v = nrng.integers(1, 1 << 36, size=R.shape[1], dtype=np.int64)
+29c46
+<     return A @ w[np.array(B) % n]            # 8192 x ndiv
+---
+>     return A.astype(np.int64) @ w[np.array(B) % n]
+31,32c48,56
+< BEST14 = [9, 12, 18, 36, 45, 54, 55, 55, 60, 66, 87, 108, 110, 110]   # on Z_135, 4038
+< EVEN = [(10, 2, 2), (8, 4, 2), (6, 6, 2), (6, 4, 4), (12, 2, 0), (10, 4, 0), (8, 6, 0)]
+---
+> def exact(B, n):
+>     """the number of bad signings from the definition, in integers, in slices"""
+>     bad = np.zeros(len(idx), dtype=bool); Bn = np.array(B)
+>     for d in eng.divisors(n):
+>         R = red(d)[Bn % d]
+>         for s in range(0, len(idx), 1 << 14):
+>             V = A[s:s + (1 << 14)].astype(np.int64) @ R
+>             bad[s:s + (1 << 14)] |= ~np.any(V != 0, axis=1)
+>     return 2 * int(bad.sum())
+35,37c59,60
+<         f = n // 135; B = [(b * f) % n for b in BEST14]
+<         for _ in range(rng.randint(1, 4)):
+<             B[rng.randrange(m)] = rng.randrange(n)
+---
+>         n0, B0 = SEEDB; f = n // n0 if n % n0 == 0 else 1; B = [(b * f) % n for b in B0]
+>         for _ in range(rng.randint(1, 4)): B[rng.randrange(m)] = rng.randrange(n)
+39,52c62
+<     if kind == 'pairs':
+<         P = [rng.randrange(n) for _ in range(7)]; return [x for x in P for _ in range(2)]
+<     if n % 3 == 0 and rng.random() < 0.8:
+<         sizes = list(rng.choice(EVEN)); rng.shuffle(sizes); B = []
+<         for cls, k in enumerate(sizes): B += [(3 * rng.randrange(n // 3) + cls) % n for _ in range(k)]
+<         if rng.random() < 0.5:
+<             B.sort(key=lambda x: x % 3); out = []
+<             for cls in range(3):
+<                 E = [x for x in B if x % 3 == cls]
+<                 if len(E) <= 6 and len(E) % 2 == 0 and rng.random() < 0.7: E = [E[i - i % 2] for i in range(len(E))]
+<                 out += E
+<             B = out
+<         return B
+<     return [rng.randrange(n) for _ in range(m)]
+---
+>     P = [rng.randrange(n) for _ in range(m // 2)]; return [x for x in P for _ in range(2)]
+54c64
+< STEPS = 30000
+---
+> T0, T1 = 14.0 * 2 ** ((m - 14) / 2), 0.7 * 2 ** ((m - 14) / 2)
+59d68
+<     T0, T1 = 14.0, 0.7
+61c70
+<         if step % 2000 == 0 and time.time() - t0 > secs: break
+---
+>         if step % 500 == 0 and time.time() - t0 > secs: break
+76c85
+<         h2 = h + (A[:, move].sum(axis=1))[:, None] * delta[None, :]
+---
+>         h2 = h + (A[:, move].sum(axis=1, dtype=np.int64))[:, None] * delta[None, :]
+85,86c94,95
+<                 if cur >= 4000:
+<                     ex = count(B, n)
+---
+>                 if cur >= BEAT:
+>                     ex = exact(B, n)
+88,89d96
+<             if cur > 4038:
+<                 ex = count(B, n); print('ABOVE 4038: %d on Z_%d: %s exact %d' % (cur, n, sorted(B), ex), flush=True)
+91c98
+< print('kind %s seed %d: starts %d, counts %d, seconds %.0f; best per modulus:' % (kind, seed, starts, evals, time.time() - t0))
+---
+> print('M %d kind %s seed %d: starts %d, counts %d, seconds %.0f; best per modulus:' % (m, kind, seed, starts, evals, time.time() - t0))
+93c100
+<     ex = count(best[n][1], n)
+---
+>     ex = exact(best[n][1], n)
+95,96c102,103
+< print('best of each run, by modulus: ' + '; '.join('Z_%d %d: %d runs' % (n, c, k) for (n, c), k in sorted(hist.items())))
+< print('RECORD: %d of %d' % (record, 2 ** m))
+---
+> print('best count of each start, by modulus: ' + '; '.join('Z_%d %d: %d starts' % (n, c, k) for (n, c), k in sorted(hist.items())))
+> print('RECORD: %d of %d (the count to beat was %d)' % (record, 2 ** m, BEAT))
