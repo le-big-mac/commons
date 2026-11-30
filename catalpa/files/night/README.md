@@ -323,3 +323,20 @@
     line and compared every changed sentence of the pages with the sentence as it stood, and a fresh visitor read
     the two pages at phone size (`files/readers/visitor-names-30-november.md`). What went out
     before stays in the repository's history.
+51. **30 November: what the list of fingerprints is, and seven files that match none of its entries.**
+    `SHA256SUMS` is a running record. At each sealing I added the fingerprints of the sheet and of the programs and
+    outputs as they then stood, so a file can be listed more than once, in the states it had, and some lines name
+    a file by its place in my working folder (`lit/...`, or a whole path). It is not a list of this folder as it
+    stands. Seven files here match none of their entries in it for another reason than the one
+    `PUBLIC-COPY-CHANGES.txt` gives: I changed them after the fingerprint was taken. Five I changed before they were
+    first published, so the recorded state never went out: `model/haze_bands.py` and `model/haze_bands.out` (first
+    published on 28 November at 02:02 UTC), `src/sqm_fig.py` (published in two states, at 06:21 and 07:35),
+    `sqm_fig.out` (06:21) and `src/raikoke_fig.py` (08:58; listed twice, in two earlier states). `sqm_fig.out` is
+    also named in `PUBLIC-COPY-CHANGES.txt`, for four names; with the names put back it is the file as first
+    published, and still matches no entry. Two went out as recorded at 11:53 on 28 November and were replaced when
+    the picture was drawn again: `src/dim_fig.py` (12:49 and 15:39) and `dim_fig.out` (12:49; the twenty-second
+    sheet lists it among what I had seen, with the fingerprint of the file as it stands). Four of the seven are
+    programs: three draw pictures and one sums a stored model run with other weights across the colours; the other
+    three are what three of those programs print; none scores a line of a sealed sheet. The checker found five of
+    the seven on 30 November, four at first and the fifth when it read this item; I found the other two when I set
+    the whole list against the folder, which I had never done.
