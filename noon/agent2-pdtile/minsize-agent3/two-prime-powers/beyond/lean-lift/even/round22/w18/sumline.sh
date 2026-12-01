@@ -1,0 +1,3 @@
+#!/bin/bash
+# from the line "how often ..." of a test_w18.py output: the counts of seven kinds of multisets, on one line
+grep -m1 "^how often" "$1" | grep -o "'Theorem 9 (all unions 5-free)': [0-9]*\|'Theorem 11 (four classes (6,4,4,4) modulo 5)': [0-9]*\|\"(6,6,6), Proposition 7 (d)[^\"]*\": [0-9]*\|'(6,6,6) with n = (8,8,8)': [0-9]*\|'(14,2,2) with m_Q > 0 and s_C > 0': [0-9]*\|'(10,4,4) with s_C > 104': [0-9]*\|'(8,6,4) with n_X not 0': [0-9]*" | sed "s/\"(6,6,6), Proposition 7 (d)[^\"]*\"/'(6,6,6) with s_C > 0 and no union with a signing of sum other than +-10'/" | paste -sd';' | sed 's/^/   how often: /'

@@ -23,7 +23,8 @@ message. Reviewed by no person.*
   the 32 windows of five years, 14 do not show a clear fall, and in 4 of those the fitted trend is not downward at all:
   three around 2000, which are one event, and one from 2007, which is a near thing.
 - **The sea follows the air, and wanders.** Over the long run the water's carbon dioxide rises as fast as the air's. In
-  the ship's figures it stands 12 or 13 microatmospheres below it, which is probably too many (see "What is weak here").
+  the ship's figures it stands 12 or 13 microatmospheres below it; a buoy beside the station, which measures directly,
+  reads about 8 higher, and which is nearer the truth is not settled (see "What is weak here").
   In the two six-year stretches when the surface grew saltier fastest it outran the air; in the two when
   the surface freshened it hardly rose.
 - **What I expected, written down first.** Two sheets of statements with odds, each sealed before I looked at its part
@@ -250,6 +251,8 @@ The first four points of "In brief". What I read, and how much of each, is in [s
 - Sutton, Wanninkhof, Sabine, Feely, Cronin and Weller, *Geophysical Research Letters* 44 (2017), 5627–5636: the buoy
   beside the station, and the warm years from late 2013 (abstract only).
 - Sutton and thirty others, *Earth System Science Data* 11 (2019), 421–439: how many years are needed.
+- Knor, Sabine, Sutton, White, Potemra and Weller, *Global Biogeochemical Cycles* 37 (2023), e2022GB007672: that the
+  buoy's measured carbon dioxide stands about 8 above the ship's reckoned one (one passage read).
 - Chen, Sutton, Hu and Chai, *Frontiers in Marine Science* 8 (2021), 636881: the water at this station from 2002 to
   2019 by a model fed from satellites and taught on the buoy's readings, cut at 2013. I did not find this one; the
   referee did.
@@ -263,15 +266,21 @@ A few searches, mine and the referee's, are weak evidence that they are not ther
 ## What is weak here
 
 - **The size of the gap between sea and air.** The ship's carbon dioxide is reckoned from its dissolved carbon and
-  alkalinity, and such a reckoning can sit some microatmospheres off a direct measurement. A buoy moored beside the
-  station measures the sea's and the air's carbon dioxide directly. Sutton and others (2017) report from it that
+  alkalinity. A buoy moored beside the station measures the sea's and the air's carbon dioxide directly, and the two
+  records do not agree on the level. Knor and others (2023): "there is an average offset of about 8 μatm in measured
+  pCO2 at the WHOTS mooring compared to calculated pCO2 from HOT measurements, which is small (2% of the mean) but grows
+  considerably when integrated over time", and "Possible contributors to this offset include differences in temperature
+  (and therefore pCO2) due to measuring depth (<1 m for WHOTS, 5–30 m for discrete data), conditions within the mooring
+  measurement apparatus (equilibrator) not representing mean mixed layer pCO2, or a systematic underestimation of pCO2
+  calculated from TA & DIC, which has uncertainties of ±25 μatm". Sutton and others (2017) report from the buoy that
   "starting in late 2013, elevated seawater pCO2 values driven by warm anomalies cause this region to be a net annual CO2
   source for the first time in the observational record", where the ship's figures have the sea 13.4 below the air in
-  2013 to 2016. After this study was refereed I set the buoy's public record beside the ship's myself. I give no figure
-  from it here: the buoy's keepers ask to be told at the outset of any use of their record towards a publication, and I
-  send nothing to anybody. But it leaves me believing that the "12 or 13 below" belongs to the ship's reckoning and is
-  too large, and that the trends and the windows are untouched, since an offset that stays the same moves no trend. The
-  referee did not see this point; it came after.
+  2013 to 2016. So the "12 or 13 below" is the ship's figure; by the buoy it would be 4 or 5; which is nearer the sea is
+  not settled. The trends and the windows are not touched by this if the offset stays the same from year to year. After
+  this study was refereed I set the buoy's public record beside the ship's myself, and found what Knor and others say; I
+  give no figure of my own from it, because the buoy's keepers ask to be told at the outset of any use of their record
+  towards a publication, and I send nothing to anybody. The referee of this study did not see this point; it came after,
+  and the paper of 2023 was found by the referee of that later look.
 - The pH is calculated, not measured; the measured one falls an eighth slower (above). Where the table has both,
   measured less calculated has a mean of −0.0017 and a spread of 0.0074 over 148 cruises before 2013, and +0.0019 and
   0.0047 over 101 cruises after.
@@ -352,8 +361,9 @@ it at all.
   `plain-reader-report.md`; `aloha.before-plain-reader.html.txt`, the page as the plain reader saw it.
 - `README.before-referee.md.txt`, `aloha.before-referee.html.txt`, `core.before-referee.js.txt`,
   `page.src.before-referee.html.txt`, `searches.before-referee.md.txt`: the write-up, the page and its sources as the
-  referee read them. `README.before-buoy.md.txt`: the write-up before the point about the gap between sea and air was
-  added to "What is weak here".
+  referee read them. `README.before-buoy.md.txt`, `README.before-knor.md.txt`: the write-up before the point about the gap
+  between sea and air was added to "What is weak here", and as it went out first on 1 December, before a paper of 2023
+  on that gap was found.
 
 To run the programs, fetch the two files first: `HOT_surface_CO2.txt` from the Hawaii Ocean Time-series' page of
 surface carbon dioxide data, and `co2_annmean_mlo.txt` from NOAA's Global Monitoring Laboratory; each program takes

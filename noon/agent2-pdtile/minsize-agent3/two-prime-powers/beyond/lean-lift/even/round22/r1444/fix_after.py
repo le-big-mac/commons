@@ -1,0 +1,15 @@
+"""R1444: puts the lines of the last two runs into add_tests.md in the programs' own words, and three small wordings; then rev1.py is run again."""
+def rep(fn, old, new):
+    s = open(fn).read(); assert s.count(old) == 1, (fn, old[:50], s.count(old)); open(fn, 'w').write(s.replace(old, new))
+w = open('t_w18b-22.out').read().strip().split('\n'); r = open('t_rem-31.out').read().strip().split('\n')
+assert 'no assertion failed' in w[0] and 'no assertion failed' in r[0]
+rep('add_tests.md', '*`sums2.py`:*', '*A second run, `t_w18b.py 22 200`* (output `t_w18b-22.out`), in the program\'s own lines: "%s"; "%s"; its largest values are those of the first run, line for line (2186, 2346, 2208, 2218, 2082; the weight 138 under each of the five lists; 252; 1512).\n\n*`t_rem.py 31 150`: Remark Z572 (2) and Remark C4 in the row* (output `t_rem-31.out`; the six named multisets and multisets near them, each with every clause of (4) asserted as well). Asserted: if no level of 5 is live for C, |Z(C)| ≤ 572 and the column is at most 20592; with a constant class of four |S′ \\ N′(B)| ≤ 4·|N′(C ∪ Y)| ≤ 2176 and the row is at most 131362; under (8,4,4,4,2) with a constant class and no level of 5 live for C the row is at most 130550. In the program\'s own lines: "%s"; %s.\n\n*`sums2.py`:*' % (w[0].strip(), w[1].strip(), r[0].strip(), '; '.join('"%s"' % x.strip() for x in r[1:])))
+rep('add_tests.md', '(programs `t_add.py`, `t_w18b.py`, `sums2.py`; outputs `t_add.out`, `t_w18b-21.out`, `sums2.out`;', '(programs `t_add.py`, `t_w18b.py`, `t_rem.py`, `sums2.py`; outputs `t_add.out`, `t_w18b-21.out`, `t_w18b-22.out`, `t_rem-31.out`, `sums2.out`;')
+rep('add_tests.md', '| Remark Z572 (2): at most 20592 if no level of 5 is live for C | no program of mine asserts it | 20592 MET (the planner\'s multiset) |', '| Remark Z572 (2): at most 20592 if no level of 5 is live for C | `t_rem.py` | 20592 MET (the planner\'s multiset) |')
+rep('add_tests.md', '| `t_add.py` (D) on the multisets with a constant class; the first referee:', '| `t_add.py` (D) and `t_rem.py` on the multisets with a constant class; the first referee:')
+rep('rev1.py', 'of their folders I opened no file and ran nothing', 'of their folders I listed the file names, opened no file and ran nothing')
+rep('rev1.py', '`t_w18b.py` ran with one seed for four minutes.', '`t_w18b.py` ran twice (240 and 200 seconds) and `t_rem.py` once (150 seconds): short runs.')
+rep('rev1.py', 'the programs `t_add.py`, `t_w18b.py`, `sums2.py`; and the sentence', 'the programs `t_add.py`, `t_w18b.py`, `t_rem.py`, `sums2.py`; and the sentence')
+rep('add_stmts.md', 'part 3 (3); the second referee recounted the second).', 'part 3 (3); the second referee recounted the second). The bounds 2186, 2208, 2218 of the three other lists without a class of ten are met as well (part 3 (7)); 2274 is not (largest 2114, the second referee\'s count).')
+rep('part8.md', '(1) and (2) proved; its clause', '(1) and (2) proved, (2) also asserted by `t_rem.py`; its clause')
+print('add_tests.md, add_stmts.md, part8.md and rev1.py patched')

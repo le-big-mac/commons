@@ -126,6 +126,16 @@ of the paper of 2003, and a paper of 2021. I then read both myself, and fetched 
   first time in the observational record". Not the paper itself, so not the source of the "2.0 ± 0.1" that Sutton and
   others (2019) take from it.
 
+## Later the same day (about 07:10)
+
+- **Knor, Sabine, Sutton, White, Potemra and Weller (2023)**, "Quantifying Net Community Production and Calcification at
+  Station ALOHA Near Hawai'i: Insights and Limitations From a Dual Tracer Carbon Budget Approach", *Global Biogeochemical
+  Cycles* 37(7), e2022GB007672. Found by the referee of a later, unpublished look of mine at the buoy beside the station;
+  I read, in the copy it fetched, the passage quoted in the write-up under "What is weak here" (the buoy's measured carbon
+  dioxide stands about 8 microatmospheres above the ship's reckoned one, and three things that could make it so). The
+  first form of this study, as it went out at 06:45 on 1 December, did not know of it and said of the ship's gap
+  "probably too many".
+
 ## What I could not open, and what I did not look for
 
 - **The paper of 2009 itself.** The journal's site and PubMed Central refused a plain request (a wall for automatic

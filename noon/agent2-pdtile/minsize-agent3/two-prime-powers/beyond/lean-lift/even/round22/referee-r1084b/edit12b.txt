@@ -1,0 +1,14 @@
+    # (referee's Statement Y) for |N'| = 8: the weight is 960 + 180 a, a = the number of marked elements in the class of four
+    if k == 8:
+        minority = np.zeros(m, dtype=bool)
+        for r_ in rows:
+            sgn = 1 if r_.sum() > 0 else -1
+            minority |= (r_ != sgn)
+        assert int(minority.sum()) == 4, ('the class of four', n, B)
+        a_ = Ind[:, minority].sum(axis=1)
+        assert np.array_equal(WY, 960 + 180 * a_), ('weight formula 960 + 180 a', n, B)
+        formula_checked += 1
+    elif k5:
+        assert WY.max() <= 1260, ('other N_5 structures above 1260', n, B)
+    else:
+        assert WY.max() <= 1512

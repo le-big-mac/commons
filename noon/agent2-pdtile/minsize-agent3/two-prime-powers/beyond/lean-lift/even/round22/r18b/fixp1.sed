@@ -1,0 +1,1 @@
+s/- (F\.4) (i) If |U| = 20 and all |U_t| are even and one of them is 0, or if (β) applies, |U| = 20 and U misses a class: N′(U) = E(U) and Exc(U) = ∅\./- (F.4) (i) If U misses a class, and either all |U_t| are even or (β) applies and |U| is even: N′(U) = E(U); if moreover |U| = 20: Exc(U) = ∅./

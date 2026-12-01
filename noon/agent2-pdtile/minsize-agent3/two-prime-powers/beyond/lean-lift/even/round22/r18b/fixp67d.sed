@@ -1,0 +1,2 @@
+s/no search of the row beyond my built families (the brief's twenty minutes went into the families of `test22.py`: two runs of 800 seconds, then the second round);/no search of the row beyond my built families and the neighbours of the record (the brief's twenty minutes went into the families of `test22.py`: two runs of 800 seconds; the neighbours, mode `nbr`, came in the last round);/
+s/gives enough (8526, 8604, 8578) without opening them\./gives enough (8526, 8604, 8578) without those theorems (of the three texts I opened R14a only)./

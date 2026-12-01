@@ -1,0 +1,1 @@
+s/(this key of the program covers every multiset that is not one full group (6,4,4,4,4): the five other lists of Theorem R22 (iii) are in it)/(in the first round this key of the program covered every multiset that is not one full group (6,4,4,4,4), so the five other lists of Theorem R22 (iii) are in it; from the second round on only the multisets outside the six lists)/

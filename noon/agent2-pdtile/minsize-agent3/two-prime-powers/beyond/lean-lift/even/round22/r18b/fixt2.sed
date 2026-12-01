@@ -1,0 +1,1 @@
+s/largest met: (8,4,4,4,2): {{MAX:(8, 4, 4, 4, 2): Bad minus F_0 (at most 130846)}} of 130846;/largest met: (8,4,4,4,2): {{MAX:(8, 4, 4, 4, 2): Bad minus F_0 (at most 130846)}} of 130846 (MET: a variant of the record, `named8`);/

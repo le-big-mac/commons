@@ -1,0 +1,5 @@
+"""R1084, after the reports: the sentence of part 8 on changed numbers made exact (the Old must stand exactly once)."""
+def rep(f, old, new):
+    s = open(f).read(); assert s.count(old) == 1, (f, old[:70], s.count(old)); open(f, 'w').write(s.replace(old, new))
+rep('part8.md', "**No number of a numbered statement as returned has changed; the numbers that are new stand in the statements 8 to 15, each marked as added.**", "**No bound of a numbered statement as returned has changed.** Numbers of numbered statements that changed: in Remark L (2), \"1800 + 6848 = 8648 against 288 + 8206 = 8494\" now reads \"8648 against 288 + 8204 = 8492 on Z_8505, and 1800 + 6850 = 8650 against 8494 on Z_93555\" (like with like); in Remark L (3), \"III° is exact when N′(X) = ∅ (17592, attained) and within 360 of it otherwise\" now reads \"at most 17952 otherwise, where 17712 occurs\"; in Remark E the number 5904 (given Statement R) stands beside 5984. The numbers that are new (2952 and 17712; 130914, 131250, 130634, 130382; 8128 and 832312; 960 + 180a and 1512; 928 and 3728) stand in the statements 8 to 15, each marked as added.")
+print('part 8 corrected')

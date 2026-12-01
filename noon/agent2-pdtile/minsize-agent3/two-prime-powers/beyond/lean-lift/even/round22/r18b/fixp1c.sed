@@ -1,0 +1,1 @@
+s/Lemma E666 (1) (|S′| ≤ 96 in the row (6,6,6)); Theorem A18 with/Lemma E666 (1) (|S′| ≤ 96 in the row (6,6,6)) and, for one sentence of Theorem R22 (ii) only, (2) (|S′| ≤ 8 if the eighteen elements are one full group (4,4,4,4,2) at a level of 5); Theorem A18 with/

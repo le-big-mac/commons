@@ -1,0 +1,2 @@
+s/(7) Theorem R22 (iv): at most 131498 whenever |N′(B)| ≤ 5210; at most 122574 if no level of 5 is live\./(7) Theorem R22 (iv), (iv⁺): at most 131498 whenever |N′(B)| ≤ 5210 (5754 given T20's Remark R1), in particular when no signing outside "sum 0" is bad at a power of 5; at most 122574 if no level of 5 is live./
+s/and a modulus that is a multiple of 93555\.$/and a modulus that is a multiple of 93555; on a modulus prime to 11 such a multiset has at most 836928, which occurs on Z_8505./

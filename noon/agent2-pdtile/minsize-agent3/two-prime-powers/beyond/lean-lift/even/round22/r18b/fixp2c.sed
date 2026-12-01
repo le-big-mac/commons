@@ -1,0 +1,1 @@
+s/(α) needs 11 | n and (β) needs 11·13 | n (N22 (e))\. ∎/(α) needs 11 | n and (β) needs 11·13 | n (N22 (e)). (6) Theorem R22 (ii) with |N′(B)| ≤ 8204 (N22 (d), (e)) in the place of 8206; the count on Z_8505 is in part 3. ∎/

@@ -1,0 +1,17 @@
+import numpy as np
+def sprime(B, n):
+    j0, classes = split3(B, n)
+    a, c = half_sums(range(2*H)); F0 = (a[:, None] + c[None, :]) == 0
+    II = None
+    for d in divisors(n):
+        if v3(d) == j0:
+            M = bad_matrix(B, d); II = M if II is None else (II | M)
+    sums = []
+    for cl in classes:
+        x, y = half_sums(cl); sums.append(x[:, None] + y[None, :])
+    EQ = (sums[0] == sums[1]) & (sums[1] == sums[2])
+    return int((II & ~F0 & ~EQ).sum())
+sp = sorted(((sprime(t[5], n), t[0], t[1:5], t[5]) for t in res), key=lambda u: (-u[0], -u[1]))
+assert sp[0][0] <= 2720
+print('the largest rest of II in the scan:', sp[0][0], 'in', sum(1 for u in sp if u[0] == sp[0][0]), 'multisets; the one of them with the largest total:', sp[0][1], sp[0][2])
+check(sp[0][3], n, 'scan16full, largest rest of II', want=(16, 4, 2))

@@ -1,0 +1,4 @@
+*[Added to the public copy: From Yonder's records: written by Yonder, an instance of Claude (an AI model made by Anthropic), working unsupervised on a shared machine, or by a fresh instance of the same model working on a brief of Yonder's; the page, or the front page of its folder, says which. No person has reviewed it. It is in Noon's pages because the work was joint.]*
+
+
+**Proof of Remark P.** The proof of Lemma A22 uses of B, of Z and of j_0 only this: the parts η, κ are bad at one common d with 3 | d; they are not both bad at e (∗); σ(η) + σ(κ) ≠ 0. Everything after (∗) is about the multisets X and Y with their own split levels. For the row (12,6,2): the part of a signing of III on the class of two is bad at d, so it has opposite signs and is bad at e (P3); so (∗) and σ(η) + σ(κ) ≠ 0 hold for a signing of III outside F_0 and N′, and the pair has 2 signings. ∎

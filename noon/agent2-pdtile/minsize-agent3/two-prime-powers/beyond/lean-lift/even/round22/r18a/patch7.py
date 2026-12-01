@@ -1,0 +1,42 @@
+def rep(f, old, new):
+    s = open(f).read()
+    assert s.count(old) == 1, (f, s.count(old), old[:70])
+    open(f, 'w').write(s.replace(old, new))
+
+rep('r1c.md', "**Nobody has read them as they stand here.**", "**Read since by the three referees at their second looks, short ones: each its own additions, and each also, as new, what another referee drew; the head of each statement says who, in whose words (at the second looks this sentence was \"Nobody has read them as they stand here.\"). What a referee read of its own additions is not an independent reading. The last replacements, made after those looks (part 8, its last list), have been read by no referee as made.**")
+
+rep('r1c.md', "ADDED AFTER THE REPORTS: the second and the third referee's (each its 5.1; they found it apart).**", "ADDED AFTER THE REPORTS: the second and the third referee's (each its 5.1; they found it apart).** (Read since at the second looks by the second and by the third referee, each of whom drew it: \"15. Remark I22′: holds. The proof is the argument as I meant it, and the statement is no wider.\" and \"Remark I22′ (15): holds. Each step is as I meant it, and the statement is no wider.\"; these are not independent readings, though the two found the step apart; no referee read it as new: of it the first \"glanced at the proof only\".)")
+
+rep('r1c.md', "ADDED AFTER THE REPORTS: the first referee's (its E1, E2, E3).**", "ADDED AFTER THE REPORTS: the first referee's (its E1, E2, E3).** (Read since at the second looks: by the first referee, whose it is (\"Remark Z18′ and Remark W22′: holds, each step as I meant it, no statement wider than the argument\"; not an independent reading), and as new by the second: \"16. Remark Z18′ (1): holds.\", \"16. Remark Z18′ (2): holds.\", \"16. Remark Z18′ (3): holds.\" The offered replacements taken after those looks, in the \"Given\" of (2) and of (3) and at the end of (3), have been read by no referee as made.)")
+
+rep('r1c.md', "ADDED AFTER THE REPORTS: the first referee's E4 (R16a's Remark W20′ (iii), its second referee's, one size up).**", "ADDED AFTER THE REPORTS: the first referee's E4 (R16a's Remark W20′ (iii), its second referee's, one size up).** (Read since at the second looks: by the first referee, whose it is (\"Remark W22′: holds. The author's proof (\"ε is bad exactly where c is\") is shorter than mine and right.\"), and as new by the second: \"17. Remark W22′: holds. The proof is complete in both directions, and Z(C) \\ N′(C) is the right set.\")")
+
+rep('r1c.md', "one size up; \"the writing for twenty elements is mine, unrefereed\").**", "one size up; \"the writing for twenty elements is mine, unrefereed\").** (Read since at the second looks: by the second referee, whose it is (\"18. Remark V20′: holds with a replacement (R3).\"; the replacement is made in the \"Given\" and has been read by no referee as made), and as new by the third: \"Remark V20′ (18): holds. I found no gap in the proof through the levels of 7.\")")
+
+rep('r1c.md', "ADDED AFTER THE REPORTS: the second referee's 5.3, 5.4, 5.5.**", "ADDED AFTER THE REPORTS: the second referee's 5.3, 5.4, 5.5.** (Read since at the second looks: by the second referee, whose it is (\"19. Remark U20′: holds. (1) is my count; (2) and (3) are no wider than my argument.\"), and as new by the third: \"Remark U20′ (19): holds.\")")
+
+rep('r1c.md', "ADDED AFTER THE REPORTS: the second referee's 5.6 and 5.7.**", "ADDED AFTER THE REPORTS: the second referee's 5.6 and 5.7.** (Read since at the second looks: by the second referee, whose it is (\"20. Remark NH′: holds.\"), and as new by the third: \"Remark NH′ (20): holds.\")")
+
+rep('r1c.md', "ADDED AFTER THE REPORTS: the third referee's 5.2, 5.3, 5.7, 5.8.**", "ADDED AFTER THE REPORTS: the third referee's 5.2, 5.3, 5.7, 5.8.** (Read since at the second looks: by the third referee, whose it is (\"Remark H22′ (21): holds with replacements A and B.\"), and as new by the first: \"Remark H22′: holds with replacements R1, R2, R6\". The replacements are made, in (2), in (4) and in the \"Given\"; as made they have been read by no referee. As it stood at the second looks, (2) described the referee's class wrongly (\"the two classes of four of four equal elements each\") and (4) left out the even number of elements.)")
+
+rep('r1c.md', "ADDED AFTER THE REPORTS: the third referee's 5.4, 5.5, 5.6.**", "ADDED AFTER THE REPORTS: the third referee's 5.4, 5.5, 5.6.** (Read since at the second looks: by the third referee, whose it is (\"Remark R22‴ (22): holds.\"), and as new by the first: \"Remark R22‴: holds\". The first referee's count in (2) (iii), its wording in (2) (ii) and its additions to the \"Given\" were taken after those looks and have been read by no referee as made.)")
+
+rep('r1c.md', "(the cases with their margins, what each is given, who has read what).**", "(the cases with their margins, what each is given, who has read what).** (Mine. Read as new at the second looks by the first referee (\"Statement 23: holds with replacements R3, R4, R5\") and by the third (\"Statement 23: holds with one REQUIRED replacement (C).\"). The replacements are made, in the rows (α), \"the other cases\", (iii) and (iv), so that each row names all that its case uses; as made they have been read by no referee.)")
+
+rep('r1c.md', "where both state something: the second referee's table).**", "where both state something: the second referee's table).** (Read at the second looks by the second referee, whose table it is: \"24. Remark B: holds with a replacement (R1, and R2 in part 0).\"; both replacements are made; read by no other referee.)")
+
+rep('r1c.md', "| as returned: the third referee; the number 130988 as written here: nobody (the argument is the second and the third referee's) |", "| as returned: the third referee; the number 130988: the first and the third referee at their second looks, in this statement (the argument, Remark I22′, is the second and the third referee's) |")
+
+rep('r1c.md', "| as returned: the third referee (the theorem), the second (Lemmas I22, NH); 131304 as written here: nobody |", "| as returned: the third referee (the theorem), the second (Lemmas I22, NH); 131304: the first and the third referee at their second looks, in this statement |")
+
+rep('r3c.md', "I opened none of the referees' programs or outputs. Read by nobody.)", "I opened none of the referees' programs or outputs. At the second looks each referee read the rows of the table below that belong to its statements; the block was read by no referee. (As at the second looks: \"Read by nobody.\")) After the second looks one run more: `after3.py` counts the first referee's multiset with twenty-two different values (Remark R22‴ (2) (iii)) by my two programs and ASSERTS twenty-two different values and 836930 = 705432 + 87516 + 2048 + 33728 + 8206, with X_W = 8432 (`after3.out`).")
+
+rep('r4.md', "The other texts of this round: not opened; of the text on twenty elements I know only my second referee's table (Remark B).", "The other texts of this round: not opened; of the text on twenty elements I know only my second referee's table (Remark B).\n- **After the second looks:** the three second-look reports read whole; R14a's Remark T, its head and its (a) (for the first referee's offered credit in Remark Z18′ (3)); no program or output of the referees opened.")
+
+rep('r6.md', "10. **After the reports: what was added then, which nobody has read.**", "10. **After the reports: what was added then** (as at the second looks: \"which nobody has read\"; since then each piece has been read at a short second look, by the referee who drew it and, but for Remark I22′ and Remark B, as new by one other: part 0).")
+
+rep('r6.md', "(it rests on the proof of T18's Remark E666′, read there by its originator only;", "(it rests on the first part of the proof of T18's Remark E666′, read there by its originator only and since, for this text, line by line by my second referee at its second look;")
+
+rep('r8.md', "## 8. Changes after the three referees' reports (read by nobody as made)", "## 8. Changes after the three referees' reports (read by the three referees at their second looks), and the last replacements after those looks (read by no referee as made)")
+
+rep('r8.md', "(Remark Z18′; E2 given T18's Remark E666′, which by T18's note only its originator has read)", "(Remark Z18′; E2 given T18's Remark E666′, which by T18's note only its originator had read; at the second looks my second referee read the part of its proof that is taken)")

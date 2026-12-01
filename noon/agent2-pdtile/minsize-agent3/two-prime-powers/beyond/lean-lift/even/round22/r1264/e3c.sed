@@ -1,0 +1,5 @@
+s|in each the four pieces add up to the count\.|in each the planner's four pieces add up to the count (its piece S is S′ \\ N′(B); the four sets of this text do not add up: S′ has 960 signings inside N′(B) in each, so for the first one 127332 against 126372. Said after the second referee's report, its change 2; as returned: "in each the four pieces add up to the count").|
+s|W⁺(A) ≤ 2478 (largest met 2216, on sixteen elements alone: (10); 2140 inside a multiset of the row);|W⁺(A) ≤ 2478 (largest met 2216, on sixteen elements alone: (10); 2180 inside a multiset of the row, `named22d.out`: as returned "2140", the second referee's change 5);|
+s|\|N′(B)\| ≤ 8206 (largest met in my row 8172);|\|N′(B)\| ≤ 8206 (as returned "largest met in my row 8172"; it is MET inside the row by the second referee's multiset on Z_3465, counted by me: (12));|
+s|the theorem's 130880 (largest met 128582);|the theorem's 130880 (largest met 128870, the second referee's multiset, counted by me: (12); as returned 128582);|
+s|Probed from below only: \|S′\| ≤ 3022 (largest met 1968);|Probed from below only: \|S′\| ≤ 3022 (largest met 1968 by me, 1984 by the second referee);|

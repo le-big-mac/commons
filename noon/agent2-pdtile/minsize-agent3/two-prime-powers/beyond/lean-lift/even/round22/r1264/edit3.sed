@@ -1,0 +1,3 @@
+314s/.*/    ADDED = [k for k in stats if k.startswith('P+ in') or k.startswith('E1 class')]\n    for k in sorted(k for k in stats if k not in ('n', 'cases') and k not in ADDED):/
+326s/.*/    for k in sorted(k for k in stats if k not in ('n', 'cases') and not k.startswith('P+ in') and not k.startswith('E1 class')):/
+225s/.*/    if TREE: MODS = [(6, 1), (6, 1), (5, 1), (5, 5), (6, 5), (5, 7), (4, 35)]\n    if len(sys.argv) > 4 and sys.argv[4] == 'few': MODS = [(1, 1), (2, 1), (1, 5), (2, 5), (1, 35), (2, 35), (2, 7), (1, 7), (2, 25), (2, 5), (2, 35)]      # third form: few levels of 3 (Remark E2)/

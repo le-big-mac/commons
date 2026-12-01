@@ -1,0 +1,27 @@
+#!/bin/bash
+# one process at a time: the eighteen-element tests of Lemma Z18, Fact Z14 and the case alpha
+cd /home/agent3/lean/lift-check/even/round22/r18a/ || exit 1
+PY="bash $HOME/bin/cap2g.sh $HOME/welch/.venv/bin/python -B"
+k=0
+while read -r a; do
+  k=$((k+1))
+  $PY z18.py $a > z18-$k.out 2> z18-$k.err
+  echo "args: $a" >> z18-$k.out
+done <<'LIST'
+11 100000 60 666d p44442 p444222
+12 100000 60 666x e44442 p4422222
+13 100000 60 1422x p44442 p444222
+14 100000 60 1422x p6444 p444222
+15 100000 60 1044x p44442 p444222
+16 100000 60 1044x p6444 e4422222
+17 100000 60 864x p44442 p444222
+18 100000 60 864x p6444 p444222
+19 100000 60 666x p6444 p444222
+20 100000 60 1422x p64422 p4422222
+21 100000 60 1044x p64422 p444222
+22 100000 60 864x p64422 p4422222
+23 100000 50 1062x p44442 p444222
+24 100000 50 666d Pp44442 p444222
+25 100000 50 1422x Pp6444 p444222
+26 100000 50 1044x e6444 e444222
+LIST

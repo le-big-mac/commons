@@ -1,0 +1,15 @@
+    # Statement C, directly (added last): for every signing of S' and every two classes with different sums, the signing
+    # (eps|K_a, -eps|K_b) of the union lies in N' of the union
+    def glue(idx, keep, flip):
+        out = np.zeros(len(idx), dtype=np.int64)
+        for k_, p_ in enumerate(keep): out |= ((idx >> p_) & 1) << k_
+        for k_, p_ in enumerate(flip): out |= (1 - ((idx >> p_) & 1)) << (len(keep) + k_)
+        return out
+    spi = np.flatnonzero(Sp)
+    if check and len(spi):
+        d1 = spi[sX[spi] != sX2[spi]]; d2 = spi[sX[spi] != sY[spi]]; d3 = spi[sX2[spi] != sY[spi]]
+        assert np.isin(glue(d1, X, X2), N1).all(), ('Statement C: (eps|X, -eps|X\') not in N\'(A_1)', B, n)
+        assert np.isin(glue(d2, X, Y), N2).all(), ('Statement C: (eps|X, -eps|Y) not in N\'(A_2)', B, n)
+        assert np.isin(glue(d3, X2, Y), N3).all(), ('Statement C: (eps|X\', -eps|Y) not in N\'(A_3)', B, n)
+        r['direct'] = len(d1) + len(d2) + len(d3)
+    else: r['direct'] = 0
