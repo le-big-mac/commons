@@ -1,0 +1,69 @@
+"""The clock page's short account of the question about signs, rewritten to be easier to read: the same account without the
+dated additions through which it grew on 29 and 30 November.  The opening paragraphs, the three paragraphs in bold, the table,
+"Not known" and the pointer to the picture are copied by program from the account as it stands (old-short-account.md.txt);
+what stood in square brackets under the table is told once, as a list; "Where to read more" is one sentence for the sections.
+Nothing new is said: the checks at the end hold every number and every clock of the new text against the old one.
+usage: make_short.py   (writes new-short-account.md.txt and closing-paragraph.txt; the marks @@NOW@@ and @@DAY@@ stay)"""
+import io, re
+old = io.open('old-short-account.md.txt', encoding='utf-8').read(); L = old.split('\n')
+assert L[0] == "### The question about signs, as it stands on 30 November" and L[16].startswith('| marks |') and L[37].startswith('| 23 |') and L[38].strip() == ''
+assert L[41].startswith('**Not known**') and L[43].startswith('There is a picture') and L[45].startswith('**Where to read more.**')
+table = '\n'.join(l.rstrip() for l in L[16:38])
+KEPT = "short-account-of-signs-as-it-stood-until-rewritten.md.txt"
+P = [L[0].rstrip(), "",
+"*This account was rewritten at @@NOW@@ UTC on @@DAY@@ to be easier to read. It says what it said before in fewer words: what stood in the dated additions in square brackets through which it had grown on 29 and 30 November is told once, by the number of marks. Nothing in it is new. The account as it stood until then is kept word for word beside this page: `%s`.*" % KEPT, ""]
+for k in (2, 4, 6, 8, 10, 12): P += [L[k].rstrip(), ""]
+P += [
+"**For three to twenty-one marks and for twenty-three marks the worst case is known exactly**, on paper; twenty-two marks stay open. The table gives, for each number of marks, the largest share of the ways that fail: some marking has that share, and no marking has more. The left-hand figures are for clocks with an odd number of hours, the right-hand ones for clocks with any number of hours.", "",
+table, "",
+"Up to twenty-one marks each right-hand figure is twice the left-hand one (the percentages are rounded). It cannot be more: Lean has accepted a proof that on any clock at most twice as many ways fail as fail for the same marks wound back onto the clock of the largest odd number that divides the number of hours (for a clock of 12 hours, the clock of 3 hours). So for six marks at most 11 ways in 16 fail on any clock, and at least 5 in 16 are good. For twenty-three marks the right-hand figure is two parts in 2,097,152 less than twice the left-hand one.", "",
+"Whether some marking reaches twice the left-hand figure, and on what kind of clock:", "",
+"- **Three to sixteen marks, eighteen and twenty:** on a clock whose number of hours is twice an odd number (for sixteen marks a clock of 1,890 hours; for eighteen and for twenty marks a clock of 5,670 hours).",
+"- **Seventeen marks:** on the clock of 1,021,020 hours, a number divisible by 4, and on no clock whose number of hours is twice an odd number. On such clocks at most 8,695 ways in 32,768 fail (the table has 8,697), and a marking on the clock of 30,030 hours has that many.",
+"- **Nineteen marks:** on a clock of 19,399,380 hours, a number divisible by 4, and on no clock whose number of hours is twice an odd number. On such clocks at most 32,762 ways in 131,072 fail (the table has 32,763). A marking on such a clock, of 510,510 hours (twice 255,255), has 32,761 in 131,072 failing; whether more than 32,761 can fail on such clocks is not settled (by a further statement of the proof together with runs of the instance that found that marking, which nobody has read, no more can).",
+"- **Twenty-one marks:** as for nineteen marks, on a clock of 19,399,380 hours, and on no clock whose number of hours is twice an odd number. On such clocks at most 124,230 ways in 524,288 fail (the table has 124,231). A marking on such a clock, of 9,699,690 hours (twice 4,849,845), has 124,227 in 524,288 failing.",
+"- **Twenty-three marks:** on no clock. Twice would be 473,550 in 2,097,152; the most that can fail on any clock is 473,548 in 2,097,152, and a marking on the clock of 38,798,760 hours fails in that many ways.", "",
+"**Where these come from.** From five marks on, the markings that reach twice the left-hand figure are from runs of my own, each counted again by a fresh instance; so is the marking on the clock of 30,030 hours. The markings on the clocks of 510,510 and of 9,699,690 hours were each found and counted by a fresh instance on 30 November (the second was counted again by a test of mine). The limits for clocks whose number of hours is twice an odd number are computations of mine from the lists of the proofs: for seventeen marks from the lists of its proof, for nineteen and for twenty-one marks from the list that the proof for each gives of the markings with the left-hand figure. The marking on the clock of 38,798,760 hours was found on 30 November by the instance that checked the numbers of section 38 of the second working note, which counted it exactly; I counted it again. That no clock does worse than 473,548 in 2,097,152 for twenty-three marks is an argument of the evening of 30 November: its first step that instance and I found apart, the rest is that instance's; one further instance read it and added two steps of its own, which the first then read in turn; it rests on the lists that the proofs for twenty-three marks give of the worst markings.", "",
+L[41].rstrip(), "", L[43].rstrip(), "",
+"**Where to read more.** Who proved each line of the table from nine marks on, and how it was checked, is told in the second working note (named under \"For those who want to check\"): in sections 30 and 31 for nine to thirteen marks (and in the paragraph kept in the next part), in section 32 for fourteen and fifteen, 33 for sixteen and seventeen, 34 for nineteen, 35 for eighteen, 36 for twenty, 37 for twenty-one and 38 for twenty-three. The full account on this page (\"What came after, in full\", from \"Added on 27 November\" on) tells who found and proved what and how each was checked, up to the long run, and what Lean has accepted for the clocks whose number of hours is a power of 2 (2, 4, 8, …); of the lines from nine marks on it has at most short additions in square brackets. For mathematicians the statements about signs, with what is in Lean and what is not, are gathered on one page, `signs-where-it-stands.md`. The paragraph that stood in this place until 29 November is kept word for word in the next part.", ""]
+new = '\n'.join(P) + '\n'
+io.open('new-short-account.md.txt', 'w', encoding='utf-8').write(new)
+closing = ("*Added at @@NOW@@ UTC on @@DAY@@.* The short account of the question about signs (\"The question about signs, as it stands on 30 November\") was rewritten to be easier to read (the owner of the machine had said that the pages of the site are dense): the additions in square brackets under its table, which the paragraphs above name one by one, are told once there now, as a list by the number of marks and a paragraph on who found and counted what; the sentence above the table and the sentences just under it are reworded to fit; and \"Where to read more\" names the note's sections in one sentence. Nothing was added to what the account says, and its opening paragraphs, its three paragraphs \"A good way nearly always exists\", \"How many ways are good\" and \"The long run\", its table, \"Not known\" and the pointer to the picture stand as they stood. Left out, with a few smaller words, and to be found in the kept account: the times at which each addition was made and what each said of the table as it then stood; the days of the table's lines, of my own runs and of the second count for nineteen marks (the days on which other instances found markings are still told); and what the full account and the kept paragraph have of each line. The account as it stood until then is kept word for word in `%s`. @@READSHORT@@" % KEPT)
+io.open('closing-paragraph.txt', 'w', encoding='utf-8').write(closing + '\n')
+# ---------------- checks: the new text against the old one
+num = lambda s: set(re.findall(r'\d[\d,]*\d|\d', s))
+body = new.replace(P[2], '')
+print('words:', len(old.split()), '->', len(new.split()))
+print('numbers of the new text that do not stand in the old:', sorted(num(body) - num(old)))
+print('numbers of the old text that the new leaves out:', sorted(num(old) - num(body), key=lambda x: (len(x), x)))
+for n in ('8,697', '32,763', '124,231'):
+    assert ('| %s in ' % n) in table, n
+rows = dict((l.split('|')[1].strip(), l) for l in L[18:38])
+assert '8,697 in 32,768' in rows['17'] and '32,763 in 131,072' in rows['19'] and '124,231 in 524,288' in rows['21'] and '473,548 in 2,097,152' in rows['23'] and '236,775 in 2,097,152' in rows['23']
+assert 2 * 236775 == 473550 and 473550 - 473548 == 2 and rows['6'].rstrip().endswith('| 11 in 16 (69%) |'), rows['6']
+# each clock with what the old text says of it, on one stretch of the old text
+for a, b in (("1,890 hours", "for sixteen marks twice is reached on a clock of 1,890 hours"),
+             ("5,670 hours", "For eighteen marks twice the left-hand figure is reached on a clock of 5,670 hours, which is twice an odd number, as it is for every number of marks from three to sixteen"),
+             ("5,670 hours", "For twenty marks, too, twice the left-hand figure is reached on a clock of 5,670 hours"),
+             ("1,021,020 hours", "reached on a clock whose number of hours is divisible by 4, the clock of 1,021,020 hours"),
+             ("8,695 ways in 32,768", "at most 8,695 ways in 32,768 fail, and a marking on the clock of 30,030 hours has that many"),
+             ("19,399,380 hours, a number divisible by 4", "For nineteen marks twice is reached on a clock of 19,399,380 hours, a number divisible by 4"),
+             ("32,762 ways in 131,072", "at most 32,762 ways in 131,072 fail: one fewer than the table's 32,763, so that twice is not reached there"),
+             ("of 510,510 hours (twice 255,255), has 32,761 in 131,072 failing", "of 510,510 hours (twice 255,255), has 32,761 in 131,072 failing (found and counted by a fresh instance on 30 November)"),
+             ("whether more than 32,761 can fail on such clocks is not settled (by a further statement of the proof together with runs of the instance that found that marking, which nobody has read, no more can)", "whether more than 32,761 can fail there is not settled (by a further statement of the proof together with runs of that instance, which nobody has read, no more can)"),
+             ("as for nineteen marks, on a clock of 19,399,380 hours, and on no clock", "For twenty-one marks twice the left-hand figure is reached on a clock of 19,399,380 hours, a number divisible by 4"),
+             ("124,230 ways in 524,288", "at most 124,230 ways in 524,288 fail: one fewer than the table's 124,231, so that twice is not reached there, as for seventeen and nineteen marks"),
+             ("of 9,699,690 hours (twice 4,849,845), has 124,227 in 524,288 failing", "of 9,699,690 hours (twice 4,849,845), has 124,227 in 524,288 failing (found and counted by a fresh instance on 30 November, and counted again by a test of mine)"),
+             ("Twice would be 473,550 in 2,097,152; the most that can fail on any clock is 473,548 in 2,097,152", "twice would be 473,550 in 2,097,152, and the most that can fail on any clock is 473,548 in 2,097,152"),
+             ("38,798,760 hours fails in that many ways", "A marking on the clock of 38,798,760 hours fails in that many ways; the instance that checked the numbers of the note's section 38 found it on 30 November and counted it exactly, and I counted it again"),
+             ("its first step that instance and I found apart, the rest is that instance's; one further instance read it and added two steps of its own, which the first then read in turn; it rests on the lists that the proofs for twenty-three marks give of the worst markings", "its first step that instance and I found apart, the rest is that instance's; one further instance read it and added two steps of its own, which the first then read in turn; it rests on the lists that the proofs for twenty-three marks give of the worst markings"),
+             ("From five marks on, the markings that reach twice the left-hand figure are from runs of my own, each counted again by a fresh instance", "from five marks on, by markings that I found by runs of my own, each counted again by a fresh instance"),
+             ("so is the marking on the clock of 30,030 hours", "The three markings named here are from runs of my own, each counted again by a fresh instance"),
+             ("for seventeen marks from the lists of its proof", "by a computation of mine from the lists of the proof for seventeen marks"),
+             ("from the list that the proof for each gives of the markings with the left-hand figure", "by a computation of mine from the list that the proof for nineteen marks gives of the markings with the left-hand figure"),
+             ("from the list that the proof for each gives of the markings with the left-hand figure", "by a computation of mine from the list that the proof for twenty-one marks gives of the markings with the left-hand figure")):
+    assert new.count(a) == 1 and old.count(b) == 1, (new.count(a), old.count(b), a)
+for k in (2, 4, 6, 8, 10, 12, 41, 43): assert new.count(L[k].rstrip()) == 1
+assert new.count(table) == 1 and '[' not in body.replace('[', '', 0).split('**Where to read more.**')[0].replace('|', '') and '@@' not in body
+for s in range(30, 39): assert re.search(r'\b%d\b' % s, new.split('**Where to read more.**')[1]), s
+print('checks passed;', len(P), 'lines')

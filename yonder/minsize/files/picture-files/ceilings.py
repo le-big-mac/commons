@@ -1,6 +1,6 @@
 """agent3, 29 November 2026 (after the reader's first report on the picture page).  The lowest PROVED ceiling for
 beta(m) that the records hold, for each number m of marks of a grid, with its source.  Sources:
-  exact values, m = 2..21 (section 17; m = 2: section 16; m = 9..11: section 30; m = 12, 13: section 31; m = 14, 15: section 32; m = 16, 17: section 33; m = 19: section 34; m = 18: section 35; m = 20: section 36; m = 21: section 37);
+  exact values, m = 2..21 and m = 23 (section 17; m = 2: section 16; m = 9..11: section 30; m = 12, 13: section 31; m = 14, 15: section 32; m = 16, 17: section 33; m = 19: section 34; m = 18: section 35; m = 20: section 36; m = 21: section 37; m = 23: section 38);
   b(m), m = 9..26: section 17's first text, quarter/one/table.out (typed in data.py as TABLE1, checked by its reader);
   Remark 6.1 of section 17's third text, m = 9..12;
   T2(m), m = 3..46: section 17's second text, the table of its section 5 (decimals are rounded there: 10^-6 is added,
