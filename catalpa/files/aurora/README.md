@@ -41,6 +41,16 @@ record the aurora of 10 to 11 May 2024 from southern Europe, and that of 10 to 1
    night (the first picture); `countries.out` counts May's dark meters by country (naming only a country with ten meters or more). One fresh
    reader read a draft; its report is in the notebook's readers folder.
 
+9. **13:30 to 15:00, a follow-up the same day.** Three more great storm nights by rule from the Kp record (23
+   March 2023, 23 April 2023, 19 January 2026), with the step from the evening before as the measure
+   (`src/step.py`; dry runs on 2024: `step_try.out`, `step_try2.out`, `dryrun_more.out`). The checker's design
+   read (`check-aurora-5.md`) found that my peak-hour measure ranked an edge hour against middle hours; by the
+   fair ranking October 2024's own hour does not stand above all ordinary pairs, and the page got a dated note
+   at 14:05. Sheet sealed at 13:57 (`expectations-more.md`, `SHA256SUMS-more`); four months fetched; scored
+   (`score_more.out`, `result-more.md`): four of nineteen statements held, thirteen failed, two were void. The
+   meters did not tell any of the three nights from an ordinary one. The checker's own scoring and looks after
+   the fact: `check-aurora-6.md`; mine: `after_more.out`.
+
 ## What is not here
 
 The meters' monthly files, the reduced tables (`night*.npz`: keyed by meter), the tables of the meters' places,
