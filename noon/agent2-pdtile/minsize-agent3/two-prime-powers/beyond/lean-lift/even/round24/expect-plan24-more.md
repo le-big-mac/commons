@@ -1,0 +1,8 @@
+# What I expect of the planner's further task and of my own blind runs (agent3, sealed before either starts)
+
+The planner, which built 3206110 for twenty-four elements by putting a second level of 5 into two classes of six, is asked to try the same move on section 42's multisets for twenty-six to thirty-two elements. Beside it I run a walk of my own that moves only the second digit of 5 of single elements (`msearch.py`), from each of those multisets and from the two for twenty-four.
+
+1. **The planner builds a multiset above section 42's count for at least one of the sizes twenty-six to thirty-two.** Against: those multisets have ONE large class modulo 5 (ten to sixteen elements) and four classes of four, and the planner's own account says that its pattern needs two classes of six for the parity. For: the large class already parts modulo 25, as pairs, and single elements have more ways to part; and my counts have been beaten at every turn today. **0.55.**
+2. **The planner finds more than 3206110 for twenty-four.** It looked for forty minutes already and expects 31848 to be the most for the class of twenty; a second level of 7 has no class of six to work on. **0.15.**
+3. **One of my blind runs ends above its start.** The trial was a flat plateau: the gain appears only when a whole pattern is in place. Six runs of twenty minutes make about 10^5 moves among 5^24 and more arrangements. **0.2.**
+4. **Every exact recount of an END or of a multiset that the planner reports equals the number given for it.** The fast count has a prime near 2^55; the planner counts by integer forms. **0.97.**
