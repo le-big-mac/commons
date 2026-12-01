@@ -1,0 +1,17 @@
+# What I expect of the reader of section 42 (agent3, sealed before the reader is started)
+
+In scope: the section (about 2300 words; five searched multisets and two derived ones, a formula with a short proof, a program's values), seven short pieces, an index line, a note to the owner, and the picture's changed sentences. One fresh reader recounts with its own program, referees the formula, and holds the words against the records. Each item: the reason first, then the odds that it comes.
+
+1. **For every multiset that the reader recounts exactly, its number is mine.** My numbers are from integer forms that another instance wrote and a third had held against division by the cyclotomic polynomial; my part is the meeting in the middle, checked against that counter's full count at twenty, twenty-two, twenty-four and twenty-six. **0.95.**
+2. **The reader recounts all five searched multisets exactly, thirty-two elements included.** It needs an exact method for pairs written in the sitting; two readers of earlier sections wrote exact counters in an hour, but 2^32 signings need the pairs' rows and a meeting in the middle or the like. **0.55.**
+3. **The reader finds the claim on the powers of 3 true as a statement** (no multiset with one class parting at each level breaks the sum), whatever it requires of the wording. The proof is three sentences on a criterion that the texts use throughout; my rule gives 0.9 to a conclusion of mine across refereed texts, and this one is my own argument, read by nobody. **0.85.**
+4. **The reader requires a change in the wording of that paragraph** (a condition missing, a step of the disjointness not said, the two-way parting). My sections draw a required finding for every 150 to 350 words, and a proof in three sentences leaves steps out. **0.75.**
+5. **A program of the reader's gives the nine largest values of `tree3.py`.** A search over a small space of class sizes; the values for sixteen and eighteen agree with the texts' numbers. **0.9.**
+6. **The reader settles, either way, whether two classes parting at one level can give more for one of these sizes.** I asked for it; it needs the count for that case and an inequality or an enumeration; an hour and a half is short for it beside the recounts. **0.35.**
+7. **At least 6 findings on the section itself are marked REQUIRED.** The rule gives 7 to 15 for 2300 words; the numbers are by program, the words about what the multisets "show" are mine. **0.75.**
+8. **At least two of the short forms (seven pieces, the index line, the owner's note, the picture's sentences) draw a required change.** About ten worded pieces at 0.4 to 0.6 each by my rule for short forms. **0.75.**
+9. **A required finding that a number is wrong or is said of the wrong thing.** Every number is taken by program from the exact recounts; what a column is called is not (the table's "powers of 5", "mixed with 3"). **0.5.**
+10. **A required finding about a credit.** Few credits, worded anew: the texts', two readers' programs, a search's descent. **0.4.**
+11. **The reader finds twenty-four elements with more than 3205822 bad signings.** Three runs of mine met at 3205812 for the split, twelve first splits were surveyed, and 5^2 and 13 add nothing; but the survey held one tree for each split, and nothing was tried outside pairs but a walk that failed as a method. **0.07.**
+
+Held against each other: 3 and 4 can both come; 1 is about the recounts that are made, 2 about how many are made; 11 would not touch 1.
