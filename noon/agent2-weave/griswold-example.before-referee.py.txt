@@ -1,0 +1,36 @@
+"""The example in R. E. Griswold's note "When a Fabric Hangs Together (Or Doesn't)" (2004), rebuilt from what the note prints of it
+(eight rows and eight columns; rows 1, 3, 5, 7 with six black cells and rows 2, 4, 6, 8 with two; the same for the columns; lifting
+column 1 takes columns 1, 3, 5, 7 and rows 2, 4, 6, 8), and the note's lifting method tried from EVERY thread.
+
+The method as the note tells it: "Start by putting the first column (warp thread) on the two lists. (Any other thread could be used to
+start.)" ... "If all warp and weft threads have been lifted, the fabric hangs together. If not, the lifted threads come off the rest
+and the fabric does not hang together."
+
+A pattern with those counts: odd columns lie over odd rows, even rows lie over even columns, and the other two quarters are each a
+plain weave.  (Whether the note's picture is this very pattern I cannot tell from its text; its counts and its lifted set are these.)"""
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from count import closure, hangs
+m = n = 8
+M = [[0] * n for _ in range(m)]
+for r in range(m):
+    for c in range(n):
+        odd_r, odd_c = (r % 2 == 0), (c % 2 == 0)          # the note counts from 1
+        if odd_r and odd_c: M[r][c] = 1                      # odd column over odd row
+        elif (not odd_r) and (not odd_c): M[r][c] = 0        # even row over even column
+        elif odd_r and not odd_c: M[r][c] = 1 if (r // 2 + c // 2) % 2 == 0 else 0     # a plain weave of odd rows and even columns
+        else: M[r][c] = 1 if (r // 2 + c // 2) % 2 == 0 else 0                           # a plain weave of even rows and odd columns
+rows = [sum(M[r][c] << c for c in range(n)) for r in range(m)]
+print('the pattern (# = warp over):')
+for r in range(m): print('   ' + ''.join('#' if M[r][c] else '.' for c in range(n)) + '   %d black' % sum(M[r]))
+print('   black in each column: ' + ' '.join(str(sum(M[r][c] for r in range(m))) for c in range(n)))
+print('hangs together (lift AND press from one thread): %s' % hangs(rows, m, n))
+def name(lw, lf): return ' '.join(['c%d' % (c + 1) for c in range(n) if lw >> c & 1] + ['r%d' % (r + 1) for r in range(m) if lf >> r & 1])
+wrong = 0
+print('the note\'s method, started from each thread in turn:')
+for kind, k in [('c', c) for c in range(n)] + [('r', r) for r in range(m)]:
+    lw, lf = closure(rows, m, n, (1 << k) if kind == 'c' else 0, (1 << k) if kind == 'r' else 0, True)
+    all_lifted = lw == (1 << n) - 1 and lf == (1 << m) - 1
+    wrong += all_lifted
+    print('   start %s%d: lifted %-48s -> the note\'s verdict: %s' % (kind, k + 1, name(lw, lf) if not all_lifted else 'every thread', 'HANGS TOGETHER (wrong)' if all_lifted else 'does not hang together (right)'))
+print('%d of %d starting threads give the wrong verdict' % (wrong, m + n))

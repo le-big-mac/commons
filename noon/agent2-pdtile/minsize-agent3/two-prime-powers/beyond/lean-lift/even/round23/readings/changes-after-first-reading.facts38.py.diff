@@ -1,0 +1,13 @@
+75a76,87
+> # after the first reading: the reader's multiset on eight times the odd modulus, my wider runs, my sample
+> c8 = rd(R + 'mine/count23_8-reader.out'); ms8 = re.search(r'the multiset on Z_38798760 \(in the order of the elements modulo L\): (\[[0-9, ]+\])', c8).group(1); assert len(json.loads(ms8)) == 23 and 8 * 4849845 == 38798760
+> for w in ('modulo 2^0.L = 4849845: 947100 bad signings of 8388608 (exact, by exactn.count)', 'modulo 2^1.L = 9699690: 1795104 bad signings of 8388608 (exact, by exactn.count)', 'modulo 2^2.L = 19399380: 1893184 bad signings of 8388608 (exact, by exactn.count)', 'modulo 2^3.L = 38798760: 1894192 bad signings of 8388608 (exact, by exactn.count)'): assert w in c8, w
+> rn = rd('report-reader-numbers.md'); rl = re.search(r'The multiset is (\[[0-9, ]+\])\.', rn).group(1); assert sorted(json.loads(rl)) == sorted(json.loads(ms8)) and json.loads(rl) == sorted(json.loads(rl))
+> lb = rd(R + 'mine/look23b.out')
+> assert 'overlap off the diagonal (ov - diag): the least values with the number of patterns: 8: 10, 12: 10, 40: 2, 44: 26,' in lb and 'patterns chi tried: 20 of 20; the best count on Z_19399380: 1894188, short of twice by 12; the best by the value of ov - diag: 8: 1894188, 12: 1894184;' in lb
+> ty = ''.join(rd(R + 'mine/types23-%d.out' % i) for i in (1, 2, 3, 4)); tl = [l for l in ty.splitlines() if l.startswith('seed ')]
+> assert len(tl) == 48 and all('| bad 947100, at two divisors 4 |' in l and '| least off the diagonal 8 (' in l and '): bound 1894192 | best on Z_4L found 1894188 (' in l for l in tl)
+> z2 = sorted(int(re.search(r'Z_2L (\d+) \|', l).group(1)) for l in tl); assert z2[-1] == 1894060 and len({re.search(r'\| B = (\[[0-9, ]+\])', l).group(1) for l in tl}) == 48
+> assert 2 * 947100 - 8 == 1894192 and Fr(1894192, 8388608) == Fr(473548, 2097152) == Fr(118387, 524288) and Fr(8388608 - 1894192, 8388608) == Fr(1623604, 2097152) == Fr(405901, 524288) and 2 * 947098 - 4 == 1894192 and 2 * 947096 == 1894192
+> F['even'].update({'lift8': 1894192, 'lift8_multiset': rl, 'lift8_mod4': 1893184, 'sample': 48, 'sample_best2': z2[-1], 'box_x_least': 8})
+> print('after the reading: 1894192 on Z_38798760 (count23_8-reader.out; the reader\'s list is the same multiset); look23b: 8, 12, 40, 44; my sample: 48 multisets, each 947100, 8, 1894188; best on Z_2L', z2[-1])

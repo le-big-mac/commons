@@ -1,0 +1,9 @@
+zq = []; top2 = None
+for l in open('zq23.out').read().rstrip('\n').split('\n'):
+    if l.startswith('   the largest |F_q(empty)| by structure') or l.startswith('   the largest value by the number of single elements'): continue
+    mm = re.match(r'q = \d+: .*the values from the top: \[(\d+), (\d+)', l)
+    if mm: top2 = (mm.group(1), mm.group(2))
+    mv = re.match(r'   (\d+) = ', l)
+    if mv and mv.group(1) not in top2: continue
+    zq.append(l)
+assert len([l for l in zq if l.startswith('q = ')]) == 4 and len([l for l in zq if re.match(r'   (\d+) = ', l)]) == 2 + 2 + 5 + 5

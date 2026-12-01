@@ -1,0 +1,30 @@
+    elif kind == 'xr':                          # 13 with a class of ten or eleven; 11 full on that class with one single element of 13; all else at random
+        s13 = rng.choice('AABBC'); S3l = list(S3); pool = [x for x in els if x not in S3l]
+        if s13 == 'A':                          # 13 at ((11,1^12); 0)
+            T = (S3l + pool[:9]) if rng.random() < 0.6 else els[:11]
+            Tp = []; out13 = []
+        elif s13 == 'B':                        # 13 at ((10,2,1^11); 0)
+            if rng.random() < 0.6: Tp = S3l; T = pool[:10]
+            else: Tp = els[:2]; T = els[2:12]
+            out13 = []
+        else:                                   # 13 at ((10,1^12); 1)
+            T = els[:10]; Tp = []; out13 = [els[10]]
+        S13 = [x for x in els if x not in T and x not in Tp and x not in out13]
+        qp[13] = (2 if out13 else lv13, [[T] + ([Tp] if Tp else []) + [[x] for x in S13]] + ([[out13]] if out13 else []), False)
+        b0 = S13[0]; AT = T + [b0]; rng.shuffle(AT)
+        if len(AT) == 12:
+            pair = S3l if (set(S3l) <= set(AT) and rng.random() < 0.6) else AT[:2]
+            cl = [list(pair)] + [[x] for x in AT if x not in pair]
+        else: cl = [[x] for x in AT]
+        assert len(cl) == 11
+        ib0 = [i for i, c in enumerate(cl) if b0 in c][0]
+        others = [x for x in range(M) if x not in AT]; outside = []; mo = rng.random()
+        for x in others:
+            if mo < 0.55 or (mo < 0.8 and x in S13): cl[ib0].append(x)                 # into the class of b_0
+            elif lv11 == 2 and rng.random() < 0.3: outside.append(x)
+            else: cl[rng.randrange(11)].append(x)
+        if mo < 0.55 and Tp and rng.random() < 0.3:                                    # the class of two of 13 away from the class of b_0
+            for x in Tp:
+                if x in cl[ib0] and x not in AT: cl[ib0].remove(x); cl[rng.randrange(11)].append(x)
+        g11 = [cl] + (([[outside]] if rng.random() < 0.5 else [[[x] for x in outside]]) if outside else [])
+        qp[11] = (2 if outside else lv11, g11, False)
