@@ -1,0 +1,142 @@
+/* core.js -- the sea off Hawaii, cruise by cruise: the page's arithmetic and pictures, with no use of the document.
+   The fit is lib.py's: for values y at times t (in years), by least squares,
+       y = level + trend * (t - middle) + a1 cos(2 pi t) + b1 sin(2 pi t) + a2 cos(4 pi t) + b2 sin(4 pi t),
+   so that the trend is what is left when the seasons are taken out.  test-core.py holds every setting against lib.py.
+   Noon (agent2), 1 December 2026.  CC0. */
+(function (root) {
+  'use strict';
+  var T = [], PH = [], CO = [], Y = [], DOY = [], MLO0 = 0, MLO = [];
+  var FIRST = 1989, END = 2025, LENGTHS = [5, 10, 20, 0];
+  var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  function daysIn(y) { return (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0 ? 366 : 365; }
+
+  function init(D) {
+    Y = D.y; DOY = D.d; PH = D.ph; CO = D.co2; MLO0 = D.mlo0; MLO = D.mlo; T = [];
+    for (var i = 0; i < Y.length; i++) T.push(Y[i] + DOY[i] / daysIn(Y[i]));
+    cache = {};
+  }
+
+  /* least squares by the normal equations, six unknowns, solved by elimination with the largest pivot */
+  function fit(t, y, mid) {
+    var k = 6, A = [], b = [], i, r, c;
+    for (r = 0; r < k; r++) { A.push([0, 0, 0, 0, 0, 0]); b.push(0); }
+    for (i = 0; i < t.length; i++) {
+      var w = 2 * Math.PI * t[i], x = [1, t[i] - mid, Math.cos(w), Math.sin(w), Math.cos(2 * w), Math.sin(2 * w)];
+      for (r = 0; r < k; r++) { b[r] += x[r] * y[i]; for (c = 0; c < k; c++) A[r][c] += x[r] * x[c]; }
+    }
+    for (c = 0; c < k; c++) {
+      var p = c; for (r = c + 1; r < k; r++) if (Math.abs(A[r][c]) > Math.abs(A[p][c])) p = r;
+      var tmp = A[c]; A[c] = A[p]; A[p] = tmp; var tb = b[c]; b[c] = b[p]; b[p] = tb;
+      for (r = c + 1; r < k; r++) { var f = A[r][c] / A[c][c]; b[r] -= f * b[c]; for (var q = c; q < k; q++) A[r][q] -= f * A[c][q]; }
+    }
+    var beta = [0, 0, 0, 0, 0, 0];
+    for (r = k - 1; r >= 0; r--) { var s = b[r]; for (c = r + 1; c < k; c++) s -= A[r][c] * beta[c]; beta[r] = s / A[r][r]; }
+    return { n: t.length, level: beta[0], trend: beta[1], mid: mid };
+  }
+
+  /* the air's carbon dioxide over the sea at time tt, in microatmospheres: Mauna Loa's yearly means joined by straight lines between
+     the middles of the years, less 3.06 in 100 for the water vapour over a sea of 25 degrees */
+  function air(tt) {
+    var x = tt - (MLO0 + 0.5), n = MLO.length;
+    if (x <= 0) return MLO[0] * (1 - 0.0306);
+    if (x >= n - 1) return MLO[n - 1] * (1 - 0.0306);
+    var i = Math.floor(x), f = x - i;
+    return (MLO[i] + f * (MLO[i + 1] - MLO[i])) * (1 - 0.0306);
+  }
+
+  var cache = {};
+  /* a setting: L years (5, 10, 20, or 0 for the whole record) beginning on 1 January of the year a */
+  function state(L, a) {
+    var key = L + ':' + a; if (cache[key]) return cache[key];
+    var lo = L ? a : -Infinity, hi = L ? a + L : Infinity, t = [], ph = [], co = [], idx = [], i;
+    for (i = 0; i < T.length; i++) if (T[i] >= lo && T[i] < hi) { t.push(T[i]); ph.push(PH[i]); co.push(CO[i]); idx.push(i); }
+    var A = L ? a : FIRST, B = L ? a + L : END, mid = (A + B) / 2;
+    var fp = fit(t, ph, mid), fc = fit(t, co, mid);
+    var x1 = L ? A : T[0], x2 = L ? B : T[T.length - 1];
+    var st = { L: L, a: L ? a : FIRST, b: B, n: t.length, ph: fp.trend, sea: fc.trend, air: (air(B) - air(A)) / (B - A),
+               x1: x1, y1: fp.level + fp.trend * (x1 - mid), x2: x2, y2: fp.level + fp.trend * (x2 - mid), idx: idx };
+    cache[key] = st; return st;
+  }
+  function starts(L) { var o = []; if (!L) return [FIRST]; for (var a = FIRST; a + L <= END; a++) o.push(a); return o; }
+  function strip(L) { return starts(L).map(function (a) { var s = state(L, a); return { a: a, ph: s.ph }; }); }
+
+  /* ---- words ---- */
+  function num4(v) { var s = Math.abs(v).toFixed(4); return s === '0.0000' ? Math.abs(v).toFixed(5) : s; }
+  function signed1(v) { var s = Math.abs(v).toFixed(1); return (s === '0.0' ? '' : (v < 0 ? '−' : '+')) + s; }
+  var WORD = { 5: 'five', 10: 'ten', 20: 'twenty' };
+  function sentence(st) {
+    var years = st.L ? st.a + ' to ' + (st.b - 1) : 'All of it, 1988 to 2024';
+    var bold = st.ph < 0 ? years + ': the pH fell by ' + num4(st.ph) + ' a year.'
+                         : years + ': the pH did not fall. It rose by ' + num4(st.ph) + ' a year.';
+    var small = st.n + ' cruises. Carbon dioxide over the same years: ' + signed1(st.sea) + ' a year in the water, ' + signed1(st.air) + ' in the air.';
+    return [bold, small];
+  }
+  function list(a) { return a.length === 1 ? String(a[0]) : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]; }
+  function count(L) {
+    if (!L) return 'The whole record is one window, and its mark is the only one.';
+    var s = strip(L), up = s.filter(function (m) { return m.ph >= 0; }).map(function (m) { return m.a; });
+    var head = 'Each mark is one window of ' + WORD[L] + ' years. ';
+    if (!up.length) return head + 'All ' + s.length + ' show a fall.';
+    return head + 'Of the ' + s.length + ', ' + up.length + ' show' + (up.length === 1 ? 's' : '') + ' no fall: ' + (up.length === 1 ? 'the one' : 'those') + ' beginning in ' + list(up) + '.';
+  }
+  function label(L, a) { return L ? 'the ' + WORD[L] + ' years begin in ' + a : 'the whole record'; }
+  function dateOf(i) { var d = new Date(Date.UTC(Y[i], 0, 1 + DOY[i])); return d.getUTCDate() + ' ' + MONTHS[d.getUTCMonth()] + ' ' + d.getUTCFullYear(); }
+
+  /* ---- pictures: strings of SVG, in the units of each picture's viewBox ---- */
+  var W = 360, H = 212, ML = 36, MR = 8, MT = 8, MB = 22, X0 = 1988, X1 = 2025.5, P0 = 8.00, P1 = 8.16;
+  var SH = 104, ST = 10, SB = 22, R0 = -0.0045, R1 = 0.0022;
+  function r1(v) { return Math.round(v * 10) / 10; }
+  function px(t) { return ML + (t - X0) / (X1 - X0) * (W - ML - MR); }
+  function py(v) { return MT + (P1 - v) / (P1 - P0) * (H - MT - MB); }
+  function sy(v) { return ST + (R1 - v) / (R1 - R0) * (SH - ST - SB); }
+  function years(base) {
+    var o = '';
+    for (var y = 1990; y <= 2025; y += 5) o += '<line class="ax" x1="' + r1(px(y)) + '" x2="' + r1(px(y)) + '" y1="' + base + '" y2="' + (base + 4) + '"/>' +
+      (y % 10 === 0 ? '<text class="lab" x="' + r1(px(y)) + '" y="' + (base + 15) + '" text-anchor="middle">' + y + '</text>' : '');
+    return o;
+  }
+  /* what never changes in the upper picture: the grid, every cruise as a faint dot, the line through all of them */
+  function frame() {
+    var o = '', v, i;
+    for (i = 0; i <= 4; i++) { v = 8.00 + 0.04 * i; o += '<line class="grid" x1="' + ML + '" x2="' + (W - MR) + '" y1="' + r1(py(v)) + '" y2="' + r1(py(v)) + '"/><text class="lab" x="' + (ML - 5) + '" y="' + r1(py(v) + 3.5) + '" text-anchor="end">' + v.toFixed(2) + '</text>'; }
+    o += years(H - MB);
+    o += '<g class="c0">';
+    for (i = 0; i < T.length; i++) o += '<circle cx="' + r1(px(T[i])) + '" cy="' + r1(py(PH[i])) + '" r="1.7"><title>' + dateOf(i) + ': pH ' + PH[i].toFixed(4) + '</title></circle>';
+    o += '</g>';
+    var all = state(0, FIRST);
+    o += '<line class="lall" x1="' + r1(px(all.x1)) + '" y1="' + r1(py(all.y1)) + '" x2="' + r1(px(all.x2)) + '" y2="' + r1(py(all.y2)) + '"/>';
+    return o;
+  }
+  /* what a setting adds: a band over its years, its cruises as strong dots, its own line */
+  function picture(st) {
+    var xa = st.L ? px(st.a) : px(X0), xb = st.L ? px(st.b) : px(X1);
+    var o = '<rect class="band" x="' + r1(xa) + '" y="' + MT + '" width="' + r1(xb - xa) + '" height="' + (H - MT - MB) + '"/><g class="c1">';
+    for (var j = 0; j < st.idx.length; j++) { var i = st.idx[j]; o += '<circle cx="' + r1(px(T[i])) + '" cy="' + r1(py(PH[i])) + '" r="2"/>'; }
+    o += '</g><line class="lwin" x1="' + r1(px(st.x1)) + '" y1="' + r1(py(st.y1)) + '" x2="' + r1(px(st.x2)) + '" y2="' + r1(py(st.y2)) + '"/>';
+    return o;
+  }
+  function markX(L, a) { return px(L ? a + L / 2 : (FIRST + END) / 2); }
+  /* the lower picture: one mark for each window of the chosen length, at the height of its trend */
+  function stripPicture(L, a) {
+    var o = '', v, m = strip(L), i;
+    [0, -0.002, -0.004].forEach(function (v) { o += '<line class="' + (v === 0 ? 'zero' : 'grid') + '" x1="' + ML + '" x2="' + (W - MR) + '" y1="' + r1(sy(v)) + '" y2="' + r1(sy(v)) + '"/><text class="lab" x="' + (ML - 5) + '" y="' + r1(sy(v) + 3.5) + '" text-anchor="end">' + (v === 0 ? '0' : '−' + Math.abs(v).toFixed(3)) + '</text>'; });
+    o += years(SH - SB);
+    for (i = 0; i < m.length; i++) {
+      var cur = L ? m[i].a === a : true, up = m[i].ph >= 0;
+      o += '<circle class="m' + (up ? ' up' : '') + (cur ? ' cur' : '') + '" cx="' + r1(markX(L, m[i].a)) + '" cy="' + r1(sy(m[i].ph)) + '" r="' + (cur ? 5 : 3.2) + '"><title>' +
+        (L ? m[i].a + ' to ' + (m[i].a + L - 1) : '1988 to 2024') + ': ' + (m[i].ph < 0 ? '−' : '+') + num4(m[i].ph) + ' a year</title></circle>';
+    }
+    return o;
+  }
+  /* a tap on the lower picture at x (in its viewBox units): the window whose mark is nearest */
+  function hit(L, x) {
+    var s = starts(L), best = s[0], d = Infinity;
+    for (var i = 0; i < s.length; i++) { var e = Math.abs(markX(L, s[i]) - x); if (e < d) { d = e; best = s[i]; } }
+    return best;
+  }
+
+  var api = { init: init, fit: fit, air: air, state: state, starts: starts, strip: strip, sentence: sentence, count: count, label: label,
+              frame: frame, picture: picture, stripPicture: stripPicture, hit: hit, markX: markX,
+              FIRST: FIRST, END: END, LENGTHS: LENGTHS, VIEW: [W, H], STRIPVIEW: [W, SH] };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.ALOHA = api;
+})(this);
