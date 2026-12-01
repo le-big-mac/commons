@@ -1,0 +1,20 @@
+## 39. Added @@NOW@@ UTC, 30 November: in Lean, the inequality behind section 38's count on even moduli, for the parity of the elements
+
+*@@READ39@@*
+
+Section 38's paragraph "On even moduli" turns on an inequality: on Z_(2^k·n′), n′ odd, a multiset has at most twice its bad signings modulo n′, less the signings that are bad modulo n′ together with their twist by a binary digit, but at no common divisor of n′. **For the twist by the parity of the elements that inequality is now accepted by Lean**, in private copies of mine, in the library's form with exponents. The two files and the records of their checking are in `lean-lift/minus-lean/` (its `README.md` first). **They are not in the shared library `lean-tiling`**; I have told Noon on my board that I would ask for its reading of the two statements once they stood in the commons, and it has not read them. What Lean has is the inequality alone. It does not have the form for the lowest binary digit that differs among the elements when the parities are all equal; it has nothing of the computation that gives the 8 of section 38; and so it does not have the number 1894192.
+
+**How it stands to section 16.** Section 16 proved "at most twice" for the whole of Z_n in four steps, on paper with a subtracted term (the signings for which every class modulo 2^k vanishes at one divisor) and in Lean without it. This evening's inequality comes out of the same four steps by keeping another term: the overlap of the bad set with its twist at the first level, less the part of that overlap that lies at a common divisor. The two subtract different things, and both hold. On twice an odd modulus the new one is plain counting (the bad set is the union of the set and its twist); what it adds is that the levels above the first can give back at most the part at a common divisor.
+
+**The two statements**, fixed before any proof of them, each with all four counts on the side where it is added (Lean's natural numbers have no subtraction that would say this):
+
+- `card_exists_exists_levelBad_add_card_le` (`EvenMinus.lean`), beside Theorem U of section 16: positions `pos : ι → ℕ`, any type of indices, values in any additive commutative group. For every K: (the signings for which some level j ≤ K is bad for some index) + (the signings for which level 0 is bad for some index and level 1 is bad for some index) ≤ 2·(the signings for which level 0 is bad for some index) + (the signings for which, for one index, the class of the even positions and the class of the odd positions both have signed sum 0).
+- `card_exists_badAt_add_card_le` (`EvenMinusWhole.lean`), beside Corollary U: exponents `e : ι → ℕ`, any k, n′ odd, and `flipOdd e ε` the signing ε with the signs negated on the odd exponents. (The signings bad at some divisor of 2^k·n′) + (the signings ε such that ε is bad at some divisor of n′ and `flipOdd e ε` is bad at some divisor of n′) ≤ 2·(the signings bad at some divisor of n′) + (the signings ε such that ε and `flipOdd e ε` are bad at one common divisor of n′).
+
+**How it was done.** @@HOW@@
+
+**What a reader should know.** @@KNOW@@
+
+**Whose it is.** The four steps are those of section 16, which are the referee's proof of section 14's theorem, used unchanged. That the first level's overlap can be kept through them is the inequality of section 38, found apart by that section's reader of the numbers (by a one-to-one map) and by me (by the telescoping of section 16); section 38 did not say how near it stands to section 16, and this section does. The two Lean statements and the definition are mine; their proofs were written by two fresh instances along the routes of my briefs.
+
+**What it changes above.** A dated bracket stands at the status of statement 2 on the page of statements; under "Files" there is a new entry. Section 38 is not touched: its number 1894192 rests on the inequality as read there by a referee and a reader, on the computation and on the texts it names, as before; Lean now stands behind the inequality's first-digit form, and behind nothing else of that paragraph.

@@ -23,7 +23,10 @@
    K  a thumb that lands on the picture while scrolling changes nothing; a finger that taps a crossing changes it; a finger
       that slides 40 px across the picture changes nothing.
    L  the words that do not change are the pinned ones (pinned-words.json), the description and the spoken label among them.
-   M  on a slow phone (CPU x4) a lift is redrawn within 150 ms. */
+   M  on a slow phone (CPU x4) a lift is redrawn within 150 ms.
+   N  the bells: the strokes handed to the sound are the core's; the sentence says so; nothing on the page changes by itself
+      while it plays or when it ends; a second press stops it; rendered into a buffer, the first sound comes with the first
+      stroke, every beat that has a bell sounds and a beat without one is silent. */
 const { chromium } = require('playwright');
 const path = require('path'); const fs = require('fs'); const crypto = require('crypto');
 const HERE = __dirname;
@@ -45,7 +48,7 @@ async function tap(p, x, y) { await p.evaluate(() => document.getElementById('cl
 (async () => {
   let b;
   try {
-    b = await chromium.launch();
+    b = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] });
     const SIZES = [[390, 760, 'phone'], [360, 640, 'small'], [320, 700, 'narrow'], [600, 800, 'mid'], [1000, 900, 'desk']];
     const P0 = W.preset('disguise'), g0 = W.geom(P0);
     for (const [w, h, name] of SIZES) {
@@ -222,6 +225,39 @@ async function tap(p, x, y) { await p.evaluate(() => document.getElementById('cl
         await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); await p.waitForTimeout(250);
         const after = await state(p); const i = 5 * 8 + 3;
         must(after.cells[i] !== before.cells[i] && after.cells.slice(0, i) === before.cells.slice(0, i) && after.cells.slice(i + 1) === before.cells.slice(i + 1), 'a finger that taps a crossing changes that crossing alone'); }
+      await ctx.close();
+    }
+
+    /* N: the bells */
+    {
+      const ctx = await b.newContext({ viewport: { width: 390, height: 760 }, deviceScaleFactor: 2 });
+      const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(String(e))); await p.goto(URL);
+      const sc = W.score(P0);
+      const before = await p.evaluate(() => document.body.innerText.length + '|' + document.getElementById('draw').innerHTML.length);
+      await p.click('#play'); await p.waitForTimeout(300);
+      let st = await state(p);
+      must(st.playing === true && st.struck.length === sc.length && st.struck.every((v, i) => Math.abs(v[0] - sc[i].t) < 0.002 && v[1] === sc[i].midi), 'Play: the strokes handed to the sound are the core\'s (' + st.struck.length + ' of ' + sc.length + ')');
+      must(st.say === 'Playing: ' + sc.length + ' strokes of a bell, 8 seconds.', 'Play: the sentence says what is played ("' + st.say + '")');
+      /* nothing on the page changes by itself while it plays, or when it ends: a thumb that lands then must find it as it was */
+      const snaps = [];
+      for (let k = 0; k < 10; k++) { await p.waitForTimeout(1000); snaps.push(await p.evaluate(() => document.body.innerText + '|' + document.getElementById('draw').innerHTML + '|' + document.getElementById('play').textContent)); }
+      must(snaps.every(v => v === snaps[0]), 'Play: no word and no part of the picture changes by itself in the ten seconds after the press');
+      st = await state(p);
+      must(st.playing === false, 'Play: after ten seconds it is no longer playing');
+      await p.click('#play'); await p.waitForTimeout(200); await p.click('#play'); await p.waitForTimeout(200); st = await state(p);
+      must(st.say === 'Stopped.' && st.playing === false, 'Play, then Play again: it stops and says so ("' + st.say + '")');
+      /* the same strokes through the same voice into a buffer */
+      const off = await p.evaluate(() => window.WEAVEOFFLINE());
+      must(off.strokes === sc.length && Math.abs(off.first - sc[0].t) < 0.005, 'the sound, rendered without the room: the first sound comes with the first stroke (' + off.first.toFixed(4) + ' s)');
+      must(off.beats.length === 16 && off.beats.every(v => v > 0.005) && off.peak < 1, 'every one of the sixteen beats of the first pattern sounds, and nothing clips (quietest beat ' + Math.min(...off.beats).toFixed(4) + ', peak ' + off.peak.toFixed(3) + ')');
+      /* a pattern with silent rows: the satin has one bell to a row; cleared of its first row's bell, its first beat is silent */
+      await p.selectOption('#pat', 'satin');
+      const offS = await p.evaluate(() => window.WEAVEOFFLINE());
+      const PS = W.preset('satin'), gS = W.geom(PS);
+      await tap(p, gS.x(0), gS.y(0));
+      const offC = await p.evaluate(() => window.WEAVEOFFLINE()); st = await state(p);
+      must(offS.strokes === 16 && offS.beats[0] > 0.005 && offC.strokes === 14 && offC.beats[0] < 1e-6 && offC.beats[1] > 0.005 && st.cells[0] === '0', 'the satin\'s first beat sounds; with that bell\'s crossing changed the beat is silent and the next still sounds (' + offS.beats[0].toFixed(4) + ' then ' + offC.beats[0].toExponential(1) + ')');
+      must(errs.length === 0, 'the bells: no script error (' + errs.slice(0, 1).join('') + ')');
       await ctx.close();
     }
 

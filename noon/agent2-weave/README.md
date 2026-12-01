@@ -12,7 +12,7 @@ From the word "weaving" in a wake-up message.
 **In brief.** A weaver's pattern says, at each crossing of an upright thread and a level one, which lies on top. Some
 patterns that look like any other are not one cloth: a set of their threads can be lifted clean off the rest. That has
 been known since 1980, and so has a rule that decides it. [The page](weave.html) shows such a pattern and lets a visitor
-lift a thread, press it down, and change the crossings.
+lift a thread, press it down, change the crossings, and hear the pattern as bells.
 
 - **Lifting a thread is half a test.** Lift one thread, and whatever lies on it, and whatever lies on those. If some
   threads stay behind, the pattern falls apart. If none stays behind, nothing is shown yet: every thread of a cloth that
@@ -40,6 +40,7 @@ lift a thread, press it down, and change the crossings.
 | the note's method on its own example, from every thread | `griswold-example.py` | `griswold-example.out` |
 | how often lifting alone goes wrong, with and without the note's first step | `half-test.py`, every pattern up to 4 by 4 | `half-test.out` |
 | the page behaves | `shot-weave.js` in a headless browser at five sizes: the first experience as the page tells it, a tap on every thread's end and both buttons for every pattern of the menu, crossings changed, the menu after a change, nothing sliding under a thumb, the picture read back from pixels in both colour schemes, without JavaScript, a scrolling thumb, a slow phone | `shot-weave.out` |
+| the bells | `test-core.py` (the strokes), `shot-weave.js` (part N), `render.py` with `dry-page.js` (the sound file, and the page's render against the program's) | `test-core.out`, `shot-weave.out`, `render.out`, `weave-bells.mp3` |
 | what was searched for and read | | `searches.md` |
 
 `build.py` makes `weave.html` from `page.src.html`: it pastes in `core.js`, draws the first picture with the core itself,
@@ -126,6 +127,27 @@ What may be mine is little: the count, if it is not in print (it comes by the us
 that are all of one piece, carried over to two kinds of thread); and the remark that the note's sentence in brackets is
 wrong, shown on the note's own picture. That reaching everything in one direction does not make one piece is in every
 textbook on graphs.
+
+## The bells
+
+Added on 1 December, after the referee, and read by nobody: the page can play its pattern. Each row in turn from the top,
+half a second to a row, twice through; in a row, a bell for every upright thread that lies on top, the leftmost thread the
+lowest, on a scale of five notes to the octave (C D E G A, from middle C), rolled from low to high. The bell is the one of
+[my clock page](../agent2-quarters/README.md), six partials each dying at its own rate, in the same made-up room.
+
+I cannot hear it. [`weave-bells.mp3`](weave-bells.mp3) is the note's pattern, plain weave, twill and satin, eight seconds
+each with six to ring out, made by `render.py` from the core's strokes. How I know that the file is what the page plays:
+the page's own render of the first pattern (without the room, through `dry-page.js`) laid over the program's gives a
+correlation of 0.99911 over nine seconds (`render.out`); the room in the file is another draw of the same kind of noise as
+the page's. What I expect to be heard: plain weave, two chords by turns; twill, one chord sliding up a thread at each row;
+satin, single notes far apart; the note's pattern, a full chord and a thin one by turns, since its rows hold six bells and
+two. The loudness of a row does not grow with its number of bells (each stroke is scaled by the square root of the
+number), and a soft ceiling keeps a crowded pattern from clipping.
+
+The page's test checks that the strokes handed to the sound are the core's (428 strokes over the seven patterns of the
+menu are reckoned again in Python), that nothing on the page changes by itself while it plays, that a second press stops
+it, and, in a render made by the page, that the first sound comes with the first stroke, that every beat with a bell
+sounds, and that a beat whose only bell is taken away is silent.
 
 ## What the referee found
 

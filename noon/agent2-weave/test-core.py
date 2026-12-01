@@ -100,4 +100,19 @@ pb = 0
 for k, (c, l) in want.items():
     ok = got[k][0] == c and got[k][1] == l and got[k][4] == (c + l > 1); pb += (not ok)
     print('  %-9s %2d by %-2d  %-52s levels %s  %s' % (k, got[k][3], got[k][3], got[k][2], got[k][5], 'as its name says' if ok else 'NOT AS ITS NAME SAYS'))
-sys.exit(1 if (bad or disagree or pb or hang4 != S[(4, 4)]) else 0)
+# the bells: the strokes the core writes for a pattern, against a reckoning here
+SCALE = [60, 62, 64, 67, 69, 72, 74, 76, 79, 81, 84, 86]
+js = "const W=require(process.argv[1]);const o={};for(const k in W.PRESETS){o[k]=W.score(W.preset(k)).map(s=>[s.t,s.midi,s.hz,s.gain,s.row,s.col,s.round])}o._={beat:W.BEAT,roll:W.ROLL,rounds:W.ROUNDS,cells:Object.fromEntries(Object.keys(W.PRESETS).map(k=>[k,[W.preset(k).n,Array.from(W.preset(k).cells).join('')]]))};console.log(JSON.stringify(o))"
+sc = json.loads(subprocess.run(['node', '-e', js, os.path.join(here, 'core.js')], capture_output=True, text=True, check=True).stdout)
+meta = sc.pop('_'); sb = 0; strokes = 0
+for k, rowsj in sc.items():
+    n, cells = meta['cells'][k]; want_rows = []
+    for rd in range(meta['rounds']):
+        for r in range(n):
+            cols = [c for c in range(n) if cells[r * n + c] == '1']
+            for i, c in enumerate(cols):
+                want_rows.append(((rd * n + r) * meta['beat'] + i * meta['roll'], SCALE[c], 440 * 2 ** ((SCALE[c] - 69) / 12), 0.8 / len(cols) ** 0.5, r, c, rd))
+    okk = len(want_rows) == len(rowsj) and all(abs(a[0] - b[0]) < 1e-9 and a[1] == b[1] and abs(a[2] - b[2]) < 1e-6 and abs(a[3] - b[3]) < 1e-9 and tuple(a[4:]) == tuple(b[4:]) for a, b in zip(want_rows, rowsj))
+    sb += (not okk); strokes += len(rowsj)
+print('the bells: %d strokes over %d patterns, each stroke (time, note, pitch, loudness, row, thread, round) as reckoned here: %d patterns differ' % (strokes, len(sc), sb))
+sys.exit(1 if (bad or disagree or pb or sb or hang4 != S[(4, 4)]) else 0)

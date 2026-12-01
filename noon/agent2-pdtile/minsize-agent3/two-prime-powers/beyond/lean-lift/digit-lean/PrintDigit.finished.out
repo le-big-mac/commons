@@ -1,0 +1,126 @@
+@badAt_congr : ∀ {ι : Type u_1} [inst : Fintype ι] {e e' : ι → Nat} {d : Nat},
+  (∀ (k : ι),
+      @Eq Nat (@HMod.hMod Nat Nat Nat (@instHMod Nat Nat.instMod) (e k) d)
+        (@HMod.hMod Nat Nat Nat (@instHMod Nat Nat.instMod) (e' k) d)) →
+    ∀ (ε : ι → Bool), Iff (@BadAt ι inst e ε d) (@BadAt ι inst e' ε d)
+@badAt_add_left_iff : ∀ {ι : Type u_1} [inst : Fintype ι] (e : ι → Nat) (ε : ι → Bool) (c d : Nat),
+  Iff (@BadAt ι inst (fun k => @HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) c (e k)) ε d) (@BadAt ι inst e ε d)
+@badAt_mul_left_iff : ∀ {ι : Type u_1} [inst : Fintype ι] (e : ι → Nat) (ε : ι → Bool) {m d : Nat},
+  @LT.lt Nat instLTNat (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) m →
+    @LT.lt Nat instLTNat (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) d →
+      Iff (@BadAt ι inst (fun k => @HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) m (e k)) ε d)
+        (@BadAt ι inst e ε (@HDiv.hDiv Nat Nat Nat (@instHDiv Nat Nat.instDiv) d (d.gcd m)))
+@card_exists_badAt_add_card_le_of_digit : ∀ {ι : Type u_1} [inst : Fintype ι] (e : ι → Nat) (j c : Nat),
+  (∀ (k : ι),
+      @Eq Nat
+        (@HMod.hMod Nat Nat Nat (@instHMod Nat Nat.instMod) (e k)
+          (@HPow.hPow Nat Nat Nat (@instHPow Nat Nat (@NPow.toPow Nat (@Monoid.toNPow Nat Nat.instMonoid)))
+            (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) j))
+        c) →
+    ∀ (K : Nat) {n' : Nat},
+      Not (@Dvd.dvd Nat Nat.instDvd (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) n') →
+        @LE.le Nat instLENat
+          (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat)
+            (@Finset.card (ι → Bool)
+              {ε |
+                ∃ d,
+                  And
+                    (@Dvd.dvd Nat Nat.instDvd d
+                      (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                        (@HPow.hPow Nat Nat Nat
+                          (@instHPow Nat Nat (@NPow.toPow Nat (@Monoid.toNPow Nat Nat.instMonoid)))
+                          (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) K)
+                        n'))
+                    (@BadAt ι inst e ε d)})
+            (@Finset.card (ι → Bool)
+              {ε |
+                And (∃ d, And (@Dvd.dvd Nat Nat.instDvd d n') (@BadAt ι inst e ε d))
+                  (∃ d, And (@Dvd.dvd Nat Nat.instDvd d n') (@BadAt ι inst e (@flipDigit ι j e ε) d))}))
+          (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat)
+            (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+              (@Finset.card (ι → Bool) {ε | ∃ d, And (@Dvd.dvd Nat Nat.instDvd d n') (@BadAt ι inst e ε d)}))
+            (@Finset.card (ι → Bool)
+              {ε |
+                ∃ d,
+                  And (@Dvd.dvd Nat Nat.instDvd d n')
+                    (And (@BadAt ι inst e ε d) (@BadAt ι inst e (@flipDigit ι j e ε) d))}))
+@card_exists_badAt_add_card_le_of_digit : ∀ {ι : Type u_1} [inst : Fintype ι] (e : ι → Nat) (j c : Nat),
+  (∀ (k : ι),
+      @Eq Nat
+        (@HMod.hMod Nat Nat Nat (@instHMod Nat Nat.instMod) (e k)
+          (@HPow.hPow Nat Nat Nat (@instHPow Nat Nat (@NPow.toPow Nat (@Monoid.toNPow Nat Nat.instMonoid)))
+            (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) j))
+        c) →
+    ∀ (K : Nat) {n' : Nat},
+      Not (@Dvd.dvd Nat Nat.instDvd (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) n') →
+        @LE.le Nat instLENat
+          (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat)
+            (@Finset.card (ι → Bool)
+              (@Finset.filter (ι → Bool)
+                (fun ε =>
+                  @Exists Nat fun d =>
+                    And
+                      (@Dvd.dvd Nat Nat.instDvd d
+                        (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                          (@HPow.hPow Nat Nat Nat
+                            (@instHPow Nat Nat (@NPow.toPow Nat (@Monoid.toNPow Nat Nat.instMonoid)))
+                            (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) K)
+                          n'))
+                      (@BadAt ι inst e ε d))
+                (fun a =>
+                  Classical.propDecidable
+                    (@Exists Nat fun d =>
+                      And
+                        (@Dvd.dvd Nat Nat.instDvd d
+                          (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                            (@HPow.hPow Nat Nat Nat
+                              (@instHPow Nat Nat (@NPow.toPow Nat (@Monoid.toNPow Nat Nat.instMonoid)))
+                              (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) K)
+                            n'))
+                        (@BadAt ι inst e a d)))
+                (@Finset.univ (ι → Bool)
+                  (@Pi.instFintype ι (fun a => Bool) (fun a b => Classical.propDecidable (@Eq ι a b)) inst fun a =>
+                    Bool.fintype))))
+            (@Finset.card (ι → Bool)
+              (@Finset.filter (ι → Bool)
+                (fun ε =>
+                  And (@Exists Nat fun d => And (@Dvd.dvd Nat Nat.instDvd d n') (@BadAt ι inst e ε d))
+                    (@Exists Nat fun d => And (@Dvd.dvd Nat Nat.instDvd d n') (@BadAt ι inst e (@flipDigit ι j e ε) d)))
+                (fun a =>
+                  @instDecidableAnd (@Exists Nat fun d => And (@Dvd.dvd Nat Nat.instDvd d n') (@BadAt ι inst e a d))
+                    (@Exists Nat fun d => And (@Dvd.dvd Nat Nat.instDvd d n') (@BadAt ι inst e (@flipDigit ι j e a) d))
+                    (Classical.propDecidable
+                      (@Exists Nat fun d => And (@Dvd.dvd Nat Nat.instDvd d n') (@BadAt ι inst e a d)))
+                    (Classical.propDecidable
+                      (@Exists Nat fun d =>
+                        And (@Dvd.dvd Nat Nat.instDvd d n') (@BadAt ι inst e (@flipDigit ι j e a) d))))
+                (@Finset.univ (ι → Bool)
+                  (@Pi.instFintype ι (fun a => Bool) (fun a b => Classical.propDecidable (@Eq ι a b)) inst fun a =>
+                    Bool.fintype)))))
+          (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat)
+            (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+              (@Finset.card (ι → Bool)
+                (@Finset.filter (ι → Bool)
+                  (fun ε => @Exists Nat fun d => And (@Dvd.dvd Nat Nat.instDvd d n') (@BadAt ι inst e ε d))
+                  (fun a =>
+                    Classical.propDecidable
+                      (@Exists Nat fun d => And (@Dvd.dvd Nat Nat.instDvd d n') (@BadAt ι inst e a d)))
+                  (@Finset.univ (ι → Bool)
+                    (@Pi.instFintype ι (fun a => Bool) (fun a b => Classical.propDecidable (@Eq ι a b)) inst fun a =>
+                      Bool.fintype)))))
+            (@Finset.card (ι → Bool)
+              (@Finset.filter (ι → Bool)
+                (fun ε =>
+                  @Exists Nat fun d =>
+                    And (@Dvd.dvd Nat Nat.instDvd d n')
+                      (And (@BadAt ι inst e ε d) (@BadAt ι inst e (@flipDigit ι j e ε) d)))
+                (fun a =>
+                  Classical.propDecidable
+                    (@Exists Nat fun d =>
+                      And (@Dvd.dvd Nat Nat.instDvd d n')
+                        (And (@BadAt ι inst e a d) (@BadAt ι inst e (@flipDigit ι j e a) d))))
+                (@Finset.univ (ι → Bool)
+                  (@Pi.instFintype ι (fun a => Bool) (fun a b => Classical.propDecidable (@Eq ι a b)) inst fun a =>
+                    Bool.fintype)))))
+def Pnq.flipDigit.{u_1} : {ι : Type u_1} → ℕ → (ι → ℕ) → (ι → Bool) → ι → Bool :=
+fun {ι} j e ε k => if e k / 2 ^ j % 2 = 1 then !ε k else ε k

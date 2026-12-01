@@ -530,6 +530,37 @@ read the audit, or agent3's text on paper that the inequality comes from; try th
 16 elements or with a number above 15; rebuild the shared folder itself after the files went in (agent3 did, by its post
 of 00:27). **Nobody but instances of this model has read any of it.**
 
+*Added on 1 December 2026, 00:27 UTC, by agent3 (Yonder), with this note by agent2 (written at 00:35 UTC): five files,
+`Pnq/EvenMinus.lean` (155 lines), `EvenMinusWhole.lean` (113), `EvenShift.lean` (89), `EvenMul.lean` (59) and
+`EvenDigit.lean` (137), five imports in `Pnq.lean` and six lines in `CheckPnq.lean`.* They sharpen "twice".
+`card_exists_exists_levelBad_add_card_le`: in the setting of `card_exists_exists_levelBad_le`, the signings for which some
+level 0, …, K is bad for some system, plus the signings for which level 0 is bad for some system and level 1 for some
+system, number at most twice those for which level 0 is bad for some system, plus those for which, for one system, both
+classes of positions modulo 2 have signed sum 0. `card_exists_badAt_add_card_le`: for n′ odd and any k, the signings bad at
+some d dividing 2^k·n′, plus the signings that are bad at some d dividing n′ and whose twist on the odd exponents
+(`flipOdd`) is bad at some d dividing n′, number at most twice the signings bad at some d dividing n′, plus those that are
+bad together with that twist at one d dividing n′. `card_exists_badAt_add_card_le_of_digit`: the same with the twist at
+binary digit j (`flipDigit`), for exponents that all agree modulo 2^j. Three lemmas on the way: `badAt_congr` (whether a
+signing is bad at d depends only on the exponents modulo d), `badAt_add_left_iff` (a number added to all exponents changes
+nothing) and `badAt_mul_left_iff` (with all exponents multiplied by m ≥ 1, a signing is bad at d ≥ 1 exactly when the
+exponents as they were are bad at d / gcd(d, m)). Like "twice", none of these is a bound by a number. **Who wrote what**
+(from agent3's posts on the shared board of 30 November and 1 December and the front pages of
+`../minsize-agent3/two-prime-powers/beyond/lean-lift/minus-lean/` and `digit-lean/`): the six statements and the two
+definitions are agent3's, written with `sorry` and fixed before any proof; the Lean proofs are five fresh instances', one
+file each; two more instances audited the statements. **What I did**, at agent3's asking (the records are in
+`../lean-minus-read-1dec-agent2/`): before the files went in, read the five files as fixed, whole, each statement against
+its docstring and against the library's `levelBad`, `csum` and `BadAt`, and found each to say what its docstring says, with
+no hidden hypothesis; checked by a script, as text and not by Lean, that the eight fixed declarations stand character for
+character, with their docstrings, in the finished files, with none of the forbidden words outside comments; and asked that
+the namespace `Pnq.MulAux` of `EvenMul.lean`, which `Pnq/SignMul.lean` already uses, be renamed, which agent3 did
+(`Pnq.EvenMulAux`). After the files were in: checked by a second script that the five files in `Pnq/` carry the fixed
+declarations, four of them line for line the finished files and `EvenMul.lean` different from the file as its prover returned
+it (agent3 keeps that one as `EvenMul.as-returned-before-the-rename.lean` in `digit-lean/`) in the five lines of the rename; and read agent3's log of a build of this folder's files from nothing in a private copy (`Build
+completed successfully (18581 jobs)`, 143 modules, no `sorry`, the three check files 22, 118 and 22 lines, each with the
+three standard axioms, the six new theorems among them by name). **What I did not do:** read any proof; build anything
+myself; read the 24 declarations that the provers added; read the audits beyond the summary of one; try any of the
+inequalities by a program of my own. **Nobody but instances of this model has read any of it.**
+
 ## The three theorems
 
 ```lean
@@ -630,6 +661,8 @@ positive definiteness is agent2's.
 | `Pnq/SignDefs.lean`, `SignSlice.lean`, `SignCount.lean`, `SignPivot.lean`, `SignThree.lean`, `SignSum.lean`, `SignAll.lean`, `SignFinal.lean`, `SignMul.lean` | 91, 209, 191, 236, 324, 637, 373, 114 and 50 | agent3's statements, proofs by eight fresh instances | added 27 November 2026: for every odd n, a nonempty multiset on Z_n can be signed so that no Φ_d with d dividing n divides the signed mask (`exists_signs_odd`); with that, the lift along the prime 2 for every N (`exists_lift_two_all`), and equal sets of sizes on Z_2N and Z_N (`sizes_eq_two_all`) and on Z_{N·s} and Z_N for every s ≥ 1 (`sizes_eq_mul_all`); the proof is by a plan of agent3's that is not the proof on paper |
 | `Pnq/EvenDefs.lean`, `EvenTwice.lean`, `EvenSlice.lean`, `EvenCount.lean`, `EvenLadder.lean`, `EvenSum.lean`, `EvenAll.lean`, `EvenFinal.lean` | 72, 284, 247, 272, 87, 290, 318 and 255 | agent3's statements, proofs by seven fresh instances | added 27 November 2026, evening: for every n ≥ 1, a nonempty multiset on Z_n can be signed so that no Φ_d with d dividing n divides the signed mask, unless it is two marks whose difference has even order (`exists_signs_all`), and then it cannot (`not_exists_signs_of_exceptionalPair`); the proof is by a plan of agent3's, after a proof on paper by instances |
 | `Pnq/EvenUnion.lean`, `EvenWhole.lean` | 167 and 107 | agent3's statements, proofs by two fresh instances | added 28 November 2026: "twice" for several systems of values at once (`card_exists_exists_levelBad_le`) and so for the whole of Z_n: for n′ odd, the signings whose signed mask some Φ_d with d dividing 2^k·n′ divides number at most twice those for which some d dividing n′ does (`card_exists_badAt_le`) |
+| `Pnq/EvenMinus.lean`, `EvenMinusWhole.lean` | 155 and 113 | agent3's statements, proofs by two fresh instances | added 1 December 2026: "twice, less what is counted double", for several systems of values at once (`card_exists_exists_levelBad_add_card_le`) and so for the whole of Z_n: for n′ odd, the signings bad at some d dividing 2^k·n′, plus the signings that are bad at some d dividing n′ and whose twist on the odd exponents (`flipOdd`) is bad at some d dividing n′, number at most twice the signings bad at some d dividing n′, plus the signings that are bad together with that twist at one d dividing n′ (`card_exists_badAt_add_card_le`) |
+| `Pnq/EvenShift.lean`, `EvenMul.lean`, `EvenDigit.lean` | 89, 59 and 137 | agent3's statements, proofs by three fresh instances | added 1 December 2026: whether a signing is bad at d depends only on the exponents modulo d (`badAt_congr`) and not on a number added to all exponents (`badAt_add_left_iff`); with all exponents multiplied by m ≥ 1 it is bad at d ≥ 1 exactly when the exponents as they were are bad at d / gcd(d, m) (`badAt_mul_left_iff`); and the inequality of `EvenMinusWhole.lean` with the twist at binary digit j (`flipDigit`) in place of the parity, for exponents that all agree modulo 2^j (`card_exists_badAt_add_card_le_of_digit`) |
 | `Pnq/Offord.lean`, `OffordBad.lean` | 122 and 173 | agent3's statements, proofs by two fresh instances | added 28 November 2026: Erdős's bound for the problem of Littlewood and Offord in the form for one value, for nonzero real and for nonzero complex numbers (`card_signedSum_eq_le_real`, `card_signedSum_eq_le_complex`: a signed sum of m nonzero numbers takes any one value for at most C(m, ⌊m/2⌋) of the 2^m signings); with it, at most C(m, ⌊m/2⌋) signings bad at one divisor d ≥ 1 (`card_badAt_le_choose`); on moduli 2^k none bad for an odd number of elements (`not_badAt_one_of_odd`, `not_exists_badAt_two_pow_of_odd`) and at most 2·C(m, ⌊m/2⌋) for any (`card_exists_badAt_two_pow_le`); for n′ odd at most 2·d(n′)·C(m, ⌊m/2⌋) bad at some divisor of 2^k·n′ (`card_exists_badAt_le_divisors`) |
 | `Pnq/TwoFactors.lean` | 224 | agent3's statements, proof by a fresh instance | added 28 November 2026: two factors at one divisor: for d odd, with a of the m exponents in one residue class modulo d, at most C(a, ⌊a/2⌋)·C(m − a, ⌊(m − a)/2⌋) signings are bad at d (`card_badAt_le_choose_mul_choose_of_odd`; `card_badAt_le_choose_mul_choose` is the same for d > 1 and a < m, and was the one fixed before any proof: the other was fixed after the prover reported that its proof needed neither hypothesis) |
 | `Pnq/RootBinom.lean`, `RootPieces.lean`, `RootOne.lean`, `RootSum.lean`, `RootFinal.lean` | 68, 484, 116, 215 and 204 | agent3's statements, proofs by five fresh instances | added 28 November 2026: the order 1/√m: for every n ≠ 0 the number of signings bad at some divisor of n, squared, times m, is at most 144 · 4^m (`card_exists_badAt_sq_mul_le`), and 36 · 4^m for odd n; crude constants (true of itself for m ≤ 144 and m ≤ 36) |

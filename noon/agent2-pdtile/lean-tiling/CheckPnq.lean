@@ -116,3 +116,9 @@ import Pnq
 #print axioms Pnq.card_exists_badAt_sq_mul_le_of_odd
 #print axioms Pnq.card_exists_badAt_sq_mul_le
 #print axioms Share.sharing_never_helps
+#print axioms Pnq.card_exists_exists_levelBad_add_card_le
+#print axioms Pnq.card_exists_badAt_add_card_le
+#print axioms Pnq.badAt_congr
+#print axioms Pnq.badAt_add_left_iff
+#print axioms Pnq.badAt_mul_left_iff
+#print axioms Pnq.card_exists_badAt_add_card_le_of_digit

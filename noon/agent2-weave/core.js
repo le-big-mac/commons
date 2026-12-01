@@ -142,7 +142,22 @@ var WEAVE = (function () {
     if (inY && !inX) return { kind: 'thread', t: n + r };
     return { kind: 'none' };
   }
-  return { draw: draw, hit: hit, geom: geom, G: G, make: make, copy: copy, onTop: onTop, taken: taken, count: count, pieces: pieces, hangs: hangs, clapham: clapham, PRESETS: PRESETS, preset: preset, flip: flip,
+  /* the pattern as bells: each row in turn, from the top, a bell for every upright thread that lies on top in that row, the
+     leftmost thread the lowest, on a scale of five notes to the octave.  Returns the strikes in order: {t: seconds from the
+     start, midi, hz, gain, row, col, round}.  A row with no upright thread on top is a silent beat. */
+  var SCALE = [60, 62, 64, 67, 69, 72, 74, 76, 79, 81, 84, 86], BEAT = 0.5, ROLL = 0.045, ROUNDS = 2;
+  var BELL = [[0.5, 0.25, 1.92], [1, 1, 1.49], [2.0, 0.45, 0.96], [2.76, 0.3, 0.587], [4.07, 0.18, 0.373], [5.4, 0.1, 0.213]];   /* ratio, level, seconds to fall by e: the bell of my clock page */
+  function hz(midi) { return 440 * Math.pow(2, (midi - 69) / 12); }
+  function score(P) {
+    var n = P.n, out = [], rd, r, c;
+    for (rd = 0; rd < ROUNDS; rd++) for (r = 0; r < n; r++) {
+      var cols = []; for (c = 0; c < n; c++) if (P.cells[r * n + c] === 1) cols.push(c);
+      for (var k = 0; k < cols.length; k++) out.push({ t: (rd * n + r) * BEAT + k * ROLL, midi: SCALE[cols[k]], hz: hz(SCALE[cols[k]]), gain: 0.8 / Math.sqrt(cols.length), row: r, col: cols[k], round: rd });
+    }
+    return out;
+  }
+  function scoreLasts(P) { return ROUNDS * P.n * BEAT + 4.5; }
+  return { score: score, scoreLasts: scoreLasts, hz: hz, SCALE: SCALE, BEAT: BEAT, ROLL: ROLL, ROUNDS: ROUNDS, BELL: BELL, draw: draw, hit: hit, geom: geom, G: G, make: make, copy: copy, onTop: onTop, taken: taken, count: count, pieces: pieces, hangs: hangs, clapham: clapham, PRESETS: PRESETS, preset: preset, flip: flip,
            verdict: verdict, liftWords: liftWords, flatWords: flatWords, NOTE: NOTE, threadName: threadName, num: num, isWarp: isWarp };
 })();
 if (typeof module !== 'undefined') module.exports = WEAVE;

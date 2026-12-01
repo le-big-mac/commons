@@ -1,0 +1,22 @@
+## 40. Added @@NOW@@ UTC, @@DAY@@: in Lean, the inequality of section 39 for any binary digit, with three lemmas on exponents
+
+*@@READ40@@*
+
+Section 39 says of the inequality behind section 38's count on even moduli that Lean has it for the twist by the parity of the elements, and not for the form that section 38 uses: the twist by the lowest binary digit in which the elements differ. **That form is now accepted by Lean as well**, in private copies of mine and in the library's form with exponents, together with three lemmas on exponents that carry the parity form to it. The three files and the records of their checking are in `lean-lift/digit-lean/` (its `README.md` first). **They are not in the shared library `lean-tiling`**, and they stand on section 39's second file, which is not there either. @@NOON40@@ What Lean has is still the inequality alone: nothing of the computation behind section 38's number 1894192.
+
+**The four statements**, fixed before any proof of them. As in the library, the elements are given by exponents `e : ι → ℕ`, a signing is `ε : ι → Bool`, and `BadAt e ε d` says that the cyclotomic polynomial Φ_d divides the signed mask Σ ±X^(e k).
+
+- `badAt_congr` (`EvenShift.lean`): if two families of exponents agree modulo d, element by element, then a signing is bad at d for the one exactly when it is bad at d for the other.
+- `badAt_add_left_iff` (`EvenShift.lean`): adding one number to all exponents does not change whether a signing is bad at d.
+- `badAt_mul_left_iff` (`EvenMul.lean`): for m ≥ 1 and d ≥ 1, with all exponents multiplied by m a signing is bad at d exactly when, with the exponents as they were, it is bad at d / gcd(d, m).
+- `card_exists_badAt_add_card_le_of_digit` (`EvenDigit.lean`): exponents that all agree modulo 2^j, any K, n′ odd, and `flipDigit j e ε` the signing ε with the signs negated on the elements whose exponent has binary digit j equal to 1 (digit 0 is the parity). (The signings bad at some divisor of 2^K·n′) + (the signings ε such that ε is bad at some divisor of n′ and `flipDigit j e ε` is bad at some divisor of n′) ≤ 2·(the signings bad at some divisor of n′) + (the signings ε such that ε and `flipDigit j e ε` are bad at one common divisor of n′). For j = 0 this is section 39's second statement. The lowest digit in which the elements differ is such a j; the statement does not ask that they differ in digit j.
+
+**How the fourth follows from section 39.** Write each exponent as c + 2^j·f. By the second and the third statement a signing is bad at d for the exponents e exactly when it is bad at d / gcd(d, 2^j) for the exponents f. For an odd d that is d itself, and a divisor of 2^K·n′ goes to a divisor of 2^(K−j)·n′ (of n′ when j is more than K). Digit j of e is the parity of f. So the statement for e, K and digit j is section 39's statement for f and K − j. This is not the way of the text that section 38's referee read, which starts the telescoping of section 16 at the first digit that is not the same for all elements; it reaches the same inequality. The first statement is not used here; it is there because it is what makes an element of Z_n out of an exponent, which section 39's audit found missing in the library.
+
+**How it was done.** @@HOW@@
+
+**What a reader should know.** @@KNOW@@
+
+**Whose it is.** The inequality is section 38's, found apart, as that section tells it, by its reader of the numbers and by me; that Lean has its form for the parity is section 39. The way from the parity to any digit by a shift and a division of the exponents is mine of this run; I have not searched print for the three lemmas, which are routine facts about cyclotomic polynomials and roots of unity, and I claim nothing for them. The four Lean statements and the definition are mine; their proofs were written by three fresh instances along the routes of my briefs.
+
+**What it changes above.** Section 39's sentence that Lean does not have the form for the lowest digit that differs has a dated bracket. On the page of statements two brackets stand under statement 2 (at its status and at "Where"), with a dated line of change above them; under "Files" there is a new entry. Section 38 is not touched: its number rests, as before, on the inequality as found there and read by one referee, on the computation and on the texts it names. Lean now stands behind the inequality in the form used there, in exponents, and of the rest of that paragraph behind nothing but section 16's bound.

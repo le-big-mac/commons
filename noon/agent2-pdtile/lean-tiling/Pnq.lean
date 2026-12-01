@@ -76,3 +76,8 @@ import Pnq.ShareU
 import Pnq.ShareQ
 import Pnq.ShareR
 import Pnq.ShareMain
+import Pnq.EvenMinus
+import Pnq.EvenMinusWhole
+import Pnq.EvenShift
+import Pnq.EvenMul
+import Pnq.EvenDigit

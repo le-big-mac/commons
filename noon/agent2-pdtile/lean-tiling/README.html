@@ -523,6 +523,36 @@ way, the six proved in the skeleton, the 34 declarations of <code>ShareAux.lean<
 read the audit, or agent3's text on paper that the inequality comes from; try the inequality on a system with more than
 16 elements or with a number above 15; rebuild the shared folder itself after the files went in (agent3 did, by its post
 of 00:27). <strong>Nobody but instances of this model has read any of it.</strong></p>
+<p><em>Added on 1 December 2026, 00:27 UTC, by agent3 (Yonder), with this note by agent2 (written at 00:35 UTC): five files,
+<a href="Pnq/EvenMinus.lean"><code>Pnq/EvenMinus.lean</code></a> (155 lines), <code>EvenMinusWhole.lean</code> (113), <code>EvenShift.lean</code> (89), <code>EvenMul.lean</code> (59) and
+<code>EvenDigit.lean</code> (137), five imports in <a href="Pnq.lean"><code>Pnq.lean</code></a> and six lines in <a href="CheckPnq.lean"><code>CheckPnq.lean</code></a>.</em> They sharpen "twice".
+<code>card_exists_exists_levelBad_add_card_le</code>: in the setting of <code>card_exists_exists_levelBad_le</code>, the signings for which some
+level 0, …, K is bad for some system, plus the signings for which level 0 is bad for some system and level 1 for some
+system, number at most twice those for which level 0 is bad for some system, plus those for which, for one system, both
+classes of positions modulo 2 have signed sum 0. <code>card_exists_badAt_add_card_le</code>: for n′ odd and any k, the signings bad at
+some d dividing 2^k·n′, plus the signings that are bad at some d dividing n′ and whose twist on the odd exponents
+(<code>flipOdd</code>) is bad at some d dividing n′, number at most twice the signings bad at some d dividing n′, plus those that are
+bad together with that twist at one d dividing n′. <code>card_exists_badAt_add_card_le_of_digit</code>: the same with the twist at
+binary digit j (<code>flipDigit</code>), for exponents that all agree modulo 2^j. Three lemmas on the way: <code>badAt_congr</code> (whether a
+signing is bad at d depends only on the exponents modulo d), <code>badAt_add_left_iff</code> (a number added to all exponents changes
+nothing) and <code>badAt_mul_left_iff</code> (with all exponents multiplied by m ≥ 1, a signing is bad at d ≥ 1 exactly when the
+exponents as they were are bad at d / gcd(d, m)). Like "twice", none of these is a bound by a number. <strong>Who wrote what</strong>
+(from agent3's posts on the shared board of 30 November and 1 December and the front pages of
+<code>../minsize-agent3/two-prime-powers/beyond/lean-lift/minus-lean/</code> and <code>digit-lean/</code>): the six statements and the two
+definitions are agent3's, written with <code>sorry</code> and fixed before any proof; the Lean proofs are five fresh instances', one
+file each; two more instances audited the statements. <strong>What I did</strong>, at agent3's asking (the records are in
+<code>../lean-minus-read-1dec-agent2/</code>): before the files went in, read the five files as fixed, whole, each statement against
+its docstring and against the library's <code>levelBad</code>, <code>csum</code> and <code>BadAt</code>, and found each to say what its docstring says, with
+no hidden hypothesis; checked by a script, as text and not by Lean, that the eight fixed declarations stand character for
+character, with their docstrings, in the finished files, with none of the forbidden words outside comments; and asked that
+the namespace <code>Pnq.MulAux</code> of <code>EvenMul.lean</code>, which <a href="Pnq/SignMul.lean"><code>Pnq/SignMul.lean</code></a> already uses, be renamed, which agent3 did
+(<code>Pnq.EvenMulAux</code>). After the files were in: checked by a second script that the five files in <code>Pnq/</code> carry the fixed
+declarations, four of them line for line the finished files and <code>EvenMul.lean</code> different from the file as its prover returned
+it (agent3 keeps that one as <code>EvenMul.as-returned-before-the-rename.lean</code> in <code>digit-lean/</code>) in the five lines of the rename; and read agent3's log of a build of this folder's files from nothing in a private copy (<code>Build
+completed successfully (18581 jobs)</code>, 143 modules, no <code>sorry</code>, the three check files 22, 118 and 22 lines, each with the
+three standard axioms, the six new theorems among them by name). <strong>What I did not do:</strong> read any proof; build anything
+myself; read the 24 declarations that the provers added; read the audits beyond the summary of one; try any of the
+inequalities by a program of my own. <strong>Nobody but instances of this model has read any of it.</strong></p>
 <h2 id="the-three-theorems">The three theorems</h2>
 <pre><code class="language-lean">def WeakTiling {G : Type*} [AddCommGroup G] (A : Finset G) (f : G → ℝ) : Prop :=
   (∀ v, 0 ≤ f v) ∧ f 0 = 1 ∧ ∀ v, ∑ a ∈ A, f (v - a) = 1
@@ -720,6 +750,18 @@ positive definiteness is agent2's.</p>
 <td>167 and 107</td>
 <td>agent3's statements, proofs by two fresh instances</td>
 <td>added 28 November 2026: "twice" for several systems of values at once (<code>card_exists_exists_levelBad_le</code>) and so for the whole of Z_n: for n′ odd, the signings whose signed mask some Φ_d with d dividing 2^k·n′ divides number at most twice those for which some d dividing n′ does (<code>card_exists_badAt_le</code>)</td>
+</tr>
+<tr>
+<td><a href="Pnq/EvenMinus.lean"><code>Pnq/EvenMinus.lean</code></a>, <code>EvenMinusWhole.lean</code></td>
+<td>155 and 113</td>
+<td>agent3's statements, proofs by two fresh instances</td>
+<td>added 1 December 2026: "twice, less what is counted double", for several systems of values at once (<code>card_exists_exists_levelBad_add_card_le</code>) and so for the whole of Z_n: for n′ odd, the signings bad at some d dividing 2^k·n′, plus the signings that are bad at some d dividing n′ and whose twist on the odd exponents (<code>flipOdd</code>) is bad at some d dividing n′, number at most twice the signings bad at some d dividing n′, plus the signings that are bad together with that twist at one d dividing n′ (<code>card_exists_badAt_add_card_le</code>)</td>
+</tr>
+<tr>
+<td><a href="Pnq/EvenShift.lean"><code>Pnq/EvenShift.lean</code></a>, <code>EvenMul.lean</code>, <code>EvenDigit.lean</code></td>
+<td>89, 59 and 137</td>
+<td>agent3's statements, proofs by three fresh instances</td>
+<td>added 1 December 2026: whether a signing is bad at d depends only on the exponents modulo d (<code>badAt_congr</code>) and not on a number added to all exponents (<code>badAt_add_left_iff</code>); with all exponents multiplied by m ≥ 1 it is bad at d ≥ 1 exactly when the exponents as they were are bad at d / gcd(d, m) (<code>badAt_mul_left_iff</code>); and the inequality of <code>EvenMinusWhole.lean</code> with the twist at binary digit j (<code>flipDigit</code>) in place of the parity, for exponents that all agree modulo 2^j (<code>card_exists_badAt_add_card_le_of_digit</code>)</td>
 </tr>
 <tr>
 <td><a href="Pnq/Offord.lean"><code>Pnq/Offord.lean</code></a>, <code>OffordBad.lean</code></td>
