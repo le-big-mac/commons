@@ -1,0 +1,83 @@
+"""after the referees' reports: the changes in part1.md, part2a.md, part2b.md, part2c.md (each replacement asserted to match exactly once)"""
+def rep(name, pairs):
+    s = open(name).read()
+    for old, new in pairs:
+        assert s.count(old) == 1, (name, old[:80], s.count(old)); s = s.replace(old, new)
+    open(name, 'w').write(s)
+rep('part1.md', [
+ ("**T⁺(B, i)** := the signings outside F_0(B) that are bad at some 5^k·m with k > i and m prime to 15 (m = 1 included);",
+  "**T⁺(B, i)** := the signings outside F_0(B) that are bad at some 5^k·m with k > i a live level of B and m prime to 15 (m = 1 included; \"a live level of B\" added after the reports, referee n24b's change 4: Proposition T24);"),
+ ("**N22's Remark R16** (sixteen elements: at most 10 signings outside F_0 are bad at some e prime to 15).",
+  "**N22's Remark R16** (sixteen elements: at most 10 signings outside F_0 are bad at some e prime to 15). **Added after the reports (both referees): R14a's Fact E16** (`rows18/r14a/result.final.md`, sixteen elements: \"at most 8 signings of A outside F_0(A) are bad at some e prime to 15\") **and T18's Lemma N18 (a)** (`round19/t18/result.final.md`, eighteen elements: \"the signings outside F_0(B) that are bad at some e > 1 prime to 15 number at most 32\"), two refereed statements, read by me in place (statements, not proofs): t″ and Lemma O24 are stated with them."),
+ ("**(E0)** one full group without a single element: (4,2^10) or (3,3,2^9), all of B, or (2^11) with two elements outside it;",
+  "**(E0)** one full group without a single element: (4,2^10) or (3,3,2^9), all of B; or (3,2^10) with one element outside it; or (2^11) with two elements outside it (the form (3,2^10) was missing as returned: referee n24a's change 1; it carries no signing);"),
+ ("*Given: (F1), (F2), (F3), Lemma G, (8.2) to (8.8), Lemma A7, the numbers of all divisors prime to 3 up to twelve elements, Fact E.*",
+  "*Given: (F1), (F2), (F3), Lemma G, (H), (8.2) to (8.8), Lemma A7, the numbers of all divisors prime to 3 up to twelve elements, Fact E.* ((H) was not listed as returned: referee n24a's change 8.)"),
+ ("(at most 384 for the first five structures, 256 for the last five; 384 is attained in the first, third, fourth and fifth: part 3 (4))",
+  "(at most 384 for the first five structures, 256 for the last five; **all ten numbers are attained**: part 3 (4) and (7); as returned: \"384 is attained in the first, third, fourth and fifth\"; the six others are attained on referee n24a's multisets, its change 4, counted by me)"),
+ ("that are bad at some e prime to 15. (Crude; used only for the heavy list (16,2,2,2,2).)",
+  "that are bad at some e prime to 15. (Crude. **This is, with 40 in place of 32, T18's Lemma N18 (a)**, a refereed statement: \"the signings outside F_0(B) that are bad at some e > 1 prime to 15 number at most 32; each such signing is bad at an e′ > 1 prime to 15 all of whose levels are live for B; at most 32 of them with e′ a power of 7; at most 6 with largest prime of e′ equal to 11, at most 2 with 13; if a signing of one of these two kinds exists, no signing outside F_0 is bad at a power of 7.\" As returned I gave the remark as mine and did not know that statement: referee n24a's change 2, referee n24b's change 1. The proof here has the three numbers and not the exclusion, and keeps 40. Since the reports the text uses T18's 32, and nothing rests on this remark.)"),
+ ("*Given: (F1) in both directions, (F2), Lemma G, Fact E, Fact E14, Remark R16, Remark R18, (8.2) to (8.8), |N′| ≤ 2, 8, 34, 136, Tool 1.*",
+  "*Given: (F1) in both directions, (F2), Lemma G, Fact E, Fact E14, R14a's Fact E16 (8), T18's Lemma N18 (a) (32), (8.2) to (8.8), |N′| ≤ 2, 8 for ten and twelve elements, Proposition T24 for fourteen and sixteen, Tool 1.* (\"Given\" changed after the reports: referee n24b's changes 3, 4, 5. As returned: Remarks R16, R18 with 10 and 40, and |N′| ≤ 34, 136. (a) is U20's Statement 14 (E3) (a) at twenty-four; it is proved here.)"),
+ ("with n′(r) = 0, 0, 0, 0, 2, 8, 34, 136 for r = 2, 4, …, 16:",
+  "with n′(r) = 0, 0, 0, 0, 2, 8, 32, 128 for r = 2, 4, …, 16 (32 and 128 by Proposition T24, with T⁺ as it is defined now; as returned 34 and 136):"),
+ ("|T″(B, i)| ≤ t″ := 10·∏ Z(s_j)·Z(R) or 40·∏ Z(s_j)·Z(R)",
+  "|T″(B, i)| ≤ t″ := 8·∏ Z(s_j)·Z(R) or 32·∏ Z(s_j)·Z(R) (8 and 32 by Fact E16 and Lemma N18 (a); as returned 10 and 40, by Remarks R16 and R18)"),
+ ("**Lemma O24 (rule O).** *Given: (F1) in both directions, (F2), Lemma G, Remark R16, Tool 1.*",
+  "**Lemma O24 (rule O; U20's Statement 10 (vi) one size up: credit after the reports, referee n24b's change 1).** *Given: (F1) in both directions, (F2), Lemma G, R14a's Fact E16, Tool 1.*"),
+ ("∪ M with |M| ≤ 20, so |N′(B)| ≤ 12870 + 20 + |A(B)|.",
+  "∪ M with |M| ≤ 16, so |N′(B)| ≤ 12870 + 16 + |A(B)| (as returned: 20, with Remark R16's 10 for Fact E16's 8)."),
+ ("*Given: all of the \"Given\" above; Lemmas S24, F24.*",
+  "*Given: all of the \"Given\" above; Lemmas S24, F24, E24.* (Lemma E24, which the statement and the proof use, was not listed as returned: referee n24b's change 5.)"),
+ ("and the signings outside F_0(B) bad at a higher power of 5 lie in T(B, i), which is empty for the six lists without a class of at least ten elements and has at most 864, 1152, 960, 1632, 2176, 1280, 1120 signings for",
+  "and the signings outside F_0(B) that are bad at a higher power of 5 and not at 5^i lie in T⁺(B, i) (by (F2) they are bad at 5^k for a live level k > i), which is empty for the six lists without a class of at least ten elements and has at most 864, 1152, 960, 1536, 2048, 1280, 1120 signings (1536 and 2048 since the reports, by Proposition T24; as returned 1632 and 2176, for T(B, i); all seven numbers are met: part 3 (2)) for"),
+ ("a full group with a single element beside one without: at most 1536.",
+  "a full group with a single element beside one without: at most 1536 (by hand; a typed constant in `tab24.py`)."),
+ ("*Given: (F1) in both directions, (F2), (F3), Lemma G, (8.2) to (8.4), Fact E, Fact E14, Remark R16, Q3's Remark 6.1, Tool 1 for 7 and 11, Tool B, Lemma S24, Lemma F24 (b).*",
+  "*Given: (F1) in both directions, (F2), (F3), Lemma G, (8.2) to (8.4), Fact E, Q3's Remark 6.1, Tool 1 for 7 and 11, Tool B, Lemma S24, Lemma F24 (b).* (As returned the list had Fact E14 and Remark R16 as well, whose entries in \"The numbers\" enter no number of this lemma: referee n24a's change 8.)"),
+ ("In every other form A_11(B) = ∅. So |A_11(B)| ≤ 252.",
+  "In every other form A_11(B) = ∅ ((3,3,2^9); (3,2^10) and one other; (2^11), or two groups (1^11), with two others that are not congruent; (2,1^10), (1^11) and one other; (2,2,1^9), (1^11); (2,1^10), (2,1^10)). So |A_11(B)| ≤ 252."),
+ ("*Given: Lemmas S24, F24, E24, O24, C24 (with its proof and its lists), A24; Remarks R16, R18.*",
+  "*Given: Lemmas S24, F24, E24, O24, C24 (with its proof and its lists), A24; since the reports, for four numbers of (b): Propositions T24 and P24 (referee n24b's arguments, read by nobody as written here). Without the two propositions (b) has 28584, 27904, 27368, 27126 for the four lists with a class of twelve or more (Lemma E24 with the refereed 8 and 32).*"),
+ ("| (12,4,4,2,2) | 25344 + 1152 + 32 + 2056 | 28584 | a bound; met: @@MET12442@@ |",
+  "| (12,4,4,2,2) | 25344 + 1152 + 2056 (t″ = 32 does not add: Proposition P24) | **28552** | attained (since the reports; as returned 28584, a bound) |"),
+ ("| (14,4,2,2,2) | 24024 + 1632 + 240 + 2056 | 27952 | a bound; met: @@MET14422@@ |",
+  "| (14,4,2,2,2) | 24024 + 1536 + 192 + 2056 | 27808 | a bound; met: @@MET14422@@ (as returned 27952) |"),
+ ("| (16,2,2,2,2) | 22880 + 2176 + 320 + 2056 | 27432 | a bound; met: @@MET16222@@ |",
+  "| (16,2,2,2,2) | 22880 + 2048 + 256 + 2056 | 27240 | a bound; met: @@MET16222@@ (as returned 27432) |"),
+ ("| (12,6,2,2,2) | 23760 + 1280 + 30 + 2056 | 27126 | a bound; met: @@MET12622@@ |",
+  "| (12,6,2,2,2) | 23760 + 1280 + 2056 (t″ = 30 does not add: Proposition P24) | **27096** | attained (since the reports; as returned 27126, a bound) |"),
+ ("For the four lists with a class of twelve, fourteen or sixteen the number is a bound that I do not claim to be attained.",
+  "**Since the reports:** the two lists with a class of twelve have their largest values, 28552 and 27096 (Proposition P24 (ii)); for (14,4,2,2,2) and (16,2,2,2,2) the numbers are bounds, 192 and 256 above the values met; referee n24b's Step 3 would make the values met, 27616 and 26984, the largest values, and I checked it only in part (Proposition P24 (iii)). (As returned: \"For the four lists with a class of twelve, fourteen or sixteen the number is a bound that I do not claim to be attained.\")"),
+ ("under Lemma O24 at most 14946;", "under Lemma O24 at most 14942 (14946 as returned);"),
+ ("24868 is below the number of every heavy list (the least is 26696).",
+  "24868 is below the number of every heavy list (the least is 26696). **What ν′(24) and (d), (e) need from the multisets that are not heavy is only 15384 + 14572 = 29956 < 30784** (Lemma C24 alone); Lemma E24 with R > 0 and Lemma O24 serve only the numbers 17440, 14942 and 24868 (said after the reports: referee n24b's change 7)."),
+])
+rep('part2a.md', [
+ ("*𝒟 = {7^b·11^a}* (the kind 13): the same, except eleven elements:", "*𝒟 = {7^b·11^a}* (the kind 13): for at most fourteen elements the same, except eleven elements:"),
+ ("gives at most 6 (at (3,1^10); `tab24.py`).", "gives at most 6 (at (3,1^10); `tab24.py`). (\"For at most fourteen elements\": referee n24a's change 5. As returned the sentence claimed the number 252 of the powers of 7 at fifteen elements too, where 252 + 20 = 272 occurs: (9,1^6) at 7 with (5,1^10) at 11, counted in part 3 (7). No table uses fifteen elements for this 𝒟.)"),
+ ("(iii) A full group without a single element has at least twenty-two elements: (4,2^10), (3,3,2^9), or (2^11) and two elements outside; it is then the only full group.",
+  "(iii) A full group without a single element has twenty-two, twenty-three or twenty-four elements: (2^11) and two elements outside; (3,2^10) and one element outside; (4,2^10) or (3,3,2^9); it is then the only full group. (Twenty-three was skipped as returned: referee n24a's change 1. T23's list of the forms of 11 at twenty-three has \"one full group (3,2^10)\".)"),
+ ("(c) Let ε ∈ T⁺(B, i), bad at 5^k·m, k > i.", "(c) Let ε ∈ T⁺(B, i), bad at 5^k·m, k > i a live level."),
+ ("A class of H with r elements has at most Z(r) patterns of sum 0 and at most n′(r) others.",
+  "A class of H with r elements has at most Z(r) patterns of sum 0 and at most n′(r) others: for ten and twelve elements by |N′| ≤ 2, 8; for fourteen and sixteen by Proposition T24 (b) and (a) (as returned: by |N′| ≤ 34, 136)."),
+ ("or one of at most 10 (Remark R16), or of at most 40 (Remark R18).", "or one of at most 8 (Fact E16), or of at most 32 (Lemma N18 (a))."),
+ ("So it is one of at most 10 signings (Remark R16), which fixes ε on G_2; with the 2 values of v: |M| ≤ 20.", "So it is one of at most 8 signings (Fact E16), which fixes ε on G_2; with the 2 values of v: |M| ≤ 16. (The proof is that of U20's Statement 10 (vi), step for step, by referee n24b's reading.)"),
+])
+rep('part2b.md', [
+ ("at most 256, 128, 768, 64, 768, 384, 64 for (2^7), (3,2^6), (4,2^6), (3,3,2^5), (5,2^6), (4,3,2^5), (3,3,3,2^4).",
+  "at most 256, 128, 768, 64, 768, 384, 32 for (2^7), (3,2^6), (4,2^6), (3,3,2^5), (5,2^6), (4,3,2^5), (3,3,3,2^4) (32 = 4·2^3; as returned 64, a slip without effect: referee n24a's change 6)."),
+ ("The largest product is 2·768 = 1536, at (1^7) with (5,2^6).", "The largest product is 2·768 = 1536, at (1^7) with (5,2^6) (by hand; `tab24.py` has 1536 as a typed constant; referee n24a's copy recomputed it by enumeration of every pair of lists)."),
+ ("and the two others are one subclass with opposite signs (or there is no signing): at most 4.", "and the two others are one subclass with opposite signs (or there is no signing): at most 4. (3,2^10) and one other: that one is alone in its subclass: none."),
+ ("(2,1^10), (1^11) and one other: that one is alone in its subclass: none.", "(3,2^10) and one other: that one is alone in its subclass: none. (2,1^10), (1^11) and one other: that one is alone in its subclass: none."),
+ ("*(A17), (A19).* Tool B with 𝒟 = {7^b·11^a·13^c}; the sets met have at most nine elements, for which 11 and 13 have no live level, so by (F2) the numbers for the powers of 7 are valid:",
+  "*(A17), (A19).* Tool B with 𝒟 = {7^b·11^a·13^c} for 17 and 𝒟 = {7^b·11^a·13^c·17^d} for 19 (17 was missing for 19 as returned: referee n24a's change 7); the sets met have at most nine elements (seven for 19), for which 11, 13 and 17 have no live level, so by (F2) the numbers for the powers of 7 are valid:"),
+ ("The table is p + t + t″ + 2056 with Lemma E24's numbers (`tab24.out`, asserted):", "The table is p + t + t″ + 2056 with Lemma E24's numbers, and p + t + 2056 for the two lists with a class of twelve, by Proposition P24 (ii) (`tab24.out`, asserted):"),
+ ("If level i is (1^5) with (15,1^4): Lemma O24: 12870 + 20 + 2056 = 14946.", "If level i is (1^5) with (15,1^4): Lemma O24: 12870 + 16 + 2056 = 14942."),
+ ("12870 + 20 + 8 under Lemma O24", "12870 + 16 + 8 under Lemma O24"),
+])
+rep('part2c.md', [
+ ("A subclass T of G with r ≥ 2 elements has r + 1 ≤ 24 − (q − 1) + 1 − 1 = 25 − q elements with a single element: 12 for q = 13, where e″ = 1, and at most 8 for q = 17, 19, where no prime of e″ is live for them;",
+  "A subclass T of G with r ≥ 2 elements has r ≤ 25 − q, so T with a single element has at most 26 − q elements: thirteen for q = 13, where e″ = 1, and at most nine for q = 17, 19, where no prime of e″ (each at least 13) is live for them;"),
+])
+print('ok')

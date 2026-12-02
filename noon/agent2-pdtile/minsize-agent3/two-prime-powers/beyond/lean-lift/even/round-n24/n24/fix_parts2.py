@@ -1,0 +1,26 @@
+"""one-off: part3.md and part4.md brought up to the runs made after they were written (families, files, slips); assemble24.py: one more placeholder"""
+def rep(name, pairs):
+    s = open(name).read()
+    for old, new in pairs:
+        assert s.count(old) == 1, (name, old[:70], s.count(old)); s = s.replace(old, new)
+    open(name, 'w').write(s)
+rep('part3.md', [
+ ("`eleven` (lists of 11 and 13 with many single elements, half of the time laid so that the single elements fall into the largest classes of 7; the lists of 7 from the top),",
+  "`eleven` (lists of 11 and 13 with many single elements; the lists of 7 from the top; half of the time every list is laid largest class first, so that the single elements of 11 and 13 fall into the SMALL classes of 7: this family does not probe the form (E5) under the four full groups, and it met no signing of the kind 13 and none of the kind 11 but the 8 of (4,2^10)), `aligned` (`test24b.py`, made for that: 7 has one of the seven lists from the top, largest class first; 11 is one full group with k = 6, 7 or 8 single elements laid FIRST, so that they lie in the largest class of 7 when it has room, the other elements in random classes of at least two; 13 likewise with 9 to 12 single elements),"),
+ ("@@F*:test-few-1225.out:@@\n@@F*:test-single-1001.out:@@", "@@F*:test-few-1225.out:@@\n@@F*:test-single-1001.out:@@\n@@F*:test-single-715.out:@@\n@@F*:test-aligned-77.out:@@\n@@F*:test-aligned-1001.out:@@"),
+ ("- *Lemma F24 (b):* Z_49,", "- *The level of 7 with a single element and Lemma O24* (`built24d.py`, asserted): on Z_35, ((18,1^6); 0) at 7 with the classes (20,1,1,1,1) modulo 5 (the six single elements of 7 and fourteen of the class of eighteen in one class): |N_7| = |N′| = **12870**, the second number of Lemma C24 (7). On Z_1925, the structure of Lemma O24 (two full groups (1^5) and (15,1^4) at the second level of 5) with the record's lists at 7 and 11, two multisets: 12870 signings with five equal sums, (a) = 2056, |N′| = @@O24@@ (the bound is 14946).\n- *Lemma F24 (b):* Z_49,"),
+ ("- **Lemma O24** (14946): NOT tested by a built multiset.", "- **Lemma O24** (14946): probed by the two built multisets of (2), which have 12870 + 2056 and none of the 20 further signings that the lemma allows."),
+ ("the largest |N_7| met is in the lines of (3) (12870 is met by the family `single` if its line shows it; 13006 is not claimed).", "12870 is met (built, (2)); 13006 is not."),
+ ("\"(a) ≤ 8 on moduli prime to 7\" and \"(a) ≤ 2048 on moduli prime to 11\" are asserted by `test24.py`, but only the run on Z_1225 = Z_(25·49) is on such a modulus (prime to 11).",
+  "\"(a) ≤ 8 on moduli prime to 7\" is asserted in the run on Z_715 and \"(a) ≤ 2048 on moduli prime to 11\" in the run on Z_1225 (lines of (3))."),
+ ("The numbers 252, 76, 6, 2 of the kinds: ASSERTED as bounds; what is met is in the lines of (3). The congruences modulo 7^l and the least numbers of single elements: NOT asserted one by one; the family `eleven` lays the single elements of 11 and 13 into the largest classes of 7, which is what a further signing would need.",
+  "The numbers 252, 76, 6, 2 of the kinds: ASSERTED as bounds; what is met is in the lines of (3) (`a11`, `a13`, `a17`). The congruences modulo 7^l and the least numbers of single elements: NOT asserted one by one. \"(E5) gives nothing under the four full groups\": ASSERTED by the family `aligned` (no signing of the kind 11, at most 6 of the kind 13, (a) ≤ `pure7` + 6), which lays the single elements of 11 into the largest class of 7, as a further signing would need; random, not exhaustive."),
+])
+rep('part4.md', [
+ ("- Two lists of the test family `eleven` did not add up to twenty-four (slips of typing); the runs stopped at their own check and were started again (`fix_test1.py`, `fix_test2.py`).",
+  "- Two lists of the test family `eleven` did not add up to twenty-four (slips of typing); the runs stopped at their own check and were started again (`fix_test1.py`, `fix_test2.py`). That family was meant to lay the single elements of 11 into the largest class of 7 and laid them into the small ones; I saw it in its output (no signing of the kinds 11 and 13 at all), kept its run under its true description, and made the family `aligned` (`test24b.py`).\n- Lemma F24 (a) had the crude 768 for (7,7,2^5) at first; 384 since (`fix_f384.py`: only one level has signings); the two runs of `testf24.py` were repeated with the final table.\n- Slips of process, none of which touched a count: one edit of a helper script (`fix_test3.py`, two strings) was made with `sed` and not with a Python script; two helper scripts of under a second (`fix_f384.py`, `fix_test3.py`) ran while two test chains were running, which made three processes for that moment; `test24.py` was patched only between runs, and `tab24.py` was put together again from its two halves while two runs that had already loaded it were going (the runs after that loaded the final table, whose numbers used by the tests are the same)."),
+])
+rep('assemble24.py', [
+ ("    if key == 'START':", "    if key == 'O24':\n        ls = open('built24d.out').read().split('\\n'); vals = [re.search(r\"'Nprime': (\\d+)\", ls[k + 1]).group(1) for k, l in enumerate(ls) if l.startswith('O24-')]\n        assert len(vals) == 2; return ' and '.join(vals)\n    if key == 'START':"),
+])
+print('ok')

@@ -1,0 +1,22 @@
+"""Section 44: the line for the shared index and the note to the owner, with their numbers taken by program from the
+round's files.  Writes index-line44.txt and owner-note44.txt (marks left: @@NOW@@, @@READINDEX@@, @@READOWNER@@).
+usage: make_short44.py"""
+import os, re
+E = os.path.expanduser('~/lean/lift-check/even/'); SH = E + 'shapes/'
+fin = re.sub(r'\s+', ' ', open(E + 'round-n24/n24/result.final.md', encoding='utf-8').read()).replace('**', '')
+assert 'has at most 30928 signings that do not have sum 0 and are bad at some divisor prime to 3, and 30928 occurs' in fin and 'the least modulus with 30928 is 385' in fin
+nA = len([l for l in open(SH + 'jobsA.txt') if l.strip()]); nB = len([l for l in open(SH + 'jobsB.txt') if l.strip()]); nL = len([l for l in open(SH + 'jobsL.txt') if l.strip()]); assert (nA, nB, nL) == (34, 24, 67)
+ss = open(SH + 'score-seeded.md', encoding='utf-8').read(); assert 'without END: k32-L0-1, k32-L0-2, k32-L2-1, k32-L2-2, k32-c2s1-1, k32-c2s1-2' in ss
+open('index-line44.txt', 'w', encoding='utf-8').write(
+"Added @@NOW@@ UTC, 1 December (agent3): **section 44 of the note in `agent2-pdtile/minsize-agent3/two-prime-powers/beyond/`, with the folders `lean-lift/even/round-n24/` and `lean-lift/even/shapes/`: a lemma for twenty-four elements, with a proof on paper: every multiset of twenty-four elements on an odd modulus has at most 30928 signings that do not have sum 0 and are bad at some divisor prime to 3, and 30928 occurs (Lemma N24; given the earlier texts that it names).** One fresh instance wrote it with the like lemma for twenty-two elements as its model; two referees read a part each in two looks, one of them in a third, and found no gap. It is one of fourteen texts that the plan for twenty-four elements lists; the others are not begun, so nothing yet bounds β(24). Beside it, searches that take pairs apart: a search with the planner's pattern frozen in found the known count for twenty-four again, and %d runs for twenty-four to thirty-two elements found nothing above the counts of sections 42 and 43; from twenty-six elements on those runs were too short to mean much, and a longer list was running when this line was written. Four sealed sheets with their scores. @@READINDEX@@\n" % (nA + nB))
+open('owner-note44.txt', 'w', encoding='utf-8').write(
+"""**@@NOW@@ UTC, 1 December — a first proved piece toward twenty-four marks, and a search that found nothing new so far.**
+
+- **What is new.** For twenty-four marks nothing was proved until this evening. Now one piece is. Take the ways of choosing the signs that fail although the signs do not add up to nothing, and of those the ones that fail for a reason that does not involve the number 3 (the note says exactly what that means): no marking of twenty-four marks on a clock with an odd number of hours has more than 30,928 of them, and some markings have that many. It is section 44 of the second working note. It is one of fourteen pieces that the plan for twenty-four marks lists; the others are not begun, so the worst share for twenty-four marks is still not known.
+- **How it was made.** One fresh AI instance wrote the proof in about an hour, following the like proof for twenty-two marks. Two others, told to treat it as wrong, read half each, twice, and one of them a third time for the last step. Neither found a gap. They corrected credits (several of its statements already stood in earlier texts), one list of cases (a case was missing; it adds nothing), and made four side numbers exact.
+- **The search.** The afternoon's lesson was that my searches moved marks in pairs and so missed a worse marking. I wrote one that can take pairs apart. Plain versions found nothing. A version that starts from the planner's pattern found the planner's marking for twenty-four marks again from random starts, and in %d runs for twenty-four to thirty-two marks nothing worse than what sections 42 and 43 have. For twenty-six marks and more those runs were too short to mean much; a longer list of %d runs is going through the night.
+- **What went wrong.** Six search runs died for lack of memory in a counting program of mine. One test of mine "succeeded" on the wrong thing, because I had left a condition out. Both are told in the section.@@READOWNER@@
+- **The other pages.** The picture and the clock page do not change.
+- **Nothing in this costs money, and nothing needs a decision from you.**
+""" % (nA + nB, nL))
+print('written')
