@@ -1,0 +1,482 @@
+# Blind recomputation of "Rain before seven, fine by eleven" from the rules given.
+# Run: nice -n 15 python -I rain_referee.py   (one process, reads data only)
+import sys, os, io, re, gzip, zipfile, datetime, collections
+import numpy as np
+
+DWD = '/home/agent2/rain-data/dwd/'
+ISD = '/home/agent2/rain-data/isd/'
+OUT = '/home/agent2/rain-referee/answers.txt'
+out = []
+
+
+def P(*a):
+    s = ' '.join(str(x) for x in a)
+    out.append(s)
+    print(s, flush=True)
+
+
+def sh(c, d):
+    c = int(c); d = int(d)
+    return 'cases=%d dry=%d share=%s' % (c, d, ('%.3f' % (d / c)) if c else 'nan')
+
+
+def days_from_civil(y, m, d):
+    y = y - (m <= 2)
+    era = y // 400
+    yoe = y - era * 400
+    mp = (m + 9) % 12
+    doy = (153 * mp + 2) // 5 + d - 1
+    doe = yoe * 365 + yoe // 4 - yoe // 100 + doy
+    return era * 146097 + doe - 719468
+
+
+KS = (3, 4, 8)
+SUMMER = (5, 6, 7, 8, 9)
+WINTER = (11, 12, 1, 2, 3)
+
+# ---------------------------------------------------------------- Germany
+def germany():
+    files = sorted(f for f in os.listdir(DWD) if f.endswith('.zip'))
+    modes = ('ind', 'amt')
+    tot = {m: {k: np.zeros((2, 24), dtype=np.int64) for k in KS} for m in modes}
+    seas = {m: {'summer': [0, 0], 'winter': [0, 0]} for m in modes}
+    eleven = {m: [0, 0] for m in modes}
+    wetall = {m: [0, 0] for m in modes}
+    above = {m: 0 for m in modes}
+    equal = {m: 0 for m in modes}
+    nan_st = {m: 0 for m in modes}
+    diag = collections.Counter()
+    rsvals = collections.Counter()
+    firsts = []
+    nst = 0
+    ERAS = ((1995, 2004), (2005, 2014), (2015, 2024))
+    era_tot = {m: {e: np.zeros((2, 24), dtype=np.int64) for e in ERAS} for m in modes}
+    yr_known = {m: np.zeros(2030, dtype=np.int64) for m in modes}
+    yr_wet = {m: np.zeros(2030, dtype=np.int64) for m in modes}
+    meta_shown = False
+    for fn in files:
+        z = zipfile.ZipFile(DWD + fn)
+        names = [n for n in z.namelist() if n.startswith('produkt_rr_stunde_')]
+        if len(names) != 1:
+            diag['zip_without_single_product'] += 1
+            continue
+        txt = z.read(names[0]).decode('latin-1')
+        if not meta_shown:
+            meta_shown = True
+            for mn in z.namelist():
+                if mn.startswith('Metadaten_Parameter') and mn.endswith('.txt'):
+                    print('--- metadata text (not an answer):', mn)
+                    print(z.read(mn).decode('latin-1')[:3500])
+        head = txt.split('\n', 1)[0]
+        cols = [c.strip() for c in head.strip().split(';')]
+        if cols[:5] != ['STATIONS_ID', 'MESS_DATUM', 'QN_8', 'R1', 'RS_IND']:
+            diag['odd_heading'] += 1
+            P('ODD HEADING', fn, head)
+        a = np.loadtxt(io.StringIO(txt), delimiter=';', skiprows=1, usecols=(1, 3, 4), dtype=np.float64, ndmin=2)
+        nst += 1
+        stamp = a[:, 0].astype(np.int64)
+        r1 = a[:, 1]
+        rs = a[:, 2]
+        diag['rows_all'] += len(stamp)
+        keep = stamp <= 2024123123
+        diag['rows_2025_left_out'] += int((~keep).sum())
+        stamp = stamp[keep]; r1 = r1[keep]; rs = rs[keep]
+        if len(stamp) == 0:
+            diag['empty_station'] += 1
+            continue
+        Y = stamp // 1000000; M = stamp // 10000 % 100; D = stamp // 100 % 100; H = stamp % 100
+        if (H > 23).any() or (M < 1).any() or (M > 12).any():
+            diag['odd_stamp'] += int((H > 23).sum())
+        t = days_from_civil(Y, M, D) * 24 + H
+        dt = np.diff(t)
+        diag['dup_stamps'] += int((dt == 0).sum())
+        diag['backward_stamps'] += int((dt < 0).sum())
+        diag['gaps_hours_missing_lines'] += int((dt[dt > 1] - 1).sum())
+        firsts.append((int(stamp[0]), int(stamp[-1]), fn[17:22]))
+        for v, c in zip(*np.unique(rs, return_counts=True)):
+            rsvals[float(v)] += int(c)
+        diag['r1_between_0_and_0.1_excl'] += int(((r1 > 0) & (r1 < 0.0999)).sum())
+        diag['r1_negative_not_-999'] += int(((r1 < 0) & (r1 != -999)).sum())
+        diag['r1_missing'] += int((r1 < 0).sum())
+        diag['rs_unknown'] += int(((rs != 0) & (rs != 1)).sum())
+        diag['rs1_but_r1_zero'] += int(((rs == 1) & (r1 >= 0) & (r1 < 0.0999)).sum())
+        diag['rs0_but_r1_ge_0.1'] += int(((rs == 0) & (r1 >= 0.0999)).sum())
+        diag['rs_known_r1_missing'] += int((((rs == 0) | (rs == 1)) & (r1 < 0)).sum())
+        diag['rs_unknown_r1_known'] += int((((rs != 0) & (rs != 1)) & (r1 >= 0)).sum())
+        t0 = int(t.min()); n = int(t.max()) - t0 + 1
+        PAD = 40
+        idx = t - t0
+        hh = (t0 + np.arange(n + PAD)) % 24          # UTC hour of the end stamp; local end hour = hh+1
+        mon = np.zeros(n + PAD, dtype=np.int64)
+        mon[idx] = M
+        yra = np.zeros(n + PAD, dtype=np.int64)
+        yra[idx] = Y
+        st = {}
+        s = np.full(n + PAD, -1, dtype=np.int8)
+        s[idx[rs == 0]] = 0
+        s[idx[rs == 1]] = 1
+        st['ind'] = s
+        s = np.full(n + PAD, -1, dtype=np.int8)
+        s[idx[(r1 >= 0) & (r1 < 0.0999)]] = 0
+        s[idx[r1 >= 0.0999]] = 1
+        st['amt'] = s
+        for m in modes:
+            s = st[m]
+            N = len(s)
+            wetall[m][0] += int((s >= 0).sum()); wetall[m][1] += int((s == 1).sum())
+            e = (hh == 11)
+            eleven[m][0] += int(((s >= 0) & e).sum()); eleven[m][1] += int(((s == 0) & e).sum())
+            own = None
+            yr_known[m] += np.bincount(yra[s >= 0], minlength=2030)
+            yr_wet[m] += np.bincount(yra[s == 1], minlength=2030)
+            for k in KS:
+                off = k + 1          # W: hour ending at h ; D: hour beginning at h+k = ending at h+k+1
+                w = s[:N - off] == 1
+                tg = s[off:]
+                h0 = hh[:N - off]
+                c = np.bincount(h0[w & (tg >= 0)], minlength=24)
+                d = np.bincount(h0[w & (tg == 0)], minlength=24)
+                tot[m][k][0] += c; tot[m][k][1] += d
+                if k == 4:
+                    own = (c, d)
+                    yy = yra[:N - off]
+                    for e in ERAS:
+                        em = w & (yy >= e[0]) & (yy <= e[1])
+                        era_tot[m][e][0] += np.bincount(h0[em & (tg >= 0)], minlength=24)
+                        era_tot[m][e][1] += np.bincount(h0[em & (tg == 0)], minlength=24)
+                    seven = w & (h0 == 6)
+                    mo = mon[:N - off]
+                    for nm, months in (('summer', SUMMER), ('winter', WINTER)):
+                        mm = seven & np.isin(mo, months)
+                        seas[m][nm][0] += int((mm & (tg >= 0)).sum())
+                        seas[m][nm][1] += int((mm & (tg == 0)).sum())
+            c, d = own
+            if (c == 0).any():
+                nan_st[m] += 1
+            else:
+                shares = d / c
+                mean = shares.mean()
+                if shares[6] > mean:
+                    above[m] += 1
+                elif shares[6] == mean:
+                    equal[m] += 1
+    label = {'ind': 'Germany by the indicator', 'amt': 'Germany BY AMOUNT'}
+
+    def block(m, items):
+        c4, d4 = tot[m][4]
+        s24 = d4 / c4
+        mean = s24.mean()
+        if 1 in items:
+            P('%s. %s: S(7,4): %s' % (items[1], label[m], sh(c4[6], d4[6])))
+        if 2 in items:
+            c3, d3 = tot[m][3]
+            P('%s. %s: S(7,3): %s' % (items[2], label[m], sh(c3[6], d3[6])))
+        if 3 in items:
+            P('%s. %s: S(h,4) for h=1..24:' % (items[3], label[m]))
+            for h in range(1, 25):
+                P('     h=%2d %s' % (h, sh(c4[h - 1], d4[h - 1])))
+            P('     plain mean of the 24 shares = %.4f ; S(7,4) less the mean = %+.4f (%.3f - %.3f = %+.3f)' % (
+                mean, s24[6] - mean, s24[6], mean, s24[6] - mean))
+            order = np.argsort(-s24)
+            P('     rank of h=7 among the 24 (1 = highest share): %d ; highest h=%d (%.3f), lowest h=%d (%.3f)' % (
+                int(np.where(order == 6)[0][0]) + 1, order[0] + 1, s24[order[0]], order[-1] + 1, s24[order[-1]]))
+        if 4 in items:
+            P('%s. %s: stations whose own S(7,4) is above the plain mean of their own 24 shares: %d of %d (equal: %d; stations with an hour without cases, left out: %d)' % (
+                items[4], label[m], above[m], nst, equal[m], nan_st[m]))
+        if 5 in items:
+            P('%s. %s: S(7,4) May to September: %s ; November to March: %s' % (
+                items[5], label[m], sh(*seas[m]['summer']), sh(*seas[m]['winter'])))
+        if 6 in items:
+            P('%s. %s: all known hours from eleven to twelve: %s' % (items[6], label[m], sh(*eleven[m])))
+        if 7 in items:
+            c8, d8 = tot[m][8]
+            P('%s. %s: S(11,8): %s' % (items[7], label[m], sh(c8[10], d8[10])))
+
+    block('ind', {1: '1', 2: '2', 3: '3', 4: '4', 5: '5', 6: '6', 7: '7'})
+    block('amt', {1: '8(1)', 3: '8(3)', 4: '8(4)', 5: '8(5)'})
+    P('   (extra, not asked) Germany by amount: S(7,3): %s ; S(11,8): %s ; eleven-to-twelve hours: %s' % (
+        sh(tot['amt'][3][0][6], tot['amt'][3][1][6]), sh(tot['amt'][8][0][10], tot['amt'][8][1][10]), sh(*eleven['amt'])))
+    P('12a. Germany by the indicator: hours known=%d wet=%d wet share=%.4f' % (wetall['ind'][0], wetall['ind'][1], wetall['ind'][1] / wetall['ind'][0]))
+    P('12b. Germany by amount: hours known=%d wet=%d wet share=%.4f' % (wetall['amt'][0], wetall['amt'][1], wetall['amt'][1] / wetall['amt'][0]))
+    P('GERMAN DIAGNOSTICS: stations read=%d' % nst)
+    for m in modes:
+        P('   wet share of known hours by year, %s: ' % label[m] + ' '.join('%d:%.3f' % (y, yr_wet[m][y] / yr_known[m][y]) for y in range(1995, 2025) if yr_known[m][y]))
+        for e in ERAS:
+            c, d = era_tot[m][e]
+            s24 = d / c
+            P('   %s, years %d-%d of the wet hour: S(7,4): %s ; mean of 24 = %.4f ; S(7,4) less mean = %+.4f' % (label[m], e[0], e[1], sh(c[6], d[6]), s24.mean(), s24[6] - s24.mean()))
+    for k in sorted(diag):
+        P('   %s = %d' % (k, diag[k]))
+    P('   RS_IND values:', dict(sorted(rsvals.items())))
+    firsts.sort()
+    P('   earliest first stamps:', firsts[:4], ' latest first stamps:', firsts[-3:])
+    P('   last stamps (min,max):', min(f[1] for f in firsts), max(f[1] for f in firsts))
+
+
+# ---------------------------------------------------------------- Britain
+STN = [('037720', 'London Heathrow'), ('033340', 'Manchester Ringway'), ('031600', 'Edinburgh'),
+       ('039170', 'Belfast Aldergrove'), ('038270', 'Plymouth Mount Batten'), ('030050', 'Lerwick')]
+RX = re.compile(r'(MW[1-7]|AW[1-4])(\d\d)')
+RXAU = re.compile(r'AU[1-9]\d')
+RXSYN = re.compile(r'SYN\d{3}(?:AAXX\s+\d{5}\s+)?(\d{5})\s+([\d/])([\d/])')
+NOPRECIP_AW = (90, 91, 94, 99)
+NOPRECIP_MW = (98,)
+
+
+def wet_of(s):
+    w = False; ws = False; any_pw = False; wp = False
+    for g, c in RX.findall(s):
+        any_pw = True
+        c = int(c)
+        if (g[0] == 'M' and 20 <= c <= 27) or (g[0] == 'A' and 21 <= c <= 25):
+            wp = True
+        if g[0] == 'M':
+            if 50 <= c <= 99:
+                w = True
+                if c not in NOPRECIP_MW: ws = True
+        else:
+            if 40 <= c <= 99:
+                w = True
+                if c not in NOPRECIP_AW: ws = True
+    return w, ws, any_pw, (w or wp)
+
+
+def britain():
+    B = datetime.date(1948, 12, 31).toordinal()
+    E = datetime.date(2025, 1, 2).toordinal()
+    ND = E - B + 1
+    NH = ND * 24
+    days = [datetime.date.fromordinal(B + i) for i in range(ND)]
+    yday = np.array([d.year for d in days]); mday = np.array([d.month for d in days])
+    yarr = np.repeat(yday, 24); marr = np.repeat(mday, 24)
+    hname = np.tile(np.arange(1, 25), ND)
+    allfiles = sorted(os.listdir(ISD))
+    VARS = ('rule', 'naive', 'symt', 'strict', 'noupper', 'ix36', 'pasthour')
+    states = {v: {} for v in VARS}
+    yearsok = {v: {} for v in VARS}
+    kinddec = collections.Counter()
+    info = collections.Counter()
+    priohour = {}
+    yearshare = {}
+    samples = collections.defaultdict(list)
+    for usaf, name in STN:
+        best = {v: {} for v in VARS}     # i -> (prio, wet)
+        seen = set()
+        for fn in allfiles:
+            m = re.match(r'^(\d{6})-99999-(\d{4})\.gz$', fn)
+            if not m or m.group(1) != usaf:
+                continue
+            fy = int(m.group(2))
+            if fy < 1949 or fy > 2024:
+                info['file_outside_years'] += 1
+                continue
+            with gzip.open(ISD + fn, 'rb') as f:
+                data = f.read().decode('latin-1')
+            for l in data.split('\n'):
+                if len(l) < 60:
+                    if l.strip(): info['short_line'] += 1
+                    continue
+                if l[4:10] != usaf:
+                    info['line_of_other_station'] += 1
+                    continue
+                date = l[15:23]; tm = l[23:27]; kind = l[41:46]
+                try:
+                    y = int(date[:4]); mo = int(date[4:6]); dd = int(date[6:8]); hr = int(tm[:2]); mi = int(tm[2:])
+                except ValueError:
+                    info['bad_date'] += 1
+                    continue
+                if y != fy: info['line_year_differs_from_file'] += 1
+                dec = y // 10 * 10
+                kinddec[(usaf, dec, kind.strip(), mi)] += 1
+                key = (date, tm, kind)
+                if key in seen:
+                    info['dup_same_kind_same_time'] += 1
+                seen.add(key)
+                if kind == 'FM-12' and mi == 0: pr = 0
+                elif kind == 'FM-15' and mi == 50: pr = 1
+                elif kind == 'FM-15' and mi == 0: pr = 2
+                elif kind == 'SY-MT' and mi == 0: pr = 0.5
+                else: continue
+                t = datetime.date(y, mo, dd).toordinal() * 24 + hr
+                if pr == 1: t += 1
+                i = t - B * 24 - 1
+                if i < 0 or i >= NH:
+                    info['hour_outside_span'] += 1
+                    continue
+                rest = l[105:]
+                add = rest
+                for cut in ('REM', 'EQD', 'QNN'):
+                    p = add.find(cut)
+                    if p >= 0: add = add[:p]
+                w, ws, anypw, wp = wet_of(add)
+                wn = wet_of(rest)[0]
+                if w != wn: info['naive_differs_on_a_usable_report'] += 1
+                if not anypw and RXAU.search(add): info['usable_report_AU_group_but_no_MW_AW'] += 1
+                ix = '?'
+                if pr == 0:
+                    ms = RXSYN.search(rest)
+                    if ms and ms.group(1) == usaf[:5]:
+                        ix = ms.group(3)
+                    elif y >= 2012 and len(samples[usaf]) < 2 and i % 997 == 0:
+                        q = rest.find('REM')
+                        samples[usaf].append(rest[q:q + 70] if q >= 0 else 'NO REM: ' + rest[-60:])
+                for v in VARS:
+                    if pr == 0.5 and v != 'symt':
+                        continue
+                    if v == 'ix36' and pr == 0 and ix in ('3', '6') and not anypw:
+                        continue
+                    ww = {'rule': w, 'naive': wn, 'symt': w, 'strict': ws, 'noupper': w, 'ix36': w, 'pasthour': wp}[v]
+                    b = best[v].get(i)
+                    if b is None or pr < b[0]:
+                        best[v][i] = (pr, ww, ix, anypw)
+                    elif pr == b[0]:
+                        if v == 'rule':
+                            info['second_report_same_rank_same_hour'] += 1
+                            if ww != b[1]: info['second_report_same_rank_DISAGREES'] += 1
+        for v in VARS:
+            s = np.full(NH + 48, -1, dtype=np.int8)
+            for i, b in best[v].items():
+                s[i] = 1 if b[1] else 0
+            ok = []
+            for y in range(1949, 2025):
+                mk = np.zeros(NH + 48, dtype=bool); mk[:NH] = (yarr == y)
+                n = int((s[mk] >= 0).sum()); wt = int((s[mk] == 1).sum())
+                good = n >= 6000 and 0.03 <= wt / n and (v in ('noupper', 'pasthour') or wt / n <= 0.25)
+                if v == 'rule' and n > 0:
+                    yearshare.setdefault(usaf, []).append('%d:%d:%.3f%s' % (y, n, wt / n, '' if good else '*'))
+                if good:
+                    ok.append(y)
+                else:
+                    if v == 'rule' and n > 0:
+                        info['years_dropped_%s' % ('few_hours' if n < 6000 else ('too_dry' if wt / n < 0.03 else 'too_wet'))] += 1
+                        if n >= 6000:
+                            P('   DROPPED by wet share: %s %d hours=%d wet share=%.3f' % (name, y, n, wt / n))
+                        elif n >= 3000:
+                            P('   dropped by hours (3000..5999): %s %d hours=%d wet share=%.3f' % (name, y, n, wt / n))
+                    s[mk] = -1
+            out_of_range = np.ones(NH + 48, dtype=bool); out_of_range[:NH] = (yarr < 1949) | (yarr > 2024)
+            s[out_of_range] = -1
+            states[v][usaf] = s
+            yearsok[v][usaf] = ok
+        # diagnostics on the rule's choice in counting years
+        s = states['rule'][usaf]
+        ph = np.zeros((3, 24), dtype=np.int64); ixc = collections.Counter(); ixhour = np.zeros((2, 24), dtype=np.int64)
+        for i, b in best['rule'].items():
+            if s[i] < 0: continue
+            ph[int(b[0]), i % 24] += 1
+            dec = int(yarr[i]) // 10 * 10
+            if b[0] == 0:
+                ixc[(dec, b[2], 'pw' if b[3] else 'nopw')] += 1
+                if b[2] in ('3', '6'): ixhour[0, i % 24] += 1
+                if b[2] != '?': ixhour[1, i % 24] += 1
+            info['chosen_rank%d' % int(b[0])] += 1
+        priohour[usaf] = (ph, ixc, ixhour)
+
+    def S(s, h, k, months=None, years=None):
+        N = NH
+        w = (s[:N] == 1) & (hname == h)
+        if years is not None:
+            w &= (yarr >= years[0]) & (yarr <= years[1])
+        if months is not None:
+            w &= np.isin(marr, months)
+        tg = s[k:N + k]
+        return int((w & (tg >= 0)).sum()), int((w & (tg == 0)).sum())
+
+    def yrs(v, usaf):
+        ok = yearsok[v][usaf]
+        return '%d years count (first %s, last %s)' % (len(ok), ok[0] if ok else '-', ok[-1] if ok else '-')
+
+    hs = states['rule']['037720']
+    P('9. Heathrow: S(7,4): %s' % sh(*S(hs, 7, 4)))
+    P('9. Heathrow: S(h,4) for h=1..24:')
+    s24 = []
+    for h in range(1, 25):
+        c, d = S(hs, h, 4)
+        s24.append(d / c if c else float('nan'))
+        P('     h=%2d %s' % (h, sh(c, d)))
+    mean = float(np.mean(s24))
+    P('     plain mean of the 24 shares = %.4f ; S(7,4) less the mean = %+.4f (%.3f - %.3f = %+.3f)' % (mean, s24[6] - mean, s24[6], mean, s24[6] - mean))
+    P('9. Heathrow: S(11,8): %s' % sh(*S(hs, 11, 8)))
+    ok = yearsok['rule']['037720']
+    P('9. Heathrow: %s ; the years: %s' % (yrs('rule', '037720'), ' '.join(str(y) for y in ok)))
+    pc = pd = 0; ps = [0, 0]; pw = [0, 0]; pk = pwet = 0
+    for usaf, name in STN:
+        s = states['rule'][usaf]
+        c, d = S(s, 7, 4)
+        pc += c; pd += d
+        okk = yearsok['rule'][usaf]
+        P('10. %s (%s): S(7,4): %s ; %s' % (name, usaf, sh(c, d), yrs('rule', usaf)))
+        P('      its years: %s' % ' '.join(str(y) for y in okk))
+        a = S(s, 7, 4, SUMMER); b = S(s, 7, 4, WINTER)
+        ps[0] += a[0]; ps[1] += a[1]; pw[0] += b[0]; pw[1] += b[1]
+        pk += int((s >= 0).sum()); pwet += int((s == 1).sum())
+    P('10. (extra) the six pooled: S(7,4): %s' % sh(pc, pd))
+    P('11. The six British stations pooled: S(7,4) May to September: %s ; November to March: %s' % (sh(*ps), sh(*pw)))
+    P('12c. The six British stations pooled: hours known=%d wet=%d wet share=%.4f' % (pk, pwet, pwet / pk))
+    P('12d. Heathrow alone: hours known=%d wet=%d wet share=%.4f' % (int((hs >= 0).sum()), int((hs == 1).sum()), int((hs == 1).sum()) / int((hs >= 0).sum())))
+    for era in ((1949, 2024), (1949, 1992), (2000, 2024)):
+        C = np.zeros(24); Dd = np.zeros(24)
+        for usaf, name in STN:
+            for h in range(1, 25):
+                c, d = S(states['rule'][usaf], h, 4, None, era)
+                C[h - 1] += c; Dd[h - 1] += d
+        s24 = Dd / C
+        P('   (extra) six pooled, years %d-%d: S(7,4): %s ; mean of 24 shares = %.4f ; S(7,4) less mean = %+.4f ; the 24 shares: %s' % (
+            era[0], era[1], sh(C[6], Dd[6]), s24.mean(), s24[6] - s24.mean(), ' '.join('%.3f' % x for x in s24)))
+    P('BRITISH VARIANTS (for item 13); noupper = no upper bound 0.25 on the wet share of a year; ix36 = an FM-12 whose own text says weather not observed (ix 3 or 6) is not taken; pasthour = also wet when the code says precipitation in the past hour but not now (observer 20 to 27, instrument 21 to 25), with no upper bound on the wet share of a year (compare with noupper): rule = as written, present weather searched before REM/EQD only; naive = searched in the whole rest of the line; symt = SY-MT reports at H:00 also taken (after FM-12, before FM-15); strict = instrument codes 90 91 94 99 and observer code 98 not counted wet')
+    for v in VARS:
+        c0 = d0 = 0
+        line = []
+        for usaf, name in STN:
+            c, d = S(states[v][usaf], 7, 4)
+            c0 += c; d0 += d
+            line.append('%s %s years=%d' % (usaf, sh(c, d), len(yearsok[v][usaf])))
+        hc = S(states[v]['037720'], 7, 4)
+        s24 = []
+        for h in range(1, 25):
+            c, d = S(states[v]['037720'], h, 4); s24.append(d / c if c else float('nan'))
+        kn = sum(int((states[v][u] >= 0).sum()) for u, _ in STN); wk = sum(int((states[v][u] == 1).sum()) for u, _ in STN)
+        P('   %-6s pooled S(7,4): %s | Heathrow S(7,4) less mean of 24: %+.4f | pooled wet share of known hours %.4f' % (v, sh(c0, d0), s24[6] - float(np.mean(s24)), wk / kn))
+        for x in line: P('          ' + x)
+        if v == 'symt':
+            P('          Heathrow years under symt: ' + ' '.join(str(y) for y in yearsok[v]['037720']))
+    P('BRITISH DIAGNOSTICS')
+    for usaf, name in STN:
+        P('   %s year:hours:wet share (* = year does not count): %s' % (name, ' '.join(yearshare.get(usaf, []))))
+        P('   %s samples of FM-12 remarks whose ix I could not read: %s' % (name, ' | '.join(samples[usaf])))
+    for k in sorted(info):
+        P('   %s = %d' % (k, info[k]))
+    for usaf, name in STN:
+        ph, ixc, ixhour = priohour[usaf]
+        s = states['rule'][usaf]
+        P('   %s: in counting years, by hour name 1..24:' % name)
+        P('      share of hours taken from FM-12:        ' + ' '.join('%.2f' % (ph[0, (h - 1)] / max(1, ph[:, h - 1].sum())) for h in range(1, 25)))
+        P('      share from FM-15 at :50 / FM-15 at :00: %.3f / %.3f overall' % (ph[1].sum() / ph.sum(), ph[2].sum() / ph.sum()))
+        ws = []
+        for h in range(1, 25):
+            mk = np.zeros(len(s), dtype=bool); mk[:NH] = (hname == h)
+            kn = int((s[mk] >= 0).sum()); ws.append(int((s[mk] == 1).sum()) / max(1, kn))
+        P('      wet share by hour:                      ' + ' '.join('%.3f' % x for x in ws))
+        P('      FM-12 taken with ix 3 or 6 (weather not observed), by hour, of those with a readable ix: ' + ' '.join('%d/%d' % (ixhour[0, h - 1], ixhour[1, h - 1]) for h in range(1, 25)))
+        byd = collections.defaultdict(dict)
+        for (dec, ix, pwf), n in ixc.items():
+            byd[dec][(ix, pwf)] = n
+        for dec in sorted(byd):
+            P('      %ds FM-12 taken, by (ix, present-weather group or not): %s' % (dec, ' '.join('%s/%s=%d' % (a, b, n) for (a, b), n in sorted(byd[dec].items()))))
+    P('   report kinds by station and decade (kind, minute: lines), top 6 each:')
+    agg = collections.defaultdict(list)
+    for (usaf, dec, kind, mi), n in kinddec.items():
+        agg[(usaf, dec)].append((n, kind, mi))
+    for key in sorted(agg):
+        top = sorted(agg[key], reverse=True)[:6]
+        P('      %s %ds: %s' % (key[0], key[1], ' '.join('%s:%02d=%d' % (k, mi, n) for n, k, mi in top)))
+
+
+if __name__ == '__main__':
+    which = sys.argv[1] if len(sys.argv) > 1 else 'both'
+    if which in ('both', 'de'):
+        germany()
+    if which in ('both', 'gb'):
+        britain()
+    with open(OUT if which == 'both' else OUT.replace('.txt', '.' + which + '.txt'), 'w') as f:
+        f.write('\n'.join(out) + '\n')
