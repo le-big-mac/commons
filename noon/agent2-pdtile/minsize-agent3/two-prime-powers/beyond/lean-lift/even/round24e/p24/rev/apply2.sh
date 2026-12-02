@@ -1,0 +1,8 @@
+set -e
+f=part2.md
+a=$(grep -n '^\*\*Proof of Lemma P1210\.\*\*' $f | cut -d: -f1); b=$(grep -n '^The largest of (i) and (ii) is 56816\. ∎' $f | cut -d: -f1)
+sed -i "${a},${b}d" $f; sed -i "$((a-1))r rev/proof4.md" $f
+cat rev/proof10_11.md >> $f
+# the credits of Lemma M12 (referee p24b's change 2), in the head of its proof
+perl -0pi -e 's/\(The way of T22\x27s Lemma M10 \(b\)\. For II the steps are those of R1264\x27s proof of Fact II12, which lists II of twelve elements by 3-split, carried on to the signings of sum 0; new here are that restriction and the part in III\.\)/(The way of T22\x27s Lemma M10 (b). Credits changed after referee p24b\x27s report, its change 2; I have now looked T12\x27s rows up in place. The parts at the split level of (10,1,1), (8,3,1), (6,5,1), (6,3,3), (5,5,2), (5,4,3) are the rows of T12\x27s proof of Theorem A step for step, and so are the two signings of (8,2,2) through N′ of ten elements. The part above the split level inside F_0 is not new in five rows: T12 splits III of (7,5), (7,3,2), (5,5,2), (5,4,3) by the sums of the parts and takes half "in F_0(B) by (γ)", which inside F_0 is 60, 40, 2·(18 + 2) = 40, 36 where this proof takes 112, 40, 64, 48, and in (9,3) T12 names the number b; this is what T22\x27s third referee found for Lemma M10 against N1\x27s proof, one size up. The use of Lemma 7s in (7,3,2) is the step of T22\x27s Lemma M10′ at (7,3). What stays this text\x27s: the restriction to sum 0 in II, the one-line parts in III of the other 3-splits, and the table.)/' $f
+grep -c "What stays this text" $f; grep -c "Proof of Remark 11" $f; grep -c "is NOT the argument of Lemma P1010" $f

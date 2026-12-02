@@ -1,0 +1,7 @@
+set -e
+perl -0pi -e 's/\*\*No assertion failed in any run\*\*, and the error file of every run is empty \(the script that puts this part together checks both\)\./**No assertion of a test failed in any run**, and the error file of every run named below is empty (the script that puts this part together checks both). The only assertions that ever failed are two in the first two runs of `lists24p.py`, which held numbers of my wrong first evaluation by hand (part 7); the numbers of the text are those that the program forms, and `lists_again.py` forms them a second time./' make_part3.sh
+grep -c "The only assertions that ever failed are two" make_part3.sh
+perl -0pi -e 's/\*The tests\* \(part 3\): exact counts; no assertion failed in any run\./*The tests* (part 3): exact counts; no assertion of a test failed in any run./' part0.md
+grep -c "no assertion of a test failed in any run" part0.md
+perl -0pi -e 's/With the right numbers no case is above, the argument is not needed and is not in the text\./With the right numbers no case is above, the argument is not needed and is not in the text. The first two runs of `lists24p.py` stopped at assertions into which I had typed two numbers of that evaluation (51936 for (9,7) in P166, 55556 for (8,2,2) in P1210 (i)); the program\x27s own numbers are 48656 and 52820./' part67.md
+grep -c "stopped at assertions into which I had typed two numbers" part67.md

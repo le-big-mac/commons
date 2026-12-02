@@ -1,0 +1,32 @@
+if fam_sel in ('full', 'F10'):
+    # F10: full size (Z_8505, the 3-part of the best multiset): the sums of Theorem R1644 and of Remark T7 against whole counts
+    best = [x for x in [978, 3165, 3189, 3402, 3648, 5112, 5850, 8319] for _ in (0, 1)] + [3646]*4 + [8021]*4
+    r243 = [b % 243 for b in best]
+    def full(pl, r7, tag):
+        global k
+        B, n = build_gen([(243, r243), (5, assign5(*pl)), (7, r7)]); k += 1
+        r = check('F10-%d' % k, 'F10 full size, Z_8505', B, n, tag)
+        if r['heavy'] and r['s'] == (8,4,4,4,4) and r['y'] == (4,0,0,0,0) and r['z'] == (4,0,0,0,0):
+            if r['IIIo'] > 79488 or r['out'] > 498506 + r['R'] + r['AB']: fails.append(('F10', 'main sum', B, n)); print('FAIL F10 main sum', B, n, flush=True)
+        print('    pieces: out %d = E %d + SpN %d + IIIo %d + Np %d (overlaps %s)' % (r['out'], r['E'], r['SpN'], r['IIIo'], r['Np'], r['overlaps']), flush=True)
+    for rep in range(2):
+        for L in L7[:7]:
+            if left() < 0.80*LIMIT: break
+            r7 = assign7(L, (4,), (4,), True)
+            if r7 is not None: full(MAIN, r7, 'main L7=%s' % (L,))
+    TOP = [((6,6,4,4,4), (0,4,0,0,0), (2,2,0,0,0)), ((10,4,4,4,2), (4,0,0,0,0), (4,0,0,0,0)), ((6,6,6,4,2), (0,0,4,0,0), (0,2,2,0,0)), ((8,6,4,4,2), (4,0,0,0,0), (4,0,0,0,0)),
+           ((12,4,4,2,2), (4,0,0,0,0), (4,0,0,0,0)), ((10,6,4,2,2), (4,0,0,0,0), (4,0,0,0,0)), ((14,4,2,2,2), (4,0,0,0,0), (4,0,0,0,0)), ((8,6,6,2,2), (4,0,0,0,0), (4,0,0,0,0)),
+           ((8,8,4,2,2), (0,4,0,0,0), (0,4,0,0,0)), ((12,6,2,2,2), (4,0,0,0,0), (4,0,0,0,0)), ((16,2,2,2,2), (4,0,0,0,0), (4,0,0,0,0)), ((10,8,2,2,2), (0,4,0,0,0), (0,4,0,0,0)),
+           ((12,6,2,2,2), (0,4,0,0,0), (1,1,0,0,2)), ((8,6,4,4,2), (0,0,2,2,0), (1,1,0,0,2)), ((10,6,4,2,2), (0,2,2,0,0), (1,1,0,0,2))]
+    for pl in TOP:
+        if left() < 0.25*LIMIT: break
+        r7 = assign7((8,4,4,2,2,2,2), (4,), (4,), True)
+        if r7 is not None: full(pl, r7, 'top pl=%s' % (pl,))
+    for rep in range(40):
+        if left() < 5: break
+        s = LISTS[rep % 13][0]
+        while True:
+            y = rng.choice(comps); z = rng.choice(comps)
+            if all(y[t] + z[t] <= s[t] for t in range(5)): break
+        r7 = assign7(rng.choice(L7[:5]), (4,), (4,), True)
+        if r7 is not None: full((s, y, z), r7, 'random placement')

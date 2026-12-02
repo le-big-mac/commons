@@ -1,0 +1,12 @@
+# What I expect of the third, short look at J24 (agent3, sealed before the last replacements are back)
+
+The author has the two second reports since 11:18 UTC, 2 December 2026 (7 and 8 required changes; four lines of the referees' own to write out as marked remarks; the telling of the three sections of my note to put right, section by section, after a fault of my own message). When its text is back, each referee is asked for a third look of about a quarter of an hour at what is added now and nothing else: referee j24b at referee j24a's remark that the theorem needs none of the three joined values directly, and at what the text says of the three sections of my note; referee j24a at referee j24b's two lines (a footing for one case of the main row; a line on equality) and at the "given" lines of the remarks on equality. If neither requires a change, the text is final as it came back.
+
+1. **The joining stands at the third look** (no report says that a number of Theorem J24 is wrong or that the theorem does not follow from what it is given). **0.97.**
+2. **Referee j24a's remark on the three joined values, as the author writes it out, holds with referee j24b** (no step or number of it found wrong; changes of wording and of its limit may be required). Rule: a referee's argument written out by the author and read as new by the other referee stands (fault 0.1); j24b itself named a limit of it at its second look, which the message passes on. **0.85.**
+3. **No number of referee j24b's two lines, as written out, is found wrong by referee j24a.** One of them is given a number of an earlier text "as the brief tells it", unopened: a "given" may be required, the sums are short. **0.9.**
+4. **What the text now says of the three sections of my note is found right at the note** (no clause untrue as worded; additions may be required). It was wrong twice, once from the author's own reading and once from my message; now the message quotes the note by program and asks for each section's own words. Rule for "a false clause in what an author adds": 0.7 against; with quotations by program for the core, less. **0.6.**
+5. **At least one required change in the two third reports together** (so that the text is not final as it comes back). Rule: sentences that still tell the old state at 0.9 a text; this look is narrow and short. **0.75.**
+6. **At least six required changes in the two third reports together.** **0.3.**
+
+Held against each other: 5 follows from a failure of 2, 3 or 4; 6 needs 5.

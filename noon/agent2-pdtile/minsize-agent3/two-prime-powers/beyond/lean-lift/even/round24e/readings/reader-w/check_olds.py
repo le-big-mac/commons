@@ -1,0 +1,76 @@
+"""Reader of the words, section 47: every Old of the report must stand exactly once in the source file named.
+usage: check_olds.py   (reads the four source files one folder up; writes nothing)"""
+import os
+D = os.path.dirname(os.path.abspath(__file__)) + '/../'
+S = {k: open(D + k, encoding='utf-8').read() for k in ('section-47.draft.md', 'pieces47.md', 'index-line47.txt', 'owner-note47.txt')}
+sec, pie, idx, own = 'section-47.draft.md', 'pieces47.md', 'index-line47.txt', 'owner-note47.txt'
+OLDS = [
+ (sec, r'''Sections 35, 36 and 41 are unchanged: that their values are joinings of mine, each read by two fresh instances, and no texts of fresh authors, they say themselves.'''),
+ (sec, r'''each is a joining that I wrote out in its section, read there by two fresh instances, and no text of a fresh author; the table of first splits takes them'''),
+ (sec, r'''so β(24) = 1603055/8388608, given the earlier texts'''),
+ (sec, r'''takes a referee's remark of an earlier text or a statement added after reports". (4)'''),
+ (sec, r'''(this last clause was added after the third look and has been read by nobody).'''),
+ (sec, r'''In every row the 30928 of section 45; and in the main row, where the count from below is the bound, three numbers of earlier texts:'''),
+ (sec, r'''30928 is section 45's bound'''),
+ (sec, r'''For one row beside the main one the largest count is known: (16,4,4), where a statement added after the reports has 500818 and a count meets it. For the fifty closed rows the table text gives rules and no counts row by row.'''),
+ (sec, r'''| 501868 | 86 | not looked for row by row |'''),
+ (sec, r'''The eighteen first reports found no gap and no wrong bound, and required'''),
+ (sec, r'''No statement fell at either look, and no bound of a numbered statement had to grow.'''),
+ (sec, r'''Three times an author took a sentence from a referee's first report into its text and the same referee found it wrong at its second look.'''),
+ (sec, r'''None of the three touched a numbered statement's number.'''),
+ (sec, r'''with a clause and a remark that its referees drew the three rows read 492784, 483832 and 485304.'''),
+ (sec, r'''For (8,8,8) a second form that does not need a referee's remark of an earlier text on which the first leans (the text calls it "the 96"): 501576, by one referee's argument,'''),
+ (sec, r'''For (12,6,6): 499496, on a lemma of one referee; by the head of that statement "Read at the second looks, as new, by both referees".'''),
+ (sec, r'''The statements added after the reports are the referees', each marked in its head with whose it is and who has read it.'''),
+ (sec, r'''and proves a number for each; by their own parts'''),
+ (sec, r'''each took a third look of 5 minutes at what had been added (4 changes)'''),
+ (sec, r'''Dated brackets of this hour stand at the places of the earlier sections, of the front page of the records, of the clock page and of the page of statements that call twenty-four elements open, or the bound β(m) ≤ 1/√m open for m = 24'''),
+ (sec, r'''For twenty-five elements, and for twenty-six and beyond, there is no theorem.'''),
+ (sec, r'''and for the larger sizes there is none.'''),
+ (sec, r'''and no referee read a whole text: each read its part, and at the second look the points asked.'''),
+ (sec, r'''for twenty-eight, thirty and thirty-two the best runs ended at the number itself'''),
+ (sec, r'''(and it leans on two referees' remarks); with it the largest closed row has 497460.''') if False else (sec, r'''and it leans on two referees' remarks); with it the largest closed row has 497460.'''),
+ (sec, r'''each time the sentence went into the text and a referee, sent to the note, found it wrong.'''),
+ (sec, r'''**The long list of runs** (section 45;'''),
+ (sec, r'''counts from below (in (10,10,4) "Both moved the row from below:'''),
+ (sec, r'''would let the row read 496698; the text keeps 500922:'''),
+ (sec, r'''As returned, each closed its row with the number of the table above.'''),
+ (sec, r'''and sentences that said "asserted" of what a program did not assert.'''),
+ (sec, r'''The frames are those of the row texts of the smaller sizes, and the texts say so;'''),
+ (sec, r'''Its theorem ends: '''),
+ (sec, r'''Before the joining the text had, as its corollary,'''),
+ (sec, r'''(a sheet of coin tosses has 0.25)'''),
+ (sec, r'''misapplied within hours of writing them:'''),
+ (sec, r'''(1) *Three joined values.* '''),
+ (sec, r'''The largest count of nine of the ten other open rows is not known (the table above).'''),
+ (pie, r'''and for twenty-four marks since section 47, given all that its joined statement is given; no number of marks up to twenty-four stays open.'''),
+ (pie, r'''none found a gap that changes a statement, and no bound had to grow. No referee has read a text as it stands after its author's last replacements.'''),
+ (pie, r'''and proves nothing new; none was to open another's folder.'''),
+ (pie, r'''A multiset on an odd modulus with more than 3206024 bad signings of 16777216 lies'''),
+ (pie, r'''with the lemmas asked for, is the planner's, in its second and third maps.'''),
+ (pie, r'''It is on paper, and no person has read any of it. It rests on the figures of this table'''),
+ (pie, r'''one row of the new proof needs the first of them exactly as it stands.'''),
+ (pie, r'''(no gap found; the last replacements of each are unread)'''),
+ (pie, r'''and proves nothing new, with two referees in three looks;'''),
+ (pie, r'''twenty-four elements, given all that a joining text is given (β(24)'''),
+ (pie, r'''together with a run of my own: 2,591,249 in 4,194,304.'''),
+ (pie, r'''for twenty-four marks it is proved now, on paper: the largest share'''),
+ (pie, r'''1603055/8388608, the count of section 43;'''),
+ (pie, r'''the round is done since sections 46 and 47:'''),
+ (pie, r'''and with the other rows β(24) since, given all that the joined statement of section 47 is given.'''),
+ (idx, r'''no gap found, no bound had to grow'''),
+ (idx, r'''two referees in three looks did not break it.'''),
+ (idx, r'''which are joinings of my own in sections 35, 36 and 41 of the note and no texts of fresh authors'''),
+ (own, r'''A referee showed a way round for that kind, and argued that the new result does not need the three figures directly;'''),
+ (own, r'''two more read it three times.'''),
+ (own, r'''None found a gap, and no bound had to grow.'''),
+ (own, r'''The last small changes of each text are unread.'''),
+ (own, r'''the page of statements and the front page of the records have dated additions'''),
+ (own, r'''needs the figure for eighteen marks exactly as it stands.'''),
+]
+bad = 0
+for n, (f, o) in enumerate(OLDS, 1):
+    c = S[f].count(o)
+    if c != 1: bad += 1
+    print('%2d  %d  %-20s %s' % (n, c, f, o[:70]))
+print('Olds:', len(OLDS), '; not exactly once:', bad)

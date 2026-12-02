@@ -1,0 +1,30 @@
+if fam_sel in ('full', 'F11'):
+    # F11: the union A with TWO full groups of odd sizes at the first live level of 7 (a second level: modulus 3*5*49),
+    # which gives signings of sum +-14 with common sums +-1, +-1; Z laid like Y, or in one class modulo 49
+    STR = [[(0, (3,1,1,1,1,1,1)), (1, (5,1,1,1,1,1,1))], [(0, (1,1,1,1,1,1,1)), (1, (7,1,1,1,1,1,1))], [(0, (3,3,1,1,1,1,1)), (1, (3,1,1,1,1,1,1))],
+           [(0, (1,1,1,1,1,1,1)), (1, (1,1,1,1,1,1,1)), (2, (2,2,2))], [(0, (1,1,1,1,1,1,1)), (1, (3,3,3,1,1,1,1))]]
+    r3 = [0]*16 + [1]*4 + [2]*4
+    for rep in range(45):
+        if left() < 5: break
+        st = STR[rep % len(STR)]
+        resA = []
+        for c7, sizes in st:
+            for u, sz in enumerate(sizes): resA += [c7 + 7*u]*sz
+        assert len(resA) == 20
+        ymode = ['big', 'twotwo', 'random'][rep % 3]
+        cnt = {}
+        for x in resA: cnt[x] = cnt.get(x, 0) + 1
+        order = sorted(cnt, key=lambda x: -cnt[x])
+        idx = list(range(20))
+        if ymode == 'big' and cnt[order[0]] >= 4: ysel = [i for i in idx if resA[i] == order[0]][:4]
+        elif ymode != 'random' and cnt[order[0]] >= 2 and cnt[order[1]] >= 2: ysel = [i for i in idx if resA[i] == order[0]][:2] + [i for i in idx if resA[i] == order[1]][:2]
+        else: ysel = rng.sample(idx, 4)
+        rest = [i for i in idx if i not in ysel]; rng.shuffle(rest)
+        r49 = [resA[i] for i in rest] + [resA[i] for i in ysel]
+        zmode = ['copy', 'one', 'big'][(rep // 3) % 3]
+        if zmode == 'copy': r49 += r49[16:20]
+        elif zmode == 'one': r49 += [r49[16]]*4
+        else: r49 += [order[0]]*4
+        pl = MAIN if rep % 2 == 0 else rng.choice(H20PL)
+        B, n = build_gen([(3, r3), (5, assign5(*pl)), (49, r49)]); k += 1
+        check('F11-%d' % k, 'F11 two full groups of odd sizes at 7, Z_735', B, n, 'st=%d ymode=%s zmode=%s' % (rep % len(STR), ymode, zmode))

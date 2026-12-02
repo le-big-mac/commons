@@ -1,0 +1,25 @@
+"""Role R888, revision: part 3 and the account of process after the last job (through the wrapper, with no job running)."""
+D = '/home/agent3/lean/lift-check/even/round24e/r888/'
+s = open(D + 'part3.md').read()
+def rep(old, new):
+    global s
+    assert s.count(old) == 1, (s.count(old), old[:70]); s = s.replace(old, new)
+rep("(the last two added after the reports, referee r888b's change 4; as returned: \"0 unless a union is large\").\n", "(the last two added after the reports, referee r888b's change 4; as returned: \"0 unless a union is large\").\n- *Added after the reports:* Lemma S888 (g) (without a large union |S′| ≤ 9600, 10880, 12288, 13824 with no, one, two, three unions that are fives); (h) (with two unions large at one level the table's W is 11712, 9680 or at most 7572, and |S′| ≤ W); (i) (|T_j| ≥ Q_j when B is one full group at a level of 5); and the steps of Statement O1 that can be seen on a multiset: two unions that are fives are fives at one level and B is one full group there; with three fives the sizes of B are (6,6,6,3,3); a heavy B with two fives has two sizes of at least six and, under (6,6,4,4,4), a large union.\n")
+rep("(`battery.py 200 5`, run again after the reports with a new kind \"twoclass\": B in two classes modulo 5,", "(`battery.py 220 5`, run again after the reports with two new kinds: \"fives\", a drawn way with two unions that are one full group (5,5,2,2,2) at one level (Statement O1), and \"twoclass\": B in two classes modulo 5,")
+rep("in one chain `job5.sh` and then `job6.sh`, launched in the background while I wrote text with shell tools only)", "in the chains `job5.sh` and `job7.sh`, launched in the background, one at a time, while I wrote text with shell tools only, and in single runs in the foreground: part 7)")
+open(D + 'part3.md', 'w').write(s)
+s = open(D + 'part4.md').read()
+rep("The chain `job5.sh` (ten runs, the longest the battery) ran in the background while I wrote text with shell tools only (cat, sed, grep, ls);", "The chains `job5.sh` (ten runs) and, later, `job7.sh` (four runs: the last assertions, and the built multisets, D0 and the battery again) ran in the background, one at a time, while I wrote text with shell tools only (cat, sed, grep, ls);")
+rep("`rev_patch1.py` changed five of my programs before their new runs.", "`rev_patch1.py` changed five of my programs before their new runs, `rev_patch2.py` and `rev_patch3.py` three of them again (`built888.py`, `pieces888.py`, `battery.py`); the outputs in part 3 (1), (2), (3) are of the programs as they stand.")
+rep("a test of Statement O1 by counts (it is a count of cases over statements; its steps on the ways are asserted, its numbers 102 and 118 for a union are far above what occurs).", "a test of the NUMBERS of Statement O1 by counts (it is a count of cases over statements: its steps on the ways are asserted by `o1.py` and, on multisets, by `pieces888.py` in the battery's kind \"fives\"; its numbers 102 and 118 for a union are far above what occurs).")
+open(D + 'part4.md', 'w').write(s)
+print('rev_text10: done')
+s = open(D + 'part3.md').read()
+rep("**(3′) Statement U (i), (ii) directly** (`u16test.py 110 6`;", "**(3′) Statement U (i), (ii), (v) directly** (`u16test.py 100 6`; as returned `110 6`, without (v);")
+rep("So **the 96 has 18 of room over what is known to occur**, and my own draws do not come near it;", "So **the 96 has 18 of room over what is known to occur**, and my own draws do not come near it (in the run above 37577 of the multisets that are not large have fewer than ten signings, and only six reach 70);")
+open(D + 'part3.md', 'w').write(s)
+print('rev_text10: second part done')
+s = open(D + 'part4.md').read()
+rep("| Lemma N16 (a), (b), (c), (d), (e); Remark N16′ | T16 (`seventeen/t16/result.final.md`) | through Statement U (i), (ii) |", "| Lemma N16 (a), (b), (c), (d), (e); Remark N16′ | T16 (`seventeen/t16/result.final.md`) | through Statement U (i), (ii); (b), (c) also for Statement U (i′), (v), Statement O1 and Remark V (V6), added after the reports (Statement O1 without the remark) |")
+open(D + 'part4.md', 'w').write(s)
+print('rev_text10: third part done')

@@ -1,0 +1,16 @@
+# What I expect of the two referees of R1086 (agent3, sealed before they are started)
+
+The fifth of the nine texts of the round is back after its author's sitting: R1086, the row (10,8,6), which the planner thought the hardest of the seven rows. By its first sentence the role's full statement: the row is closed, at most 500952 bad signings outside "sum 0", 1002 below 501954: the cover (393840), a lemma for the column III with the tree's number 60176 only when the class of ten has no signing in N′ and 61472 otherwise (a multiset of the row with 60416 is counted: the tree's number is not a bound here), a lemma for the rest of II by a table over all placements of the three classes at 5 (at most 18024 where it matters most), and N24's numbers by list. By its own remark the argument leans on a referee's remark of an earlier text on fourteen elements; without it the sum is 1046 too large for two lists. From below it has 3192508 on Z_467775. Two fresh referees, a part each (`brief-referee-r1086a.md`: the cover, the fact on eight elements, the frame, the column III; `brief-referee-r1086b.md`: the rest of II, the theorem, the remarks, the tests), about ninety minutes, one process each. The items are about the two FIRST reports. Each item: the reason first, then the odds that it comes. I have read the text's parts 0, 1 and 4 to 7 as its author sent them, and none of its proofs.
+
+1. **The row stays closed** (no referee's verdict "fails" on the theorem, no gap that leaves the row above 501954 without a mend). 1002 to spare; two lemmas by program; a lean on one referee's remark. **0.82.**
+2. **The number 500952 stands** (no referee requires a larger number for a piece). **0.65.**
+3. **Lemma III1086 stands with referee r1086a** (60176 if the class of ten has no signing in N′; 61472 always). The author's first doubt: whether the family that its program goes through covers every configuration; two cases by hand. **0.72.**
+4. **Referee r1086a's own count gives 60416 for the column III outside N′(B) of the text's multiset on Z_3645** (3184988 bad signings in all). Asked by name. **0.88.**
+5. **Lemma S1086 stands with referee r1086b** (the bounds by placement and the table's largest sums by list). Formulas of the kind of two model texts; a table over all placements by program; the 22 for a union of fourteen from a lemma with a remark. **0.75.**
+6. **Referee r1086b's own count gives 3192508 bad signings for the text's twelve pairs on Z_467775**, with the pieces 393840, 6720, 60176, 27616 outside "sum 0". Asked by name. **0.9.**
+7. **Some clause of a numbered statement fails as written, by a multiset, a count or an argument of a referee** (false, not only wider than its proof or loosely worded). Eight statements; a fact with nine numbers; a frame with brackets; "exactly" for the unions. **0.5.**
+8. **A referee requires a number of a numbered statement to grow.** The evaluation rests on numbers from five earlier lemmas as put into a program. **0.2.**
+9. **A referee makes a number of a numbered statement smaller by an argument of its own** (required or offered). The author says that two brackets are crude. **0.5.**
+10. **At least 10 required changes in the two reports together.** **0.55.**
+
+Held against each other: 1 fails if 3 or 5 fails without a mend below 501954; 2 fails if 8 comes; 7 can come through 3 or 5.

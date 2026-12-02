@@ -1,0 +1,12 @@
+if fam_sel in ('full', 'F13'):
+    # F13: ten of the 144 moves of one element's residue modulo 7 from the best multiset on Z_8505 (the text's d2: each has 498506)
+    best = [x for x in [978, 3165, 3189, 3402, 3648, 5112, 5850, 8319] for _ in (0, 1)] + [3646]*4 + [8021]*4
+    moves = [(e, r) for e in range(24) for r in range(7) if r != best[e] % 7]
+    assert len(moves) == 144
+    for e, r in rng.sample(moves, 10):
+        if left() < 5: break
+        r7 = [b % 7 for b in best]; r7[e] = r
+        B, n = build_gen([(243, [b % 243 for b in best]), (5, [b % 5 for b in best]), (7, r7)]); k += 1
+        res = check('F13-%d' % k, 'F13 moves modulo 7 of the best multiset', B, n, 'element %d to residue %d' % (e, r))
+        print('    move: out %d (pieces E %d, SpN %d, IIIo %d, Np %d)' % (res['out'], res['E'], res['SpN'], res['IIIo'], res['Np']), flush=True)
+        if res['out'] != 498506: print('    DIFFERS from 498506', flush=True)

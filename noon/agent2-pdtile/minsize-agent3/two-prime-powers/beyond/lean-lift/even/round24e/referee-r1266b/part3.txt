@@ -1,0 +1,404 @@
+## 3. The tests
+
+Every count is exact, from the definition, over all signings of the multisets named (4096 for twelve elements, 64 for six, 32 for five, 262144 for eighteen, 16777216 for twenty-four; for multisets of pairs the 531441 rows of pair sums with their weights). Programs, all in my folder; each run through the wrapper, one process at a time, none above fifteen minutes. The error file of every run is empty (the line at the end of this part is by command). The numbers of multisets below are those of the output lines, not typed.
+
+**(1) The evaluation of Lemma III1266** (`iii1266.py`: the three bounds of Lemma F12 with the numbers of Lemma L12, over all orders of the levels; it ASSERTS the last line):
+
+```
+3-split (12,)     : at most 51744 (case a) if N'(X) is empty, 53984 (case a) if |N'(X)| = 8
+3-split (11, 1)   : at most 51744 (case a) if N'(X) is empty, 53984 (case a) if |N'(X)| = 8
+3-split (10, 2)   : at most 62048 (case c) if N'(X) is empty, 62048 (case c) if |N'(X)| = 8
+3-split (9, 3)    : at most 61152 (case c) if N'(X) is empty, 62048 (case a) if |N'(X)| = 8
+3-split (8, 4)    : at most 54816 (case a) if N'(X) is empty, 57056 (case a) if |N'(X)| = 8
+3-split (7, 5)    : at most 60960 (case a) if N'(X) is empty, 63200 (case a) if |N'(X)| = 8
+3-split (6, 6)    : at most 60704 (case c) if N'(X) is empty, 60704 (case c) if |N'(X)| = 8
+3-split (10, 1, 1): at most 57632 (case a) if N'(X) is empty, 59872 (case a) if |N'(X)| = 8
+3-split (9, 2, 1) : at most 51744 (case a) if N'(X) is empty, 53984 (case a) if |N'(X)| = 8
+3-split (8, 3, 1) : at most 56736 (case a) if N'(X) is empty, 58976 (case a) if |N'(X)| = 8
+3-split (8, 2, 2) : at most 63776 (case c) if N'(X) is empty, 63776 (case c) if |N'(X)| = 8
+3-split (7, 4, 1) : at most 56224 (case a) if N'(X) is empty, 58464 (case a) if |N'(X)| = 8
+3-split (7, 3, 2) : at most 58016 (case a) if N'(X) is empty, 60256 (case a) if |N'(X)| = 8
+3-split (6, 5, 1) : at most 56864 (case a) if N'(X) is empty, 59104 (case a) if |N'(X)| = 8
+3-split (6, 4, 2) : at most 62976 (case c) if N'(X) is empty, 63200 (case a) if |N'(X)| = 8
+3-split (6, 3, 3) : at most 59808 (case a) if N'(X) is empty, 62048 (case a) if |N'(X)| = 8
+3-split (5, 5, 2) : at most 57888 (case a) if N'(X) is empty, 60128 (case a) if |N'(X)| = 8
+3-split (5, 4, 3) : at most 61376 (case c) if N'(X) is empty, 62944 (case a) if |N'(X)| = 8
+3-split (4, 4, 4) : at most 64096 (case c) if N'(X) is empty, 64096 (case c) if |N'(X)| = 8
+largest value: 64096; levels 1..7
+ASSERTED: at most 64096 for every 3-split; 64096 only for (4,4,4); every other 3-split at most 63776
+```
+
+**(2) Lemma L12 and Fact 5, against exact counts** (`t_l12.py`; for every multiset of twelve elements: the 3-split, n′, α(v) at every level, O\* with μ; it ASSERTS, for each multiset, n′ ≤ 8, α(v) ≤ 924 + n′ below j_X, |O\*| ≤ o\*, α(j_X) ≤ a_II, α(v) ≤ m_X above j_X, and every clause of (2), (3), (4); the columns show the largest values met beside the bounds). The two largest runs whole, and the first line of each other run:
+
+```
+Lemma L12, mode tree, Z_243, 20000 multisets of twelve elements, seed 11: every clause ASSERTED for each
+   3-split   multisets | largest |O*| (bound) | at j_X outside F_0, above | alpha(j_X) (bound) | alpha above j_X (bound) | alpha below j_X | n'
+   (12,)         613 |    0 (  0) |    0,    0 |    0 (  0) |    0 (  0) |  924 | 0
+   (11, 1)        22 |    0 (  0) |    0,    0 |    0 (  0) |    0 (  0) |  924 | 0
+   (10, 2)       994 |   76 ( 84) |    0,   76 |  504 (508) |  504 (508) |  924 | 0
+   (9, 3)        372 |    0 (126) |    0,    0 |    0 (  0) |    0 (192) |  924 | 0
+   (8, 4)       3291 |   48 ( 48) |    0,   48 |  420 (420) |  420 (468) |  924 | 0
+   (7, 5)       1370 |   60 (144) |    0,   60 |    0 ( 16) |  120 (224) |  924 | 0
+   (6, 6)       2275 |   56 ( 84) |    0,   56 |  400 (400) |  400 (484) |  924 | 0
+   (10, 1, 1)      3 |    0 ( 92) |    0,    0 |    0 (508) |    0 (  0) |  924 | 0
+   (9, 2, 1)      56 |    0 (  0) |    0,    0 |    0 (508) |    0 (  0) |  924 | 0
+   (8, 3, 1)     141 |    0 ( 78) |    0,    0 |    0 (508) |    0 (  0) |  924 | 0
+   (8, 2, 2)     920 |  144 (146) |  112,   32 |  392 (508) |  280 (312) |  924 | 0
+   (7, 4, 1)     263 |    0 ( 70) |    0,    0 |    0 (508) |    0 (  0) |  924 | 0
+   (7, 3, 2)     553 |   40 ( 98) |    0,   40 |    0 (508) |   80 (112) |  924 | 0
+   (6, 5, 1)     390 |    0 ( 80) |    0,    0 |    0 (508) |    0 (  0) |  924 | 0
+   (6, 4, 2)    4157 |  144 (144) |  120,   24 |  360 (508) |  240 (264) |  924 | 0
+   (6, 3, 3)     690 |   40 (126) |    0,   40 |    0 (508) |   80 ( 88) |  924 | 0
+   (5, 5, 2)     619 |   36 ( 96) |    0,   36 |    0 (508) |   72 (128) |  924 | 0
+   (5, 4, 3)    2027 |   36 (140) |    0,   36 |    0 (508) |   72 ( 96) |  924 | 0
+   (4, 4, 4)    1244 |  130 (130) |  130,    0 |  346 (508) |  216 (216) |  924 | 0
+Lemma L12, mode tree, Z_2835, 6000 multisets of twelve elements, seed 15: every clause ASSERTED for each
+   3-split   multisets | largest |O*| (bound) | at j_X outside F_0, above | alpha(j_X) (bound) | alpha above j_X (bound) | alpha below j_X | n'
+   (12,)         318 |    0 (  0) |    0,    0 |    0 (  0) |    0 (  0) |  924 | 0
+   (11, 1)         5 |    0 (  0) |    0,    0 |    0 (  0) |    0 (  0) |  924 | 0
+   (10, 2)       321 |   76 ( 84) |    0,   76 |  504 (508) |  504 (508) |  924 | 0
+   (9, 3)        116 |   58 (126) |    0,   58 |    0 (  0) |  112 (192) |  924 | 0
+   (8, 4)        891 |   48 ( 48) |    0,   48 |  420 (420) |  420 (468) |  924 | 8
+   (7, 5)        383 |   54 (144) |    0,   54 |    0 ( 16) |  108 (224) |  924 | 0
+   (6, 6)        700 |   56 ( 84) |    0,   56 |  400 (400) |  400 (484) |  924 | 0
+   (10, 1, 1)      1 |    0 ( 92) |    0,    0 |    0 (508) |    0 (  0) |  924 | 0
+   (9, 2, 1)      14 |    0 (  0) |    0,    0 |    0 (508) |    0 (  0) |  924 | 0
+   (8, 3, 1)      47 |   36 ( 78) |   36,    0 |   36 (508) |    0 (  0) |  924 | 0
+   (8, 2, 2)     228 |  144 (146) |  112,   32 |  392 (508) |  280 (312) |  924 | 0
+   (7, 4, 1)      78 |    0 ( 70) |    0,    0 |    0 (508) |    0 (  0) |  924 | 0
+   (7, 3, 2)     207 |   36 ( 98) |    0,   36 |    0 (508) |   72 (112) |  924 | 0
+   (6, 5, 1)     122 |    0 ( 80) |    0,    0 |    0 (508) |    0 (  0) |  924 | 0
+   (6, 4, 2)    1204 |  144 (144) |  120,   24 |  360 (508) |  240 (264) |  924 | 8
+   (6, 3, 3)     216 |    0 (126) |    0,    0 |    0 (508) |    0 ( 88) |  932 | 8
+   (5, 5, 2)     164 |   36 ( 96) |    0,   36 |    0 (508) |   72 (128) |  924 | 0
+   (5, 4, 3)     611 |   24 (140) |    0,   24 |    0 (508) |   48 ( 96) |  924 | 0
+   (4, 4, 4)     374 |  130 (130) |  130,    0 |  346 (508) |  216 (216) |  932 | 8
+```
+
+```
+Lemma L12, mode pairs, Z_243, 5000 multisets of twelve elements, seed 12: every clause ASSERTED for each
+Lemma L12, mode tree, Z_405, 10000 multisets of twelve elements, seed 13: every clause ASSERTED for each
+Lemma L12, mode tree, Z_945, 10000 multisets of twelve elements, seed 14: every clause ASSERTED for each
+Lemma L12, mode free, Z_27, 20000 multisets of twelve elements, seed 16: every clause ASSERTED for each
+Lemma L12, mode free, Z_45, 10000 multisets of twelve elements, seed 17: every clause ASSERTED for each
+Lemma L12, mode free, Z_315, 6000 multisets of twelve elements, seed 18: every clause ASSERTED for each
+Lemma L12, mode free, Z_9, 20000 multisets of twelve elements, seed 21: every clause ASSERTED for each
+```
+
+Fact 5 (R1264's; the output lines call it Fact L5, my first name for it, given before I found it in R1264), as Lemma L12 (4) uses it, on multisets of five elements (ASSERTED for each: a signing bad at a level ≥ j_T has sum ±3; one such level only; at most 6 signings; only for (3,2) and (3,1,1); a signing bad at a level below j_T has five equal signs):
+
+```
+Fact L5, mode five, Z_243, 20000 multisets of five elements, seed 19: ASSERTED for each (a signing bad at a level >= j_T has sum +-3; one level only; at most 6; only for (3,2), (3,1,1); below j_T five equal signs)
+   3-split (2, 2, 1)    4156 multisets; most signings at the level: 0
+   3-split (3, 1, 1)    1650 multisets; most signings at the level: 6
+   3-split (3, 2)       8816 multisets; most signings at the level: 4
+   3-split (4, 1)       4544 multisets; most signings at the level: 0
+   3-split (5,)          834 multisets; most signings at the level: 0
+Fact L5, mode five, Z_945, 20000 multisets of five elements, seed 20: ASSERTED for each (a signing bad at a level >= j_T has sum +-3; one level only; at most 6; only for (3,2), (3,1,1); below j_T five equal signs)
+   3-split (2, 2, 1)    3675 multisets; most signings at the level: 0
+   3-split (3, 1, 1)    1611 multisets; most signings at the level: 6
+   3-split (3, 2)       8032 multisets; most signings at the level: 4
+   3-split (4, 1)       4113 multisets; most signings at the level: 0
+   3-split (5,)         2569 multisets; most signings at the level: 0
+```
+
+Of Lemma L12, met with equality: |O\*| = 130 for (4,4,4), 144 for (6,4,2), 48 for (8,4); α(j_X) = 420 for (8,4), 400 for (6,6); α above j_X = 216 for (4,4,4). Not met: 146 for (8,2,2) (144: the two signings of T12's row need N′ of two unions of ten), the numbers of the 3-splits with classes of odd size (met far below), 508 at j_X for three classes (a bound of Fact II12; the largest met is 392), n′ = 8 together with a large O\*.
+
+**(3) Lemma III1266 through the set 𝒯, against exact counts** (`t_iii.py`: |𝒯| from the definition for triples X, Y, Z; it ASSERTS |𝒯| ≤ 64096 for each triple and |𝒯| ≤ 63776 when X is not (4,4,4)). The built triples:
+
+```
+Lemma III1266 / Lemma F12, mode named, Z_1215, seed 1
+   top444 (X (4,4,4) at 3, its fours whole below 81; Y (2,2,2) at 9, Z (2,2,2) at 27)         |TT| = 64096 (3-split of X: (4, 4, 4))
+   top444b (the fours never part)                                                             |TT| = 64096 (3-split of X: (4, 4, 4))
+   x822 (X (8,2,2) at 3, X_8 (4,2,2) at 9; Y at 27, Z at 81)                                  |TT| = 62976 (3-split of X: (8, 2, 2))
+   x822b (X_8 at 81; Y at 9, Z at 27)                                                         |TT| = 62528 (3-split of X: (8, 2, 2))
+   x642 (X (6,4,2) at 3, X_6 (2,2,2) at 9; Y at 27, Z at 81)                                  |TT| = 62976 (3-split of X: (6, 4, 2))
+   lowA (X (8,2,2) at 81 with X_8 (4,2,2) at 243, (4,2,2,2,2) at 5; Y (2,2,2) at 3, Z (2,2,2) at 9) |TT| = 61408 (3-split of X: (8, 2, 2))
+   lowB (the same X; Y (2,2,2) at 3, Z (2,2,2) at 243)                                        |TT| = 59296 (3-split of X: (8, 2, 2))
+   lowC (X (4,4,4) at 81, (4,2,2,2,2) at 5; Y (2,2,2) at 3, Z (2,2,2) at 9)                   |TT| = 60512 (3-split of X: (4, 4, 4))
+   8 triples; every |TT| <= 64096 ASSERTED (<= 63776 when X is not (4,4,4): ASSERTED; X is (4,4,4) in 3 of them); largest |TT| = 64096
+   largest |TT| by the 3-split of X: (8, 2, 2): 62976, (6, 4, 2): 62976, (4, 4, 4): 64096
+```
+
+Tree-shaped triples (pairs; then X of single elements, where the 3-splits with odd classes occur), and walks from built triples (one element moved at a time):
+```
+Lemma III1266 / Lemma F12, mode named, Z_243, seed 1
+   5 triples; every |TT| <= 64096 ASSERTED (<= 63776 when X is not (4,4,4): ASSERTED; X is (4,4,4) in 2 of them); largest |TT| = 64096
+   largest |TT| by the 3-split of X: (8, 2, 2): 62976, (6, 4, 2): 62976, (4, 4, 4): 64096
+Lemma III1266 / Lemma F12, mode named, Z_8505, seed 1
+   5 triples; every |TT| <= 64096 ASSERTED (<= 63776 when X is not (4,4,4): ASSERTED; X is (4,4,4) in 2 of them); largest |TT| = 64096
+   largest |TT| by the 3-split of X: (8, 2, 2): 62976, (6, 4, 2): 62976, (4, 4, 4): 64096
+Lemma III1266 / Lemma F12, mode tree, Z_81, seed 37
+   3000 triples; every |TT| <= 64096 ASSERTED (<= 63776 when X is not (4,4,4): ASSERTED; X is (4,4,4) in 252 of them); largest |TT| = 60640
+   largest |TT| by the 3-split of X: (12,): 51744, (10, 2): 43104, (8, 4): 41568, (6, 6): 45920, (8, 2, 2): 60000, (6, 4, 2): 59616, (4, 4, 4): 60640
+Lemma III1266 / Lemma F12, mode tree, Z_243, seed 31
+   3000 triples; every |TT| <= 64096 ASSERTED (<= 63776 when X is not (4,4,4): ASSERTED; X is (4,4,4) in 282 of them); largest |TT| = 61536
+   largest |TT| by the 3-split of X: (12,): 36960, (10, 2): 42720, (8, 4): 51744, (6, 6): 51744, (8, 2, 2): 60160, (6, 4, 2): 61536, (4, 4, 4): 60640
+Lemma III1266 / Lemma F12, mode tree, Z_405, seed 32
+   1500 triples; every |TT| <= 64096 ASSERTED (<= 63776 when X is not (4,4,4): ASSERTED; X is (4,4,4) in 118 of them); largest |TT| = 60064
+   largest |TT| by the 3-split of X: (12,): 51744, (10, 2): 36960, (8, 4): 51744, (6, 6): 40800, (8, 2, 2): 54880, (6, 4, 2): 60000, (4, 4, 4): 60064
+Lemma III1266 / Lemma F12, mode tree, Z_2835, seed 33
+   800 triples; every |TT| <= 64096 ASSERTED (<= 63776 when X is not (4,4,4): ASSERTED; X is (4,4,4) in 50 of them); largest |TT| = 60000
+   largest |TT| by the 3-split of X: (12,): 36960, (10, 2): 48864, (8, 4): 44640, (6, 6): 40800, (8, 2, 2): 57600, (6, 4, 2): 60000, (4, 4, 4): 57184
+Lemma III1266 / Lemma F12, mode treeodd, Z_81, seed 42
+   3000 triples; every |TT| <= 64096 ASSERTED (<= 63776 when X is not (4,4,4): ASSERTED; X is (4,4,4) in 150 of them); largest |TT| = 59424
+   largest |TT| by the 3-split of X: (12,): 36960, (11, 1): 0, (10, 2): 51744, (9, 3): 36960, (8, 4): 36960, (7, 5): 36960, (6, 6): 43360, (10, 1, 1): 0, (9, 2, 1): 0, (8, 3, 1): 36960, (8, 2, 2): 53568, (7, 4, 1): 36960, (7, 3, 2): 36960, (6, 5, 1): 36960, (6, 4, 2): 59424, (6, 3, 3): 36960, (5, 5, 2): 36960, (5, 4, 3): 36960, (4, 4, 4): 57760
+Lemma III1266 / Lemma F12, mode treeodd, Z_243, seed 41
+   3000 triples; every |TT| <= 64096 ASSERTED (<= 63776 when X is not (4,4,4): ASSERTED; X is (4,4,4) in 135 of them); largest |TT| = 61440
+   largest |TT| by the 3-split of X: (12,): 36960, (11, 1): 36960, (10, 2): 36960, (9, 3): 36960, (8, 4): 51744, (7, 5): 51744, (6, 6): 51744, (10, 1, 1): 0, (9, 2, 1): 0, (8, 3, 1): 36960, (8, 2, 2): 57600, (7, 4, 1): 51744, (7, 3, 2): 36960, (6, 5, 1): 36960, (6, 4, 2): 61440, (6, 3, 3): 36960, (5, 5, 2): 51744, (5, 4, 3): 36960, (4, 4, 4): 61216
+Lemma III1266 / Lemma F12, mode treeodd, Z_945, seed 43
+   1000 triples; every |TT| <= 64096 ASSERTED (<= 63776 when X is not (4,4,4): ASSERTED; X is (4,4,4) in 42 of them); largest |TT| = 56160
+   largest |TT| by the 3-split of X: (12,): 36960, (11, 1): 0, (10, 2): 12096, (9, 3): 36960, (8, 4): 36960, (7, 5): 36960, (6, 6): 43360, (9, 2, 1): 22176, (8, 3, 1): 0, (8, 2, 2): 54880, (7, 4, 1): 22176, (7, 3, 2): 36960, (6, 5, 1): 22176, (6, 4, 2): 56160, (6, 3, 3): 36960, (5, 5, 2): 36960, (5, 4, 3): 36960, (4, 4, 4): 52000
+Lemma III1266 / Lemma F12, mode climb, Z_243, seed 34
+   3001 triples; every |TT| <= 64096 ASSERTED (<= 63776 when X is not (4,4,4): ASSERTED; X is (4,4,4) in 2414 of them); largest |TT| = 64096
+   largest |TT| by the 3-split of X: (5, 4, 3): 0, (4, 4, 4): 64096
+Lemma III1266 / Lemma F12, mode climb, Z_1215, seed 35
+   1501 triples; every |TT| <= 64096 ASSERTED (<= 63776 when X is not (4,4,4): ASSERTED; X is (4,4,4) in 1117 of them); largest |TT| = 64096
+   largest |TT| by the 3-split of X: (5, 4, 3): 0, (4, 4, 4): 64096
+Lemma III1266 / Lemma F12, mode climb, Z_8505, seed 36
+   601 triples; every |TT| <= 64096 ASSERTED (<= 63776 when X is not (4,4,4): ASSERTED; X is (4,4,4) in 488 of them); largest |TT| = 64096
+   largest |TT| by the 3-split of X: (5, 4, 3): 0, (4, 4, 4): 64096
+Lemma III1266 / Lemma F12, mode climblow, Z_1215, seed 0
+   1501 triples; every |TT| <= 64096 ASSERTED (<= 63776 when X is not (4,4,4): ASSERTED; X is (4,4,4) in 0 of them); largest |TT| = 61408
+   largest |TT| by the 3-split of X: (11, 1): 51744, (9, 2, 1): 51744, (8, 3, 1): 51744, (8, 2, 2): 61408, (7, 3, 2): 51744
+Lemma III1266 / Lemma F12, mode climblow, Z_1215, seed 1
+   1501 triples; every |TT| <= 64096 ASSERTED (<= 63776 when X is not (4,4,4): ASSERTED; X is (4,4,4) in 0 of them); largest |TT| = 59296
+   largest |TT| by the 3-split of X: (11, 1): 36960, (9, 2, 1): 36960, (8, 3, 1): 36960, (8, 2, 2): 59296, (7, 3, 2): 36960
+Lemma III1266 / Lemma F12, mode climblow, Z_1215, seed 2
+   1501 triples; every |TT| <= 64096 ASSERTED (<= 63776 when X is not (4,4,4): ASSERTED; X is (4,4,4) in 912 of them); largest |TT| = 60512
+   largest |TT| by the 3-split of X: (11, 1): 52192, (5, 4, 3): 51744, (4, 4, 4): 60512
+```
+
+So 64096 is met (X with 3-split (4,4,4)) and nothing above it; (6,4,2) is met at 62976, its number when N′(X) is empty; (8,2,2) is met at 62976, which is 2·400 below its 63776 (the two signings of T12's row (8,2,2) beyond 112 need N′ of two unions of ten elements, and no triple of mine has them); the triples with N′(X) of 8 signings (the kinds lowA, lowB, lowC) stay below: the terms with n′ of the frame are not met in full.
+
+**(3′) Lemma F12 term by term** (`t_f12.py`: the sets 𝒯_A, 𝒯_B, 𝒯_C exactly, and the three bounds of the lemma computed from the data of the three multisets; it ASSERTS each of the three inequalities for each triple, and Fact K (i) for Y and Z):
+```
+Lemma F12 term by term, mode named, Z_1215, seed 1
+   6 triples: |T_A|, |T_B|, |T_C| each at most its bound of Lemma F12: ASSERTED for each (and Fact K (i) for Y and Z)
+   triples with T_A, T_B, T_C not empty: 6, 6, 6; with equality in the bound (set not empty): 6, 6, 3; with a level v_Y or v_Z below j_X: 3, of them with N'(X) not empty: 3; largest |TT| = 64096
+Lemma F12 term by term, mode tree, Z_243, seed 91
+   2000 triples: |T_A|, |T_B|, |T_C| each at most its bound of Lemma F12: ASSERTED for each (and Fact K (i) for Y and Z)
+   triples with T_A, T_B, T_C not empty: 339, 320, 1326; with equality in the bound (set not empty): 132, 146, 221; with a level v_Y or v_Z below j_X: 137, of them with N'(X) not empty: 0; largest |TT| = 61440
+Lemma F12 term by term, mode tree, Z_2835, seed 94
+   500 triples: |T_A|, |T_B|, |T_C| each at most its bound of Lemma F12: ASSERTED for each (and Fact K (i) for Y and Z)
+   triples with T_A, T_B, T_C not empty: 77, 82, 317; with equality in the bound (set not empty): 28, 38, 44; with a level v_Y or v_Z below j_X: 37, of them with N'(X) not empty: 0; largest |TT| = 58720
+Lemma F12 term by term, mode tree, Z_405, seed 93
+   1000 triples: |T_A|, |T_B|, |T_C| each at most its bound of Lemma F12: ASSERTED for each (and Fact K (i) for Y and Z)
+   triples with T_A, T_B, T_C not empty: 178, 152, 620; with equality in the bound (set not empty): 76, 72, 120; with a level v_Y or v_Z below j_X: 71, of them with N'(X) not empty: 0; largest |TT| = 60160
+Lemma F12 term by term, mode treeodd, Z_243, seed 92
+   2000 triples: |T_A|, |T_B|, |T_C| each at most its bound of Lemma F12: ASSERTED for each (and Fact K (i) for Y and Z)
+   triples with T_A, T_B, T_C not empty: 127, 106, 365; with equality in the bound (set not empty): 62, 56, 72; with a level v_Y or v_Z below j_X: 114, of them with N'(X) not empty: 0; largest |TT| = 56160
+Lemma F12 term by term, mode treeodd, Z_945, seed 95
+   500 triples: |T_A|, |T_B|, |T_C| each at most its bound of Lemma F12: ASSERTED for each (and Fact K (i) for Y and Z)
+   triples with T_A, T_B, T_C not empty: 34, 34, 92; with equality in the bound (set not empty): 21, 16, 21; with a level v_Y or v_Z below j_X: 38, of them with N'(X) not empty: 0; largest |TT| = 57760
+```
+
+**(4) The list of Lemma S1266 (c)** (`ff1266.py`: all triples of vectors with both unions large; it ASSERTS the bound FF + 20·(x_XY + x_XZ) + 4·(n_XY + n_XZ) + NB(s) ≤ 45378 for each, and that the terms u ≠ u′ of FF are 0). The thirteen heavy lists and the last lines (the 57 lists that are not heavy have at most 27432; they are in `ff1266.out`):
+```
+triples of vectors with both unions large: 73675; lists s: 70
+list s | heavy | largest FF | largest bound for |S'|+|N'(B)| = (bound for |S'|) + NB(s) | at k_X, k_Y, k_Z (FF there)
+(12, 4, 4, 2, 2)   yes     7200    41128 = 12576 + 28552   ((0, 2, 2, 4, 4), (6, 0, 0, 0, 0), (6, 0, 0, 0, 0)) (FF 7200)
+(16, 2, 2, 2, 2)   yes     6640    40056 = 13072 + 26984   ((2, 2, 2, 2, 4), (0, 0, 0, 0, 6), (0, 0, 0, 0, 6)) (FF 6640)
+(14, 4, 2, 2, 2)   yes     7088    39824 = 12208 + 27616   ((2, 2, 2, 2, 4), (0, 0, 0, 6, 0), (0, 0, 0, 6, 0)) (FF 7088)
+(10, 4, 4, 4, 2)   yes     3840    39144 =  9344 + 29800   ((0, 2, 2, 4, 4), (4, 0, 2, 0, 0), (6, 0, 0, 0, 0)) (FF 3840)
+(12, 6, 2, 2, 2)   yes     6750    38982 = 11886 + 27096   ((0, 2, 2, 2, 6), (6, 0, 0, 0, 0), (6, 0, 0, 0, 0)) (FF 6750)
+(6, 6, 4, 4, 4)    yes     2048    38608 =  7680 + 30928   ((0, 0, 4, 4, 4), (2, 4, 0, 0, 0), (4, 2, 0, 0, 0)) (FF 2048)
+(8, 4, 4, 4, 4)    yes     2048    38464 =  7680 + 30784   ((0, 0, 4, 4, 4), (2, 4, 0, 0, 0), (2, 4, 0, 0, 0)) (FF 2048)
+(8, 6, 4, 4, 2)    yes     3072    37640 =  8704 + 28936   ((0, 2, 2, 4, 4), (4, 0, 2, 0, 0), (4, 0, 2, 0, 0)) (FF 3072)
+(10, 6, 4, 2, 2)   yes     3840    37432 =  9216 + 28216   ((0, 2, 2, 4, 4), (4, 0, 0, 0, 2), (6, 0, 0, 0, 0)) (FF 3840)
+(6, 6, 6, 4, 2)    yes     1920    36416 =  7360 + 29056   ((2, 2, 2, 2, 4), (0, 2, 2, 2, 0), (0, 2, 2, 2, 0)) (FF 1728)
+(8, 8, 4, 2, 2)    yes     3200    35720 =  8576 + 27144   ((2, 2, 2, 2, 4), (0, 0, 2, 4, 0), (0, 0, 4, 2, 0)) (FF 3200)
+(10, 8, 2, 2, 2)   yes     3600    35672 =  8976 + 26696   ((2, 2, 2, 2, 4), (0, 0, 0, 0, 6), (0, 0, 0, 6, 0)) (FF 3200)
+(8, 6, 6, 2, 2)    yes     2880    35512 =  8256 + 27256   ((0, 2, 2, 2, 6), (4, 0, 0, 2, 0), (4, 0, 0, 2, 0)) (FF 2880)
+largest FF of all: 7200 at ((0, 2, 2, 4, 4), (6, 0, 0, 0, 0), (6, 0, 0, 0, 0))
+ASSERTED: every bound is at most 45378; the terms u != u' are 0
+largest bound: 41128; largest bound for |S'| alone: 13072
+```
+
+**(5) Lemma S1266 and Theorem R1266, against exact counts on multisets of twelve pairs** (`t_s.py`; for each multiset it ASSERTS: the cover as an equality of sets, Bad \ F_0 = E ∪ S′ ∪ III° ∪ N′(B) (the runs on Z_15, Z_105, Z_75, Z_525, Z_1155, Z_2835 and on the named multisets were made with a stronger assertion, that E is also disjoint from the three other pieces; it held on them, but it is no statement of the text and it is false in general: on a modulus with 9 a signing with three equal class sums can also lie in III°; the first run on Z_8505 stopped at it and was made again; the cover is a union, not a partition; the output of that run says how many signings of E lie in another piece); |E| = 392480; the three inequalities of (a); |N′| ≤ 456 for a union that is not large; with two large unions: B one full group at their level, FF on the rows equal to the formula, |S_X| ≤ FF + 20·(x_XY + x_XZ), at most x_A signings of N′(A) outside the five equal sums, n_A at most its list's number, the bound of (c); |S′| ≤ 13120; |III°| ≤ 64096; |N′(B)| at most N24's number of its list, 17440 if not heavy; the total at most 500624).
+
+All distributions of the twelve pairs over the five classes modulo 5 in which B meets all five classes (the heavy lists), on Z_15, up to the order of the classes and the exchange of Y and Z:
+
+```
+Lemma S1266 / Theorem R1266, mode all5, Z_15, seed 0
+   distributions up to the order of the classes and the exchange of Y and Z: 732
+   732 multisets (heavy: 732; both unions large: 174): every clause ASSERTED for each
+   largest |S'| = 7200; largest |S'| + |N'(B)| = 32544; largest |III deg| = 0; largest number outside F_0 = 425024; largest |D| = 0
+   largest |N'| of a union that is not large: 0; with both large: most signings of S_X outside FF: 0, most signings of N'(union) outside 'five equal sums': 0, least (bound of (c) for |S'|) - |S'|: 4848
+   by list of B at 5 and 'both unions large': multisets, largest |S'|, largest |S'| + |N'(B)|, largest |N'(B)|
+      (12, 4, 4, 2, 2)       True      7    7200   32544   25344
+      (14, 4, 2, 2, 2)       True      3    7088   31112   24024
+      (6, 6, 4, 4, 4)        True     26    2048   30920   28872
+      (8, 4, 4, 4, 4)        True     15    2048   30776   28728
+      (10, 4, 4, 4, 2)       True     12    3840   30720   26880
+      (12, 6, 2, 2, 2)       True      5    6750   30510   23760
+      (8, 6, 4, 4, 2)        True     35    3072   29952   26880
+      (16, 2, 2, 2, 2)       True      1    6640   29520   22880
+      (6, 6, 4, 4, 4)        False    23     256   29128   28872
+      (10, 6, 4, 2, 2)       True     17    3840   29040   25200
+      (8, 4, 4, 4, 4)        False    14     240   28968   28728
+      (6, 6, 6, 4, 2)        True     17    1920   28920   27000
+      (8, 8, 4, 2, 2)        True     13    3200   28288   25088
+      (8, 6, 6, 2, 2)        True     16    2880   28080   25200
+      (6, 6, 6, 4, 2)        False    41     512   27512   27000
+      (8, 6, 4, 4, 2)        False   104     512   27392   26880
+      (10, 4, 4, 4, 2)       False    38     480   27360   26880
+      (10, 8, 2, 2, 2)       True      7    3600   27120   23520
+      (12, 4, 4, 2, 2)       False    43     896   26240   25344
+      (10, 6, 4, 2, 2)       False    90     960   26160   25200
+      (8, 8, 4, 2, 2)        False    50     960   26048   25088
+      (8, 6, 6, 2, 2)        False    57     768   25968   25200
+      (14, 4, 2, 2, 2)       False    24    1680   25704   24024
+      (12, 6, 2, 2, 2)       False    32    1792   25552   23760
+      (10, 8, 2, 2, 2)       False    35    1800   25320   23520
+      (16, 2, 2, 2, 2)       False     7       0   22880   22880
+```
+
+Every third of all distributions on Z_15 (those that miss a class included):
+```
+Lemma S1266 / Theorem R1266, mode all5, Z_15, seed 0
+   distributions up to the order of the classes and the exchange of Y and Z: 1587
+   529 multisets (heavy: 256; both unions large: 58): every clause ASSERTED for each
+   largest |S'| = 6640; largest |S'| + |N'(B)| = 30776; largest |III deg| = 0; largest number outside F_0 = 423256; largest |D| = 0
+   largest |N'| of a union that is not large: 0; with both large: most signings of S_X outside FF: 0, most signings of N'(union) outside 'five equal sums': 0, least (bound of (c) for |S'|) - |S'|: 4848
+```
+
+Random multisets of pairs on other moduli (seven out of ten with a heavy list forced at 5; residues modulo the other prime powers digit by digit, from the whole range or from a pool of one to three; modulo the power of 3 the three classes tree-shaped where 9 divides the modulus):
+```
+Lemma S1266 / Theorem R1266, mode rand, Z_105, seed 51
+   300 multisets (heavy: 239; both unions large: 76): every clause ASSERTED for each
+   largest |S'| = 3936; largest |S'| + |N'(B)| = 31768; largest |III deg| = 0; largest number outside F_0 = 424168; largest |D| = 0
+   largest |N'| of a union that is not large: 32; with both large: most signings of S_X outside FF: 32, most signings of N'(union) outside 'five equal sums': 32, least (bound of (c) for |S'|) - |S'|: 4848
+   by list of B at 5 and 'both unions large': multisets, largest |S'|, largest |S'| + |N'(B)|, largest |N'(B)|
+Lemma S1266 / Theorem R1266, mode rand, Z_75, seed 52
+   300 multisets (heavy: 243; both unions large: 67): every clause ASSERTED for each
+   largest |S'| = 3120; largest |S'| + |N'(B)| = 30776; largest |III deg| = 0; largest number outside F_0 = 423256; largest |D| = 0
+   largest |N'| of a union that is not large: 256; with both large: most signings of S_X outside FF: 0, most signings of N'(union) outside 'five equal sums': 0, least (bound of (c) for |S'|) - |S'|: 4848
+   by list of B at 5 and 'both unions large': multisets, largest |S'|, largest |S'| + |N'(B)|, largest |N'(B)|
+Lemma S1266 / Theorem R1266, mode rand, Z_525, seed 53
+   150 multisets (heavy: 129; both unions large: 32): every clause ASSERTED for each
+   largest |S'| = 3840; largest |S'| + |N'(B)| = 32072; largest |III deg| = 0; largest number outside F_0 = 424344; largest |D| = 0
+   largest |N'| of a union that is not large: 128; with both large: most signings of S_X outside FF: 64, most signings of N'(union) outside 'five equal sums': 32, least (bound of (c) for |S'|) - |S'|: 4848
+   by list of B at 5 and 'both unions large': multisets, largest |S'|, largest |S'| + |N'(B)|, largest |N'(B)|
+Lemma S1266 / Theorem R1266, mode rand, Z_1155, seed 54
+   150 multisets (heavy: 125; both unions large: 48): every clause ASSERTED for each
+   largest |S'| = 6640; largest |S'| + |N'(B)| = 31624; largest |III deg| = 0; largest number outside F_0 = 424104; largest |D| = 0
+   largest |N'| of a union that is not large: 32; with both large: most signings of S_X outside FF: 0, most signings of N'(union) outside 'five equal sums': 32, least (bound of (c) for |S'|) - |S'|: 4848
+   by list of B at 5 and 'both unions large': multisets, largest |S'|, largest |S'| + |N'(B)|, largest |N'(B)|
+Lemma S1266 / Theorem R1266, mode rand, Z_8505, seed 55
+   150 multisets (heavy: 113; both unions large: 25): every clause ASSERTED for each
+   largest |S'| = 3200; largest |S'| + |N'(B)| = 32072; largest |III deg| = 57184; largest number outside F_0 = 473400; largest |D| = 0; most signings of E that lie also in III deg: 112, in N'(B): 0
+   largest |N'| of a union that is not large: 32; with both large: most signings of S_X outside FF: 0, most signings of N'(union) outside 'five equal sums': 32, least (bound of (c) for |S'|) - |S'|: 4848
+   by list of B at 5 and 'both unions large': multisets, largest |S'|, largest |S'| + |N'(B)|, largest |N'(B)|
+Lemma S1266 / Theorem R1266, mode rand, Z_2835, seed 56
+   150 multisets (heavy: 123; both unions large: 30): every clause ASSERTED for each
+   largest |S'| = 3600; largest |S'| + |N'(B)| = 31560; largest |III deg| = 57600; largest number outside F_0 = 476960; largest |D| = 0
+   largest |N'| of a union that is not large: 32; with both large: most signings of S_X outside FF: 0, most signings of N'(union) outside 'five equal sums': 0, least (bound of (c) for |S'|) - |S'|: 4848
+   by list of B at 5 and 'both unions large': multisets, largest |S'|, largest |S'| + |N'(B)|, largest |N'(B)|
+```
+
+**(5′) The same assertions on multisets of SINGLE elements** (`t_s1.py`: all 2^24 signings of B and all 2^18 of each union; of twenty multisets eleven with both unions forced large by vectors k_X, k_Y, k_Z of any parities, four with one union forced large, five free; classes of odd size occur; the outputs say how many of each kind came):
+```
+Lemma S1266 / Theorem R1266 on SINGLE elements, Z_105, seed 82
+   50 multisets (heavy: 6; some class of B modulo the first power of 5 of odd size or not one full group: 44; both unions large: 29): every clause ASSERTED for each
+   largest |S'| = 3600; largest |S'| + |N'(B)| = 28800; largest |N'| of a union that is not large: 0; with both large: most signings of S_X outside FF: 0, most signings of N'(union) outside 'five equal sums': 0
+Lemma S1266 / Theorem R1266 on SINGLE elements, Z_15, seed 81
+   100 multisets (heavy: 8; some class of B modulo the first power of 5 of odd size or not one full group: 92; both unions large: 57): every clause ASSERTED for each
+   largest |S'| = 3840; largest |S'| + |N'(B)| = 29496; largest |N'| of a union that is not large: 0; with both large: most signings of S_X outside FF: 0, most signings of N'(union) outside 'five equal sums': 0
+Lemma S1266 / Theorem R1266 on SINGLE elements, Z_75, seed 83
+   50 multisets (heavy: 3; some class of B modulo the first power of 5 of odd size or not one full group: 47; both unions large: 29): every clause ASSERTED for each
+   largest |S'| = 3240; largest |S'| + |N'(B)| = 28872; largest |N'| of a union that is not large: 0; with both large: most signings of S_X outside FF: 0, most signings of N'(union) outside 'five equal sums': 0
+```
+
+**(5″) What Lemma S1266 (b), (c) take from T18, on multisets of eighteen elements** (`t_n18.py`: |N′| exactly over all 2^18 signings; it ASSERTS at most 456 for each multiset that is not large, and for a large one the number of its list and at most x_A outside the five equal sums):
+```
+T18's numbers for eighteen elements, Z_125, seed 64: 3000 multisets: 559 large (each at most the number of its list, and at most x outside 'five equal sums': ASSERTED; most outside: 32), 2441 not large (each |N'| <= 456: ASSERTED)
+   largest |N'| of a multiset that is not large: 256, at [2, 21, 21, 41, 46, 46, 51, 51, 52, 56, 56, 66, 66, 81, 81, 86, 86, 116]
+   the largest values met among those not large (value: how often): 256: 23, 252: 40, 240: 26, 224: 21, 200: 7, 180: 9, 162: 5, 128: 13
+T18's numbers for eighteen elements, Z_175, seed 62: 4000 multisets: 722 large (each at most the number of its list, and at most x outside 'five equal sums': ASSERTED; most outside: 32), 3278 not large (each |N'| <= 456: ASSERTED)
+   largest |N'| of a multiset that is not large: 288, at [1, 1, 56, 56, 66, 66, 106, 106, 110, 110, 111, 111, 116, 116, 121, 121, 121, 121]
+   the largest values met among those not large (value: how often): 288: 1, 272: 1, 270: 1, 256: 31, 252: 89, 240: 24, 224: 26, 200: 9
+T18's numbers for eighteen elements, Z_35, seed 61: 3000 multisets: 626 large (each at most the number of its list, and at most x outside 'five equal sums': ASSERTED; most outside: 32), 2374 not large (each |N'| <= 456: ASSERTED)
+   largest |N'| of a multiset that is not large: 32, at [0, 0, 5, 5, 10, 10, 15, 15, 15, 15, 20, 20, 25, 25, 30, 30, 30, 30]
+   the largest values met among those not large (value: how often): 32: 19, 30: 2, 0: 2353
+T18's numbers for eighteen elements, Z_385, seed 63: 2000 multisets: 446 large (each at most the number of its list, and at most x outside 'five equal sums': ASSERTED; most outside: 32), 1554 not large (each |N'| <= 456: ASSERTED)
+   largest |N'| of a multiset that is not large: 32, at [94, 94, 202, 202, 212, 212, 249, 249, 272, 272, 285, 285, 295, 295, 347, 347, 364, 364]
+   the largest values met among those not large (value: how often): 32: 14, 30: 3, 0: 1537
+```
+
+**(6) From below: the row's best structure, with a second level of 5, of 7, with 11, and with single elements.** The best multiset known (the coordinator's, twelve pairs on Z_8505) and its variants as pairs (`build_v.py` writes them; `t_s.py file` counts them and asserts every clause on them):
+```
+   the row's best multiset known (the coordinator's search; recount-ends-1.out): |S'| = 7232 (S_X 7232, S_Y 0, S_Z 0, D 0), |N'(B)| = 27392, |III deg| = 64096, n_XY = 512, n_XZ = 512, both large: True, list (12, 4, 4, 2, 2), outside F_0: 491200
+   second level of 5: Y u Z (4,2,2,2,2) at 25, the class of four in Y: |S'| = 7232 (S_X 7232, S_Y 0, S_Z 0, D 0), |N'(B)| = 28544, |III deg| = 64096, n_XY = 512, n_XZ = 512, both large: True, list (12, 4, 4, 2, 2), outside F_0: 492352
+   second level of 5: Y u Z (4,2,2,2,2) at 25, the class of four one pair of Y and one of Z: |S'| = 7232 (S_X 7232, S_Y 0, S_Z 0, D 0), |N'(B)| = 28544, |III deg| = 64096, n_XY = 512, n_XZ = 512, both large: True, list (12, 4, 4, 2, 2), outside F_0: 492352
+   second level of 5: Y u Z (4,2,2,2,2) at 25, and the two fours of X at 5 parted at 25: |S'| = 7232 (S_X 7232, S_Y 0, S_Z 0, D 0), |N'(B)| = 27904, |III deg| = 64096, n_XY = 512, n_XZ = 512, both large: True, list (12, 4, 4, 2, 2), outside F_0: 491712
+   second level of 5: Y u Z (4,4,2,2) at 25 (not full): |S'| = 7232 (S_X 7232, S_Y 0, S_Z 0, D 0), |N'(B)| = 27392, |III deg| = 64096, n_XY = 512, n_XZ = 512, both large: True, list (12, 4, 4, 2, 2), outside F_0: 491200
+   second level of 5: Y u Z whole, X's fours parted at 25: |S'| = 7232 (S_X 7232, S_Y 0, S_Z 0, D 0), |N'(B)| = 27392, |III deg| = 64096, n_XY = 512, n_XZ = 512, both large: True, list (12, 4, 4, 2, 2), outside F_0: 491200
+   second level of 7: all second digits 0 (the multiset itself on Z_59535): |S'| = 7232 (S_X 7232, S_Y 0, S_Z 0, D 0), |N'(B)| = 27392, |III deg| = 64096, n_XY = 512, n_XZ = 512, both large: True, list (12, 4, 4, 2, 2), outside F_0: 491200
+   second level of 7: second digits 0..6 in turn: |S'| = 7232 (S_X 7232, S_Y 0, S_Z 0, D 0), |N'(B)| = 27392, |III deg| = 64096, n_XY = 512, n_XZ = 512, both large: True, list (12, 4, 4, 2, 2), outside F_0: 491200
+   second level of 7: the classes of four at 7 parted: |S'| = 7232 (S_X 7232, S_Y 0, S_Z 0, D 0), |N'(B)| = 27392, |III deg| = 64096, n_XY = 512, n_XZ = 512, both large: True, list (12, 4, 4, 2, 2), outside F_0: 491200
+   second level of 5 as above, and (4,2^10) at 11: the class of four at 11 = two pairs of X in one class modulo 5: |S'| = 7232 (S_X 7232, S_Y 0, S_Z 0, D 0), |N'(B)| = 28552, |III deg| = 64096, n_XY = 512, n_XZ = 512, both large: True, list (12, 4, 4, 2, 2), outside F_0: 492360
+   second level of 5 as above, and (4,2^10) at 11: the class of four at 11 = a pair of Y and a pair of Z: |S'| = 7232 (S_X 7232, S_Y 0, S_Z 0, D 0), |N'(B)| = 28552, |III deg| = 64096, n_XY = 512, n_XZ = 512, both large: True, list (12, 4, 4, 2, 2), outside F_0: 492360
+   second level of 5 as above, and (4,2^10) at 11: the class of four at 11 = a pair of X and a pair of Y: |S'| = 7232 (S_X 7232, S_Y 0, S_Z 0, D 0), |N'(B)| = 28552, |III deg| = 64096, n_XY = 512, n_XZ = 512, both large: True, list (12, 4, 4, 2, 2), outside F_0: 492360
+```
+
+The multiset with 492360 (the first of the three on Z_467775) counted a second time, over all 16777216 signings (`count467775.py`, through `full24.analyse`; it ASSERTS the count and the four pieces):
+
+```
+Remark B: Z_467775, 24 elements [6075, 6075, 26004, 26004, 66358, 66358, 140753, 140753, 161352, 161352, 178125, 178125, 295003, 295003, 319551, 319551, 348248, 348248, 360129, 360129, 416018, 416018, 424288, 424288]
+   3-tree: modulo 3^1: sizes [12, 6, 6]
+   3-tree:   modulo 3^2: sizes [4, 4, 4]
+   3-tree:   modulo 3^3: sizes [2, 2, 2]
+   3-tree:   modulo 3^4: sizes [2, 2, 2]
+   classes modulo 5: [12, 4, 4, 2, 2]
+   classes modulo 25: [4, 4, 4, 2, 2, 2, 2, 2, 2]
+   classes modulo 7: [4, 4, 4, 4, 4, 2, 2]
+   classes modulo 11: [4, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+   bad signings: 3196516 of 16777216; first bad at: 1: 2704156, 3: 392480, 5: 25344, 7: 2048, 9: 52000, 11: 8, 15: 7200, 21: 32, 25: 1152, 27: 8640, 81: 3456
+   3-split [12, 6, 6]; |T| = 392480, |S'| = 7232, |S| = 7232, |III minus F_0| = 64096, |W| = 64096 (overlap with T: 0, with S: 0), |N'| = 28552; T + S + W + N' = 492360; Bad minus F_0 = 492360
+   14 s
+Remark B, second count: outside F_0: 492360 (in all 3196516); E 392480, S' 7232, III outside F_0 and N' 64096, N' 28552
+ASSERTED: 492360 = 392480 + 7232 + 64096 + 28552
+```
+
+With SINGLE elements, over all 16777216 signings (`single24.py`, through the first plan's `full24.analyse`): the pairs with 492352 as a control, then pairs of Y ∪ Z with two different second digits modulo 25 (single25a, single25b), one element of X moved at 25 (single25c), and elements of two pairs exchanged modulo 7 (single7a inside X, single7b between Y and Z):
+```
+   classes modulo 25: [4, 4, 4, 2, 2, 2, 2, 2, 2]
+pairs25: outside F_0: 492352; E 392480, S' 7232, III outside F_0 and N' 64096, N' 28544
+   classes modulo 25: [4, 4, 4, 2, 2, 2, 2, 2, 2]
+single25a: outside F_0: 492352; E 392480, S' 7232, III outside F_0 and N' 64096, N' 28544
+   classes modulo 25: [4, 4, 4, 2, 2, 2, 2, 2, 2]
+single25b: outside F_0: 492352; E 392480, S' 7232, III outside F_0 and N' 64096, N' 28544
+   classes modulo 25: [4, 4, 3, 2, 2, 2, 2, 2, 2, 1]
+single25c: outside F_0: 491200; E 392480, S' 7232, III outside F_0 and N' 64096, N' 27392
+   classes modulo 25: [4, 4, 4, 2, 2, 2, 2, 2, 2]
+single7a: outside F_0: 492352; E 392480, S' 7232, III outside F_0 and N' 64096, N' 28544
+   classes modulo 25: [4, 4, 4, 2, 2, 2, 2, 2, 2]
+single7b: outside F_0: 492320; E 392480, S' 7200, III outside F_0 and N' 64096, N' 28544
+```
+
+Two walks with single elements from the multiset with 492352 on Z_42525 (`walk24.py`, two seeds: one element moved at a time in its second digit modulo 25 or its residue modulo 7; exact counts; a step kept if the count does not fall):
+
+```
+walk24, seed 71, Z_42525: start 492352 outside F_0, pieces (E, S', III outside F_0 and N', N') = (392480, 7232, 64096, 28544)
+walk24, seed 71: 81 exact counts, 6 steps kept; largest count 492352 outside F_0 (the start has 492352); end [6075, 6075, 8025, 8025, 8048, 8048, 13371, 13371, 16767, 16767, 19929, 19929, 21143, 21143, 21683, 21683, 26004, 26004, 39853, 39853, 40843, 40843, 41563, 41563] with 492352, pieces (392480, 7232, 64096, 28544)
+   counts met (value: how often): 492352: 6, 492320: 1, 492224: 3, 492192: 8, 491968: 4, 491200: 21, 491040: 1, 490272: 35, 489888: 1
+walk24, seed 72, Z_42525: start 492352 outside F_0, pieces (E, S', III outside F_0 and N', N') = (392480, 7232, 64096, 28544)
+walk24, seed 72: 67 exact counts, 3 steps kept; largest count 492352 outside F_0 (the start has 492352); end [6075, 6075, 8025, 8025, 8048, 8048, 13178, 13178, 16767, 16767, 19929, 19929, 21876, 21876, 22843, 22843, 23833, 23833, 26004, 26004, 33293, 33293, 41563, 41563] with 492352, pieces (392480, 7232, 64096, 28544)
+   counts met (value: how often): 492352: 3, 492256: 1, 492240: 2, 492192: 2, 491968: 2, 491200: 24, 490272: 23, 489120: 9
+```
+
+**(7) The sums** (`chk1266.py`):
+
+```
+every sum asserted
+```
+
+Error files (by command: the number of bytes of all `*.err` together): 0.
+
+**Clause by clause: does a program of mine ASSERT it, and is the constant met?** Statement C: asserted on every multiset of (5), (5′), (6) (the cover as an equality of sets; |E| = 392480). Lemma F12: each of its three bounds asserted for each triple (`t_f12.py`; how often a bound is met with equality is in its output), and |𝒯| ≤ 64096 (`t_iii.py`). Lemma L12: every clause asserted (`t_l12.py`); constants met for the 3-splits with even classes as listed in (2), not for those with odd classes. Lemma III1266: the evaluation asserted (`iii1266.py`); 64096 met on triples and on multisets; |III°| ≤ 64096 asserted on every multiset of (5), (5′), (6). Lemma S1266 (a): the three inequalities asserted; (b): 456 asserted for every union that is not large (the largest value met is far below it) and in `t_n18.py`; 13120 asserted, not met; (c): one full group at one level, FF = the formula, |S_X| ≤ FF + 20·(x_XY + x_XZ), x_A, n_A and the bound of the list asserted; FF = 7200 met with |S′| = 7232; 13072 and 41128 not met. Theorem R1266: the total ≤ 500624 asserted; the largest total met is the 492360 of Remark B. The sums: asserted (`chk1266.py`).
+
+**What the tests do not reach.** The bounds 456 and 13120 (no multiset comes near them); N′(X) of 8 signings together with the top of the frame; the 3-splits of X with classes of odd size near their numbers; the sets T, T′ of a union (10,2,2,2,2) inside a multiset of the row (on eighteen elements alone they occur in `t_n18.py` on Z_125, where nothing else can lie outside the five equal sums); moduli with 13 or more; the assertions of Lemma S1266 on single elements on a modulus with 9 (the runs of (5′) have 3 once in the modulus, which is all that S′ and N′(B) depend on; the single elements of (6) on Z_42525 are counted, not held against the lemma).
+
+**Programs in my folder** (by command): build_v.py chk1266.py count467775.py ff1266.py iii1266.py lib1266.py single24.py t_f12.py t_iii.py t_l12.py t_n18.py t_s.py t_s1.py walk24.py ; the run scripts runA.sh runB.sh runC.sh runD.sh runE.sh runEF.sh runF.sh runG.sh ; the helper edits `edit1.py` to `edit9.py` (one-off replacements in my own programs, each asserting that its target occurs once); every output is `NAME.out` with its `NAME.err`.
+

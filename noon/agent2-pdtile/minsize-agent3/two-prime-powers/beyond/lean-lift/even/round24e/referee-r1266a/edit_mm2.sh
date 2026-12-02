@@ -1,0 +1,13 @@
+#!/bin/bash
+# one-off edit of my own mm24.py by ed-style replacement with perl (each target asserted to occur once)
+set -e
+f=mm24.py
+c1=$(grep -c '^        M = colmat(P, d)$' $f); test "$c1" = 1
+c2=$(grep -c '^        v = v3(d)$' $f); test "$c2" = 1
+c3=$(grep -c '^    N = lev.get(0, np.zeros((729, 729), dtype=bool))$' $f); test "$c3" = 1
+c4=$(grep -c "^    return dict(split=tuple" $f); test "$c4" = 1
+perl -0pi -e 's/        if M\.shape\[1\] == 0:\n            bd = np\.ones\(\(729, 729\), dtype=bool\)\n        else:\n            V1 = C6 \@ M\[:6\]\n            V2 = -\(C6 \@ M\[6:\]\)\n            both = np\.concatenate\(\[V1, V2\]\)\n            _, inv = np\.unique\(both, axis=0, return_inverse=True\)\n            inv = np\.asarray\(inv\)\.reshape\(-1\)\n            bd = inv\[:729, None\] == inv\[None, 729:\]\n        v = v3\(d\)\n/        bd = badmat(M)\n        v = v3(d)\n        if v > j0:\n            for c in classes:\n                Mc = np.zeros_like(M); Mc[c] = M[c]\n                if (bd & ~badmat(Mc)).any(): clause["III: every class bad at d"] += 1\n        if v == 0:\n            for (a_, b_) in ((0, 1), (0, 2), (1, 2)):\n                Mab = np.zeros_like(M); Mab[classes[a_]] = M[classes[a_]]; Mab[classes[b_]] = -M[classes[b_]]\n                Nab[(a_, b_)] |= badmat(Mab)\n/' $f
+perl -0pi -e 's/    N = lev\.get\(0, np\.zeros\(\(729, 729\), dtype=bool\)\)\n/    N = lev.get(0, np.zeros((729, 729), dtype=bool))\n    IIall = lev.get(j0, np.zeros((729, 729), dtype=bool))\n    for (a_, b_) in ((0, 1), (0, 2), (1, 2)):\n        Nab[(a_, b_)] |= (cs[a_] == cs[b_])\n        if (IIall & ~Nab[(a_, b_)]).any(): clause["II: (eps|K_a, -eps|K_b) in N(K_a u K_b)"] += 1\n    low = np.zeros((729, 729), dtype=bool)\n    for v in lev:\n        if 0 < v < j0: low |= lev[v]\n    if (low & ~(N | ~nz)).any(): clause["bad below the split level: bad at e"] += 1\n    lowcount = int(W[low & nz].sum())\n/' $f
+perl -0pi -e 's/    lev = \{\}\n/    lev = {}\n    import collections\n    clause = collections.Counter()\n    Nab = {k: np.zeros((729, 729), dtype=bool) for k in ((0, 1), (0, 2), (1, 2))}\n    def badmat(Mx):\n        if Mx.shape[1] == 0:\n            return np.ones((729, 729), dtype=bool)\n        V1 = C6 @ Mx[:6]\n        V2 = -(C6 @ Mx[6:])\n        _, inv = np.unique(np.concatenate([V1, V2]), axis=0, return_inverse=True)\n        inv = np.asarray(inv).reshape(-1)\n        return inv[:729, None] == inv[None, 729:]\n/' $f
+perl -0pi -e 's/    return dict\(split=tuple/    print("   clauses of Statement C that failed (name: times): %s; signings outside F_0 bad at a level below the split level: %d" % (dict(clause), lowcount))\n    return dict(clausefail=sum(clause.values()), j0=j0, split=tuple/' $f
+grep -c 'badmat' $f

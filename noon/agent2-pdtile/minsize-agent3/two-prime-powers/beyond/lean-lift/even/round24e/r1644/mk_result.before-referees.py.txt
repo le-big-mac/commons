@@ -1,0 +1,118 @@
+"""Role R1644: puts result.md together from the three source parts and the outputs of the programs (tables and counts
+are read from the outputs, not typed; the numbers typed in the source are checked against the outputs here).
+usage: mk_result.py"""
+import re, datetime, os
+def rd(p): return open(p, encoding='utf-8').read()
+src = rd('result.src.1.md') + rd('result.src.2.md') + rd('result.src.3.md')
+for f in sorted(os.listdir('.')):
+    if f.endswith('.err'): assert os.path.getsize(f) == 0, f
+# corrections of the source
+old = 'more exactly |R| ≤ 256, 384, 480, 512 for the four lists'
+assert src.count(old) == 1; src = src.replace(old, 'more exactly |R| ≤ 256, 256, 480, 512 for the four lists')
+old = ' (The statement\'s 384 for this list is the bound 3·128 that needs no case; 256 is what the cases give.)'
+assert src.count(old) == 1; src = src.replace(old, '')
+L = rd('lists1644.out').split('\n')
+rows = []
+pat = re.compile(r"^(\([0-9,]+\)) \| (\d+) \(y = (\([0-9, ]+\)), z = (\([0-9, ]+\))\) \| (\d+); (\d+) \| N24 (\d+) \| (\d+) = 382096 \+ 36\*(\d+) \+ (\d+) \+ (\d+) \(y = (\([0-9, ]+\)), z = (\([0-9, ]+\)); ([a-z ]+)\) \| (\d+)   \[(\d+) placements\]$")
+tot_by_list = {}
+for ln in L:
+    m = pat.match(ln)
+    if m:
+        (lst, f, fy, fz, bb, bn, n24, tot, zc, sb, n24b, y, z, kind, below, npl) = m.groups()
+        assert n24 == n24b and int(tot) == 382096 + 36 * int(zc) + int(sb) + int(n24) and int(below) == 501954 - int(tot)
+        cz = lambda v: v.replace(' ', '')
+        rows.append('| %s | %s | %s (y = %s, z = %s) | %s | %s | %s = 382096 + 36·%s + %s + %s (y = %s, z = %s; %s) | %s | %s |' % (lst, n24, f, cz(fy), cz(fz), bb, bn, tot, zc, sb, n24, cz(y), cz(z), 'both unions heavy' if kind == 'both' else 'one union not heavy', below, npl))
+        tot_by_list[lst] = int(tot)
+assert len(rows) == 13
+table = '| list of B at 5 | N24\'s number | largest F (where) | Lemma S, largest bound with both unions heavy | with one union not heavy | largest sum (where) | below 501954 | placements |\n|---|---|---|---|---|---|---|---|\n' + '\n'.join(rows)
+assert tot_by_list['(8,4,4,4,4)'] == 501074 and max(v for k, v in tot_by_list.items() if k != '(8,4,4,4,4)') == 500764 and tot_by_list['(12,6,2,2,2)'] == 500764
+assert 'largest sum over the thirteen lists: 501074 (880 below 501954)' in L
+sub = [ln.strip() for ln in L if ln.startswith('   F = ') or ln.startswith('(8,4,4,4,4), not both heavy')]
+assert len(sub) >= 5
+subs = [int(re.search(r'sum (\d+)', s).group(1)) for s in sub]
+assert max(subs) == 501074 and sorted(subs)[-2] == 498308
+w26 = [ln for ln in L if ln.startswith('with 36*2226 for every placement: largest sum')]
+assert len(w26) == 1
+mw = re.search(r'largest sum (\d+) \((\d+) below', w26[0]); W26, W26B = int(mw.group(1)), int(mw.group(2))
+assert W26 == 501722 and W26B == 232
+w26l = [ln for ln in L if ln.startswith('with 36*2226 for every placement (without')]
+assert len(w26l) == 1
+kmax = [re.sub(r'; largest F over all pairs.*$', '', ln) for ln in rd('kmax.out').split('\n') if ln.strip()]
+assert len(kmax) == 13
+def nlines(path, needle): return sum(1 for ln in rd(path).split('\n') if needle in ln)
+N = {}
+N['A'] = nlines('run_a.out', ': Z_'); N['NAMED'] = nlines('named.out', ': Z_'); N['C'] = nlines('run_c-1.out', ': Z_')
+N['NH'] = nlines('run_c-1.out', 'not heavy; [')
+N['B'] = nlines('run_b-1.out', 'outside sum 0') + nlines('run_b-2.out', 'outside sum 0')
+N['E'] = nlines('run_e-1.out', 'outside sum 0'); N['F'] = nlines('run_f-1.out', ': Z_')
+N['D1'] = nlines('run_d-d1.out', ': Z_'); N['D4'] = nlines('run_d-d4.out', ': Z_'); N['D5'] = nlines('run_d-d5.out', ': Z_'); N['D6'] = nlines('run_d-d6.out', ': Z_')
+N['G'] = sum(1 for ln in rd('run_g-1.out').split('\n') if ln.startswith('7:(')); N['G2'] = sum(1 for ln in rd('run_g2-1.out').split('\n') if ln.startswith('7:('))
+assert ('run (g): %d multisets' % N['G']) in rd('run_g-1.out') and ('run (g2): %d multisets' % N['G2']) in rd('run_g2-1.out') and ('%d multisets' % N['C']) in rd('run_c-1.out') and ('%d multisets' % N['E']) in rd('run_e-1.out') and ('%d multisets' % N['F']) in rd('run_f-1.out')
+assert '144 moves of one element modulo 7' in rd('run_d-d2.out') and '[(498506, 144)]' in rd('run_d-d2.out')
+N['D2'] = 144
+both = 0
+for p in ('run_b-1.out', 'run_b-2.out'):
+    m = re.search(r'of (\d+) with A and A\' both heavy, (\d+) have', rd(p)); assert m and m.group(1) == m.group(2); both += int(m.group(1))
+total = sum(N[k] for k in ('A', 'NAMED', 'C', 'B', 'E', 'F', 'D1', 'D2', 'D4', 'D5', 'D6', 'G', 'G2'))
+for p, s in (('run_a.out', 'run (a): all assertions passed'), ('named.out', 'named.py: every assertion passed'), ('run_c-1.out', 'every assertion passed'), ('run_b-1.out', 'every assertion passed'), ('run_b-2.out', 'every assertion passed'),
+             ('run_e-1.out', 'every assertion passed'), ('run_f-1.out', 'every assertion passed'), ('run_g-1.out', 'every assertion passed'), ('run_g2-1.out', 'every assertion passed'),
+             ('run_d-d1.out', 'every assertion passed'), ('run_d-d2.out', 'every assertion passed'), ('run_d-d4.out', 'every assertion passed'), ('run_d-d5.out', 'every assertion passed'), ('run_d-d6.out', 'every assertion passed'), ('lists1644.out', 'all assertions passed')):
+    assert s in rd(p), p
+# numbers typed in the source, against the outputs
+nm = rd('named.out')
+for s in ('3201012 bad signings, 496856 outside sum 0 = E 382096 + S\' outside N\' 4608 + III outside N\' 79488 + N\' 30664', '3198884 bad signings, 494728 outside sum 0 = E 382096 + S\' outside N\' 4352 + III outside N\' 79488 + N\' 28792',
+          '3204974 bad signings, 500818 outside sum 0 = E 382096 + S\' outside N\' 8706 + III outside N\' 79488 + N\' 30528', '3204966 bad signings, 500810 outside sum 0', 'M1: 4096 signings', 'M2: 3840 signings',
+          'C = [3165, 3165, 3402, 3402, 3648, 3648, 4149, 4149, 4380, 4380, 6813, 6813, 8292, 8292, 8319, 8319], Y = [3646, 3646, 3646, 3646], Z = [6320, 6320, 8021, 8021]',
+          'C = [246, 246, 1701, 1701, 2448, 2448, 3165, 3165, 4380, 4380, 4890, 4890, 6813, 6813, 8319, 8319], Y = [5347, 5347, 5347, 5347], Z = [1217, 1217, 8021, 8021]',
+          'C = [9483, 9483, 20199, 20199, 54432, 54432, 71205, 71205, 76359, 76359, 88698, 88698, 90162, 90162, 90900, 90900], Y = [20656, 20656, 71686, 71686], Z = [93071, 93071, 93071, 93071]'):
+    assert s in nm, s
+rc = rd('run_c-1.out')
+assert "D1a (6,6,4,4,4) five and five in A and in A', 7:best" in rc and '75: 288' in rc and '105: 8' in rc and "N' 17176" in rc
+assert rc.count('500810 outside sum 0') >= 3
+rb = rd('run_b-1.out') + rd('run_b-2.out')
+assert 'both heavy 8706' in rb and '(8,6,4,4,2): largest S\' outside N\' met: both heavy 8192' in rb and '(6,6,4,4,4): largest S\' outside N\' met: both heavy 4608' in rb
+rf = rd('run_f-1.out'); assert 'largest "other" met: 192' in rf and "N'(A) outside Pure and E: 96" in rf and "N'(A) outside Pure and E: 128" in rf
+for p in ('run_d-d4.out', 'run_d-d5.out'): assert rd(p).count('+0 against 500810') == 4
+assert 'd1: 500818 outside sum 0, +8 against the best known 500810' in rd('run_d-d1.out')
+assert "|Z(C)| = 2218 and III outside N' = 36*2218 = 79848" in rd('run_d-d6.out') and rd('run_d-d6.out').count('461944 outside sum 0') == 4
+# largest S' met with a union that is not heavy
+mx = 0
+for p in ('run_b-1.out', 'run_b-2.out', 'run_e-1.out'):
+    for m in re.finditer(r"S' outside N' (\d+) <= \d+ \(one not heavy\)", rd(p)): mx = max(mx, int(m.group(1)))
+for p in ('run_c-1.out',):
+    t = rd(p).split('\n')
+    for i, ln in enumerate(t):
+        if '(one not heavy)' in ln:
+            m = re.search(r"S' outside N' (\d+) \+ III", t[i - 2] if 'outside sum 0' in t[i - 2] else t[i - 1])
+            if m: mx = max(mx, int(m.group(1)))
+gbest = [ln.strip() for p in ('run_g-1.out', 'run_g2-1.out') for ln in rd(p).split('\n') if ln.startswith('   (')]
+gb = '\n'.join('- `%s`: %s' % ('run_g.py' if i < nlines('run_g-1.out', '   (') else 'run_g2.py', ln) for i, ln in enumerate(gbest))
+for ln in gbest:
+    m = re.search(r'met: (\d+) =', ln); assert int(m.group(1)) <= 2312
+fl = [ln.strip() for ln in rd('chk_float.out').split('\n') if ln.startswith('M')]; assert len(fl) == 2 and 'every assertion passed' in rd('chk_float.out')
+order = ['kmax.out', 'named.out', 'run_a.out', 'run_g-1.out', 'run_f-1.out', 'run_c-1.out', 'run_e-1.out', 'run_d-d1.out', 'run_d-d6.out', 'run_d-d4.out', 'run_d-d5.out', 'run_d-d2.out', 'run_b-1.out', 'run_b-2.out']
+mt = [os.path.getmtime(f) for f in order]
+assert all(b >= a for a, b in zip(mt, mt[1:])), 'the files are not in the order of the chain'
+whole = (mt[-1] - mt[0]) / 60.0; longest = max(b - a for a, b in zip(mt, mt[1:])) / 60.0
+hm = lambda t: datetime.datetime.fromtimestamp(t, datetime.timezone.utc).strftime('%H:%M')
+import math
+chain = ('after the lemmas E7 and K_2 went into the counter, all test programs were run again as ONE background command (`chain1.sh`) that started them one after another; by the times of its output files it ran from %s to %s UTC, at least %d minutes in all (its first program\'s output was written again later, so the start is that of its second), which is MORE than the fifteen minutes that the brief allows for a run. No single process in it ran longer than %d minutes, and no second process of mine ran beside it; I name it because the brief\'s limit may be meant for the whole command. The outputs in the folder are those of that command and of the short runs after it (`finish.sh`).' % (hm(mt[0]), hm(mt[-1]), int(math.floor(whole)), int(math.ceil(longest))))
+assert whole > 15 and longest < 15
+rep = {'@@CHAIN@@': chain, '@@FLOAT@@': '; '.join(fl), '@@TABLE@@': table, '@@SUB8@@': '\n'.join('- ' + s for s in sub), '@@KMAX@@': '\n'.join('- ' + s for s in kmax), '@@NCOUNT@@': str(total), '@@GBEST@@': gb, '@@MAXNH@@': str(mx),
+       '@@N_A@@': str(N['A']), '@@N_NAMED@@': str(N['NAMED']), '@@N_C@@': str(N['C']), '@@N_NH@@': str(N['NH']), '@@N_B@@': str(N['B']), '@@N_BBOTH@@': str(both), '@@N_E@@': str(N['E']), '@@N_F@@': str(N['F']),
+       '@@N_D4@@': str(N['D4']), '@@N_D5@@': str(N['D5']), '@@N_D6@@': str(N['D6']), '@@N_G@@': str(N['G']), '@@N_G2@@': str(N['G2']),
+       '@@TIME@@': datetime.datetime.now(datetime.timezone.utc).strftime('%H:%M'), '@@DAY@@': datetime.datetime.now(datetime.timezone.utc).strftime('%-d %B %Y')}
+for k, v in rep.items():
+    assert src.count(k) >= 1, k
+    src = src.replace(k, v)
+assert '@@' not in src
+open('result.md', 'w', encoding='utf-8').write(src)
+print('result.md written: %d characters; %d counted multisets; largest S\' with a union not heavy: %d' % (len(src), total, mx))
+print({k: N[k] for k in sorted(N)}, 'both heavy in run (b):', both)
+# the final message: the same text with parts 2 and 3 shortened
+i2 = src.index('\n## 2. The proofs'); i4 = src.index('\n## 4. What is used from the texts')
+short = rd('result.short.2.md') + rd('result.short.3.md')
+for k, v in rep.items(): short = short.replace(k, v)
+assert '@@' not in short
+open('final-message.md', 'w', encoding='utf-8').write(src[:i2] + short + src[i4:])
+print('final-message.md written: %d characters' % len(src[:i2] + short + src[i4:]))

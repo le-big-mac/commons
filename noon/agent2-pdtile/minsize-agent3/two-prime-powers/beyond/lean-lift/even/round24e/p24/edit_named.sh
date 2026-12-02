@@ -1,0 +1,4 @@
+set -e
+f=named24p.py
+perl -0pi -e 's/        rest = tot - comb\(24, 12\) - E - 2 \* ab\n/        rest = tot - comb(24, 12) - E - 2 * ab\n        npr = exactmulti.count_multi(sorted(__import__("collections").Counter(b % 35 for b in B).items()), 35)[0] - comb(24, 12)      # N\x27(B): the bad signings of B reduced modulo 35, less those of sum 0\n        SC = {(16, 6, 2): 10880, (14, 8, 2): 16520, (12, 10, 2): 16096}[row]\n/' $f
+perl -0pi -e 's/        assert tot == want and ab == wantpairs\n/        print(\x27   |N\\\x27(B)| = %d (the count of B modulo 35, less C(24,12)); so at least %d signings of S\\\x27 lie outside E, III and N\\\x27(B) (Statement C: |S\\\x27| <= %d; N24: |N\\\x27(B)| <= 30928)\x27 % (npr, rest - npr, SC))\n        assert tot == want and ab == wantpairs and npr <= 30928 and rest - npr <= SC\n/' $f

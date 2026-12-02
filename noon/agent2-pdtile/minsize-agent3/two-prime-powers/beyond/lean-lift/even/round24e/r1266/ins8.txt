@@ -1,0 +1,25 @@
+echo "**(8) After the reports** (programs of mine; every count exact; the error files are counted in the line by command at the end of this part)."
+echo
+echo "*The evaluation by case* (\`iii1266b.py\`: the frame and the numbers of \`iii1266.py\`, the six cases apart; it ASSERTS the first referee's hand lines, Remark W and the largest entries by case), and with the levels 1 to L only for L = 2, 3, 4 (Remark V):"
+blk iii1266b.out iii1266b-L2.out iii1266b-L3.out iii1266b-L4.out
+echo "*The first referee's triple on Z_405* (\`recount_tri.py\`, with my counter; it ASSERTS its last line): 63776 for (8,2,2), and 146 with n′ = 8:"
+blk recount_tri.out
+echo "*The built triple with 64096 on Z_81 itself, and the second built triple on Z_27* (\`t_iii.py named\`; the first referee's change 6: the outputs of (3) show them lifted to larger moduli):"
+blk iii-named81.out iii-named27.out
+echo "*The referees' multisets of twelve pairs, and mine for the overlap of S′ and N′(B)* (\`recount24.py\`; it ASSERTS the cover as an equality of sets and |E| = 392480, and prints the pieces and their overlaps): 63776 in the row; |III°| = 64096 beside 67296 signings of III outside F_0; 128 signings of E in III°; 3200 signings in S′ and in N′(B):"
+blk recount24.out
+echo "*Lemma S1266⁺ on unions of eighteen elements* (\`t_top.py\`: B one full group (6,6,4,4,4) or (8,4,4,4,4) at a level of 5, at the first level or, on moduli with 125, at the second; the digits of 5 above it structured class by class; A = B without six elements; for every A that is not large it ASSERTS that at most 72, respectively no, signings outside F_0 are bad at a power of 5, and |N′(A)| ≤ 360, respectively 288):"
+blk top-25.out top-125.out top-175.out top-875.out top-275.out
+echo "*The program \`t_s.py\` and its outputs: file times (by command), and the outputs of the text as returned against those made again.* Hour, minute, second of the last change:"
+echo
+echo '```'
+ls -la --time-style=+%H:%M:%S t_s.py s-*.out | awk '{print $6, $7}'
+echo '```'
+echo
+D1=0; D2=0
+for f in before-reports-outputs/s-*.out; do g=$(basename $f)
+  D1=$((D1 + $(diff <(grep -v "^   largest |S'| = " $f) <(grep -v "^   largest |S'| = " $g) | wc -l)))
+  D2=$((D2 + $(diff <(grep -o "largest |S'| = .*largest |D| = [0-9]*" $f) <(grep -o "largest |S'| = .*largest |D| = [0-9]*" $g) | wc -l)))
+done
+echo "The $(ls before-reports-outputs/s-*.out | wc -l) outputs as returned (kept in \`before-reports-outputs/\`) against the $(ls s-*.out | wc -l) made again, by command: lines that differ outside the summary line of each output: $D1; summary lines that differ in the part that both have (from the largest |S′| to the largest |D|): $D2. Largest overlaps in the outputs made again: $(grep -h -o "also in III deg: [0-9]*, in N'(B): [0-9]*; most signings of S' that lie also in N'(B): [0-9]*" s-*.out | sort -u | tr '\n' ';')"
+echo

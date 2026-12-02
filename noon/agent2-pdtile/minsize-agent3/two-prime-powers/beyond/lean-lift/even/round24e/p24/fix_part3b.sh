@@ -1,0 +1,6 @@
+set -e
+f=make_part3.sh
+perl -0pi -e 's/\nblk lists24p.out\n/\nblk lists24p.out\ncat <<\x27TXT\x27\nThe same numbers a second time (`lists_again.py`: the lists written again from the proofs, with the three columns typed from the texts as I read them; asserted equal to the columns read by program):\nTXT\nblk lists_again.out\n/' $f
+perl -0pi -e 's/\nblk t-p166-1.out t-p148-2.out t-p1210-3.out\n/\nblk t-p166-1.out t-p148-2.out t-p1210-3.out\ncat <<\x27TXT\x27\nSecond runs with other seeds, made with the final programs (Remark 9\x27s number is the case number where its case occurs):\nTXT\nblk t-p166-21.out t-p148-22.out t-p1210-23.out\n/' $f
+perl -0pi -e 's/\nblk t-p166-c12.out t-p148-c14.out t-p1210-k10.out t-p1210-c12.out\n/\nblk t-p166-c12.out t-p166-c16.out t-p148-c14.out t-p1210-k10.out t-p1210-c12.out\n/' $f
+perl -0pi -e 's/\*\*The same with one class named and fixed\*\* \(the class of sixteen = three times T12\x27s twelve with two pairs in the two other classes modulo 3, 3-split \(12,2,2\);/**The same with one class named and fixed** (the class of sixteen = three times T12\x27s twelve with two pairs in the two other classes modulo 3, 3-split (12,2,2); then the class of sixteen = T16\x27s multiset, 3-split (6,6,4);/' $f

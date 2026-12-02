@@ -1,0 +1,29 @@
+if fam_sel in ('more', 'F9'):
+    # F9: main placement; for each of the seven lists of 7 every way (up to the order of equal classes) to lay Y and Z on the seven classes
+    # for which my count W of t7_ref.py is positive: the exact |R| against W
+    exec(open('t7_ref.py').read().split("comps = [c for c in itertools.product(range(5), repeat=7)")[0])
+    comps7 = [c for c in itertools.product(range(5), repeat=7) if sum(c) == 4]
+    LISTS7 = [(4,4,4,4,4,2,2), (6,4,4,4,2,2,2), (6,6,4,2,2,2,2), (8,4,4,2,2,2,2), (8,6,2,2,2,2,2), (10,4,2,2,2,2,2), (12,2,2,2,2,2,2)]
+    seen = set(); pats = []
+    for L in LISTS7:
+        for z7 in comps7:
+            for y7 in comps7:
+                if any(y7[g] + z7[g] > L[g] for g in range(7)): continue
+                w = W(L, y7, z7)
+                if not w: continue
+                key = (L, tuple(sorted(zip(L, y7, z7))))
+                if key in seen: continue
+                seen.add(key); pats.append((L, y7, z7, w))
+    print('F9: patterns with W > 0:', len(pats), flush=True)
+    eqs = 0; done = 0; f9max = {}
+    for L, y7, z7, w in pats:
+        if left() < 0.22*LIMIT: break
+        r7 = [None]*24
+        cl = [g for g in range(7) for _ in range(L[g]-y7[g]-z7[g])]; rng.shuffle(cl); r7[:16] = cl
+        r7[16:20] = [g for g in range(7) for _ in range(y7[g])]; r7[20:24] = [g for g in range(7) for _ in range(z7[g])]
+        B, n = build(assign5(*MAIN), r7); k += 1; done += 1
+        r = check('F9-%d' % k, 'F9 main placement, every laying with W > 0, Z_105', B, n, 'L7=%s y7=%s z7=%s W=%d' % (L, y7, z7, w))
+        if r['R'] > w: fails.append(('F9', 'R above W', B, n)); print('FAIL F9: R %d above W %d' % (r['R'], w), B, n, flush=True)
+        if r['R'] == w: eqs += 1
+        f9max[L] = max(f9max.get(L, 0), r['R'])
+    print('F9: %d of %d patterns counted; |R| = W in %d; largest |R| by list: %s' % (done, len(pats), eqs, f9max), flush=True)

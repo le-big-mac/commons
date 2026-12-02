@@ -1,0 +1,4 @@
+set -e
+f=part1.md
+perl -0pi -e 's/These are the largest numbers of pairs that I counted\. Beside six, eight, ten EQUAL elements/The largest numbers of pairs counted in any run are \@\@M166\@\@, \@\@M148\@\@ and \@\@M1210\@\@ (part 3). Beside six, eight, ten EQUAL elements/' $f
+perl -0pi -e 's/\(d\) \*Built multisets:\* \@\@D\@\@/(d) *Built multisets* (`build24p.py`; 4900 multisets a family: X a named class, Y pairs in one class modulo 35 that part at one level of 3, Z a pair, every residue of Y and Z modulo 35 and every level): with X the class of sixteen of the best multiset known of (16,6,2), which is of this form, the largest count is that multiset\x27s own 3175892; with X = three times T16\x27s sixteen it is 3169500, and for (14,8,2) with X = three times T14\x27s fourteen 3154476. So the classes with the most pairs do not give more than the rows\x27 best multisets known, and I found no multiset of the three rows above those./' $f

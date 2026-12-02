@@ -1,0 +1,3 @@
+set -e
+f=make_part3.sh
+perl -0pi -e 's/\ncat <<\x27TXT\x27\nHow the record lies at 25/\ncat <<\x27TXT\x27\n**Built multisets of the rows (16,6,2) and (14,8,2)** (`build24p.py`: X a class of sixteen or fourteen, Y three or four pairs in one class modulo 35 that part at one level L of 3, Z one pair; every residue of Y and of Z modulo 35 and every L from 2 to 5. First with X the class of sixteen of the best multiset known of the row, which is of this form, so that it is among those counted; then with X = three times T16\x27s sixteen and X = three times T14\x27s fourteen, the classes with the most pairs in the named pairs above):\nTXT\nblk build-16-6-2-rec.out build-16-6-2.out build-14-8-2.out\ncat <<\x27TXT\x27\nHow the record lies at 25/' $f

@@ -1,0 +1,42 @@
+if fam_sel in ('more', 'F6'):
+    # F6: the hypothesis of Lemma E7 on ONE side (z even and proper, a in H20), the other union not heavy
+    ONE = [((8,4,4,4,4), (1,1,1,1,0), (4,0,0,0,0)), ((8,4,4,4,4), (3,1,0,0,0), (4,0,0,0,0)), ((8,4,4,4,4), (4,0,0,0,0), (1,1,1,1,0)),
+           ((6,6,4,4,4), (1,1,2,0,0), (2,2,0,0,0)), ((10,4,4,4,2), (1,1,1,1,0), (4,0,0,0,0)), ((8,6,4,4,2), (1,1,2,0,0), (4,0,0,0,0)),
+           ((12,4,4,2,2), (1,1,2,0,0), (4,0,0,0,0)), ((8,4,4,4,4), (2,1,1,0,0), (2,2,0,0,0))]
+    for rep in range(5):
+        for pl in ONE:
+            if left() < 0.62*LIMIT: break
+            L = rng.choice(L7[:5]); zp = (4,) if rep < 3 else rng.choice(PATS[:2])
+            r7 = assign7(L, zp, zp, True)
+            if r7 is None: continue
+            B, n = build(assign5(*pl), r7); k += 1
+            check('F6-%d' % k, 'F6 hypothesis of E7 on one side only, Z_105', B, n, 'L7=%s zp=%s pl=%s' % (L, zp, pl))
+if fam_sel in ('more', 'F7'):
+    # F7: main placement; the seven lists of 7 with Y and Z laid for many signings of R; (4,2^10) at 11 at random (Z_1155)
+    r3 = [0]*16 + [1]*4 + [2]*4
+    for rep in range(70):
+        if left() < 0.25*LIMIT: break
+        L = L7[rep % 7]
+        zp = (4,) if rep % 3 != 2 else (2,2)
+        r7 = assign7(L, zp, zp, True)
+        if r7 is None: continue
+        if rep % 2 == 0:
+            cl11 = [0]*4 + [g for g in range(1, 11) for _ in (0, 1)]; rng.shuffle(cl11)
+        else:
+            # the four elements of the class of four of 11 are Z or Y, the pairs at random
+            pr = [g for g in range(1, 11) for _ in (0, 1)]; rng.shuffle(pr)
+            cl11 = pr[:16] + (pr[16:20] + [0]*4 if rep % 4 == 1 else [0]*4 + pr[16:20])
+        B, n = build_gen([(3, r3), (5, assign5(*MAIN)), (7, r7), (11, cl11)]); k += 1
+        check('F7-%d' % k, 'F7 main placement, seven lists of 7, (4,2^10) at 11, Z_1155', B, n, 'L7=%s zp=%s' % (L, zp))
+if fam_sel in ('more', 'F8'):
+    # F8: every list, random placements among all (most have a union that is not heavy), random lists of 7
+    for rep in range(200):
+        if left() < 5: break
+        s = LISTS[rep % 13][0]
+        while True:
+            y = rng.choice(comps); z = rng.choice(comps)
+            if all(y[t] + z[t] <= s[t] for t in range(5)): break
+        L = rng.choice(L7[:9]); zp = rng.choice(PATS[:2]); r7 = assign7(L, zp, zp, True)
+        if r7 is None: continue
+        B, n = build(assign5(s, y, z), r7); k += 1
+        check('F8-%d' % k, 'F8 every list, random placements, Z_105', B, n, 'L7=%s' % (L,))

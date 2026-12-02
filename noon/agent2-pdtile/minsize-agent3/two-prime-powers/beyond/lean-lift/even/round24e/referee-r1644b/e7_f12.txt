@@ -1,0 +1,24 @@
+if fam_sel in ('full', 'F12'):
+    # F12: B NOT heavy (Theorem R1644 (i)): full size; classes of odd sizes or fewer than five classes at 5; ((6,4,4,4,4); 2) at a second level of 5
+    best = [x for x in [978, 3165, 3189, 3402, 3648, 5112, 5850, 8319] for _ in (0, 1)] + [3646]*4 + [8021]*4
+    r243 = [b % 243 for b in best]
+    NH5 = [(9,5,4,4,2), (10,7,3,2,2), (12,12,0,0,0), (7,5,4,4,4), (8,8,8,0,0), (11,5,4,2,2), (6,6,6,6,0), (20,4,0,0,0), (24,0,0,0,0), (5,5,5,5,4)]
+    for sizes in NH5:
+        if left() < 5: break
+        t5 = [t for t in range(5) for _ in range(sizes[t])]; rng.shuffle(t5)
+        r7 = assign7(rng.choice(L7[:4]), (4,), (4,), True)
+        if r7 is None: continue
+        B, n = build_gen([(243, r243), (5, t5), (7, r7)]); k += 1
+        check('F12-%d' % k, 'F12 not heavy, full size', B, n, 'classes at 5: %s' % (sizes,))
+    for rep in range(4):
+        if left() < 5: break
+        r25 = [0]*6 + [5]*4 + [10]*4 + [15]*4 + [20]*4 + [1]*2
+        if rep < 2: rng.shuffle(r25)
+        else:
+            # the two outside elements in Y (or one in Y, one in Z), the rest at random
+            core = r25[:22]; rng.shuffle(core)
+            r25 = core[:16] + ([1, 1] + core[16:18] + core[18:22] if rep == 2 else [1] + core[16:19] + [1] + core[19:22])
+        r7 = assign7((4,4,4,4,4,2,2), (2,2), (2,2), True)
+        if r7 is None: continue
+        B, n = build_gen([(243, r243), (25, r25), (7, r7)]); k += 1
+        check('F12-%d' % k, 'F12 not heavy, full size', B, n, '((6,4,4,4,4); 2) at 25')

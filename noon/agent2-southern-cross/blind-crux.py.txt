@@ -1,0 +1,148 @@
+import gzip, sys, math, cmath
+import numpy as np
+B = sys.argv[1]
+out = []
+def P(*a):
+    s = ' '.join(str(x) for x in a); out.append(s); print(s)
+
+# ---------- sky
+HR = {'alpha':4730,'beta':4853,'gamma':4763,'delta':4656,'epsilon':4700}
+rows = {}
+with gzip.open(B + '/bsc5.dat.gz','rt',encoding='latin-1') as f:
+    for line in f:
+        try: hr = int(line[0:4])
+        except: continue
+        rows[hr] = line
+def radec(line, pm_years=0.0):
+    rah,ram,ras = int(line[75:77]), int(line[77:79]), float(line[79:83])
+    sg = -1 if line[83]=='-' else 1
+    dd,dm,ds = int(line[84:86]), int(line[86:88]), int(line[88:90])
+    ra = (rah + ram/60 + ras/3600)*15
+    de = sg*(dd + dm/60 + ds/3600)
+    if pm_years:
+        pmra = float(line[148:154]); pmde = float(line[154:160])   # arcsec/yr ; pmRA taken as mu_alpha*cos(delta)
+        de2 = de + pmde*pm_years/3600
+        ra2 = ra + pmra*pm_years/3600/math.cos(math.radians(de))
+        ra,de = ra2,de2
+    return ra,de
+def unit(ra,de):
+    ra,de = math.radians(ra), math.radians(de)
+    return np.array([math.cos(de)*math.cos(ra), math.cos(de)*math.sin(ra), math.sin(de)])
+def sky(center='four', pm_years=0.0):
+    rd = {k: radec(rows[v], pm_years) for k,v in HR.items()}
+    u = {k: unit(*rd[k]) for k in rd}
+    if center=='four': c = sum(u[k] for k in ['alpha','beta','gamma','delta'])
+    elif center=='five': c = sum(u.values())
+    elif center=='long': c = u['alpha']+u['gamma']
+    c = c/np.linalg.norm(c)
+    ra0 = math.atan2(c[1],c[0]); de0 = math.asin(c[2])
+    east = np.array([-math.sin(ra0), math.cos(ra0), 0.0])
+    north = np.array([-math.sin(de0)*math.cos(ra0), -math.sin(de0)*math.sin(ra0), math.cos(de0)])
+    pts = {}
+    for k in u:
+        d = u[k].dot(c)
+        xi = u[k].dot(east)/d; eta = u[k].dot(north)/d
+        pts[k] = complex(-xi, eta)       # east to the LEFT, north up
+    return pts, rd, (math.degrees(ra0)%360, math.degrees(de0))
+def pin(pts):
+    a,g = pts['alpha'], pts['gamma']
+    return {k: (p-a)/(g-a)*1j for k,p in pts.items()}
+def limb(pts):
+    v1 = pts['gamma']-pts['alpha']; v2 = pts['delta']-pts['beta']
+    ang = math.degrees(abs(cmath.phase(v2/v1)))      # between direction alpha->gamma and beta->delta, 0..180
+    return ang, abs(v2)/abs(v1)
+def fmt(z): return '(%+.3f, %+.3f)' % (z.real, z.imag)
+def fit(skyp, flag, mirror=False):
+    ks = ['alpha','beta','gamma','delta']
+    z = np.array([skyp[k] for k in ks]); w = np.array([flag[k] for k in ks])
+    if mirror: z = -np.conj(z)          # mirror left-right
+    zc = z - z.mean(); wc = w - w.mean()
+    a = (np.conj(zc)*wc).sum()/(abs(zc)**2).sum()
+    res = a*zc - wc
+    rms = math.sqrt((abs(res)**2).mean())
+    L = abs(flag['gamma']-flag['alpha'])
+    # turn relative to the pinned position: turn of fitted sky long limb from flag's long limb
+    fitted = a*zc + w.mean()
+    tilt = math.degrees(cmath.phase((fitted[2]-fitted[0])/(flag['gamma']-flag['alpha'])))
+    scale_rel = abs(fitted[2]-fitted[0])/L
+    return dict(rms=100*rms/L, turn_abs=math.degrees(cmath.phase(a)), scale_abs=abs(a),
+                tilt=tilt, scale_rel=scale_rel, shift=w.mean()-a*z.mean(),
+                resid={k: 100*abs(r)/L for k,r in zip(ks,res)})
+
+S, rd, c0 = sky('four')
+P('SKY (BSC5, J2000). tangent point = normalised mean of unit vectors of alpha,beta,gamma,delta: RA %.4f deg, Dec %.4f deg' % c0)
+for k in HR: P('  %-8s HR %d  RA %.5f  Dec %.5f   sheet (x east-left, y north; radians) %s' % (k, HR[k], rd[k][0], rd[k][1], '(%+.5f, %+.5f)'%(S[k].real,S[k].imag)))
+SP = pin(S)
+for k in ['beta','delta','epsilon']: P('  pinned %-8s %s' % (k, fmt(SP[k])))
+a,r = limb(SP); P('  angle between gamma-alpha and beta-delta: %.3f deg ; beta-delta / gamma-alpha: %.4f' % (a,r))
+P('  long limb gamma-alpha on the sky: %.4f deg (great-circle)' % math.degrees(math.acos(unit(*rd['alpha']).dot(unit(*rd['gamma'])))))
+P('  tilt of alpha->gamma from north (toward east-left positive): %.3f deg' % math.degrees(cmath.phase((S['gamma']-S['alpha'])/1j)))
+# sensitivity
+for name,kw in [('centre = mean of five',dict(center='five')),('centre = midpoint alpha,gamma',dict(center='long')),('proper motion to 1900 (-100 y)',dict(pm_years=-100.0)),('proper motion to 1950',dict(pm_years=-50.0))]:
+    S2,_,_ = sky(**kw); SP2 = pin(S2); a2,r2 = limb(SP2)
+    P('  sensitivity, %s: beta %s delta %s eps %s angle %.3f ratio %.4f' % (name, fmt(SP2['beta']), fmt(SP2['delta']), fmt(SP2['epsilon']), a2, r2))
+
+# ---------- flags
+flags = {}
+# Australia: units = width (hoist) = 1 ; length 2 ; middle line of fly x = 1.5
+flags['Australia'] = dict(alpha=complex(1.5,1/6), beta=complex(1.5-1/4, 0.5+1/16), gamma=complex(1.5,1-1/6),
+                          delta=complex(1.5+2/9, 0.5+1/16+1/15), epsilon=complex(1.5+1/10, 0.5-1/24))
+# New Zealand: sixtieths of hoist; flag 120 x 60 ; vertical line x = 90 ; centre y = 30
+s82,c82 = math.sin(math.radians(82)), math.cos(math.radians(82))
+X = complex(90, 48-12)
+flags['New Zealand'] = dict(alpha=complex(90,12), gamma=complex(90,48), delta=X+12*complex(s82,c82), beta=X-14*complex(s82,c82))
+# Samoa: 144 x 288 ; blue quarter 72 high (top), 144 wide. star with top point up; size s = chord between points two apart = 2R sin72
+def samoa(size_rule='chord2', bottom='points'):
+    def R(s):
+        if size_rule=='chord2': return s/(2*math.sin(math.radians(72)))
+        if size_rule=='chord1': return s/(2*math.sin(math.radians(36)))
+        if size_rule=='diam': return s/2
+    c36 = math.cos(math.radians(36)); c18 = math.cos(math.radians(18))
+    bot = (lambda r: r*c36) if bottom=='points' else (lambda r: r)
+    g = complex(72, 144-(3+R(16)))
+    a = complex(72, 144-(72-3-bot(R(20))))
+    b = complex(42+R(16)*c18, 144-(21+R(16)))
+    d = complex(144-42-R(15)*c18, 144-(18+R(15)))
+    e = complex(144-56-R(10)*c18, 144-(72-26-bot(R(10))))
+    return dict(alpha=a,beta=b,gamma=g,delta=d,epsilon=e)
+flags['Samoa'] = samoa()
+# PNG now: hundredths of length; hoist 75
+def png(d, hoist): return {k: complex(x, hoist-y) for k,(x,y) in d.items()}
+flags['PNG now (100ths)'] = png(dict(alpha=(25,63),beta=(14,43),gamma=(25,28),delta=(35,42),epsilon=(30,52)), 75)
+flags['PNG 1971 corrected (96ths)'] = png(dict(alpha=(24,60),beta=(13,41),gamma=(24,27),delta=(34,40),epsilon=(29,50)), 72)
+# Brazil: svg units, origin at centre, y flipped to up
+flags['Brazil (SVG)'] = {k: complex(x,-y) for k,(x,y) in dict(alpha=(0,330),beta=(85,184),gamma=(0,118),delta=(-74,184),epsilon=(-37,235)).items()}
+
+def report(name, F, extra_mirror=False):
+    P(''); P('FLAG: '+name)
+    P('  centres (x to fly, y up): ' + ' '.join('%s (%.3f, %.3f)' % (k, F[k].real, F[k].imag) for k in ['alpha','beta','gamma','delta','epsilon'] if k in F))
+    FP = pin(F)
+    for k in ['beta','delta','epsilon']:
+        if k in FP: P('  pinned %-8s %s   off the sky by %.1f hundredths' % (k, fmt(FP[k]), 100*abs(FP[k]-SP[k])))
+    a,r = limb(FP); P('  angle between limbs %.3f deg ; short/long %.4f' % (a,r))
+    f = fit(S, F)
+    P('  best fit (no mirror): rms %.2f hundredths; fitted sky long limb is turned %+.2f deg (anticlockwise +) from the flag\'s and is %.4f of its length; residuals a %.2f b %.2f g %.2f d %.2f' % (f['rms'], f['tilt'], f['scale_rel'], f['resid']['alpha'], f['resid']['beta'], f['resid']['gamma'], f['resid']['delta']))
+    P('     as a map from the north-up sheet (radians) to flag units: turn %+.3f deg, scale %.4f flag units per radian, shift (%.4f, %.4f)' % (f['turn_abs'], f['scale_abs'], f['shift'].real, f['shift'].imag))
+    if extra_mirror:
+        f = fit(S, F, mirror=True)
+        P('  best fit (sky MIRRORED): rms %.2f hundredths; fitted long limb turned %+.2f deg, %.4f of length; residuals a %.2f b %.2f g %.2f d %.2f' % (f['rms'], f['tilt'], f['scale_rel'], f['resid']['alpha'], f['resid']['beta'], f['resid']['gamma'], f['resid']['delta']))
+        M = {k: -np.conj(v) for k,v in SP.items()}   # mirrored pinned sky (alpha, gamma stay)
+        for k in ['beta','delta','epsilon']: P('  against the mirrored pinned sky: %-8s sky-mirror %s  off by %.1f hundredths' % (k, fmt(M[k]), 100*abs(FP[k]-M[k])))
+    return FP
+for n,F in flags.items(): report(n, F, extra_mirror=n.startswith('Brazil'))
+
+P(''); P('ALTERNATIVE READINGS')
+alt = {}
+nz = flags['New Zealand']
+alt['NZ, beta and delta exchanged (hoist-side star called delta)'] = dict(alpha=nz['alpha'],gamma=nz['gamma'],beta=nz['delta'],delta=nz['beta'])
+alt['NZ, limb FALLING toward the fly (82 on the other side)'] = dict(alpha=nz['alpha'],gamma=nz['gamma'],delta=X+12*complex(s82,-c82),beta=X-14*complex(s82,-c82))
+alt['NZ, intersection 12 above the LOWEST star'] = dict(alpha=nz['alpha'],gamma=nz['gamma'],delta=complex(90,24)+12*complex(s82,c82),beta=complex(90,24)-14*complex(s82,c82))
+alt['Samoa, "bottom point" taken at circumradius (as if a point straight down)'] = samoa(bottom='radius')
+alt['Samoa, size = point to NEXT ray (adjacent points)'] = samoa(size_rule='chord1')
+alt['Samoa, size = diameter of circle through points'] = samoa(size_rule='diam')
+au = dict(flags['Australia']); au['delta'] = complex(1.5+2/9, 0.5+1/15)
+alt['Australia, delta 1/15 above CENTRE (not above the 1/16 point)'] = au
+alt['PNG 1971 UNcorrected delta (17,20)'] = png(dict(alpha=(24,60),beta=(13,41),gamma=(24,27),delta=(17,20),epsilon=(29,50)), 72)
+alt['PNG as FOTW comparison table seems to have used: delta (35,40)/96'] = png(dict(alpha=(24,60),beta=(13,41),gamma=(24,27),delta=(35,40),epsilon=(29,50)), 72)
+for n,F in alt.items(): report(n, F)
+open(sys.argv[2],'w').write('\n'.join(out)+'\n')

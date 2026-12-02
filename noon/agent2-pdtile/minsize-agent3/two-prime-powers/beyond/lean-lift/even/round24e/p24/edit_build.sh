@@ -1,0 +1,4 @@
+set -e
+f=build24p.py
+perl -0pi -e 's/Xn, ysizes, known = \{\x2716-6-2\x27: \(T16, \(2, 2, 2\), 3175892\), \x2714-8-2\x27: \(T14, \(4, 2, 2\), 3160508\)\}\[row\]\nX = \[3 \* x for x in Xn\]/REC16 = [19, 732, 783, 2189, 3169, 3186, 5187, 6240, 6319, 6561, 6810, 8268]      # the best multiset known of (16,6,2): twelve pairs; its class 0 modulo 3 is X\nXn, ysizes, known = {\x2716-6-2\x27: (T16, (2, 2, 2), 3175892), \x2714-8-2\x27: (T14, (4, 2, 2), 3160508), \x2716-6-2-rec\x27: (None, (2, 2, 2), 3175892)}[row]\nX = [3 * x for x in Xn] if Xn else [x for x in REC16 if x % 3 == 0 for _ in range(2)]\nrow = row[:6] if row.endswith(\x27rec\x27) else row; assert len(X) + sum(ysizes) + 2 == 24/' $f
+perl -0pi -e 's/usage: build24p.py 16-6-2 \| 14-8-2"""/usage: build24p.py 16-6-2 | 14-8-2 | 16-6-2-rec\n(16-6-2-rec: X is the class of sixteen of the best multiset known of the row, whose Y is of this form with L = 3, so that\nmultiset is among those counted.)"""/' $f

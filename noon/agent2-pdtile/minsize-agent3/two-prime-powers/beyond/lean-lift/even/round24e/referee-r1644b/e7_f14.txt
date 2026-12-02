@@ -1,0 +1,25 @@
+if fam_sel in ('lvl', 'F14'):
+    # F14: a second level of 5 inside the classes (modulus 3*25*7), and B one full group at the SECOND level of 5 (all of B in one class modulo 5);
+    # 7: (8,4,4,2,2,2,2) with Y and Z the class of eight (so that R is not empty), or Y, Z two and two
+    r3 = [0]*16 + [1]*4 + [2]*4
+    for rep in range(60):
+        if left() < 5: break
+        pl = MAIN if rep % 2 == 0 else H20PL[(rep // 2) % len(H20PL)]
+        t5 = assign5(*pl)
+        mode = ['random', 'YZzero', 'level2', 'pairs'][rep % 4]
+        if mode == 'random': r25 = [t5[i] + 5*rng.randrange(5) for i in range(24)]
+        elif mode == 'YZzero': r25 = [t5[i] + 5*rng.randrange(5) for i in range(16)] + [t5[i] for i in range(16, 24)]
+        elif mode == 'level2': r25 = [5*t5[i] for i in range(24)]
+        else:
+            dig = {}
+            r25 = []
+            for i in range(24):
+                key = (t5[i], dig.get(t5[i], 0) // 2 % 5); dig[t5[i]] = dig.get(t5[i], 0) + 1
+                r25.append(t5[i] + 5*key[1])
+        if rep % 3 != 2:
+            cl = [1]*4 + [2]*4 + [3, 3, 4, 4, 5, 5, 6, 6]; rng.shuffle(cl); r7 = cl + [0]*8
+        else:
+            r7 = assign7((8,4,4,2,2,2,2), (2,2), (2,2), True)
+            if r7 is None: continue
+        B, n = build_gen([(3, r3), (25, r25), (7, r7)]); k += 1
+        check('F14-%d' % k, 'F14 second level of 5, Z_525', B, n, 'mode=%s pl=%s' % (mode, pl))

@@ -1,0 +1,4 @@
+set -e
+f=part67.md
+perl -0pi -e 's/so their runs were not made again, except \(16,6,2\) at 7, where `below24q.py` also breaks three pairs\./so only the runs in which the other added shapes can occur were made again with `below24q.py`: (16,6,2) at 7 (three pairs broken), and (12,10,2) and (14,8,2) at 5 (the pairs dealt whole, next item)./' $f
+perl -0pi -e 's/\n- \*\*Process\.\*\* Every Python run went through the wrapper, and no two ran at one time \(the runs of a list were chained in one shell script, one after the other\)\./\n- **Process.** Every Python run went through the wrapper, and no two ran at one time (the runs of a list were chained in one shell script, one after the other). A first trial of `pairs24p.py p1210`, forty seconds, to see that the program ran, printed to the screen and was not kept (no assertion failed in it)./' $f

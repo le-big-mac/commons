@@ -1,0 +1,4 @@
+# adds the mode "lift" to r11_ref.py (a text edit of my own script): for fourteen and eight, only the classes C that are
+# T14's fourteen with its class of ten moved one level of 3 deeper (the residues modulo 35 kept), on Z_2835
+perl -0pi -e 's/    if what == .b. and m == 35:\n        Cl = \[T14, \[3 \* t for t in T14\]\]\n/    if what == "b" and m == 35:\n        Cl = [T14, [3 * t for t in T14]]\n    if len(sys.argv) > 4 and sys.argv[4] == "lift":\n        if not (what == "b" and m == 35):\n            continue\n        from reflib import crt\n        def lift(x):\n            y = ((x % 27) - 1) \/\/ 3\n            return crt((1 + 9 * y) % 81, 4, x % 35, 35)\n        Cl = [[lift(x) if x % 3 == 1 else crt(x % 81, 4, x % 35, 35) for x in T14]]\n/' r11_ref.py
+grep -n 'lift' r11_ref.py | head
