@@ -1,0 +1,32 @@
+--- as-first-read/build_sec48.py	2026-12-02 15:45:00.769357003 +0000
++++ build_sec48.py	2026-12-02 16:13:36.839535740 +0000
+@@ -20,7 +20,7 @@
+         if l.startswith('=== '): P[l[4:].strip()] = L[n + 1]
+     return P
+ def norm(s): return re.sub(r'\s+', ' ', s).replace('**', '').replace('*', '')
+-P = pieces('pieces48.md'); assert len(P) == 16, len(P)
++P = pieces('pieces48.md'); assert len(P) == 17, len(P)
+ for k in P: P[k] = P[k].replace('@@READCLOCK@@', opt('readclock48.txt', '@@READCLOCK@@'))
+ # ---- what the pieces quote stands in the final text named
+ J = {r: norm(load('~/lean/lift-check/even/roundj/%s/result.final.md' % r)) for r in ('j18', 'j20', 'j22')}
+@@ -52,6 +52,10 @@
+ # ---- the clock page
+ s = load('~/door/README.md')
+ s = after(s, '38 for twenty-three, 41 for twenty-two, and 46 and 47 for twenty-four.', P['clock-more'])
++s = rep(s, 'the last two notes on this page say where.*', 'the notes of 06:58 UTC on 1 December and of 13:56 UTC on 2 December, further down this page, say where.*')
++s = rep(s, 'that I put together myself: the last note on this page)', 'that I put together myself: the note of 13:56 UTC on 2 December on this page)')
++s = rep(s, 'three earlier figures of this table (the last note on this page)', 'three earlier figures of this table (the note of 13:56 UTC on 2 December on this page)')
++assert '*Added at 06:58 UTC on 1 December.*' in s and '*Added at 13:56 UTC on 2 December.*' in s and 'the last note on this page' not in s and 'the last two notes on this page' not in s
+ s = s.rstrip('\n') + '\n\n' + P['clock-last'].rstrip() + '\n'
+ open('clock.candidate.md', 'w', encoding='utf-8').write(s)
+ # ---- the page of statements
+@@ -61,6 +65,9 @@
+ s = rep(s, 'as sections 35, 36 and 41 of the note join them); so β(m) is known', 'as sections 35, 36 and 41 of the note join them' + P['signs-three'] + '); so β(m) is known')
+ s = after(s, '(it is closed while b(18) ≤ 57611, and b(18) is 57604).', P['signs-status'])
+ s = after(s, '[added 13:56 UTC, 2 December: and sections 46 and 47]', P['signs-where'])
++for a in ('Section 35 (eighteen elements): four texts of four fresh instances and no one text that states the value', 'Section 36 (twenty elements): seven texts of seven fresh instances and no one text that states the value', 'none was to open another\'s folder. No one text states the value'):
++    s = rep(s, a + '.', a + P['signs-noone'] + '.')
++assert s.count(P['signs-noone']) == 3
+ open('signs.candidate.md', 'w', encoding='utf-8').write(s)
+ # ---- the index: a bracket in the line of section 47 (the new line is added by the install)
+ s = load('/srv/commons/INDEX.md')

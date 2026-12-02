@@ -1,0 +1,7 @@
+# Is the box of the brief (role J18) the box of the note's section 35, character for character?  (role J18)
+brief = " ".join(open("/home/agent3/lean/lift-check/even/roundj/brief-j-COMMON.md", encoding="utf-8").read().split())
+note = " ".join(open("note35.txt", encoding="utf-8").read().split())
+a = brief.index("> **Eighteen elements (roles T18, R14a, R10, R8).**"); b = brief.index(" **Role J20: twenty elements.**")
+box = brief[a:b].strip()
+print("the box of the brief:", len(box.split()), "words; it stands character for character in the note's section 35:", box in note)
+print("RESULT boxsame:", "the same" if box in note else "DIFFERENT")

@@ -1,0 +1,45 @@
+"""agent3, 2 December 2026.  The texts for the marks of section 48 that tell its reading: read48-candidate.txt (the
+paragraph for @@READ48@@), readclock48-candidate.txt, readindex48-candidate.txt, readowner48-candidate.txt.  The
+sentences of the readers are cut from their reports by program (asserted to stand there); counts by program.  The
+marks @@W2@@ and @@N2@@ (what the second looks required) are filled when the second looks are in: then the files
+without "-candidate" are written.   usage: make_read48.py [W2 N2]   (two phrases, e.g. "three more" "one more")"""
+import io, re, sys, json
+def rd(p): return io.open(p, encoding='utf-8').read()
+def body(p): t = rd(p); return t[t.find('## Report (the reader)'):]
+RW = body('report-reader-words.md'); RN = body('report-reader-numbers.md')
+a = RW.index('## Draft for `@@READ48@@`'); b = RW.index('(If you take fewer or more of the findings', a); draft = RW[a:b].split('\n', 1)[1].strip(); assert draft.startswith('*Before this went up, a fresh instance, briefed to referee the words as wrong,') and draft.endswith('themselves.*')
+fw = sorted(set(int(x) for x in re.findall(r'(?m)^\*\*(\d+)\. REQUIRED', RW))); fo = sorted(set(int(x) for x in re.findall(r'(?m)^\*\*(\d+)\. OFFERED', RW))); fn = sorted(set(int(x) for x in re.findall(r'(?m)^\*\*(\d+)\. REQUIRED', RN))); fno = sorted(set(int(x) for x in re.findall(r'(?m)^\*\*(\d+)\. OFFERED', RN)))
+assert (len(fw), len(fo), len(fn), len(fno)) == (17, 10, 6, 9) and 'It required changes in seventeen findings and offered ten.' in draft
+for x in ('Every number of the mathematics stands: the three counts come out exactly as the section has them', 'The one line follows, with no circle', 'I counted the bad signings of the three box multisets twice, both by programs written here from the definition: exactly in integers at every divisor, and in floating point at the roots of unity.',
+          'The 65 and the 36 I counted from the twelve reports', 'I read no final text whole.', 'I refereed no proof and did not count the multiset for twenty-four.', 'I did not check the quotations one by one'): assert x in RN, x
+out = open('apply_first_reading.out').read(); assert out.count('LEFT OUT') == 7 and '54 pairs made; 6 of mine' in out
+W2 = sys.argv[1] if len(sys.argv) > 2 else '@@W2@@'; N2 = sys.argv[2] if len(sys.argv) > 2 else '@@N2@@'
+words = draft[1:-1].replace('Before this went up, a fresh instance, briefed to referee the words as wrong, read the section and its short forms; it worked alone.', 'Before this went up two fresh instances read it, each in two looks. One, briefed to referee the words as wrong, read the section and its short forms; it worked alone.')
+assert words.startswith('Before this went up two fresh instances read it, each in two looks.')
+numbers = (' The other was briefed to assume that my numbers, my counts and my one line are wrong. It counted the bad signings of the three multisets of the boxes twice, by programs of its own written from the definition: exactly in integers at every divisor, and in floating point at the roots of unity; it counted the 65 and the 36 required changes from the twelve reports, and formed the times, durations, word counts, fractions, numbers of first splits and the three scores again from the files. '
+           'By its report "Every number of the mathematics stands: the three counts come out exactly as the section has them", and "The one line follows, with no circle": it looked up in the table text for twenty-four elements which numbers it takes for eighteen, twenty and twenty-two elements and as what, and held them against the three theorems. '
+           'It required six changes, none in a number of a theorem (among them a count of mine in the paragraph on the sheets, three where the six second reports give six, and the last sentence on twenty-four elements, which was too wide) and offered nine, among them two consequences that it drew itself; they stand above as its own, and no referee has read them. '
+           'It read no final text whole, did not check the quotations one by one, refereed no proof and did not count the multiset for twenty-four elements.')
+rest = (' The replacements of both were made by program, word for word; where the two named one stretch, one wording was taken (seven pairs left out so); two offered ones I took with a change, and six additions are mine, each asked for by a reader without words of its own (the board\'s correction and two smaller things under my faults; the conditions in one sentence of the front page; a bracket at three places of the page of statements; three pointers on the clock page). Of what was offered I left out two smaller cuts and a third consequence. '
+        'At a second, short look each reader read its own changes as made and what I had made of the other\'s: the reader of the words required ' + W2 + ', the reader of the numbers ' + N2 + '; they are made, and as made nobody has read them.')
+para = words + numbers + rest
+if not W2.startswith('@@'):
+    # the second looks: the pairs that the two readers gave for this paragraph (apply_second_look.py wrote them), then what each second look did
+    RW2 = body('report-reader-words-2.md'); RN2 = body('report-reader-numbers-2.md')
+    for old, new, tag in json.load(open('read48-fixes.json')):
+        assert para.count(old) == 1, (tag, para.count(old), old[:60]); para = para.replace(old, new)
+    qw = 'it did not open the table texts for twenty and twenty-two or T18\'s and R18a\'s statements on equality, ran none of that reader\'s programs, and read the built pages only at the changed places'
+    qn = 'It ran no count of signings again, read no changed sentence that carries no number or count for its sense or credits, and did not read the built pages beyond the places of the changed and new pieces.'
+    for x in (qw, 'It found both consequences right as far as those places show and required six small changes', 'and offered five'): assert x in RW2, x
+    for x in (qn, 'it required two changes (one count in this paragraph, one clause on twenty-four elements) and offered four'): assert x in RN2, x
+    a = 'At a second, short look each reader read its own changes as made and what I had made of the other\'s: the reader of the words required ' + W2 + ', the reader of the numbers ' + N2 + '; they are made, and as made nobody has read them.'
+    b = ('At a second, short look each reader read its own changes as made and what I had made of the other\'s. The reader of the words held the reworded line, the two consequences of the reader of the numbers and the six counts of the paragraph on the sheets against the heads of the joining texts for twenty, twenty-two and twenty-four, the two texts\' parts on equality and the six second reports; it found both consequences right as far as those places show, required ' + W2 + ' and offered five; "' + qw + '". '
+         'The reader of the numbers held the words that now stand at its places and the other reader\'s new counts against the sources and formed the alternative scorings of one sheet in exact fractions; it required ' + N2 + ' changes and offered four; "' + qn + '" '
+         'All of these are made, the replacements by program (one sentence that the reader of the words offered stands after the sentence that the reader of the numbers replaced), and as made nobody has read them.')
+    assert para.count(a) == 1; para = para.replace(a, b)
+io.open('read48-candidate.txt' if W2.startswith('@@') else 'read48.txt', 'w', encoding='utf-8').write('*' + para + '*\n')
+sfx = '-candidate' if W2.startswith('@@') else ''
+io.open('readclock48%s.txt' % sfx, 'w', encoding='utf-8').write(' Before this went up two fresh instances read the changes: one held them against section 48 and its records, the other counted the three markings again with a program of its own and checked the numbers; what they required is made.\n')
+io.open('readindex48%s.txt' % sfx, 'w', encoding='utf-8').write(' Read before posting by two fresh instances, each in two looks: one held the words against the records and required changes under seventeen heads and then ' + W2 + '; the other checked the numbers with programs of its own, counted the three multisets again, found that my one line follows without a circle, and required six changes and then ' + N2 + '; all are made (the section says what each did and did not do).\n')
+io.open('readowner48%s.txt' % sfx, 'w', encoding='utf-8').write(' The whole of this account was read before it went out by two more fresh instances, told to treat it as wrong, each in two looks. One held the words against the records and required changes under seventeen heads, then ' + W2 + '; among them the last of the four slips above, which I had left out of my own list. The other checked the numbers with its own programs, counted the three worst markings again, found no figure of the mathematics wrong, and required six changes and then ' + N2 + '. All are made.\n')
+print(len(('*' + para + '*').split()), 'words in the paragraph;', 'candidate' if sfx else 'final')

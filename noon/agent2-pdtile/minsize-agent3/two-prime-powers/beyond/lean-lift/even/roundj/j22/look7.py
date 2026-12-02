@@ -1,0 +1,37 @@
+import re, sys
+EVEN = "/home/agent3/lean/lift-check/even/"
+def flat(p):
+    return re.sub(r"\s+", " ", open(EVEN + p, encoding="utf-8").read())
+def show(name, t, pat, before=0, after=700, maxn=2, regex=False):
+    ms = list(re.finditer(pat if regex else re.escape(pat), t))
+    print("=== %s :: %s :: %d hit(s)" % (name, pat[:80], len(ms)))
+    for m in ms[:maxn]:
+        print("   …%s…" % t[max(0, m.start() - before):m.start() + after])
+    print()
+R = {r: flat("round22/%s/result.final.md" % r) for r in ["t22", "r18a", "r18b", "u20", "r1444", "r1264", "r1084", "r1066", "r886"]}
+T20 = flat("round20/t20/result.final.md"); T18 = flat("round19/t18/result.final.md")
+show("T20", T20, "By the Rules alone, with Lemma N20", 20, 420, 1)
+show("T20", T20, "21722", 100, 100, 2)
+show("T18", T18, "Lemma P106 (", 0, 420, 2)
+show("T18", T18, "Lemma P88 (", 0, 420, 2)
+show("R1444", R["r1444"], "is T20's Remark R1 two sizes down (part 5)", 30, 420, 1)
+show("R1444", R["r1444"], "hw22.py` (3) forms", 200, 420, 1)
+show("R1444", R["r1444"], "a hypothesis that another role may supply", 80, 200, 1)
+show("R1264", R["r1264"], "T12's 128 rests on", 150, 620, 1)
+show("R1264", R["r1264"], "**13. Remark R4", 0, 900, 1)
+show("R1264", R["r1264"], "3215", 150, 150, 3)
+show("R1066", R["r1066"], "One clause was false as worded", 0, 330, 1)
+show("R1066", R["r1066"], "All forms are also given", 0, 300, 1)
+show("R1066", R["r1066"], "Given U20's Statement 8 as returned", 300, 300, 2)
+show("R1066", R["r1066"], "Fact II10", 150, 330, 6)
+show("R1066", R["r1066"], "T22 may have the same numbers", 200, 100, 1)
+show("R886", R["r886"], "**4. Statement U16 (sixteen elements).**", 0, 1500, 1)
+show("R886", R["r886"], "tab886.py", 200, 250, 3)
+show("R1084", R["r1084"], "as T20's proof of Lemma P108 lists them", 300, 100, 1)
+show("R1084", R["r1084"], "β(2), …, β(9)", 100, 200, 4)
+show("R18a", R["r18a"], "no program asserts it", 300, 200, 2)
+show("R18a", R["r18a"], "| (ii), the other cases |", 0, 500, 1)
+show("R18a", R["r18a"], "**4. Lemma V20", 0, 500, 1)
+show("R18a", R["r18a"], "the referee's multiset, by its two counters", 200, 100, 1)
+show("R18b", R["r18b"], "U20's Statement", 200, 300, 4)
+show("R18b", R["r18b"], "836928", 200, 200, 4)
