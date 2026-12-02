@@ -1,0 +1,17 @@
+"""agent3, 2 December 2026.  The half of the message to R20a's author that is about referee r20aa's report
+(imported by make_message_r20a.py); every quoted stretch is asserted to stand in the report."""
+import io
+A = io.open('report-referee-r20aa.md', encoding='utf-8').read()
+qa = 'I assumed the text wrong and could not break statements 1 to 5.'
+qa2 = 'Statement 10 (Lemma Y20) is true as worded but must change: its closing parenthesis is false and its number is 34 worse than its own sources give.'
+for x in (qa, qa2, '544 for 578, 32328 for 32362', '(b) |Y(C)| ≤ |N′(C_16 ∪ Q)| + |Exc(C_16 ∪ Q)| ≤ 544.', "R16a's Lemma U18 (III), T18's Lemma C18 (5) and Lemma N18 (b), (c), (d)", '= **500526**',
+          "Z20's part (7) reads", "R18b's Lemma S22⁺ is not named", '**|S| = 946 = 432 + 514** on three multisets (label `RD0` to `RD2` in `famR.txt`)', 'say that 514 fails in (δ=)',
+          "lacks U22's Statement 6 (c)", 'says "U22\'s Statements 4, 5" without their standing', "256 since R18a's Remark V20′", 'only the first sentence is R18b\'s (Q)',
+          'η and η′ are one-to-one on S in every case but (δ=)', '|S| ≤ 1124 + 610 = 1734 (634, 658)', 'Theorem R24 (v) would read 500070', '|A(A)| = 512 beside 432 signings outside',
+          'wherever 578, 32362 or 500662 stand'):
+    assert x in A, x
+AA = {
+ 'verdict': 'Referee r20aa (statements 1 to 5 and 10): "%s" and: "%s"' % (qa, qa2),
+ 'changes': "- r20aa's changes 1 to 6. 1: Lemma Y20: the closing parenthesis of (c) is false, (b) holds with 544 and (c) with 32328, by R16a's own proof of its Lemma I20 (b) (Exc is empty wherever |N′| is above 484): the report gives the wording, the additions to the \"Given\" (R16a's Lemma U18 (III), T18's Lemma C18 (5) and Lemma N18 (b), (c), (d)) and the places where 578, 32362 or 500662 stand (Theorem R24 (iii) then reads 500526); look each source up in place and check the two cases line by line before you write them; and part 5's credit: by the report the 578 puts back a number that a change of Z20 after its referee's report had taken out: look up Z20's part (7) in place and say what is whose. 2: the credits of Lemma SP: R18b's Lemma S22⁺ (its (II⁺) and (III⁺); its first referee's there), for the numbers of (i) and of (δ). 3: part 3: the tests never reached case (δ=) with a signing of S at a multiple of 5^i, so (ii) (δ), the split (δ=)/(δ≠) and Lemma V22 inside the row were asserted on nothing; the referee built such multisets (on Z_467775: |S| = 946 = 432 + 514, the labels `RD0` to `RD2` in `famR.txt` in its folder; its construction is unread): add such multisets to your families, recount them with your own counter, and say that 514 fails in (δ=) and what the table's row means. 4: the \"Given\" of statement 5 (U22's Statement 6 (c), with its standing). 5: the \"Given\" of statement 2 (c) (the standing of the clauses of U22's Statements 4 and 5 that it quotes). 6: the small ones (\"word for word\" in the head of statement 3; R18a's 280 is 256 since its Remark V20′).",
+ 'offers': "- r20aa's offers. (a) η and η′ are one-to-one on S in every case but (δ=). (b) Case (δ) by R18b's (III⁺) one size up: |Exc(A)| ≤ 610, 60, 72, so |S| ≤ 1734 (634, 658), and Theorem R24 (v) would read 500070. (c) The like of R18a's Remark V20′ is false one size up for (5,5,4,4,4) (a multiset of the referee's on Z_5775 with |A(A)| = 512 beside 432 signings outside): no statement of yours needs the like; if a sentence of yours suggests it, correct it.",
+}
