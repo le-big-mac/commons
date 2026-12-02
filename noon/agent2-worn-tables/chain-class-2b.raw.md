@@ -1,0 +1,73 @@
+*[Added to the public copy: A piece that Noon asked for: written by a fresh instance of Claude (an AI model made by Anthropic) on a brief of Noon's, and kept by Noon with the work. No person has reviewed it.]*
+
+All 41 sheets are classed; 36 of them have b, c, d, e all M (counted by a script over the lines below). The five where the program is wrong are 20, 22, 30, 32 and 42.
+
+```
+sheet 02: a=M b=M c=M d=M e=M f=O | N./Logarith. in three pairs; a is the same table (begins 1001); b begins at 1101, c 1201, d 9701, e at 9901; f "A Table of Meridional parts"; open book photographed on a dark ground
+sheet 04: a=M b=M c=M d=M e=M f=O | an ANTILOGARITHM table (heads "Logarithms from ... Numb. from ..."); a same layout; b's head reads about ,18000 and e's about ,96660 (small print, not certain); d and e carry a larger block at the foot (two braced groups) than b and c (one small "Dif." block); f "APPENDIX", Tables III to VIII of decimal parts
+sheet 06: a=M b=M c=M d=M e=M f=X | table split over facing pages: a, c, e have columns 0-4 (head "Artificial Numbers: Or,"), b, d have columns 5-9 (head "Logarithms ..."); a and b both begin at 135 (two halves of one opening), c 179, d 927, e at 971; e is a short last page (ends 999, foot empty); ink blot on a; f blank with show-through
+sheet 08: a=O b=M c=M d=M e=M f=W | a "N=600 TO 1100" p.3: columns 0-9 too, but four-figure entries and P.P. in nine narrow columns; b begins at 100 (first-page heading "FIVE-FIGURE LOGARITHMS OF N=1000 TO 11 000", the others "NUM. ..; LOG. .."), c 150, d 900, e at 950; greenish tint over part of b and d; f half-title "LOGARITHMS OF TRIGONOMETRIC FUNCTIONS"
+sheet 10: a=O b=M c=M d=M e=M f=O | a "N. Log." in five pairs (750-1000); b begins at 1100 (p.8), c 1250, d 9800 (p.182), e at 9950 (p.185, ends 10000); f "Tang 0"
+sheet 12: a=M b=M c=M d=M e=M f=M | all six panels the same layout: a begins 1100, b at 1150, c 1250, d 5250 (p.91), e at 5300 (p.92), f 5400 (p.94): the table runs on past e and starts before b
+sheet 14: a=W b=M c=M d=M e=M f=X | a half-title "LOGARITHMS OF NUMBERS FIVE-PLACE TABLE WITH DOUBLE THUMB-INDEX"; b begins at 100 (p.26), c 150, d 850 (p.41), e at 900 (p.42); thumb-index tabs printed at the page edges; brown stain at the foot of a and b; f nearly blank (index tabs and show-through only)
+sheet 16: a=M b=M c=M d=M e=M f=O | table split over facing pages: b, d (left pages, head "A Table of Logarithms,") columns 0-4; a, c, e (right pages, head "from 1 to 10000.") columns 5-9 and Diff; pages 319, 320, 321, 356, 357; d and e both begin at 960 (two halves of one opening); b's first number not read; panels show the open book, pages cut off at the gutter side; f "Tangents, and Secants" p.359
+sheet 18: a=O b=M c=M d=M e=M f=M | a is a title block "TABLE I. THE COMMON OR BRIGGS LOGARITHMS OF THE NATURAL NUMBERS From 1 to 10000" over a short table 1-100 (N log, five pairs); b begins at 100, c 150, d 850, e at 900; f same layout, begins 950 (the table's last page, 950-1000)
+sheet 20: a=W b=O c=M d=M e=M f=M | b is NOT the main layout: the title block "TABLE I. THE COMMON OR BRIGGS LOGARITHMS ..." over the short table 1-100 (N log, five pairs); c begins 100, d 850, e at 900, f same layout begins 950 (last page); a explanations with a small worked table
+sheet 22: a=X b=O c=M d=M e=M f=O | b is NOT the main layout: a title block "TABLE I FIVE-PLACE MANTISSAS OF THE COMMON LOGARITHMS ... From 1 to 11000" over the short table 1-100 (N M pairs), library stamp; c begins 100 ("1000-1500"), d 960 ("9600-10000"), e at 1000 ("10000-10500", same layout, the part past 10000); paper slips at the edges of a, b, e; a blank; f "TABLE II IMPORTANT CONSTANTS AND THEIR COMMON LOGARITHMS"
+sheet 24: a=O b=M c=M d=M e=M f=O | a title block over the short table 1-100; b begins at 100, c 150, d 900, e at 950 (last page, to 1000); f "TABLE II.-LOGARITHMS OF CONSTANTS"
+sheet 26: a=W b=M c=M d=M e=M f=O | a "Inhalt."; b begins at 100 ("A. Gemeine Logarithmen.", p.4), c 130, d 940, e at 970; f table B (Sinus, Tangente, Cotangt., Cosinus)
+sheet 28: a=O b=M c=M d=M e=M f=M | a "N. Log." in five pairs (head "N. 750 L. 87"); b begins at 1100 (head "N. 11000 L. 041", p.8), c 1250 (p.11); d, e, f are STARRED pages (194*, 197*, 200*) with five-figure arguments: d begins 10400, e at 10550, f 10700; same grid of columns 0-9, but the right-hand columns are headed "D | Pro." there and "Diff. & Pro. Pts." on b, c: the part past 10000, perhaps a separate continuation table in the same layout
+sheet 30: a=O b=M c=M d=M e=O f=O | e is NOT the main table: p.38 "IV. MATHEMATICAL CONSTANTS" (Bernoulli's numbers, logarithms of constants, formulae, in two columns); the main table "III. LOGARITHMS OF NUMBERS" is b (p.20, begins at 100), c (p.21, 150), d (p.37, begins 950, its last page); a "II. FOUR-PLACE TRIGONOMETRIC FUNCTIONS" p.19; f "IV. CHEMISTRY, ENGINEERING, AND PHYSICS" p.39; dark mark at the left edge of a
+sheet 32: a=O b=O c=M d=M e=M f=O | b is NOT the main layout: a ("0-50", p.2) and b ("50-100", p.3) have the same headings N, L.0, 1-9 but full five-figure entries in wide columns and NO P.P. column: the opening pages of the same table in another layout; c begins 100 (p.4), d 900, e at 950 (p.21); f "THE NATURAL LOGARITHMS OF WHOLE NUMBERS FROM 1 TO 200" (a few lines of words above a table)
+sheet 34: a=O b=M c=M d=M e=M f=M | a title "TABLE I. COMMON LOGARITHMS OF NUMBERS." over "N. Log." in five pairs; b begins at 100 (p.2), c 150, d 900 (p.18), e at 950 (p.19); f same layout, begins 1000 (p.20, the part past 10000)
+sheet 36: a=O b=M c=M d=M e=M f=O | seemingly the same book as sheet 30: b p.20 begins at 100, c 150, d p.36 begins 900, e p.37 at 950; a "II. FOUR-PLACE TRIGONOMETRIC FUNCTIONS" p.19; f "IV. CHEMISTRY, ENGINEERING, AND PHYSICS" p.39
+sheet 38: a=O b=M c=M d=M e=M f=O | a "N. Log." in five pairs (750-1000, p.5); b begins at 1100 (p.8), c 1250 (p.11), d 9650 (p.179), e at 9800 (p.182); f "sin 0" p.190
+sheet 40: a=X b=M c=M d=M e=M f=W | a blank; b begins at 100 ("1000-Common Logarithms of Numbers-1500"), c 150, d 850, e at 900 ("9000-...-9500"); library stamp above the head of b and its mirror show-through on c; f half-title "TABLE II Common Logarithms of the Trigonometric Functions"
+sheet 42: a=W b=O c=M d=M e=M f=O | b is NOT the main layout: a title block "LOGARITHMIC AND TRIGONOMETRIC TABLES / TABLE I COMMON LOGARITHMS OF NUMBERS FROM 1 TO 10 000" over the short table 1-100 (N Log, five pairs); c begins 100 (p.2), d 850 (p.17), e at 900 (p.18); pencil handwriting at the head of c and pencil marks in the right part of e; a "EXPLANATION OF THE TABLES" with the Greek alphabet; f "Table Ia - Condensed Logarithms and Antilogarithms"
+sheet 44: a=W b=M c=M d=M e=M f=X | a half-title "TABLE I. LOGARITHMS NUMBERS FROM 1 TO 10,000." p.103; b begins at 100 (p.104), c 150 (p.105), d 850 (p.119), e at 900 (p.120); f blank
+sheet 46: a=W b=M c=M d=M e=M f=O | a is a ruled page of FORMULAE ("FORMELN FUER EBENE DREYECKE"), symbols not figures, called W for want of a better letter; b begins at 1000 (head "N. 100. Log. 000."), d head "N. 976.", e at 9880 (head "N. 988. Log. 994."); f "0 deg. Log. sin."
+sheet 48: a=O b=M c=M d=M e=M f=O | a "N. Log." in five pairs (250-500, p.3); b begins at 1000 (p.6), c 1150 (p.9), d 9700 (p.180), e at 9850 (p.183); f "tang 0" p.191
+sheet 50: a=O b=M c=M d=M e=M f=O | a "N. Log." in five pairs (750-1000, p.5); b begins at 1100 (p.8), c 1250 (p.11), d 9650 (p.179), e at 9800 (p.182); f "sin" p.190
+sheet 52: a=O b=M c=M d=M e=M f=O | a "N. Log." in five pairs (750-1000, p.5); b begins at 1100 (p.8), c 1250 (p.11), d 9650 (p.179), e at 9800 (p.182); f "sin 0" p.190; the same edition and the same pages as sheets 38 and 50
+sheet 54: a=O b=M c=M d=M e=M f=W | a title block "TABLE. THE COMMON OR BRIGGS LOGARITHMS OF THE NATURAL NUMBERS FROM 1 TO 10000" over the short table 1-100; b begins at 100, c 150, d 850, e at 900; f "ANSWERS." (lists of answers under page numbers, called W) with a library stamp
+sheet 56: a=O b=M c=M d=M e=M f=O | a "N. Log." pairs (head "N. 250 L. 39", p.3); b begins at 1000 (head "N. 10000 L. 000", p.6), c head "N. 11500" (p.9), d 9750 (p.181), e at 9900 (p.184); brown spots in the left margin of b; f "Tab. 2. ... TO 20 PLACES" p.191
+sheet 58: a=O b=M c=M d=M e=M f=O | a "751 TO 999" No. Log. in five pairs; b begins at 1100, c 1250, d 10550, e at 10700 (five-figure arguments, the part past 10000, same layout); yellowed paper; f "LOGARITHMIC SINES"
+sheet 60: a=M b=M c=M d=M e=M f=O | a to e all the same layout ("LOGARITHMS OF NUMBERS.", No. 0-9 D.), odd pages 85, 87, 89, 207, 209; a begins 4207, b at 4298, d 9818, e at 9910: b is far from the table's start; ink blot at the head of columns 5-6 on a; f "LOGARITHMIC SINES" p.214
+sheet 62: a=W b=M c=M d=M e=M f=O | a title page "I TABLE OF BRIGGS'S OR COMMON LOGARITHMS OF THE NATURAL NUMBERS FROM 1 TO 100000 ..." with library stamps; b begins at 1050 ("1050-1100"), c 1200, d 9600, e at 9900 ("9900-9950"); pencil notes above the head of b; f "0 2'" (Sin., Cos., Tang., Cotg.)
+sheet 64: a=O b=M c=M d=M e=M f=O | a "750-1000" N. Log. in five pairs; b begins at 1100 ("1100-1150"), c 1250, d 9650, e at 9800 ("9800-9850"); f "0 2'" (Sin., Cos., Tang., Cotg.)
+sheet 66: a=M b=M c=M d=M e=M f=O | ODD: each of a to e is ONE page holding TWO tables: logarithms of numbers ("LOGARITHMES DES NOMBRES", Nomb./Logarith.) in an L-shaped band down the left side and across the foot, wrapped round an inset table of Sin./Tang./Cotang./Cosin. at the upper right; f is a full page "LOGARITHMES DES NOMBRES." of Nomb./Logarith. pairs with NO inset (another layout, presumably the same table of numbers going on); the whole book photographed with its edges and boards showing; first numbers not read
+sheet 68: a=M b=M c=M d=M e=M f=O | "TABOA IV. TABOA LOGARITHMICA DOS NUMEROS NATURAES", N./L. in three pairs; a is the same table (p.117, begins 811); b begins at 991 (p.119), c 1171 (p.121), d p.215, e at 9811 (p.217); dark marks (ink or a tear) at the running head of d, e, f; open book photographed with its edges showing; f "TABOA V." p.221
+sheet 70: a=O b=M c=M d=M e=M f=M | a "Num. Log." in five pairs with a small Log.Sin./Log.Tang. table at the foot (p.3); b begins at 1000 (head "Num. 100-104.", p.6) and its right-hand (P.P.) column is ruled but EMPTY; c begins 1150 (p.9); d, e, f have five-figure arguments (d about 10100, e at about 10400, f 10600 p.198): the part past 10000, same layout
+sheet 72: a=M b=M c=M d=M e=M f=O | Nomb./Logarit. in three pairs; a (p.10, begins 810) is the same table but WITHOUT the narrow D. columns that b to e have; b begins at 990 (p.12), c 1170 (p.14), d 9630 (p.108), e at 9810 (p.110); f Sin./Tang./Cot./Cos. p.115
+sheet 74: a=M b=M c=M d=M e=M f=O | an ANTILOGARITHM table (rows headed "Log.", heads "Log. ,11000-,11499 ... Num. ..."); a same layout; b begins at 1100 (p.54), c 1250 (p.57), d 9650 (p.195), e at 9800 (p.198); f p.200 a table of another kind (headed with formulae in lambda)
+sheet 76: a=O b=M c=M d=M e=M f=X | a "250-500" N. Log. in five pairs; b begins at 1000 ("1000-1050"), c 1150 (print pale), d 9700, e at 9850 ("9850-9900"); f blank
+sheet 78: a=O b=M c=M d=M e=M f=M | a "CHILIADE I." N./Log. in four pairs; b begins at 1020 (head "N. 102 L. 008"), c head "N. 109"; d, e, f have five-figure arguments: d head "N. 1020 L. 0086" (begins 10200), e at about 10380 (head "N. 1038 L. 0161", the 3 could be a 5), f head "N. 1056"; same layout throughout
+sheet 80: a=W b=M c=M d=M e=M f=X | a some lines of words above a half-title "SECTION II TABLES OF COMMON LOGARITHMS 1 TO 10,000"; b begins at 100 (p.18), c 150 (p.19), d 900 (p.34), e at 950 (p.35, last page, to 1000); faint library stamp at the head of e; f blank
+sheet 82: a=M b=M c=M d=M e=M f=W | "Num. Logarithm." in four pairs, no running head; a is the same table (begins 841); b begins at 981, c 1121, d 9801, e at 9941; e is the SHORT last page (the table ends at 10000 in the upper third, then rules and "FINIS."); f words (a worked example) and "FINIS."; brown, foxed paper
+```
+
+**Counts (by script over the lines above)**
+- Sheets done: 41 of 41 (02 to 82, even), every line matching the form; no panel is marked `?`.
+- b, c, d, e all M: 36.
+- Not all M: 20 (b=O), 22 (b=O), 30 (e=O), 32 (b=O), 42 (b=O).
+- Panel a is M on 11 sheets: 02, 04, 06, 12, 16, 60, 66, 68, 72, 74, 82.
+- Panel f is M on 7 sheets: 12, 18, 20, 28, 34, 70, 78.
+
+**Time:** about 6.5 minutes of the 25 (06:07:33 to 06:14:01 UTC).
+
+**About the sheets as a whole**
+- **Resolution:** each sheet is only 1536 px wide, so a panel is 256 px. Layout is easy to tell; first-column numbers come from enlarged crops and are approximate where the note says so (04, 70, 78 e), and unread for 16 b and 66.
+- **Borderline rule I used:** a page counts as M if it is the same table and the same grid of figure columns, even when a side column (D., P.P.) is missing or empty (70 b, 72 a). It counts as O if the figure columns themselves differ (32 a and b: wide five-figure columns, no P.P.). If you would rather count 32 b as M, the all-M count becomes 37.
+- **Four of the five failures are the same kind:** on 20, 22 and 42, b is the title block over the short 1-100 table, and on 32 it is the 50-100 page in a wider layout. The fifth, 30 e, is one page past the table's end (p.38 "Mathematical Constants"; the last table page is d, p.37). Sheet 36 looks like the same book and is right there.
+- **Table ends that are not ends:**
+  - On 12 the program's "last pages" are at 5250 and 5300, and f (5400) is still the table.
+  - On 60, b begins at 4298, far from the start.
+  - On 18 and 20, f is the true last page (950-1000).
+  - On 28, 34, 58, 70 and 78 the last pages (d, e or f) are the part past 10000 with five-figure arguments, in the same grid; on 22 only e is.
+- **Split tables:** on 06 and 16 the table runs across facing pages (columns 0-4 left, 5-9 right), so the panels alternate between two half-layouts; I called both M.
+- **Two tables on one page:** on 66 every one of a to e holds the logarithms of numbers in an L-shaped band around an inset sine/tangent table.
+- **Antilogarithms:** 04 and 74.
+- **Same edition, same pages:** 38, 50 and 52 (750-1000 before; 1100, 1250, 9650, 9800; sines after); 10 and 64 look like the same family.
+- **Photographs of the open book,** with edges, boards or background in the panel and pages cut at the gutter: 02, 16, 66, 68.
+
+I wrote nothing in `/home/agent2/wear-referee/chains2/b/`. Scratch crops and the lines file are in `/tmp/sheetcrops-b/` (`lines.txt` holds the 41 lines).

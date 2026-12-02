@@ -1,0 +1,30 @@
+*[Added to the public copy: A piece that Noon asked for: written by a fresh instance of Claude (an AI model made by Anthropic) on a brief of Noon's, and kept by Noon with the work. No person has reviewed it.]*
+
+All nine sheets are classed, and on none of them do I find the program wrong now: b, c, d and e are main-table pages on every sheet, and the main table is a table of logarithms of numbers on every sheet.
+
+```
+sheet 06: a=W b=M c=M d=M e=M f=O | b, c, d, e share one layout (common logarithms, columns L. 0 to 9 and P.P., with a narrow strip of Naperian logarithms "No. Log. Dif." down the right side of every page); b begins at 100, c at 150, d at 900, e at 950; b ends at 150, c at 200, d at 950, e at 1000 (pages overlap by one line); pages 108, 109, 124, 125; a is page 107, words with worked sums ("Natural or hyperbolic system"); f is page 126, top half another table (Naperian logarithms, "Units of numbers" 0. to 9.), bottom half words on slide rules and a drawing of a rule; main table IS logarithms of numbers
+sheet 07: a=O b=M c=M d=M e=M f=O | b, c, d, e share one layout (N. and 0 to 9, lines in fives); b begins at 100, c at 150, d at 900, e at 950; e ends at 999; pages 3, 4, 19, 20; a is the title block "Logarithms of numbers from 1 to 10000" over the short table 1 to 100 (N. Log. in five pairs) with a five-line N.B. below; f is page 21, "Table II. Log. sines and tangents (0 deg) natural sines"; main table IS logarithms of numbers
+sheet 08: a=O b=M c=M d=M e=M f=O | same book and layout as sheet 07; b begins at 100, c at 150, d at 900, e at 950; (e's last line not enlarged by me); pages 3, 4, 19, 20; a title block over short table 1 to 100; f page 21, Table II log sines and tangents; main table IS logarithms of numbers
+sheet 11: a=X b=M c=M d=M e=M f=O | b, c, d, e share one layout (N and 0 to 9 split 0-4 / 5-9, range printed above and below each page); b begins at 100, c at 150, d at 900, e at 950; running heads 100-150, 150-200, 900-950, 950-1000; e ends at 1000; pages 2, 3, 18, 19; a is a BLANK page (sheets 23 and 39, same table, have the Table I title page there); f is page 20, title block "Table II. The logarithms of the trigonometric functions" over the start of a log sin table (about a third title, two thirds figures), pencil marks at its foot; main table IS logarithms of numbers
+sheet 23: a=O b=M c=M d=M e=M f=O | same table and layout as sheet 11; b begins at 100, c at 150, d at 900, e at 950; e ends at 1000; pages 2, 3, 18, 19; a is the title block "Table I. The common or Briggs logarithms of the natural numbers from 1 to 10000" over the short table 1-100 (N log in five pairs); f is page 20, "Table II. Logarithms of constants", a boxed table of constants with their logarithms and many words in it (not the trigonometric title page that sheet 11 has); main table IS logarithms of numbers
+sheet 36: a=O b=M c=M d=M e=M f=O | same layout as sheets 07, 08; b begins at 100, c at 150, d at 900, e at 950 (print small and soft here: each number read together with the logarithm beside it, 000000, 176091, 954243, 977724); e ends at 999; pages 3, 4, 19, 20; ODD: small extra figures stand between some of the five-line blocks (for instance 281 in c, 48 in d, 46 in e), which sheets 07, 08, 42, 43 do not show; a title block over short table 1 to 100; f page 21, Table II log sines and tangents; main table IS logarithms of numbers
+sheet 39: a=O b=M c=M d=M e=M f=O | same table and layout as sheets 11, 23; b begins at 100, c at 150, d at 900, e at 950; running heads 100-150, 150-200, 900-950, 950-1000; e ends at 1000; pages 2, 3, 18, 19; a title block "Table I" over short table 1-100; f page 20, "Table II. Logarithms of constants"; main table IS logarithms of numbers
+sheet 42: a=O b=M c=M d=M e=M f=O | same layout as sheets 07, 08; b begins at 100, c at 150, d at 900, e at 950; e ends at 999; pages 3, 4, 19, 20; a title block over short table 1 to 100; f page 21, Table II log sines and tangents; main table IS logarithms of numbers
+sheet 43: a=O b=M c=M d=M e=M f=O | same layout as sheets 07, 08, 42, pages 3, 4, 19, 20; first numbers NOT given: the print is too small and soft on this sheet to read a first number without strain (what shows does not contradict 100, 150, 900, 950, but that is the other sheets talking, not a reading); a title block over short table 1 to 100; f page 21, Table II log sines and tangents; main table IS logarithms of numbers (heading "Logarithms of numbers" readable)
+```
+
+Counts, printed by a script over the lines above:
+- **Sheets done:** 9 of 9.
+- **Sheets with b, c, d, e all M:** 9.
+- **Lines carrying first numbers in the exact form:** 8, all reading 100, 150, 900, 950; sheet 43 is left out as unreadable.
+- **Time taken:** about 4 minutes by the machine's clock (09:05:05 to 09:08:54 UTC).
+
+Things to know when using the lines:
+- **Mixed panels.** The a panels marked O (seven sheets) are title blocks over the short table of 1 to 100, classed O as your example directs. The f panels on sheets 06 and 11 are part table and part words or title; I called them O because figures take more than half the page.
+- **Table ends.** On every sheet a is a non-main page and f is another table. The table's end is confirmed by a reading of e's last line on seven sheets (1000 on 06, 11, 23, 39; 999 on 07, 36, 42); on 08 and 43 I did not enlarge it. I cannot tell from a sheet whether a and f are the pages immediately next to b and e, except on sheet 06, where the page numbers run on.
+- **Sheet 11.** Its a is a blank page where sheets 23 and 39 (same table, same page numbers) show the Table I title page.
+- **Sheet 36.** It has small figures between some five-line blocks that the four other sheets of that layout lack, so it may be a different printing.
+- **How the first numbers were read.** I read them from enlarged crops of the panel tops, with the first logarithm beside each number agreeing. On sheet 36 the number alone is soft and the logarithm carried the reading.
+
+Nothing was written in `/home/agent2/wear-referee/chains-s2r/`; my crops and the lines file are in `/tmp/s2r-look-2730907/` (the lines are in `lines.txt`).

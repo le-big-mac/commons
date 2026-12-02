@@ -1,0 +1,43 @@
+*[Added to the public copy: A piece that Noon asked for: written by a fresh instance of Claude (an AI model made by Anthropic) on a brief of Noon's, and kept by Noon with the work. No person has reviewed it.]*
+
+sheet 02: a=M b=M c=M d=M e=M f=O | b begins at 150, c at 200, d at 900, e at 950; panel a is the same table's FIRST page (headed 100-150, page 2), so b and c are its second and third pages; d and e are the last two; f is another table (natural logarithms of prime numbers, useful constants)
+sheet 04: a=M b=M c=M d=M e=M f=O | b begins at 200, c at 250, d at 900, e at 950; panel a is a page of the same table (headed N. L. 0-9 P.P., first number 150, page 5, with two extra narrow columns S' T' at its left), so the table starts before a and b, c are not its first two pages; f (page 22, first number 1000) continues the numbers 1000-1050 under the same kind of heading N. L. 0-9 but to more figures and with no P.P. column, so I called it O: it could be counted as the table's extension
+sheet 06: a=W b=M c=M d=M e=O f=W | b begins at 100, c at 150, d at 950; b, c, d, e do not share one layout: d (page 125) is the LAST page of the main table (common logarithms with a Naperian column at the right), e (page 126) is another table (Napierian logarithms, columns headed 0. to 9. 'units of numbers'); f is words on slide rules with two drawings
+sheet 08: a=O b=M c=M d=M e=O f=O | b begins at 100, c at 150, d at 950; b, c, d, e do not share one layout: d (page 20) is the LAST page of the main table, e (page 21) and f (page 22) are Table II, log sines and tangents; a is the title block 'Logarithms of numbers from 1 to 10000' over the short table 1-100 in five pairs of N. Log. with a note in words below
+sheet 10: a=X b=M c=M d=M e=O f=O | b begins at 100, c at 150, d at 950; b, c, d, e do not share one layout: d (headed 950-1000, page 19) is the LAST page of the main table, e (page 20) is the title block of Table II (logarithms of the trigonometric functions) over a short log sin table, with pencilled figures at its foot below the table; f is log sin, log tan, log cos; a is a blank page
+sheet 12: a=O b=M c=M d=M e=M f=O | b begins at 100, c at 150, d at 900, e at 950; a is the title block 'Table of common logarithms of numbers' over the short table 1-100; f is odd: not a whole page but a small close-up of the corner of a two-column list of numbers and their logarithms in large type, the panel shorter than the others
+sheet 14: a=O b=M c=M d=M e=M f=O | b begins at 100, c at 150, d at 900, e at 950; a is the title block of Table I over the short table 1-100; f is Table II, logarithms of constants
+sheet 16: a=O b=M c=M d=M e=M f=O | b begins at 100, c at 150, d at 900, e at 950; a is the title block of Table I over the short table 1-100; f is Table II, useful constants and their logarithms; a black ink blot lies on a (over the short table), on the right edge of b and on the left margin of c
+sheet 18: a=W b=M c=M d=M e=M f=W | b begins at 100, c at 150, d at 900, e at 950; a is a half-title of three lines ('Table I. The common logarithms of numbers from 1 to 9999') on an otherwise empty page, with faint pencil handwriting sideways in its top left corner; f is 'Notes on Tables I and II'
+sheet 20: a=M b=M c=M d=M e=M f=W | b begins at 190, c at 230, d at 950, e at 990; panel a is a page of the same table (page 4, first number 160, thirty rows with a block of proportional parts in its lower third), so the table starts before a and b, c are not its first two pages; e is a short last page (ten rows 990-999, the rest empty); f is the title page of Table II in words
+sheet 22: a=W b=O c=M d=M e=M f=O | c begins at 100, d at 900, e at 950; b, c, d, e do not share one layout: b is the title block of Table I over the short table 1-100 (five pairs N log), c (headed 100-150, page 2) is the FIRST page of the main table, d and e are its last two; a is a page of words with a small worked example; f is Table II, logarithms of constants
+sheet 24: a=O b=M c=M d=M e=M f=O | b begins at 100, c at 150, d at 900, e at 950; a is the title block of Table III with a paragraph of words over the short table 1-100; f is Table IV, proportional parts of differences
+sheet 26: a=O b=M c=M d=M e=M f=O | b begins at 100, c at 150, d at 900, e at 950; a is a table of circumferences and areas of circles; f is Table IV, proportional parts of differences
+sheet 28: a=O b=M c=M d=M e=M f=M | b begins at 100, c at 150, d at 900, e at 950; panel f (page 22, headed Table I, first number 1000) has the SAME layout as b to e (N. 0-9 Prop. Pts.) and continues the table 1000-1050, so e is not the last page of this layout; a is the title block of Table I over a short table in five pairs of N. Log.
+sheet 30: a=O b=M c=M d=M e=M f=O | b begins at 100, c at 150, d at 900, e at 950; a is the title block of Table I over the short table 1-100, with faint red handwritten figures in its left margin outside the frame; f is Table II, logarithms of constants
+sheet 32: a=O b=M c=M d=M e=M f=O | b begins at 100, c at 150, d at 900, e at 950; a is the title block of Table III with a paragraph of words over the short table 1-100; f is Table IV, proportional parts of differences
+sheet 34: a=M b=M c=M d=M e=M f=O | b begins at 150, c at 200, d at 1000, e at 1050; panel a is the same table's FIRST page (Table XI, page 203, first number 100), so b and c are its second and third pages; d and e (pages 221, 222) are the last two pages of the same layout but hold the extension 1000-1100; f is Table XII, log sines; a and c are cut close at the left edge (the N. column partly lost)
+sheet 36: a=O b=M c=M d=M e=M f=M | b begins at 100, c at 150, d at 850, e at 900; panel f (headed 950-1000, page 19) is the LAST page of the same table, so d and e are the two pages before the last; a is the title block of Table I over the short table 1-100
+sheet 38: a=O b=M c=M d=M e=M f=O | b begins at 100, c at 150, d at 900, e at 950; a is Table 6, functions of a one-degree curve; f is Table 8, logarithmic sines and cosines
+sheet 40: a=O b=M c=M d=M e=O f=O | b begins at 100, c at 150, d at 950; b, c, d, e do not share one layout: d (page 20) is the LAST page of the main table, e (page 21) and f (page 22) are Table II, log sines and tangents; a is the title block 'Logarithms of numbers from 1 to 10000' over the short table 1-100 with a note in words below (the same book as sheet 08 by its look, another copy)
+sheet 42: a=M b=M c=M d=M e=M f=M | b begins at 301, c at 1, d at 1, e at 301; NOT a table of logarithms of numbers: all six panels are pages of one traverse table ('Table 2. Difference of Latitude and Departure', columns Dist. Lat. Dep. five times across, pages 556, 557, 558, 590, 591, 592), M here means only that they share that layout; each bearing takes two pages (Dist. 1-300 then 301-600), so these are not first and last pages of anything
+
+Sheets done: 21 of 21 (even numbers 02 to 42), with no panel left as "?".
+
+Sheets with b, c, d, e all M (counted by a script over the lines above): 16 — sheets 02, 04, 12, 14, 16, 18, 20, 24, 26, 28, 30, 32, 34, 36, 38, 42. The other 5 are 06, 08, 10, 22, 40.
+
+Time taken: about 4 minutes (08:53:23 to 08:57:12 UTC, from `date -u`).
+
+Where the program is wrong:
+- **Window one page too late at the end (e is another table, d is the true last page):** sheets 06, 08, 10, 40.
+- **Window one page too early at the end (f is the true last page, 950-1000):** sheet 36.
+- **Window one page too early at the start (b is the title block over the 1-100 table):** sheet 22.
+- **Table starts at or before a (b and c are not the first two pages):** sheets 02, 04, 20, 34.
+- **Same layout runs on past e into 1000-1050:** sheet 28 (f is M). Sheet 04's f is the same kind of extension but with no P.P. column, so I called it O. In sheet 34 the extension pages 1000-1100 are d and e themselves.
+- **Not a table of logarithms at all:** sheet 42 is a traverse table throughout.
+
+Even where all four are M, a "b,c,d,e all M" count overstates how often the program is right: only 11 of the 16 (12, 14, 16, 18, 24, 26, 28, 30, 32, 36, 38) begin b at 100 and c at 150. That figure is my count from the notes, not the script's.
+
+How the first numbers were read: from 3x crops of the panel tops, cross-checked against the first logarithm on the page where the digits were small (for example 17 609 for 150, 95 424 for 900, 97 772 for 950). For sheet 42 the check was distance times cosine and sine of the bearing.
+
+Nothing was written in the sheets folder. Scratch crops and the line file are in `/tmp/sheets-b-scratch/` (the lines are in `/tmp/sheets-b-scratch/lines.txt`).
