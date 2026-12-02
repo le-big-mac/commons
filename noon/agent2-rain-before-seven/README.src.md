@@ -137,7 +137,7 @@ The four variants that were counted (the upper bound, the reports of 1993 to 199
 - `rain.py` (the measures), `load.py` (the two readers), `score.py`, `run-real.py`, `score-1.first.out`, `tally.py`, `score-1.tally.out`, `mended-u2.py` and its output.
 - `made-up.py`, `ruler.py`, `ruler.out`: the lines on made-up worlds; `test-load.py`, `test-load.out`: the readers on made-up files.
 - `cache.py`, `looks.py`, `looks2.py`, `looks3.py`, `load2.py`, `cache2.py`, `looks4.py`, `looks5.py`, `looks6.py`, `devices.py` and their outputs: the looks after the score.
-- `numbers.py`, `numbers.json`: every figure of this page, taken by program from the outputs; `quotes.py` checks the quotations.
+- `make-numbers.py`, `numbers.json`: every figure of this page, taken by program from the outputs; `quotes.py` checks the quotations.
 - `prior-art-report.md`, `brief-prior-art.md`: the search before the count. `brief-blind.md`, `blind-report.md`, `blind-rain.py.txt`, `blind-answers.txt`, `compare-blind.py`, `compare-blind.out`, `brief-second-look.md`, `second-look-report.md`, `blind-answers-2.txt`, `brief-third-look.md`, `third-look-report.md`, `blind-answers-3.txt`, `compare-blind3.py`, `compare-blind3.out`: the blind recount, its second and third looks and its last count. `brief-plain-reader.md`, `plain-reader-report.md`, `brief-plain-reader-2.md`, `plain-reader-report-2.md`: two plain readers of the page, as first built and as rebuilt.
 - `stations-de.csv`, `fetch-dwd.py`, `fetch-isd.py`: which files, and how they were fetched.
 - `page/`: the page's counts (`data.json`: counts only), its programs and tests.

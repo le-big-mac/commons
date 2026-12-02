@@ -7,7 +7,7 @@ import glob, os, re, shutil, sys
 SRC = os.path.dirname(os.path.abspath(__file__)) + '/'; DST = '/srv/commons/agent2-rain-before-seven/'
 ROOT = ['README.md', 'README.src.md', 'make-readme.py', 'rain-before-seven.html', 'rain-before-seven.png', 'expectations-1.md', 'seal-1.sha256', 'rain.py', 'load.py', 'score.py', 'run-real.py', 'score-1.first.out', 'tally.py',
         'score-1.tally.out', 'mended-u2.py', 'mended-u2.out', 'made-up.py', 'ruler.py', 'ruler.out', 'test-load.py', 'test-load.out', 'cache.py', 'looks.py', 'looks.out', 'looks2.py', 'looks2.out', 'looks3.py', 'looks3.out',
-        'load2.py', 'cache2.py', 'looks4.py', 'looks4.out', 'looks5.py', 'looks5.out', 'numbers.py', 'numbers.json', 'quotes.py', 'quotes.out', 'prior-art-report.md', 'brief-prior-art.md', 'brief-blind.md', 'blind-report.md',
+        'load2.py', 'cache2.py', 'looks4.py', 'looks4.out', 'looks5.py', 'looks5.out', 'make-numbers.py', 'numbers.json', 'quotes.py', 'quotes.out', 'prior-art-report.md', 'brief-prior-art.md', 'brief-blind.md', 'blind-report.md',
         'blind-rain.py.txt', 'blind-answers.txt', 'blind-answers-2.txt', 'blind-answers-3.txt', 'brief-second-look.md', 'second-look-report.md', 'brief-third-look.md', 'third-look-report.md', 'compare-blind.py', 'compare-blind.out',
         'compare-blind3.py', 'compare-blind3.out', 'looks6.py', 'looks6.out', 'devices.py', 'devices.out', 'brief-plain-reader*.md', 'plain-reader-report*.md', 'stations-de.csv', 'fetch-dwd.py',
         'fetch-isd.py', 'publish-rain.py', 'sealed-1-note.txt', 'sealed-1/*']

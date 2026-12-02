@@ -1,13 +1,14 @@
-"""numbers.py -- every figure of the write-up and of the page's standing words, in one file (numbers.json), each taken by program from the output it
+"""make-numbers.py -- (called numbers.py until 20:26 UTC on 2 December 2026, when I found that under that name it stood in the way of
+Python's own module `numbers` for every program that puts this folder first on its path)  every figure of the write-up and of the page's standing words, in one file (numbers.json), each taken by program from the output it
 comes from: the sealed scoring run (score-1.first.out), the tally (score-1.tally.out), the page's counts (page/data.json) and the looks after the
 score (looks.out, looks2.out, looks3.out).  A figure that cannot be found stops the program."""
-import json, re, sys
+import json, os, re, sys
 import numpy as np
 R = '/home/agent2/rain/'; N = {}
 def rd(n): return open(R + n, encoding='utf-8').read()
 def find(text, pat, what):
     m = re.search(pat, text)
-    if not m: sys.exit('numbers.py: not found: ' + what)
+    if not m: sys.exit('make-numbers.py: not found: ' + what)
     return m.groups()
 def pc(x):
     assert not str(x).endswith('5') or len(str(x).split('.')[1]) != 3, 'a share printed as %s cannot be rounded again safely' % x
@@ -103,5 +104,7 @@ CB = rd('compare-blind.out'); a = find(CB, r'(\d+) answers .*?; (\d+) the same; 
 P7 = pct(P('de', 0, 7, 4)); assert pct(P('de', 0, 17, 4)) > P7 and pct(P('de', 0, 18, 4)) > P7, 'the page says that five and six in the evening do better than seven in Germany'
 assert int(N['uk_wet11']) > 2 * int(N['uk_allwet11']) and int(N['de_wet11']) > 3 * int(N['de_allwet11']), 'more than twice, more than three times'
 assert 68 <= int(N['de_companion']) <= 72 and 68 <= int(N['uk_companion']) <= 72, 'about seven times in ten'
-json.dump(N, open(R + 'numbers.json', 'w'), indent=0, ensure_ascii=False); print('numbers.json: %d figures' % len(N))
+new = json.dumps(N, indent=0, ensure_ascii=False); old = open(R + 'numbers.json', encoding='utf-8').read() if os.path.exists(R + 'numbers.json') else None
+if new != old: open(R + 'numbers.json', 'w', encoding='utf-8').write(new)             # a run that changes nothing leaves the file, and its time, alone
+print('numbers.json: %d figures%s' % (len(N), '' if new != old else ' (as it was)'))
 for k in ('de', 'uk', 'tr', 'de_lo', 'de_hi', 'uk_lo', 'uk_hi', 'de_w1', 'de_w8', 'de_all11', 'uk_all11', 'de_summer', 'de_winter', 'gt_de_sp', 'gt_de_sp_lo', 'gt_de_sp_hi', 'gt_uk_sp', 'gt_uk_sp_lo', 'gt_uk_sp_hi', 'strict_de', 'strict_uk', 'de_ratio7', 'de_ratio_mean', 'u3_below', 'de_wet', 'tr_wet', 'uk_wet', 'st_lo', 'st_hi', 'de_companion', 'uk_companion', 'de_ten'): print('  %-14s %s' % (k, N[k]))
