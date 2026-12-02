@@ -93,6 +93,15 @@ for tag, f in (('ed2', 'editions-2.out'), ('ed1s', 'editions-1s.out'), ('ed1l', 
     t = open(W + f).read(); m = re.search(r'(\d+) copies, (\d+) of them in (\d+) editions', t); N[tag + '_copies'], N[tag + '_n'] = int(m.group(2)), int(m.group(3))
     m = re.search(r'WITHIN: spread of the slope within an edition \(sd\) ([\d.]+); dealt at random: median ([\d.]+); as small or smaller in (\d+) of 10000', t); N[tag + '_sd'], N[tag + '_sd_random'], N[tag + '_deals'] = m.group(1), m.group(2), '{:,}'.format(int(m.group(3)))
     m = re.search(r'ONE WAY: editions whose copies all go one way: (\d+) of', t); N[tag + '_oneway'] = int(m.group(1))
+def deals_of(f, start, which='dealt at random'):
+    t = open(W + f).read(); t = t[t.index(start):]; m = re.search(r'WITHIN a family the slope spreads by ([\d.]+) \(sd\); dealt at random: median ([\d.]+), as small or smaller in (\d+) of 10000; dealt among copies of the same kind of library: median ([\d.]+), as small or smaller in (\d+) of 10000', t); return m
+m = deals_of('families.out', 'second set'); N['fam2_author_deals'] = '{:,}'.format(int(m.group(3))); N['fam2_author_sd'] = m.group(1); N['fam2_author_sd_random'] = m.group(2)
+m = deals_of('families-title.out', 'second set'); N['fam2_title_deals'] = '{:,}'.format(int(m.group(3)))
+m = deals_of('families-titleyear.out', 'second set'); N['ed2_deals_lib'] = '{:,}'.format(int(m.group(5))); assert m.group(1) == N['ed2_sd'] and '{:,}'.format(int(m.group(3))) == N['ed2_deals'], 'editions.py and families.py differ on the printings'
+m = deals_of('families-titleyear.out', 'first set, short'); N['ed1s_deals_lib'] = '{:,}'.format(int(m.group(5)))
+t = open(W + 'families.out').read(); m = re.search(r'second set[^\n]*in (\d+) families of two or more: (\d+)', t); N['fam2_author_n'], N['fam2_author_copies'] = int(m.group(1)), int(m.group(2))
+t = open(W + 'pair-profiles.out').read(); m = re.search(r'second set +as measured +: (\d+) pairs; same printing (\d+) pairs, mean correlation of the two profiles ([+-][\d.]+) \(median [+-][\d.]+\); same title, another year \d+ pairs, mean [+-][\d.]+; all other pairs mean ([+-][\d.]+); a difference as large in (\d+) of 10000', t)
+N['pp2_pairs'] = int(m.group(2)); N['pp2_same'] = m.group(3).replace('-', '−'); N['pp2_other'] = m.group(4).replace('-', '−'); N['pp2_deals'] = '{:,}'.format(int(m.group(5)))
 N['e2_unread'] = N['s2_tables'] - N['s2_white'] - N['e2_notlog'] - N['e2_count']; assert N['e2_unread'] == 1 and N['s2_white'] == 3
 for k in ('s2_candidates', 's2_pictures', 's2_fetched'): N[k + '_c'] = '{:,}'.format(N[k])
 json.dump(N, open(os.path.join(HERE, 'numbers.json'), 'w'), indent=1, ensure_ascii=False)

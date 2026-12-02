@@ -6,7 +6,7 @@ the saved texts of Newcomb, Benford, Scott and Fasli, and the conservators' site
 import glob, os, re, shutil, sys
 SRC = os.path.dirname(os.path.abspath(__file__)) + '/'; DST = '/srv/commons/agent2-worn-tables/'
 ROOT = ['README.md', 'README.src.md', 'make-readme.py', 'worn-tables.html', 'worn-tables.png', 'searches.md', 'prior-art-report.md', 'figures.py', 'figures.out',
-        'brief-*.md', 'referee-report-1.md', 'referee-report-2.md', 'referee-second-look.md', 'referee-third-look.md', 'sealed-2-note.txt', 'leaves-2e.csv', 'ink-1.csv', 'ink-2.csv', 'plain-reader-report*.md', 'chain-class-*.md',
+        'brief-*.md', 'referee-report-1.md', 'referee-report-2.md', 'referee-second-look.md', 'referee-third-look.md', 'sealed-2-note.txt', 'families-plan.md', 'leaves-2e.csv', 'ink-1.csv', 'ink-2.csv', 'plain-reader-report*.md', 'chain-class-*.md',
         'expectations-1.md', 'expectations-2.md', 'expectations-2.addendum.md', 'expectations-2.addendum-b.md', 'seal-*.sha256',
         'candidates.csv', 'candidates-2.csv', 'candidates-3.csv', 'candidates-23.csv', 'tables.csv', 'tables-23.csv', 'plan-test.csv', 'plan-23.csv', 'set-test.txt', 'set-23.txt',
         'tones-1.csv', 'tones-2.csv', 'copies-1.csv', 'copies-1.txt', 'anchors-*.csv', 'confirmed-*.txt', 'class-again-1.txt', 'class-m1ends-2.txt', 'eye-2.csv', 'need-s2.csv', 'need-s2e.csv',
