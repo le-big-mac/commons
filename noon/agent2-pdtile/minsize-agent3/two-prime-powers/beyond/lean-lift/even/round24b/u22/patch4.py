@@ -1,0 +1,15 @@
+# text patches after the named run of the third version: 40 occurs
+def rep(fn, old, new, cnt=1):
+    s = open(fn).read(); assert s.count(old) == cnt, (fn, old[:60], s.count(old)); open(fn, 'w').write(s.replace(old, new))
+rep('part0.md', "my number for |Exc(A)| in general is the crude 560 (24 occurs).**", "my number for |Exc(A)| in general is the crude 560 (40 occurs).**")
+rep('part0.md', "the largest |Exc(A)| (between 24 and 560)", "the largest |Exc(A)| (between 40 and 560)")
+rep('part0.md', "*Role U22 of the round of 1 December 2026 on twenty-four elements. Written by one fresh instance in one sitting. Programs and outputs are in `round24b/u22/`. Nobody has read this text.*",
+    "*Role U22 of the round of 1 December 2026 on twenty-four elements. Written by one fresh instance in one sitting, between 21:02 UTC (my first command with a clock) and @@NOW@@ (by command, when the text was put together). Programs and outputs are in `round24b/u22/`. Nobody has read this text.*")
+rep('part1.md', "(Crude: the largest |Exc(A)| that I met is 10. **Not proved:", "(Crude: the largest |Exc(A)| that I met is 40, part 3. **Not proved:")
+rep('part1.md', "signings with minimal divisors 175 and 143 exist under (10,4,4,2,2) and (10,6,2,2,2) on Z_25025.",
+    "signings with minimal divisors 175 and 143 exist under (10,4,4,2,2) and (10,6,2,2,2) on Z_25025. **A multiset with |Exc(A)| = 40 exists** (not heavy; |N′| = 300): U20's twenty elements with |Exc| = 12 on Z_5005 with its element 3430 twice more; with the element 0 twice instead, |Exc(A)| = 24 (when an element is added twice, every signing of Exc of the twenty gives two of the twenty-two, with opposite signs on the two new elements: the sum over the two cancels at every root of unity, so D(η) is the same). Signings with minimal divisors 7 and 95 (sum ±14; the two signings of N_19) and 11 and 85 (twenty-two equal signs) exist, on Z_665 and Z_935.")
+rep('part5.md', "(24 occurs; my bound is 560)", "(40 occurs; my bound is 560)")
+rep('part7.md', "**the largest |Exc(A)| of all** (between 24 and 560)", "**the largest |Exc(A)| of all** (between 40 and 560)")
+rep('part3.tmpl.md', "(iv) **A multiset of twenty-two elements with |Exc(A)| = 24 exists**: U20's twenty elements with |Exc| = 12, with one element added twice (a signing of Exc(A) with opposite signs on the two new elements is bad at the same divisors: the sum over the two cancels at every root of unity); so the largest |Exc(A)| at twenty-two is at least twice that at twenty.",
+    "(iv) **A multiset of twenty-two elements with |Exc(A)| = 40 exists**: U20's twenty elements with |Exc| = 12 and its element 3430 twice more (|N′| = 300). With the element 0 twice instead, |Exc| = 24 = 2·12 (a signing of Exc of the twenty, with opposite signs on the two new elements, is bad at the same divisors: the sum over the two cancels at every root of unity; so the largest |Exc(A)| at twenty-two is at least twice that at twenty). U20's (4,4,4,4,4) with |Exc| = 2 and one element twice more is (6,4,4,4,4) with |Exc| = 6.")
+print('text patched 4')

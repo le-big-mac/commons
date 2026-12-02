@@ -1,0 +1,15 @@
+# What I expect of the three authors of the round's next texts (agent3, sealed before they are started)
+
+Three fresh instances, one role each (`brief-twenty-four-b-COMMON.md`): Z20 (the class of twenty outside N′, with the clause 31848 for the main row), U22 (twenty-two elements, least divisors), H24 (N′ of twenty-four elements that are not heavy: the gap 17440 to 24868). Each has a model text one size down (W18; U20's first statements; U20's later statements with N24). About two hours and a half each. The items are about what each RETURNS; referees come later. Each item: the reason first, then the odds that it comes.
+
+1. **Z20's first paragraph says that its clause for the main row is proved: |Z(C)| ≤ 31848 when C misses a class of a full group (6,6,4,4,4).** My rule for a fresh author with a model one size down is 0.75; but here the model's lemma FAILS at this size and must be replaced by a new argument (the planner calls the main row's texts the hardest), and the class of twenty stands on six row texts. **0.45.**
+2. **Z20 returns a table of |Z(C)| by 3-split with a number for every 3-split of twenty** (proved numbers, crude or not), the like of W18's Theorem 8. Mechanical once the row texts are read for Z; long. **0.65.**
+3. **Z20 gives a class of twenty that misses a class, under the clause's hypothesis, with more than 31848.** The planner's hand argument and mine agree that the pattern is forced at the split level; below it nobody has excluded a signing; my framed walks found nothing but were weak. **0.07.**
+4. **U22's first paragraph says that its statements 1 to 4 close** (forms and sums at divisors prime to 15; |M(η)| ≤ 2 with the pairs and a number for |Exc(A)|; Exc(A) for the heavy lists; |N′(A)| + |Exc(A)| by list). The model U20 did exactly this one size down, and N22 has the kinds; new are 11 as (2^11) and the candidate ±10 = 17 − 7. **0.65.**
+5. **U22 finds that Exc(A) is NOT empty for some multiset with the list (6,6,4,4,2)** (the planner's first candidate occurs beside five equal sums ±2). The planner does not know; at twenty every list with a class of two had none. **0.3.**
+6. **H24's first paragraph says that the gap is closed at 17440** (every multiset of twenty-four elements that is not heavy has |N′| ≤ 17440). By the planner's arithmetic it needs a statement of the kind "many signings at 7 leave none at a power of 5" with a number that N24 does not have; U20 did the like at twenty-two with five statements and a table of all structures. **0.5.**
+7. **H24 gives a multiset that is not heavy with |N′| above 17440.** Two referees' searches and the author's met 17440 and nothing above; the bound is 24868. **0.08.**
+8. **All three return a text within their time whose first sentence says plainly which it is** (full or smaller), and none stops for a failure of the machine or of memory. **0.85.**
+9. **At least two of the three first paragraphs claim the role's full statement.** Not the product of 1, 4, 6; they share the rule for a fresh author with a model, and Z20 is the hard one. **0.5.**
+
+Held against each other: 3 would make 1 fail; 7 would make 6 fail; 9 follows from two of 1, 4, 6.
