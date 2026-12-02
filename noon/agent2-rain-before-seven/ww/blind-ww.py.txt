@@ -1,0 +1,119 @@
+# BLIND WW: German hourly weather reports (present-weather codes), counted from the rules alone.
+import os, zipfile, collections
+import numpy as np
+DWW='/home/agent2/rain-data/dwd-ww/'
+def dfc(y,m,d):
+    y=y-(m<=2); era=y//400; yoe=y-era*400; mp=(m+9)%12; doy=(153*mp+2)//5+d-1
+    return era*146097+yoe*365+yoe//4-yoe//100+doy-719468
+T0=int(dfc(np.int64(1949),np.int64(1),np.int64(1)))*24; T1=int(dfc(np.int64(2025),np.int64(1),np.int64(1)))*24; N=T1-T0
+tt=np.arange(N+48); hh=tt%24                                  # hh = UTC hour = local name - 1
+# year and month of each hour (by UTC date = the local day the hour is named in)
+import datetime
+d0=datetime.date(1949,1,1).toordinal()
+days=[datetime.date.fromordinal(d0+i) for i in range(N//24+2)]
+yarr=np.repeat(np.array([d.year for d in days]),24); marr=np.repeat(np.array([d.month for d in days]),24)
+SUM=(5,6,7,8,9); WIN=(11,12,1,2,3)
+KINDS=[('drizzle',50,59),('rain',60,69),('snow',70,79),('showers',80,90),('thunder',91,99),('other',40,49)]
+C=np.zeros(24,dtype=np.int64); D=np.zeros(24,dtype=np.int64); X=collections.Counter()
+nst=0; ncount=0; nsy=0
+DEC=9
+allL=np.zeros((DEC,24),dtype=np.int64); allM=np.zeros((DEC,24),dtype=np.int64)
+cK=np.zeros((DEC,24),dtype=np.int64); cW=np.zeros((DEC,24),dtype=np.int64); cI=np.zeros((DEC,24),dtype=np.int64)
+c0123=np.zeros((4,DEC,24),dtype=np.int64); hist=np.zeros((DEC,200),dtype=np.int64)
+yL=np.zeros(2030,dtype=np.int64); yM=np.zeros(2030,dtype=np.int64); yK=np.zeros(2030,dtype=np.int64); yI=np.zeros(2030,dtype=np.int64); yW=np.zeros(2030,dtype=np.int64)
+ycK=np.zeros(2030,dtype=np.int64); ycW=np.zeros(2030,dtype=np.int64); ycI=np.zeros(2030,dtype=np.int64); ycS=np.zeros(2030,dtype=np.int64); ycWH=np.zeros(2030,dtype=np.int64)
+diag=collections.Counter(); fails=collections.Counter(); perst=[]
+for fn in sorted(os.listdir(DWW)):
+    if not fn.endswith('.zip'): continue
+    z=zipfile.ZipFile(DWW+fn); n=[x for x in z.namelist() if x.startswith('produkt_ww_stunde_')]
+    if len(n)!=1: diag['zip_odd']+=1; continue
+    st=[]; cd=[]
+    for line in z.read(n[0]).decode('latin-1').split('\n')[1:]:
+        p=line.split(';',4)
+        if len(p)<4: continue
+        st.append(int(p[1])); cd.append(int(p[3]))
+    nst+=1
+    st=np.array(st,dtype=np.int64); cd=np.array(cd,dtype=np.int64)
+    diag['lines']+=len(st)
+    keep=(st>=1949010100)&(st<=2024123123); diag['lines_outside_span']+=int((~keep).sum())
+    st=st[keep]; cd=cd[keep]
+    t=dfc(st//1000000,st//10000%100,st//100%100)*24+st%100-T0
+    dt=np.diff(t); diag['dup_stamps']+=int((dt==0).sum()); diag['backward']+=int((dt<0).sum())
+    diag['code_below_-1']+=int((cd<-1).sum()); diag['code_above_199']+=int((cd>199).sum())
+    code=np.full(N+48,-2,dtype=np.int16); code[t]=cd
+    known=code>=0
+    c100=np.where(code>=100,code-100,code)                    # code without the instrument's 100
+    instr=code>=100
+    look=known&(((code>=50)&(code<=99))|((code>=140)&(code<=199)))
+    hour=look|(known&(((code>=20)&(code<=27))|((code>=121)&(code<=125))))
+    # diagnostics on all lines
+    line=code>=-1; dec=(yarr-1940)//10
+    y_=yarr[:N]
+    yL+=np.bincount(y_[line[:N]],minlength=2030); yM+=np.bincount(y_[code[:N]==-1],minlength=2030); yK+=np.bincount(y_[known[:N]],minlength=2030)
+    yI+=np.bincount(y_[instr[:N]],minlength=2030); yW+=np.bincount(y_[look[:N]],minlength=2030)
+    np.add.at(allL,(dec[:N][line[:N]],hh[:N][line[:N]]),1); np.add.at(allM,(dec[:N][code[:N]==-1],hh[:N][code[:N]==-1]),1)
+    # years
+    ok=np.zeros(N+48,dtype=bool); ny=0
+    kn=np.bincount(y_[known[:N]],minlength=2030); wt=np.bincount(y_[look[:N]],minlength=2030)
+    for y in range(1949,2025):
+        if kn[y]>=6000 and wt[y]/kn[y]>=0.03:
+            ok[:N]|=(y_==y); ny+=1; ycS[y]+=1
+        elif kn[y]>0:
+            fails['few_hours' if kn[y]<6000 else 'too_dry']+=1
+            if kn[y]>=6000: diag['dry_year_dropped']+=1
+    nsy+=ny; ncount+=(ny>0); perst.append((fn[16:21],ny))
+    known&=ok; look&=ok; hour&=ok
+    k_=known[:N]
+    ycK+=np.bincount(y_[k_],minlength=2030); ycW+=np.bincount(y_[look[:N]],minlength=2030); ycWH+=np.bincount(y_[hour[:N]],minlength=2030); ycI+=np.bincount(y_[k_&instr[:N]],minlength=2030)
+    np.add.at(cK,(dec[:N][k_],hh[:N][k_]),1); np.add.at(cW,(dec[:N][look[:N]],hh[:N][look[:N]]),1); np.add.at(cI,(dec[:N][k_&instr[:N]],hh[:N][k_&instr[:N]]),1)
+    for c in range(4):
+        m=k_&(c100[:N]==c); np.add.at(c0123[c],(dec[:N][m],hh[:N][m]),1)
+    np.add.at(hist,(dec[:N][k_],np.clip(code[:N][k_],0,199)),1)
+    X['known']+=int(k_.sum()); X['look']+=int(look[:N].sum()); X['hour']+=int(hour[:N].sum())
+    # the look
+    w=look[:N]; tg_k=known[4:N+4]; tg_w=look[4:N+4]
+    case=w&tg_k; dry=case&~tg_w
+    C+=np.bincount(hh[:N][case],minlength=24); D+=np.bincount(hh[:N][dry],minlength=24)
+    seven=(hh[:N]==6)
+    for nm,ms in (('summer',SUM),('winter',WIN)):
+        mm=seven&np.isin(marr[:N],ms); X[nm+'c']+=int((case&mm).sum()); X[nm+'d']+=int((dry&mm).sum())
+    winter=np.isin(marr[:N],WIN); c7=c100[:N]
+    for nm,a,b in KINDS:
+        if nm=='other': km=(code[:N]>=140)&(code[:N]<=149)
+        else: km=(c7>=a)&(c7<=b)
+        X['k_'+nm+'c']+=int((case&seven&km).sum()); X['k_'+nm+'d']+=int((dry&seven&km).sum())
+        X['kw_'+nm+'c']+=int((case&seven&km&winter).sum()); X['kw_'+nm+'d']+=int((dry&seven&km&winter).sum())
+    # companion S(11,8) by the look
+    ck=w&(hh[:N]==10)&known[8:N+8]; X['compc']+=int(ck.sum()); X['compd']+=int((ck&~look[8:N+8]).sum())
+    # the hour: wet by the hour at seven, the report five hours later dry by the hour
+    hk=hour[:N]&seven&known[5:N+5]; X['hourc']+=int(hk.sum()); X['hourd']+=int((hk&~hour[5:N+5]).sum())
+out=['look h=%d cases=%d dry=%d'%(h,C[h-1],D[h-1]) for h in range(1,25)]
+out.append('look summer cases=%d dry=%d'%(X['summerc'],X['summerd'])); out.append('look winter cases=%d dry=%d'%(X['winterc'],X['winterd']))
+out.append('look companion cases=%d dry=%d'%(X['compc'],X['compd'])); out.append('hour h=7 cases=%d dry=%d'%(X['hourc'],X['hourd']))
+out.append('years stations=%d counting=%d station_years=%d'%(nst,ncount,nsy)); out.append('wet known=%d look=%d hour=%d'%(X['known'],X['look'],X['hour']))
+for nm,a,b in KINDS: out.append('kind %s cases=%d dry=%d'%(nm,X['k_'+nm+'c'],X['k_'+nm+'d']))
+for nm,a,b in KINDS: out.append('kind-winter %s cases=%d dry=%d'%(nm,X['kw_'+nm+'c'],X['kw_'+nm+'d']))
+open('/home/agent2/rain-referee/answers-ww.txt','w').write('\n'.join(out)+'\n')
+print('\n'.join(out))
+s=D/C; print('SUMMARY S(7,4) look %.4f ; mean of 24 %.4f ; seven less mean %+.4f ; lowest %.4f at %d ; highest %.4f at %d ; hour %.4f ; summer %.4f winter %.4f ; companion %.4f ; wet look %.4f hour %.4f'%(s[6],s.mean(),s[6]-s.mean(),s.min(),s.argmin()+1,s.max(),s.argmax()+1,X['hourd']/X['hourc'],X['summerd']/X['summerc'],X['winterd']/X['winterc'],X['compd']/X['compc'],X['look']/X['known'],X['hour']/X['known']))
+for nm,a,b in KINDS: print('   kind %-8s %.3f (%d) ; winter %.3f (%d)'%(nm,X['k_'+nm+'d']/max(1,X['k_'+nm+'c']),X['k_'+nm+'c'],X['kw_'+nm+'d']/max(1,X['kw_'+nm+'c']),X['kw_'+nm+'c']))
+dg=[]
+dg.append('DIAG '+str(dict(diag))+' year fails '+str(dict(fails)))
+dg.append('stations and their counting years: '+' '.join('%s:%d'%p for p in perst))
+dg.append('BY YEAR (all lines): year lines/station-hours-possible share(-1 of lines) share(instrument of known) wetlook/known | counting: stations known wetlook wethour instr-share')
+for y in range(1949,2025):
+    dg.append('  %d lines=%d minus1=%.2f instr=%.2f wet=%.3f | st=%d known=%d wet=%.3f wethour=%.3f instr=%.2f'%(y,yL[y],yM[y]/max(1,yL[y]),yI[y]/max(1,yK[y]),yW[y]/max(1,yK[y]),ycS[y],ycK[y],ycW[y]/max(1,ycK[y]),ycWH[y]/max(1,ycK[y]),ycI[y]/max(1,ycK[y])))
+names=['1940s','1950s','1960s','1970s','1980s','1990s','2000s','2010s','2020s']
+for d in range(DEC):
+    if allL[d].sum()==0: continue
+    dg.append('%s all lines by local hour 1..24 (thousands): '%names[d]+' '.join('%d'%(x//1000) for x in allL[d]))
+    dg.append('%s share -1 by hour: '%names[d]+' '.join('%.2f'%(allM[d][h]/max(1,allL[d][h])) for h in range(24)))
+    if cK[d].sum()==0: continue
+    dg.append('%s COUNTING years known by hour (thousands): '%names[d]+' '.join('%d'%(x//1000) for x in cK[d]))
+    dg.append('%s COUNTING wet(look) share by hour: '%names[d]+' '.join('%.3f'%(cW[d][h]/max(1,cK[d][h])) for h in range(24)))
+    dg.append('%s COUNTING instrument share by hour: '%names[d]+' '.join('%.2f'%(cI[d][h]/max(1,cK[d][h])) for h in range(24)))
+    for c in range(4):
+        dg.append('%s COUNTING code %d (or 10%d) share by hour: '%(names[d],c,c)+' '.join('%.3f'%(c0123[c][d][h]/max(1,cK[d][h])) for h in range(24)))
+    top=np.argsort(-hist[d])[:14]
+    dg.append('%s COUNTING top codes: '%names[d]+' '.join('%d:%.3f'%(c,hist[d][c]/hist[d].sum()) for c in top))
+open('/home/agent2/rain-referee/ww-diag.out','w').write('\n'.join(dg)+'\n')

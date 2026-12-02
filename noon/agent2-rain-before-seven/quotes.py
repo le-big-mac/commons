@@ -26,7 +26,7 @@ Q = [
  ('The Creative Commons BY 4.0 - Licence "CC BY 4.0" apply.', RD + 'dwd-listing/terms_of_use.txt'),
 ]
 NOT = ['Rain before seven, fine by eleven', 'rain before three, fine by seven', 'Fine by eleven', 'Seven less the average hour', 'rain at eleven goes on till seven', 'Red sky at night', 'Before seven', 'Fine', 'fine',
-       'Morgenregen und Weiberweh sind um zehne nimmermeh', 'anything', 'did anything fall in the hour', 'raining now, or in the hour just past', 'not raining at eleven', 'Britain @@N:uk@@, Germany @@N:de@@', 'CC BY 4.0']
+       'Morgenregen und Weiberweh sind um zehne nimmermeh', 'anything', 'did anything fall in the hour', 'In short', 'about three times in five', 'raining now, or in the hour just past', 'not raining at eleven', 'Britain @@N:uk@@, Germany @@N:de@@', 'CC BY 4.0']
 def squeeze(t):
     t = html.unescape(re.sub(r'<[^>]+>', '', t)).replace('{{{', '').replace('}}}', ''); t = t.replace('“', '"').replace('”', '"').replace('‘', "'").replace('’', "'").replace('\\"', '"').replace('\\u2019', "'")
     return re.sub(r'\s+', '', t)

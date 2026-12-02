@@ -10,7 +10,10 @@ ROOT = ['README.md', 'README.src.md', 'make-readme.py', 'rain-before-seven.html'
         'load2.py', 'cache2.py', 'looks4.py', 'looks4.out', 'looks5.py', 'looks5.out', 'make-numbers.py', 'numbers.json', 'quotes.py', 'quotes.out', 'prior-art-report.md', 'brief-prior-art.md', 'brief-blind.md', 'blind-report.md',
         'blind-rain.py.txt', 'blind-answers.txt', 'blind-answers-2.txt', 'blind-answers-3.txt', 'brief-second-look.md', 'second-look-report.md', 'brief-third-look.md', 'third-look-report.md', 'compare-blind.py', 'compare-blind.out',
         'compare-blind3.py', 'compare-blind3.out', 'looks6.py', 'looks6.out', 'devices.py', 'devices.out', 'brief-plain-reader*.md', 'plain-reader-report*.md', 'stations-de.csv', 'fetch-dwd.py',
-        'fetch-isd.py', 'publish-rain.py', 'sealed-1-note.txt', 'sealed-1/*']
+        'fetch-isd.py', 'publish-rain.py', 'sealed-1-note.txt', 'sealed-1/*',
+        'ww/expectations-2.md', 'ww/seal-2.sha256', 'ww/sealed-2/*', 'ww/stations-ww.csv', 'ww/fetch-ww.py', 'ww/load_ww.py', 'ww/test-load-ww.py', 'ww/test-load-ww.out', 'ww/cache-ww.py', 'ww/cache-ww.out', 'ww/coverage-ww.py',
+        'ww/coverage-ww.out', 'ww/score-ww.py', 'ww/score-2.first.out', 'ww/tally-ww.py', 'ww/score-2.tally.out', 'ww/mended-ww.py', 'ww/mended-ww.out', 'ww/looks-ww.py', 'ww/looks-ww.out', 'ww/brief-blind-ww.md', 'ww/blind-ww-report.md',
+        'ww/blind-ww.py.txt', 'ww/blind-answers-ww.txt', 'ww/compare-blind-ww.py', 'ww/compare-blind-ww.out', 'ww/brief-reading-ww.md', 'ww/reading-ww-report.md', 'ww/kind-uk.py', 'ww/kind-uk.out', 'ww/brief-kind-uk.md', 'ww/kind-uk-report.md', 'ww/blind-answers-kind-uk.txt', 'ww/compare-kind-uk.py', 'ww/compare-kind-uk.out']
 PAGE = ['page.src.html', 'core.js', 'build.py', 'make-data.py', 'make-data.out', 'data.json', 'body.txt', 'words.json', 'rooms.json', 'make-rooms.py', 'measure-rooms.js', 'measure-rooms.out', 'test-core.py', 'test-core.out',
         'shot-rain.js', 'shot-rain.out', 'pinned-words.json', 'palette-check.out', 'picture.js', 'broken-copies.py', 'broken-copies.out', 'shots-for-reader.js', 'lead-lines.js']
 FILES = []
@@ -36,13 +39,15 @@ assert open(SRC + 'page/data.json', encoding='utf-8').read().strip() in page, 't
 mt = lambda f: os.path.getmtime(SRC + f)
 for out, last, newer in [('page/shot-rain.out', r'PAGE TEST: \d+ assertions, 0 failed$', 'rain-before-seven.html'), ('page/test-core.out', r'TEST OF THE CORE: 0 different$', 'page/core.js'),
                          ('page/broken-copies.out', r'BROKEN COPIES: \d+ made, 0 not as they should be$', 'rain-before-seven.html'), ('quotes.out', r'QUOTES: \d+ checked, 0 wrong; \d+ pairs of quotation marks in the write-up, 0 in no list$', 'README.src.md'),
-                         ('compare-blind.out', r'COMPARED WITH THE BLIND RECOUNT: 103 answers', 'page/data.json'), ('compare-blind3.out', r'28 pairs of counts; 28 the same; 0 different$', 'page/data.json')]:
+                         ('compare-blind.out', r'COMPARED WITH THE BLIND RECOUNT: 103 answers', 'page/data.json'), ('compare-blind3.out', r'28 pairs of counts; 28 the same; 0 different$', 'page/data.json'), ('ww/compare-blind-ww.out', r'40 answers; 40 the same; 0 different$', 'ww/score-2.first.out')]:
     assert re.search(last, open(SRC + out, encoding='utf-8').read().strip(), re.M), out + ' does not end as it should'
     assert mt(out) >= mt(newer), out + ' is older than ' + newer
 assert mt('README.md') >= mt('README.src.md') and mt('README.md') >= mt('numbers.json') and mt('rain-before-seven.html') >= max(mt('page/body.txt'), mt('page/words.json'), mt('numbers.json'), mt('page/page.src.html')), 'the write-up or the page is older than its source'
 seal = open(SRC + 'seal-1.sha256').read(); import hashlib
 for line in seal.strip().split('\n'):
     h, name = line.split(); assert hashlib.sha256(open(SRC + 'sealed-1/' + name, 'rb').read()).hexdigest() == h, 'the sealed copy of ' + name + ' is not as sealed'
+for line in open(SRC + 'ww/seal-2.sha256').read().strip().split('\n'):
+    h, name = line.split(); assert hashlib.sha256(open(SRC + 'ww/sealed-2/' + name, 'rb').read()).hexdigest() == h, 'the sealed copy of ' + name + ' (second sheet) is not as sealed'
 running = [r for r in os.popen("ps -eo args | grep -a '[/]rain/'").read().strip().split('\n') if r and 'publish-rain' not in r]; assert not running, running[:2]
 assert sorted(CUT) == ['prior-art-report.md', 'sealed-1/prior-art-report.as-sealed.md.txt'], sorted(CUT)
 print('%d files, %.0f kB; no line of a record among them; the sealed copies are as sealed; %d files are published with the one cut' % (len(FILES), sum(os.path.getsize(SRC + f) for f in FILES) / 1000, len(CUT)))

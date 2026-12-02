@@ -100,6 +100,41 @@ p1m = lambda x: ('%+.1f' % (100 * float(x))).replace('-', '−').replace('+', ''
 N.update(gt_ub_lo='%.1f' % (100 * float(a[3])), gt_ub_hi='%.1f' % (100 * float(a[4])), gt_ub_sp=p1m(a[5]), gt_ub_sp_lo=p1m(a[6]), gt_ub_sp_hi=p1m(a[7])); assert th(a[1]) == N['ub_n'] and N['gt_ub_sp'] == N['ub_sp']
 CB3 = rd('compare-blind3.out'); a = find(CB3, r'(\d+) pairs of counts; (\d+) the same; (\d+) different', 'compare 3'); N.update(cb3_n=a[0]); assert a[0] == a[1] and a[2] == '0'
 CB = rd('compare-blind.out'); a = find(CB, r'(\d+) answers .*?; (\d+) the same; (\d+) different', 'compare 1'); assert (a[0], a[1], a[2]) == ('103', '101', '2')
+# the follow-up (ww/): Germany by the weather report
+W = lambda n: open(R + 'ww/' + n, encoding='utf-8').read(); S2 = W('score-2.first.out'); T2 = W('score-2.tally.out'); LW = W('looks-ww.out'); MW = W('mended-ww.out'); CW = W('compare-blind-ww.out'); KW = W('cache-ww.out')
+a = find(T2, r'TALLY: (\d+) held, (\d+) failed, (\d+) not scorable, of (\d+); expected by my odds ([\d.]+); Brier score ([\d.]+)', 'tally 2'); N.update(ww_held=a[0], ww_failed=a[1], ww_lines=a[3], ww_expected=a[4], ww_brier=a[5])
+a = find(S2, r'W1 LOOK +\w+: by the look: of (\d+) mornings on which it was raining at seven, on (\d+) it was not raining at eleven: ([\d.]+)', 'W1'); N.update(ww_n=th(a[0]), ww_d=th(a[1]), ww1=a[2], ww=pc(a[2]))
+a = find(S2, r'W2 HOUR +\w+: by the hour: of (\d+) mornings .*?on (\d+) the report of twelve had none: ([\d.]+)', 'W2'); N.update(wwh_n=th(a[0]), ww2=a[2], wwh=pc(a[2]))
+a = find(S2, r'W3 SEVEN +\w+: .*?difference ([+-][\d.]+)', 'W3'); N.update(ww3=a[0])
+a = find(S2, r'W4 SUMMER +\w+: by the look: May to September ([\d.]+) \((\d+) mornings\); November to March ([\d.]+) \((\d+)\); difference ([+-][\d.]+)', 'W4'); N.update(ww_summer=pc(a[0]), ww_winter=pc(a[2]), ww4=a[4])
+a = find(S2, r'W5 COMPANION +\w+: .*?: ([\d.]+); the line asks', 'W5'); N.update(ww5=a[0])
+a = find(S2, r'W6 GAP +\w+: the look ([\d.]+) less the hour ([\d.]+): ([\d.]+)', 'W6'); N.update(ww6=a[2])
+a = find(KW, r'stations read: (\d+); with a year that counts: (\d+); years that count, all stations together: (\d+)', 'ww years'); N.update(ww_read=a[0], ww_st=a[1], ww_sy=a[2])
+a = find(KW, r'wet by the look ([\d.]+); wet by the hour \(now or in the past hour\) ([\d.]+)', 'ww wet'); N.update(ww_wet=a[0], wwh_wet=a[1])
+a = find(MW, r'W1 LOOK +\w+: (\d+) of (\d+) = ([\d.]+)', 'mended W1'); N.update(ww_mended=a[2]); a = find(MW, r'held both ways: (\d+); failed both ways: (\d+); differing: (\d+)', 'mended'); assert a == ('3', '3', '0')
+a = find(MW, r'1990 left out \(it had counted at (\d+) stations\)', 'mended stations'); N.update(ww_1990=a[0])
+a = find(CW, r'(\d+) answers; (\d+) the same; (\d+) different', 'compare ww'); N.update(ww_cmp=a[0]); assert a[0] == a[1] and a[2] == '0'
+for nm, key in (('the look', 'ww'), ('the hour', 'wwh')):
+    a = find(LW, re.escape(nm) + r' +\((\d+) years\) +the rhyme ([\d.]+) \(([\d.]+) to ([\d.]+)\); seven less the average hour ([+-][\d.]+) \(([+-][\d.]+) to ([+-][\d.]+)\); summer less winter ([+-][\d.]+) \(([+-][\d.]+) to ([+-][\d.]+)\)', 'ww give or take ' + key)
+    N.update({key + '_lo': '%.1f' % (100 * float(a[2])), key + '_hi': '%.1f' % (100 * float(a[3])), key + '_sp': p1m(a[4]), key + '_sp_lo': p1m(a[5]), key + '_sp_hi': p1m(a[6])})
+for nm, key in (('drizzle', 'drizzle'), ('rain', 'rain'), ('snow and sleet', 'snow'), ('showers', 'showers'), ('thunderstorm', 'thunder')):
+    a = find(LW, r'   ' + re.escape(nm) + r' +(\d+) mornings \(([\d.]+) of all\), dry at eleven ([\d.]+); +November to March: +(\d+), dry ([\d.]+)', 'kind ' + key); N.update({'ww_' + key: pc(a[2])})
+    if key == 'snow': N['ww_snow_part'] = pc(a[1])
+a = find(LW, r'4\. ALL DAYS: not raining at eleven ([\d.]+) of the time', 'ww all days'); N.update(ww_all11=pc(a[0]))
+N['ww_gap_look'] = str(int(N['uk']) - int(N['ww'])); N['ww_gap_hour'] = str(abs(int(N['ub']) - int(N['wwh'])))
+# kind-uk.out: both countries by the kind of weather at seven; shares of the mornings from the COUNTS (rounded once)
+KU = W('kind-uk.out'); blk = KU[KU.index('  1949 to 2024:'):KU.index('  1949 to 1992')]; tot_uk = int(find(blk, r'all kinds (\d+) of (\d+)', 'uk kinds total')[1]); part = lambda n, t: str((200 * int(n) + t) // (2 * t))
+for nm, key in (('drizzle', 'drizzle'), ('rain', 'rain'), ('snow', 'snow'), ('showers', 'showers'), ('thunderstorm', 'thunder')):
+    a = find(blk, r'     ' + nm + r' +(\d+) mornings \(([\d.]+) of all\), dry at eleven ([\d.]+)', 'uk kind ' + key); N['uk_' + key] = pc(a[2]); N['uk_' + key + '_part'] = part(a[0], tot_uk); N['uk_' + key + '_share'] = a[2]
+    g = find(LW, r'   ' + re.escape({'snow': 'snow and sleet'}.get(nm, nm)) + r' +(\d+) mornings \(([\d.]+) of all\), dry at eleven ([\d.]+)', 'de kind ' + key); N['ww_' + key + '_part'] = part(g[0], int(N['ww_n'].replace(',', ''))); N['ww_' + key + '_share'] = g[2]
+a = find(blk, r'without the mornings of snow at seven: (\d+) of (\d+) = ([\d.]+)', 'uk without snow'); N['uk_nosnow'] = pc(a[2])
+a = find(KU, r'1949 to 1992, the observers\' years: all kinds (\d+) of (\d+) = ([\d.]+)', 'uk to 1992'); N['uk_to1992'] = pc(a[2]); assert a[2] == N['per1']
+a = find(KU, r'GERMANY, the look .*?all year (\d+) of (\d+) = ([\d.]+); without the mornings of snow at seven (\d+) of (\d+) = ([\d.]+)', 'de without snow'); N['ww_nosnow'] = pc(a[5])
+a = find(KU, r'November to March: (\d+) of (\d+) = ([\d.]+); without snow at seven (\d+) of (\d+) = ([\d.]+); rain alone (\d+) of (\d+) = ([\d.]+)', 'de winter kinds'); N['ww_winter_nosnow'] = pc(a[5]); N['ww_winter_rain'] = pc(a[8])
+a = find(KU, r"mornings whose code at seven is an instrument's: (\d+) of (\d+)", 'uk instrument'); N['uk_inst'] = th(a[0])
+assert N['ww_rain'] == N['uk_rain'], 'the write-up says that rain is as long-lived in one country as in the other'
+CK = W('compare-kind-uk.out'); a = find(CK, r'(\d+) answers .*?; (\d+) the same; (\d+) different', 'compare kind uk'); N['ku_cmp'] = a[0]; assert a[0] == a[1] and a[2] == '0'
+
 # what the words say without a figure
 P7 = pct(P('de', 0, 7, 4)); assert pct(P('de', 0, 17, 4)) > P7 and pct(P('de', 0, 18, 4)) > P7, 'the page says that five and six in the evening do better than seven in Germany'
 assert int(N['uk_wet11']) > 2 * int(N['uk_allwet11']) and int(N['de_wet11']) > 3 * int(N['de_allwet11']), 'more than twice, more than three times'
