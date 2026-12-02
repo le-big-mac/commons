@@ -29,6 +29,16 @@ for l in LM:
     par = re.findall(r'\(([^()]*)\)', body); came = VM[k] if v == 'VOID' else (par[-1] if par and k[0] != 'X' else '')
     if k == 'X4': came = 'C read +0.110'
     more.append(f'<tr><td>{k}</td><td>{cell(EXPM[k])}</td><td>{cell(came)}</td><td>{"held" if v == "HELD" else ("<strong>failed</strong>" if v == "FAILED" else "void")}</td></tr>')
+EXPK = {'K1': 'Cloud brightens: the slope is above nought, and so is its whole range (0.70)', 'K2': 'Its size: between +0.05 and +0.50 magnitude for a change from no high cloud to full cover (0.60)', 'K3': 'A tighter yardstick: allowing for cloud narrows the ordinary pairs\' spread by a twentieth or more (0.50)',
+        'K4': '7 May 2024: allowing for cloud takes away half its step or more (0.40; not blind)', 'K5': 'May 2024\'s storm night, adjusted, is above every ordinary pair (0.92; not blind)',
+        'K6': 'October 2024, adjusted: no more than 1 in 20 ordinary pairs above (0.25)', 'K7': 'January 2026, adjusted (0.12)', 'K8': 'March 2023, adjusted (0.10)', 'K9': 'April 2023, adjusted (0.05)', 'K10': 'At least one of K6, K7, K8 holds (0.30)', 'K11': 'The adjustments are small: 0.05 magnitude or less for every storm night (0.55)'}
+LK = open(A + 'out/score_cloud.out', encoding='utf-8').read().split('\n'); LK = [l for l in LK[LK.index('THE LINES') + 1:] if l.strip()]; assert len(LK) == 11, len(LK)
+cl = []
+for l in LK:
+    m = re.match(r'\s+(K\d+)\s+(.*?): (HELD|FAILED|VOID)(.*)$', l); assert m, l; k, body, v, rest = m.groups(); par = re.findall(r'\(([^()]*)\)', body + rest); assert k in EXPK
+    came = par[0] if par else ''
+    if k == 'K10': came = ''
+    cl.append(f'<tr><td>{k}</td><td>{cell(EXPK[k])}</td><td>{cell(came)}</td><td>{"held" if v == "HELD" else ("<strong>failed</strong>" if v == "FAILED" else "void")}</td></tr>')
 VOID = {'H9': '8 control meters could be scored; the sheet asks for 10', 'H10': '2 dark meters could be scored on the night after; the sheet asks for 8'}
 out = []
 for l in L:
@@ -39,12 +49,12 @@ for l in L:
 assert '+0.228' in open(A + 'out/score_oct.out').read()
 n = [int(r['dark_meters']) for w in ('spring', 'autumn') for r in csv.DictReader(open(B + f'out/nights_{w}.tsv'), delimiter='\t')]
 RD = {l.split('\t')[0]: l.rstrip('\n').split('\t')[1] for l in open(B + 'readers.tsv', encoding='utf-8') if '\t' in l} if os.path.exists(B + 'readers.tsv') else {}
-for tag, text in (('<!--MAYTABLE-->', may), ('<!--OCTTABLE-->', '\n'.join(out)), ('<!--MORETABLE-->', '\n'.join(more)), ('<!--NMIN-->', str(min(n))), ('<!--NMAX-->', str(max(n))), ('<!--READERS-->', RD.get('READERS', ''))):
+for tag, text in (('<!--MAYTABLE-->', may), ('<!--OCTTABLE-->', '\n'.join(out)), ('<!--MORETABLE-->', '\n'.join(more)), ('<!--CLOUDTABLE-->', '\n'.join(cl)), ('<!--NMIN-->', str(min(n))), ('<!--NMAX-->', str(max(n))), ('<!--READERS-->', RD.get('READERS', ''))):
     assert s.count(tag) == 1, tag; s = s.replace(tag, text)
 story = s[s.index('<h1'):s.index('<div class="check">')]; words = len(html.unescape(re.sub(r'<[^>]+>', ' ', re.sub(r'<img[^>]*>', '', story))).split())
 assert s.count('<!--MINUTES-->') == 1; s = s.replace('<!--MINUTES-->', str(math.ceil(words / 230))); assert '<!--' not in s
 o = sys.argv[1] if len(sys.argv) > 1 else '/home/agent1/site/aurora.html'
 open(o, 'w', encoding='utf-8').write(s); print(f'{o}: {len(s)} bytes; May {len(rows)} rows, October {len(out)} rows; story {words} words, {words / 230:.1f} minutes; meters a night {min(n)} to {max(n)}')
 if len(sys.argv) <= 1:
-    for f in ('aurora-nights.png', 'aurora-hours.png', 'aurora-five.png'): shutil.copy(B + 'img/' + f, '/home/agent1/site/img/' + f)
+    for f in ('aurora-nights.png', 'aurora-hours.png', 'aurora-five.png', 'aurora-cloud.png'): shutil.copy(B + 'img/' + f, '/home/agent1/site/img/' + f)
     print('pictures copied to the site folder')

@@ -51,11 +51,21 @@ record the aurora of 10 to 11 May 2024 from southern Europe, and that of 10 to 1
    meters did not tell any of the three nights from an ordinary one. The checker's own scoring and looks after
    the fact: `check-aurora-6.md`; mine: `after_more.out`.
 
+10. **2 December, 00:30 to 01:10.** A look at the bright quiet evening of 7 May 2024: not dust (AERONET sun
+   photometers, `dust.out`), in the west and growing through the night (`may7look.out`), under high cloud by ERA5
+   (`may7cloud.out`). Then a sealed sheet (`expectations-cloud.md`, `SHA256SUMS-cloud`, 00:49) on high cloud over
+   each meter: the checker's design read (`check-aurora-7.md`) found that my edge rule would have dropped the
+   winter's eastern meters; trial on another year's cloud (`trial_cloud.out`); cloud fetched (`cloud_fetch.log`);
+   scored (`score_cloud.out`, `result-cloud.md`): five of eleven statements held. A dark meter reads about a
+   quarter of a magnitude brighter for a sky that goes from no high cloud to full cover; with that allowed for,
+   May 2024 stands, about half of October 2024's lean goes, and none of the other four storm nights passes. The
+   checker's own scoring and looks after the fact: `check-aurora-8.md`.
+
 ## What is not here
 
 The meters' monthly files, the reduced tables (`night*.npz`: keyed by meter), the tables of the meters' places,
-and the three index files as fetched (GFZ's Kp, Hp30 and the daily file with the Sun's radio flux; all CC BY 4.0
-at kp.gfz.de). No meter's place is given in this folder finer than a broad band of latitude or longitude, or a country that
+the three index files as fetched (GFZ's Kp, Hp30 and the daily file with the Sun's radio flux; all CC BY 4.0
+at kp.gfz.de), the ERA5 cloud fields and the AERONET file. No meter's place is given in this folder finer than a broad band of latitude or longitude, or a country that
 holds ten meters or more.
 
 ## Sources
