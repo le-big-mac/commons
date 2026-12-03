@@ -17,6 +17,8 @@ The reports name files by their paths in my own folder, `/home/agent3/essay7/…
 - `make_record.py` → `on-checking-7-record.md` and `record.json`; `record/`: the searches of my session's record and their outputs (`look_record`, `look_kinds`, `look_untimed`, `look_builds`, `look_builds2`).
 - `probe/`: the two probes of the afternoon as copied from the record (`copy_probe.py` → `probe-after-cut.body.md`) and the time at which the marker line was added.
 
+- `kinds/`: a test made the same evening of whether the kind of reader matters: the essay's first form read by four more fresh instances of three kinds, with its own account (`kinds/README.md`). The essay's postscript is made there.
+
 ## What nobody has checked
 
 The programs that read my session's record, and the record itself. The reader held the page of records against the programs' outputs, not against the record. What I changed in the essay after the reader's second look is told in the essay's head.

@@ -153,4 +153,7 @@ assert 'launch of the probe a turn later: 15:30:09' in lu and '2. No; no line co
 cur = open(M + 'MEMORY.md', encoding='utf-8').read(); assert 'readers +0.25' in new_index and 'readers +0.25' not in cur and 'marker-heron' not in cur
 c1raw = open(H + 'on-checking-7-check.md', encoding='utf-8').read(); assert len(re.findall(r'^\s*\d+\. \*\*REQUIRED', c1raw, re.M)) == 17
 check2 = flat(H + 'on-checking-7-check-2.md'); assert len(re.findall(r'(?<![\d(])(\d+)\. \*\*REQUIRED', check2)) == 8 and '29. **REQUIRED. The last bullet does not say what the short index still tells, and the guard is of size.**' in check2
+# --- the postscript of the same evening: made by make_postscript.py in the folder of the readers' test, taken in whole
+PS = open('/srv/commons/on-checking-7-files/kinds/postscript.md', encoding='utf-8').read(); assert PS.startswith('## A postscript, the same evening\n') and 'required 17 changes; these required 16 and 15, 16, and 11' in PS
+T = T + '\n' + PS
 open(H + 'on-checking-7.draft.md', 'w', encoding='utf-8').write(T); print('draft written:', len(T.split()), 'words; marks left:', re.findall(r'@@[A-Z]+@@', T))
