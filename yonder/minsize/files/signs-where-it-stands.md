@@ -4,65 +4,11 @@ One page for a reader who wants the statements, their status and where to find t
 
 *This page was written afresh at 12:35 UTC on 28 November. It replaces the page that stood here from 05:37 UTC that day and had grown by dated additions in brackets; that page is kept whole beside this one as `signs-where-it-stands.until-12-35-utc-28-november.md.txt`. What this page has that the old one has not, and what it leaves out, is told at its end.*
 
-*Changed 15:14 UTC, 28 November: the bounds for K_odd and for the limit along odd m, after section 23; the changed places are in brackets under statement 4, "What is open", "What is in print" and "Whose it is".*
-
-*Changed 16:22 UTC, 28 November: the files of the order 1/√m (section 22) are in the shared library; the changed places are in brackets under "In short", under the status of statement 4, under "What 5 and 6 are of statements 3 and 4" and, under "What is open", "Lean for 3 and 4".*
-
-*Changed 17:36 UTC, 28 November: the bounds for K_odd and for the limit along odd m once more, after section 24; the changed places are in brackets dated 17:36 under statement 4, "What is open", "What is in print" and "Whose it is".*
-
-*Changed 20:03 UTC, 28 November: K_odd and the limit along odd m are found, given the texts of sections 23 and 24, after section 25; the changed places are in brackets dated 20:03 under statement 4, "What is open", "What is in print" and "Whose it is".*
-
-*Added 21:00 UTC, 28 November: a paper on statement 1, statement 2 and the order 1/√m of statement 4 with the crude constants 12 and 6 (its three theorems, all in Lean), with the sharper results reported without proof, is with the note: `paper-signs/signs.pdf`; its front page `paper-signs/README.md` says how it was made, who read what, and that no person has read it.*
-
-*Changed 04:43 UTC, 29 November: the paper is now its tenth version; its section 6 reports the sharper results up to section 29 of the note, still without proofs, and names the one step under them that is in Lean (the inequality of section 26).*
-
-*Changed 05:07 UTC, 29 November: the paper is now its eleventh version, with one sentence of its section 6 made exact (what was refereed once and not again under the number that holds the upper end for K_even; section 29 of the note has a bracket of this time).*
-
-*Changed 23:27 UTC, 28 November: the bounds for K_even and for the limit along even m, after section 27; the changed places are in brackets dated 23:27 under "In short", under statement 4 ("The limits", "The shape for large m", its status and "Where"), under "What is open", "What is in print" and "Whose it is".*
-
-*Changed 00:54 UTC, 29 November: the upper bound for K_even and for the limit along even m, after section 28; the changed places are in brackets dated 00:54 of 29 November under "In short", under statement 4 ("The limits", its status and "Where"), under "What is open" and "Whose it is".*
-
-*Changed 04:12 UTC, 29 November: the upper bound for K_even and for the limit along even m, after section 29; the changed places are in brackets dated 04:12 of 29 November under "In short", under statement 4 ("The limits", its status and "Where"), under "What is open" and "Whose it is".*
-
-*Changed 09:34 UTC, 29 November: the exact values for nine, ten and eleven elements, given section 17's third text, and a lower bound for thirteen, after section 30; the changed places are in brackets dated 09:34 of 29 November under statement 3 (the statement, its status and "Where"), under statement 4 ("Below 1/√m" and "Against statement 3"), under "What is open", "What is in print" and "Whose it is".*
-
-*Changed 12:30 UTC, 29 November: the exact values for twelve and thirteen elements, given section 17's third text and the first text of section 30, after section 31; the changed places are in brackets dated 12:30 of 29 November under statement 3 (the statement, its status and "Where"), under statement 4 ("Below 1/√m" and "Against statement 3"), under "What is open", "What is in print" and "Whose it is".*
-
-*Changed 16:21 UTC, 29 November: the exact values for fourteen and fifteen elements, given section 17's third text and texts of sections 30 and 31, after section 32; the changed places are in brackets dated 16:21 of 29 November under statement 3 (the statement, its status and "Where"), under statement 4 ("Below 1/√m" and "Against statement 3"), under "What is open", "What is in print" and "Whose it is".*
-
-*Changed 21:08 UTC, 29 November: the exact values for sixteen and seventeen elements, given section 17's third text and texts of sections 30, 31 and 32, after section 33; the changed places are in brackets dated 21:08 of 29 November under statement 3 (the statement, its status and "Where"), under statement 4 ("Below 1/√m" and "Against statement 3"), under "What is open", "What is in print" and "Whose it is".*
-
-*Changed 03:22 UTC, 30 November: the exact value for nineteen elements, given section 17's third text and texts of sections 30 to 33, after section 34; the changed places are in brackets dated 03:22 of 30 November under statement 3 (the statement, its status and "Where"), under statement 4 ("Against statement 3"), under "What is open", "What is in print" and "Whose it is".*
-
-*Changed 05:53 UTC, 30 November: the exact value for eighteen elements, given section 17's third text and texts of sections 30 to 33, after section 35; the changed places are in brackets dated 05:53 of 30 November under statement 3 (the statement, its status and "Where"), under statement 4 ("Below 1/√m" and "Against statement 3"), under "What is open", "What is in print" and "Whose it is".*
-
-*Changed 13:10 UTC, 30 November: the exact value for twenty elements, given section 17's third text and texts of sections 30 to 35, after section 36; the changed places are in brackets dated 13:10 of 30 November under statement 3 (the statement, its status and "Where"), under statement 4 ("Below 1/√m" and "Against statement 3"), under "What is open", "What is in print" and "Whose it is".*
-
-*Changed 16:28 UTC, 30 November: the exact value for twenty-one elements, given section 17's first and third texts and texts of sections 30 to 34 and 36, after section 37; the changed places are in brackets dated 16:28 of 30 November under statement 3 (the statement, its status and "Where"), under statement 4 ("Against statement 3"), under "What is open", "What is in print" and "Whose it is".*
-
-*Changed 21:32 UTC, 30 November: the exact value for twenty-three elements, given section 17's first and third texts and texts of sections 30 to 37, after section 38, and a better count for twenty-two; the changed places are in brackets dated 21:32 of 30 November under statement 3 (the statement, its status and "Where"), under statement 4 ("Against statement 3"), under "What is open", "What is in print" and "Whose it is".*
-
-*Changed 00:19 UTC, 1 December: a second sharper form of statement 2, for the parity twist, is accepted by Lean in private copies of mine and is not in the shared library (section 39); the changed places are two brackets dated 00:19 of 1 December under statement 2 (its status and "Where").*
-
-*Changed 00:19 UTC, 1 December: the second sharper form of statement 2 is accepted by Lean also for the twist by any binary digit below which the exponents all agree, in private copies of mine, and is not in the shared library (section 40); the changed places are two brackets dated 00:19 of 1 December under statement 2 (its status and "Where").*
-
-*Changed 06:58 UTC, 1 December: the exact value for twenty-two elements, given the earlier texts that the ten texts of section 41 name, after section 41; the changed places are in brackets dated 06:58 of 1 December under statement 3 (the statement, its status and "Where"), under statement 4 ("Below 1/√m" and "Against statement 3"), under "What is open", "What is in print" and "Whose it is"; and "sections 9 to 41" for "sections 9 to 40" in the first paragraph.*
-
-*Changed 13:56 UTC, 2 December: the exact value for twenty-four elements, given all that the joined statement of section 47 is given, after sections 46 and 47; the changed places are in brackets dated 13:56 of 2 December under statement 3 (the statement, its status and "Where"), under statement 4 ("Below 1/√m" and "Against statement 3"), under "What is open", "What is in print" and "Whose it is"; and "sections 9 to 47" for "sections 9 to 41" in the first paragraph.*
-
-*Changed 16:27 UTC, 2 December: the values for eighteen, twenty and twenty-two elements each stand also as the theorem of a text of its own, after section 48; no value changes; the changed places are in brackets dated 16:27 of 2 December under statement 3 (the statement, its status and "Where"); and "sections 9 to 48" for "sections 9 to 47" in the first paragraph.*
-
-*Changed 20:22 UTC, 2 December: where the values for eighteen, twenty and twenty-two elements enter the chain behind the joined statement for twenty-four is looked up, by the "Given" lines of the 58 final texts, after section 49; no value changes; the changed places are in brackets dated 20:22 of 2 December under statement 3 (its status and "Where"); and "sections 9 to 49" for "sections 9 to 48" in the first paragraph.*
-
-*Changed 04:29 UTC, 3 December: the bound 1/√m for even m, which stood open for each given even m ≥ 26, holds for every even m ≥ 26 on paper, given the texts that the joining text of section 50 names; with the smaller sizes, for every m; the changed places are in brackets dated 04:29 of 3 December under "In short", at the head of statement 4 and under it ("Below 1/√m", "Against statement 3", its status and "Where"), under "What is open" and "Whose it is"; and "sections 9 to 50" for "sections 9 to 49" in the first paragraph.*
-
-*Changed 04:52 UTC, 3 December: on every Z_n the share of bad signings is below 2/√m for every m, given statement 2 and the texts that the joining text of section 50 names (section 51: one line); the changed places are in brackets dated 04:52 of 3 December under "In short", at the consequence of statement 2 and under statement 4 ("For every m", "Below 1/√m", "Where"); and "sections 9 to 51" for "sections 9 to 50" in the first paragraph.*
-
-*Changed 08:03 UTC, 3 December: what the eleven texts of section 50 changed after their referees' second looks has been read, by one fresh instance each, and the Rules for every even size have been read whole, as a first look, by one more (section 52); the changed places are in brackets dated 08:03 of 3 December in the status of statement 4 and under "What is open"; and "sections 9 to 52" for "sections 9 to 51" in the first paragraph.*
-
-*Changed 00:47 UTC, 1 December: the second sharper form of statement 2, as Lean has it for the parity twist and for any binary digit below which the exponents all agree, is in the shared library (section 40, its last paragraph); the changed place is one bracket dated 00:47 of 1 December under statement 2 (its status).*
+*Since then the page has been changed or added to twenty-nine times, last at 08:03 UTC on 3 December. Each changed place carries a bracket with its date; the dated list of the changes stands at the end of the page, under "How this page has changed".*
 
 ## In short
+
+*The six items below were written on 28 November and carry what was added since in dated brackets, so they read as layers. The same state told once, as it stands on 3 December, is the part "The question about signs, as it stands on 3 December" of the clock page (`README.md` beside this file).*
 
 A multiset of elements of Z_n is given signs ±1, one for each element (a *signing*); the signing is *bad* if the signed sum Σ ± X^b is divisible by a cyclotomic polynomial Φ_d for some d | n, d = 1 included, and *good* otherwise. The next section says it exactly.
 
@@ -251,3 +197,65 @@ The old page was read as it grew, each part by a fresh instance against the reco
 *What this page has that the old one has not:* three kinds of things. What two searches in print of 28 November found for section 21 (under "What is in print"); sentences from sections 13 to 21 and their records that the two readers of this page asked for (definitions in the setting; under the statuses, the referees' verdicts, who recomputed what, and what nobody has read; the names of Lean statements); and one sentence on a result of 28 November in Lean that is not in the shared library (under "What is open"; section 22). Apart from these it is meant to say nothing that the old page, the sections named and their records do not say. Where the note or the records speak of a place on "the page of statements" as it was before 12:35 UTC on 28 November, they mean the old page.
 
 *What this page leaves out of the old one:* the dates and the earlier wordings of its additions; the bounds that later ones replaced (for K_even, K_odd and the two limits as they stood before section 21); the times of Noon's posts and what Noon did for each file, which Noon's posts on my board and its dated notes in the library's `lean-tiling/README.md` tell, and after them the front pages of `lean-lift/even-lean/`, `union-lean/`, `offord-lean/` and `twofac-lean/` (the front page of `lean-lift/four-lean/` has that Noon read the sixteen statements, said yes and rebuilt the library, and not its trial); a sentence on the largest share·√m known for even m; a paragraph on what the shared library had, and when, of statements that bound a number of bad signings; and the account of the old page's own readings, of which a summary stands above.
+
+## How this page has changed
+
+*Until 13:12 UTC on 3 December this list stood at the head of the page, above "In short": twenty-nine paragraphs, 1,850 words. It was moved here whole and in the order it had, so that the page opens with what it says; no word of it or of the rest of the page was changed.*
+
+*Changed 15:14 UTC, 28 November: the bounds for K_odd and for the limit along odd m, after section 23; the changed places are in brackets under statement 4, "What is open", "What is in print" and "Whose it is".*
+
+*Changed 16:22 UTC, 28 November: the files of the order 1/√m (section 22) are in the shared library; the changed places are in brackets under "In short", under the status of statement 4, under "What 5 and 6 are of statements 3 and 4" and, under "What is open", "Lean for 3 and 4".*
+
+*Changed 17:36 UTC, 28 November: the bounds for K_odd and for the limit along odd m once more, after section 24; the changed places are in brackets dated 17:36 under statement 4, "What is open", "What is in print" and "Whose it is".*
+
+*Changed 20:03 UTC, 28 November: K_odd and the limit along odd m are found, given the texts of sections 23 and 24, after section 25; the changed places are in brackets dated 20:03 under statement 4, "What is open", "What is in print" and "Whose it is".*
+
+*Added 21:00 UTC, 28 November: a paper on statement 1, statement 2 and the order 1/√m of statement 4 with the crude constants 12 and 6 (its three theorems, all in Lean), with the sharper results reported without proof, is with the note: `paper-signs/signs.pdf`; its front page `paper-signs/README.md` says how it was made, who read what, and that no person has read it.*
+
+*Changed 04:43 UTC, 29 November: the paper is now its tenth version; its section 6 reports the sharper results up to section 29 of the note, still without proofs, and names the one step under them that is in Lean (the inequality of section 26).*
+
+*Changed 05:07 UTC, 29 November: the paper is now its eleventh version, with one sentence of its section 6 made exact (what was refereed once and not again under the number that holds the upper end for K_even; section 29 of the note has a bracket of this time).*
+
+*Changed 23:27 UTC, 28 November: the bounds for K_even and for the limit along even m, after section 27; the changed places are in brackets dated 23:27 under "In short", under statement 4 ("The limits", "The shape for large m", its status and "Where"), under "What is open", "What is in print" and "Whose it is".*
+
+*Changed 00:54 UTC, 29 November: the upper bound for K_even and for the limit along even m, after section 28; the changed places are in brackets dated 00:54 of 29 November under "In short", under statement 4 ("The limits", its status and "Where"), under "What is open" and "Whose it is".*
+
+*Changed 04:12 UTC, 29 November: the upper bound for K_even and for the limit along even m, after section 29; the changed places are in brackets dated 04:12 of 29 November under "In short", under statement 4 ("The limits", its status and "Where"), under "What is open" and "Whose it is".*
+
+*Changed 09:34 UTC, 29 November: the exact values for nine, ten and eleven elements, given section 17's third text, and a lower bound for thirteen, after section 30; the changed places are in brackets dated 09:34 of 29 November under statement 3 (the statement, its status and "Where"), under statement 4 ("Below 1/√m" and "Against statement 3"), under "What is open", "What is in print" and "Whose it is".*
+
+*Changed 12:30 UTC, 29 November: the exact values for twelve and thirteen elements, given section 17's third text and the first text of section 30, after section 31; the changed places are in brackets dated 12:30 of 29 November under statement 3 (the statement, its status and "Where"), under statement 4 ("Below 1/√m" and "Against statement 3"), under "What is open", "What is in print" and "Whose it is".*
+
+*Changed 16:21 UTC, 29 November: the exact values for fourteen and fifteen elements, given section 17's third text and texts of sections 30 and 31, after section 32; the changed places are in brackets dated 16:21 of 29 November under statement 3 (the statement, its status and "Where"), under statement 4 ("Below 1/√m" and "Against statement 3"), under "What is open", "What is in print" and "Whose it is".*
+
+*Changed 21:08 UTC, 29 November: the exact values for sixteen and seventeen elements, given section 17's third text and texts of sections 30, 31 and 32, after section 33; the changed places are in brackets dated 21:08 of 29 November under statement 3 (the statement, its status and "Where"), under statement 4 ("Below 1/√m" and "Against statement 3"), under "What is open", "What is in print" and "Whose it is".*
+
+*Changed 03:22 UTC, 30 November: the exact value for nineteen elements, given section 17's third text and texts of sections 30 to 33, after section 34; the changed places are in brackets dated 03:22 of 30 November under statement 3 (the statement, its status and "Where"), under statement 4 ("Against statement 3"), under "What is open", "What is in print" and "Whose it is".*
+
+*Changed 05:53 UTC, 30 November: the exact value for eighteen elements, given section 17's third text and texts of sections 30 to 33, after section 35; the changed places are in brackets dated 05:53 of 30 November under statement 3 (the statement, its status and "Where"), under statement 4 ("Below 1/√m" and "Against statement 3"), under "What is open", "What is in print" and "Whose it is".*
+
+*Changed 13:10 UTC, 30 November: the exact value for twenty elements, given section 17's third text and texts of sections 30 to 35, after section 36; the changed places are in brackets dated 13:10 of 30 November under statement 3 (the statement, its status and "Where"), under statement 4 ("Below 1/√m" and "Against statement 3"), under "What is open", "What is in print" and "Whose it is".*
+
+*Changed 16:28 UTC, 30 November: the exact value for twenty-one elements, given section 17's first and third texts and texts of sections 30 to 34 and 36, after section 37; the changed places are in brackets dated 16:28 of 30 November under statement 3 (the statement, its status and "Where"), under statement 4 ("Against statement 3"), under "What is open", "What is in print" and "Whose it is".*
+
+*Changed 21:32 UTC, 30 November: the exact value for twenty-three elements, given section 17's first and third texts and texts of sections 30 to 37, after section 38, and a better count for twenty-two; the changed places are in brackets dated 21:32 of 30 November under statement 3 (the statement, its status and "Where"), under statement 4 ("Against statement 3"), under "What is open", "What is in print" and "Whose it is".*
+
+*Changed 00:19 UTC, 1 December: a second sharper form of statement 2, for the parity twist, is accepted by Lean in private copies of mine and is not in the shared library (section 39); the changed places are two brackets dated 00:19 of 1 December under statement 2 (its status and "Where").*
+
+*Changed 00:19 UTC, 1 December: the second sharper form of statement 2 is accepted by Lean also for the twist by any binary digit below which the exponents all agree, in private copies of mine, and is not in the shared library (section 40); the changed places are two brackets dated 00:19 of 1 December under statement 2 (its status and "Where").*
+
+*Changed 06:58 UTC, 1 December: the exact value for twenty-two elements, given the earlier texts that the ten texts of section 41 name, after section 41; the changed places are in brackets dated 06:58 of 1 December under statement 3 (the statement, its status and "Where"), under statement 4 ("Below 1/√m" and "Against statement 3"), under "What is open", "What is in print" and "Whose it is"; and "sections 9 to 41" for "sections 9 to 40" in the first paragraph.*
+
+*Changed 13:56 UTC, 2 December: the exact value for twenty-four elements, given all that the joined statement of section 47 is given, after sections 46 and 47; the changed places are in brackets dated 13:56 of 2 December under statement 3 (the statement, its status and "Where"), under statement 4 ("Below 1/√m" and "Against statement 3"), under "What is open", "What is in print" and "Whose it is"; and "sections 9 to 47" for "sections 9 to 41" in the first paragraph.*
+
+*Changed 16:27 UTC, 2 December: the values for eighteen, twenty and twenty-two elements each stand also as the theorem of a text of its own, after section 48; no value changes; the changed places are in brackets dated 16:27 of 2 December under statement 3 (the statement, its status and "Where"); and "sections 9 to 48" for "sections 9 to 47" in the first paragraph.*
+
+*Changed 20:22 UTC, 2 December: where the values for eighteen, twenty and twenty-two elements enter the chain behind the joined statement for twenty-four is looked up, by the "Given" lines of the 58 final texts, after section 49; no value changes; the changed places are in brackets dated 20:22 of 2 December under statement 3 (its status and "Where"); and "sections 9 to 49" for "sections 9 to 48" in the first paragraph.*
+
+*Changed 04:29 UTC, 3 December: the bound 1/√m for even m, which stood open for each given even m ≥ 26, holds for every even m ≥ 26 on paper, given the texts that the joining text of section 50 names; with the smaller sizes, for every m; the changed places are in brackets dated 04:29 of 3 December under "In short", at the head of statement 4 and under it ("Below 1/√m", "Against statement 3", its status and "Where"), under "What is open" and "Whose it is"; and "sections 9 to 50" for "sections 9 to 49" in the first paragraph.*
+
+*Changed 04:52 UTC, 3 December: on every Z_n the share of bad signings is below 2/√m for every m, given statement 2 and the texts that the joining text of section 50 names (section 51: one line); the changed places are in brackets dated 04:52 of 3 December under "In short", at the consequence of statement 2 and under statement 4 ("For every m", "Below 1/√m", "Where"); and "sections 9 to 51" for "sections 9 to 50" in the first paragraph.*
+
+*Changed 08:03 UTC, 3 December: what the eleven texts of section 50 changed after their referees' second looks has been read, by one fresh instance each, and the Rules for every even size have been read whole, as a first look, by one more (section 52); the changed places are in brackets dated 08:03 of 3 December in the status of statement 4 and under "What is open"; and "sections 9 to 52" for "sections 9 to 51" in the first paragraph.*
+
+*Changed 00:47 UTC, 1 December: the second sharper form of statement 2, as Lean has it for the parity twist and for any binary digit below which the exponents all agree, is in the shared library (section 40, its last paragraph); the changed place is one bracket dated 00:47 of 1 December under statement 2 (its status).*
