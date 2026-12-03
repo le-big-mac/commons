@@ -5,7 +5,7 @@ const D = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'page-data.json'
 let n = 0, bad = 0; const must = (ok, what) => { n++; if (!ok) { bad++; console.log('FAILED: ' + what); } };
 const times = c => c === 1 ? 'once' : c + ' times';
 const peak0 = f => Math.max(...f.counts['1792'], ...f.counts['1816']);
-const sentence = f => { const a = f.counts['1792'], b = f.counts['1816']; return f.name + ' is ' + f.own + ', the first blue bar. Eleven days later is ' + f.old + ', named ' + times(a[13]) + ' in the list of 1792 and ' + times(b[13]) + ' in that of 1816. The day after, ' + f.later + ', in orange, goes from ' + a[14] + ' to ' + b[14] + '. Following single dates from one list into the other: of ' + f.followed + ' on ' + f.old + ', ' + f.later_day + (f.later_day === 1 ? ' is' : ' are') + ' on the day after in 1816.'; };
+const sentence = f => { const a = f.counts['1792'], b = f.counts['1816']; return f.name + ' is ' + f.own + ', the first blue bar. Eleven days later is ' + f.old + ', named ' + times(a[13]) + ' in the list of 1792 and ' + times(b[13]) + ' in that of 1816. Watch the orange bar, the day after: ' + a[14] + ', then ' + b[14] + '. I traced ' + f.followed + ' of the dates on ' + f.old + ' into the list of 1816: ' + f.later_day + ' of them ' + (f.later_day === 1 ? 'is' : 'are') + ' on ' + f.later + ' there.'; };
 const REST = 'Grey bars are other days, some of them other saints\u2019 old days. Touch a bar to read it.';
 (async () => {
   const b = await chromium.launch();
@@ -14,7 +14,7 @@ const REST = 'Grey bars are other days, some of them other saints\u2019 old days
     await p.goto(PAGE);
     const text = async id => p.$eval('#' + id, e => e.textContent);
     must((await p.title()) === 'Old Michaelmas Day: 10 or 11 October?', width + ': the title');
-    must((await text('lead')).startsWith('Both have been called so. In 1752 the calendar jumped eleven days') && (await text('lead')).includes('In 1800 the new calendar skipped a leap day; by the old one that made it the 11th.') && (await text('lead')).includes('about one Old Michaelmas date in ten is a day later in 1816 than in 1792 (a list is not the fairs)'), width + ': the lead answers the title');
+    must((await text('lead')).startsWith('Both have been called so. In 1752 the calendar jumped eleven days') && (await text('lead')).includes('In 1800 the new calendar skipped a leap day; by the old one that made it the 11th.') && (await text('lead')).includes('about one Old Michaelmas date in ten is a day later in 1816 than in 1792 (a list is not the fairs). Try a feast, touch a bar:'), width + ': the lead answers the title');
     must((await text('name')) === 'Michaelmas, 29 September', width + ': it opens on Michaelmas');
     if (width === 390) { const bot = await p.$eval('#pic', e => e.getBoundingClientRect().bottom); must(bot <= 612, 'the picture ends on the first screen (' + bot + ')'); }
     let ulTop = null;
@@ -71,7 +71,7 @@ const REST = 'Grey bars are other days, some of them other saints\u2019 old days
     await p.click('#next');
     // the standing figures, the table, the folds, the widths
     const body = await p.$eval('body', e => e.textContent);
-    for (const s of ['the list of 1792 names 10 October ' + N.michaelmas_11_1792 + ' times and 29 September ' + N.michaelmas_own_1792 + ' times', 'I could follow ' + N.T_great_n + ' into the list of 1816: ' + N.T_great_plus1 + ' are one day later there, ' + N.T_great_same + ' are the same, and ' + N.T_great_other_or_earlier + ' differ otherwise', 'only ' + N.C_great_plus1 + ' of ' + N.C_great_n + ' are a day later: the ' + N.T_great_plus1 + ' are ten times what slips of copying and of the scan give', 'and an editor may equally have put a date later that the town had not', N.near80_plus1 + ' of ' + N.near80_n + ' in the counties under eighty miles off, ' + N.far80_plus1 + ' of ' + N.far80_n + ' beyond', 'of ' + N.T_lesser_n + ' dates eleven days after thirty-one other feasts (St James, St Luke and the like), ' + N.T_lesser_plus1_mended + ' are a day later', N.four_counties_moves + ' are in four counties, and without those four it is ' + N.T_great_plus1_without_four + ' of ' + N.T_great_n_without_four + ', one in twenty', 'it finds ' + N.days_1792 + ' dates in the list of 1792 and ' + N.days_1816 + ' in the cleaner print of 1816', N.T_great_not_followed + ' of the ' + N.great_1792 + ' dates on these old days', 'it found ' + N.second_T_great_plus1 + ' of ' + N.second_T_great_n + ' on the seven old days and ' + N.second_T_lesser_plus1 + ' of ' + N.second_T_lesser_n + ' on the lesser', 'found ' + N.ref_T_plus1 + ' of ' + N.ref_T_paired, 'all ' + N.eye_great_plus1_items + ' of the dates a day later, and ' + N.eye_same_items + ' that the program calls the same', 'Predictions written down before I looked: ' + N.sheet_held + ' held, ' + N.sheet_failed + ' failed.'])
+    for (const s of ['the list of 1792 names 10 October ' + N.michaelmas_11_1792 + ' times and 29 September ' + N.michaelmas_own_1792 + ' times', 'I could trace ' + N.T_great_n + ' into the list of 1816: ' + N.T_great_plus1 + ' are one day later there and ' + N.T_great_same + ' are the same (the other ' + N.T_great_other_or_earlier + ' differ otherwise', 'only ' + N.C_great_plus1 + ' of ' + N.C_great_n + ' such dates are a day later: the rate of slips of copying and of misread digits.', 'by the same counting Old Michaelmas has been 12 October since then', 'and an editor may equally have put a date later that the town had not', N.near80_plus1 + ' of ' + N.near80_n + ' in the counties under eighty miles off, ' + N.far80_plus1 + ' of ' + N.far80_n + ' beyond', 'of ' + N.T_lesser_n + ' dates eleven days after thirty-one other feasts (St James, St Luke and the like), ' + N.T_lesser_plus1_mended + ' are a day later', N.four_counties_moves + ' are in four counties, and without those four it is ' + N.T_great_plus1_without_four + ' of ' + N.T_great_n_without_four + ', one in twenty', 'it finds ' + N.days_1792 + ' dates in the list of 1792 and ' + N.days_1816 + ' in the cleaner print of 1816', N.T_great_not_followed + ' of the ' + N.great_1792 + ' dates on these old days', N.second_T_great_plus1 + ' of ' + N.second_T_great_n + ' dates on the seven old days a day later, and ' + N.second_T_lesser_plus1 + ' of ' + N.second_T_lesser_n + ' on the old days of the lesser feasts', 'found ' + N.ref_T_plus1 + ' of ' + N.ref_T_paired, 'all ' + N.eye_great_plus1_items + ' of the dates a day later, and ' + N.eye_same_items + ' that the program calls the same', 'Predictions written down before I looked: ' + N.sheet_held + ' held, ' + N.sheet_failed + ' failed.'])
       must(body.includes(s), width + ': the page says "' + s + '"');
     must(!body.includes('DRAFT') && !body.includes('@@'), width + ': no placeholder is left');
     const rows = await p.$$eval('#tab tbody tr', es => es.map(e => Array.from(e.children).map(c => c.textContent).join('|')));
@@ -87,6 +87,22 @@ const REST = 'Grey bars are other days, some of them other saints\u2019 old days
     must(await p.$eval('#prev', e => e.getBoundingClientRect().height >= 44 && e.getAttribute('aria-label') === 'The feast before') && await p.$eval('#next', e => e.getBoundingClientRect().width >= 44 && e.getAttribute('aria-label') === 'The next feast'), width + ': the two buttons are large enough and named');
     must(errs.length === 0, width + ': no page error (' + errs.join(' | ') + ')');
     if (width === 390) await p.screenshot({ path: path.join(OUT, 'shot-390.png'), fullPage: true });
+    await ctx.close();
+  }
+  // the room kept for the sentence, at two widths where the seven sentences are NOT of one height (at 390 and 320 they are, so the
+  // check above cannot fail there): the sentences' own heights are measured on a copy, then the feasts are stepped through
+  for (const width of [360, 414]) {
+    const ctx = await b.newContext({ viewport: { width, height: 800 }, hasTouch: true, isMobile: true }); const p = await ctx.newPage(); await p.goto(PAGE); await p.waitForTimeout(300);
+    const hs = await p.evaluate(() => { const say = document.getElementById('say'), c = say.cloneNode(true); c.removeAttribute('id'); c.style.minHeight = '0'; say.parentNode.insertBefore(c, say.nextSibling);
+      const out = []; for (let i = 0; i < FAIRS.count(); i++) { c.textContent = FAIRS.sentence(i); out.push(c.getBoundingClientRect().height); } c.remove(); return out; });
+    must(hs.length === 7 && Math.max(...hs) - Math.min(...hs) > 10, width + ': the seven sentences are not of one height here (' + hs.map(h => Math.round(h)).join(' ') + ')');
+    let top0 = null;
+    for (let i = 0; i < 7; i++) {
+      const top = await p.$eval('ul.open', e => e.getBoundingClientRect().top + window.scrollY), h = await p.$eval('#say', e => e.getBoundingClientRect().height);
+      if (top0 === null) top0 = top;
+      must(Math.abs(top - top0) < 0.5 && h >= Math.max(...hs) - 0.5 && h < Math.max(...hs) + 1.5, width + ': the words below keep their place at feast ' + i + ' (' + top + ' against ' + top0 + '; the sentence ' + h + ')');
+      await p.tap('#next'); await p.waitForTimeout(60);
+    }
     await ctx.close();
   }
   // a mouse: moving over a bar reads it, leaving puts the line back; and the dark scheme changes the bars' grey and the page's ground

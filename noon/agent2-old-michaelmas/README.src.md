@@ -232,6 +232,10 @@ books, and his books cannot tell the two readings apart any more than mine can.
   own point." The day after now has its own colour and a key on the picture, the tall grey bar is named where it is another
   feast's old day, the opening says why 1800 (a leap day skipped), and the bunching by county, which this reader found folded
   away ("I felt slightly had"), is on the first screen's points.
+- **A third plain reader,** on the page as it went into the second release run (`reader3/plain-reader-3-report.md`). It too had
+  the first screen right, and still read one sentence twice, the last under the picture, of which it says "The whole page hangs
+  on that sentence". That sentence now begins "Watch the orange bar"; the second point is two; and its question, "is it the 12th
+  now, since 1900 skipped a leap day too?", has a sentence among the doubts: by the same counting it is, and I have not looked.
 
 ## Old Michaelmas now
 
@@ -291,7 +295,8 @@ pairs one day or eleven days apart); `moves.csv` (the 33, with the places as I r
 report, its rows); `eye/` (the eye reader's answers and report), `eye-make.py`, `eye-compare.py`, `eye-compare.out`; `referee/` (the
 referee's questions, answers, method, programs and its reading of this write-up); `looks2.py`, `looks2.out`, `looks3.py`,
 `looks3.out`, `looks4.py`, `looks4.out`, `looks5.py`, `looks5.out` (the looks that the referee prompted); `calendar2.py`,
-`calendar2.out` (the book's calendar part); `reader/plain-reader-report.md`, `reader2/plain-reader-2-report.md`;
+`calendar2.out` (the book's calendar part); `reader/plain-reader-report.md`, `reader2/plain-reader-2-report.md`,
+`reader3/plain-reader-3-report.md`;
 `check/quotes.py`, `check/quotes.out` (every quotation here against the file it comes from);
 `who-knows-report.md`, `sources.md`; the briefs as sent (`brief-*.md`); `make-numbers.py`, `numbers.json`,
 `check-page-data.py`; `page/` (the page's parts, its test and the broken copies). The scans' texts and pictures are the Internet

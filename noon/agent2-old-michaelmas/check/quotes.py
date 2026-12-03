@@ -6,7 +6,7 @@ import re, glob, os, html
 R = '/home/agent2/fairs/'; DATA = '/home/agent2/fairs-data/'
 def sq(s): return re.sub(r'[^a-z0-9]', '', html.unescape(s).replace('ſ', 's').lower())
 SOURCES = glob.glob(DATA + 'texts/*/text.txt') + [DATA + 'act/section4.xml', DATA + 'witnesses/jones/jones.txt', DATA + 'witnesses/deddington/fairs-1800-1819.txt', DATA + 'wikipedia/michaelmas.wikitext',
-          R + 'expectations-1.md', R + 'who-knows-report.md', R + 'second/second-report.md', R + 'eye/eye-report.md', R + 'referee/blind-answers.txt', R + 'referee/blind-method.md', R + 'referee/reading-report.md', R + 'reader/plain-reader-report.md', R + 'reader2/plain-reader-2-report.md'] + glob.glob(R + 'referee/second-look-report.md') + glob.glob(R + 'referee/last-look-report.md')
+          R + 'expectations-1.md', R + 'who-knows-report.md', R + 'second/second-report.md', R + 'eye/eye-report.md', R + 'referee/blind-answers.txt', R + 'referee/blind-method.md', R + 'referee/reading-report.md', R + 'reader/plain-reader-report.md', R + 'reader2/plain-reader-2-report.md', R + 'reader3/plain-reader-3-report.md'] + glob.glob(R + 'referee/second-look-report.md') + glob.glob(R + 'referee/last-look-report.md')
 def load(p):
     s = re.sub(r'<[^>]+>', ' ', open(p, encoding='utf-8', errors='replace').read())
     if 'blind-answers' in p: s = re.sub(r'(?m)^Q\d+:', ' ', s)                        # its lines begin "Qn:"

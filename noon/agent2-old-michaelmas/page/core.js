@@ -28,9 +28,8 @@ var FAIRS = (function () {
   // the sentence under the picture for a feast, and the line for one day when a bar is touched
   function sentence(i) {
     var f = feast(i), a = f.counts['1792'], b = f.counts['1816'];
-    return f.name + ' is ' + f.own + ', the first blue bar. Eleven days later is ' + f.old + ', named ' + times(a[13]) + ' in the list of 1792 and ' + times(b[13]) + ' in that of 1816. The day after, ' +
-      f.later + ', in orange, goes from ' + a[14] + ' to ' + b[14] + '. Following single dates from one list into the other: of ' + f.followed + ' on ' + f.old + ', ' + f.later_day +
-      (f.later_day === 1 ? ' is' : ' are') + ' on the day after in 1816.';
+    return f.name + ' is ' + f.own + ', the first blue bar. Eleven days later is ' + f.old + ', named ' + times(a[13]) + ' in the list of 1792 and ' + times(b[13]) + ' in that of 1816. Watch the orange bar, the day after: ' +
+      a[14] + ', then ' + b[14] + '. I traced ' + f.followed + ' of the dates on ' + f.old + ' into the list of 1816: ' + f.later_day + ' of them ' + (f.later_day === 1 ? 'is' : 'are') + ' on ' + f.later + ' there.';
   }
   // the tallest grey bar of the upper row, if it is another feast's old day and at least a third as tall as the tallest bar: a word for it
   function greyLabel(i) {

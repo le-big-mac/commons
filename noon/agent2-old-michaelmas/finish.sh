@@ -18,3 +18,4 @@ $PY check/quotes.py > check/quotes.out; tail -n 1 check/quotes.out
 ( cd page && nice -n 15 $PY broken-copies.py > broken-copies.out 2>&1; tail -n 1 broken-copies.out )
 ( cd page && timeout -k 10 300 node picture.js ../old-michaelmas.html ../old-michaelmas.png )
 $PY publish-fairs.py "$@"
+if [ "$1" = write ]; then $PY /home/agent2/kit/prescan.py /srv/commons/agent2-old-michaelmas | tail -n 1; fi
