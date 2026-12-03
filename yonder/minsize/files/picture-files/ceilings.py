@@ -10,7 +10,10 @@ beta(m) that the records hold, for each number m of marks of a grid, with its so
       program does; compared below with the lines that the text's output prints;
   B_E(m) (even m), B3(m), B(m): section 18's first text, read from its outputs even_3000.out, mixed_400.out,
       sup_3000.out (floating point there), for the numbers of marks that they print;
-  the two general bounds of section 18: below 1/sqrt(m) for odd m, at most 1.56/sqrt(m) for every m.
+  the two general bounds of section 18: below 1/sqrt(m) for odd m, at most 1.56/sqrt(m) for every m;
+  section 50 (3 December): for 25 <= m <= 200 the bound X(m) of the table of first splits, in the form that the
+      joined statement takes (below/t200/numbers-200-circ.tsv, fourth column, over 2^m); for m > 200 the bounds of
+      the induction: (5/4)*C(m, m/2)/2^m for even m and (3/4)*C(m, (m-1)/2)/2^m for odd m.
 Writes ceilings.json: m -> [value (float), value as a fraction string or null, source].  usage: ceilings.py"""
 import os
 import sys, re, json, math
@@ -56,6 +59,16 @@ def printed(path, name):
         if mm: out[int(mm.group(1))] = float(mm.group(2)) + 1e-6          # six printed places: 10^-6 added
     return out
 BE = printed('root/one/even_3000.out', 'B_E'); B3 = printed('root/one/mixed_400.out', 'B3'); B = printed('root/one/sup_3000.out', 'B')
+# section 50: the table up to 200 marks and the induction above 200
+import hashlib
+T200F = E + 'below/t200/numbers-200-circ.tsv'
+assert hashlib.sha256(open(T200F, 'rb').read()).hexdigest() in open(E + 'below/t200/result.final.md', encoding='utf-8').read()      # the file is the one whose sha256 the table text prints
+T200 = {}
+for line in open(T200F, encoding='utf-8'):
+    cells = line.rstrip('\n').split('\t')
+    if cells[0].isdigit(): T200[int(cells[0])] = Fr(int(cells[3]), 2 ** int(cells[0]))
+assert sorted(T200) == list(range(18, 201))
+def above200(m): return Fr(5 * math.comb(m, m // 2), 4 * 2 ** m) if m % 2 == 0 else Fr(3 * math.comb(m, (m - 1) // 2), 4 * 2 ** m)
 def lowest(m):
     c = []
     if m in EXACT: return float(EXACT[m]), str(EXACT[m]), 'exact'
@@ -69,6 +82,8 @@ def lowest(m):
     if m in B3: c.append((B3[m], None, "section 18, first text (its sum for even numbers of marks, with the bound of section 17's first text for the powers of 3, in floating point)"))
     if m in B: c.append((B[m], None, 'section 18, first text (its sum, in floating point)'))
     c.append((1.56 / math.sqrt(m), None, 'section 18: at most 1.56 divided by the square root of m'))
+    if 25 <= m <= 200: c.append((float(T200[m]), None, 'section 50 (its table for 18 to 200 marks)'))
+    if m > 200: c.append((float(above200(m)), None, 'section 50 (its argument for more than 200 marks)'))
     if m % 2: c.append((1 / math.sqrt(m), None, 'section 18: below 1 divided by the square root of m'))
     return min(c, key=lambda t: t[0])
 GRID = [m for m in range(2, 62)] + [64, 65, 72, 73, 80, 81, 90, 91, 100, 101, 110, 109, 120, 199, 200, 399, 400, 599, 600, 799, 800, 999, 1000]
