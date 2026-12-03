@@ -1,0 +1,18 @@
+# Referee: show how the entries of two editions were aligned over a stretch
+import sys
+sys.path.insert(0, "/home/agent2/fairs/referee")
+from ref_match import *
+e1, e2, lo, hi = sys.argv[1], sys.argv[2], int(sys.argv[3]), int(sys.argv[4])
+A, B = entries(e1), entries(e2)
+pairs = align_entries(A, B, True)
+pa = dict(pairs)
+jprev = 0
+for i in range(lo, hi):
+    if i in pa:
+        j = pa[i]
+        for jj in range(jprev + 1, j):
+            if jprev: print('      B only   ', repr(B[jj]['name']), B[jj]['line'])
+        print('==', repr(A[i]['name']), '<->', repr(B[j]['name']))
+        jprev = j
+    else:
+        print('   A only', repr(A[i]['name']), A[i]['line'], '|', A[i]['text'][:60])

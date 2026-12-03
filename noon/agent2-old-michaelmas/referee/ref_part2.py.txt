@@ -1,0 +1,37 @@
+# Referee: a rough cross-check from PART 2 (the monthly list): how many places stand under "10." and "11." of October and
+# "29." of September.  Part 2 lists only fairs ON a day (those reckoned from a day are under "Moveable Fairs").
+import sys, re
+sys.path.insert(0, "/home/agent2/fairs/referee")
+from ref_parse import D, BOUNDS
+def lines(ed):
+    return open(D + f'edition-{ed}.txt', encoding='utf-8', errors='replace').read().split('\n')
+def month_section(L, start, name_re, next_re):
+    a = next(i for i in range(start, len(L)) if re.search(name_re, L[i]) and len(L[i].strip()) < 30 and not re.search('Moveable|Fairs in', L[i]))
+    b = next(i for i in range(a + 1, len(L)) if re.search(next_re, L[i]))
+    return a, b
+def day_block(L, a, b, day):
+    out = []; on = False
+    for i in range(a, b):
+        s = L[i].strip()
+        m = re.match(r'^[^A-Za-z0-9]{0,3}(\d{1,2})[\.,\-]?\s+(?=[A-Z])', s)
+        if m:
+            on = (int(m.group(1)) == day)
+            if on: s = s[m.end():]
+        if on and s and not re.search(r'FAIRS|LIST|Owen|OWEN', s):
+            out.append(s)
+    t = ' '.join(out)
+    t = re.sub(r'\([^)]*\)', '', t)
+    names = [x for x in re.split(r'[,\.;]', t) if re.search(r'[A-Za-z]{3}', x)]
+    return len(names), t
+for ed in ('1783', '1792', '1816'):
+    L = lines(ed); st = BOUNDS[ed][1]
+    try:
+        a, b = month_section(L, st, r'^\W*S\s*E\s*P\s*T|SEPTEMBER|SzeTEM|SEPTEM', r'Moveable Fairs')
+        n29, t29 = day_block(L, a, b, 29)
+        a2, b2 = month_section(L, b, r'OCTOBER|O\s*C\s*T\s*O\s*B|Ocro|OcTo', r'Moveable Fairs')
+        n10, t10 = day_block(L, a2, b2, 10); n11, t11 = day_block(L, a2, b2, 11)
+        print(ed, 'part 2: Sept 29 places', n29, '| Oct 10 places', n10, '| Oct 11 places', n11, '| section lines', a + 1, b + 1, a2 + 1, b2 + 1)
+        if len(sys.argv) > 1:
+            print('   10:', t10[:1500]); print('   11:', t11[:900])
+    except StopIteration:
+        print(ed, 'section not found')

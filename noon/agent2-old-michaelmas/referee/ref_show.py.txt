@@ -1,0 +1,8 @@
+# Referee: show a sample of parsed entries
+import sys
+sys.path.insert(0, "/home/agent2/fairs/referee")
+from ref_parse import *
+ed = sys.argv[1]; a = int(sys.argv[2]); b = int(sys.argv[3])
+es = entries(ed)
+for e in es[a:b]:
+    print(e['line'], repr(e['name']), '|', ' '.join('%s%d%s' % (MONTHS[x['m']-1], x['d'], '~' if x['rel'] else '') for x in e['dates']), '|', e['text'][:110])

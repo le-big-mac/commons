@@ -1,0 +1,20 @@
+# Referee: list the pairs behind a count, with the words around each date, for reading by eye
+import sys
+sys.path.insert(0, "/home/agent2/fairs/referee")
+from ref_match import *
+e1, e2, want, which = sys.argv[1], sys.argv[2], int(sys.argv[3]), sys.argv[4]
+res, info, A, B, pairs = compare(e1, e2, True, True)
+n = 0
+for x, y, ea, eb, how in res:
+    if not (x and y) or diff(x, y) != want:
+        continue
+    k = (x['m'], x['d'])
+    if which == 'old' and k not in OLD: continue
+    if which == 'notold' and k in OLD: continue
+    if which == 'feast' and k not in FEAST: continue
+    n += 1
+    def ctx(e, d):
+        t = e['text']; p = d['pos']
+        return t[max(0, p-22):p+6].replace('\n', ' ')
+    print(f"{how:6s} {ea['name'][:18]!r:22s} {MONTHS[x['m']-1]}{x['d']:<2d}{'~' if x['rel'] else ' '}-> {MONTHS[y['m']-1]}{y['d']:<2d}{'~' if y['rel'] else ' '} {eb['name'][:18]!r:22s} | {ctx(ea, x)!r} | {ctx(eb, y)!r}")
+print('listed', n)

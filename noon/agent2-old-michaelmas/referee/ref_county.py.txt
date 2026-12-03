@@ -1,0 +1,13 @@
+# Referee: old-day pairs (same day / one day later) of 1792 against 1816 whose 1792 entry lies in a given line range
+import sys
+sys.path.insert(0, "/home/agent2/fairs/referee")
+from ref_match import *
+lo, hi = int(sys.argv[1]), int(sys.argv[2])
+res, info, A, B, pairs = compare('1792', '1816', True, True)
+c = collections.Counter()
+for x, y, ea, eb, how in res:
+    if x and (x['m'], x['d']) in OLD and lo <= ea['line'] <= hi:
+        dd = diff(x, y) if y else None
+        c['unpaired' if dd is None else ('same' if dd == 0 else ('+1' if dd == 1 else 'other'))] += 1
+        print(ea['line'], repr(ea['name'][:20]), MONTHS[x['m']-1], x['d'], '->', (MONTHS[y['m']-1], y['d']) if y else None, how)
+print(dict(c))

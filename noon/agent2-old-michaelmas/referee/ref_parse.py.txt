@@ -1,0 +1,257 @@
+# Referee's blind recount: parser for part 1 of the four OCR texts of Owen's Book of Fairs.
+# Written from the rules in the brief and questions.md only.  Reads the texts as data; executes nothing from them.
+import re, difflib, collections
+
+D = '/home/agent2/fairs/referee/'
+# part 1 = from the "Shire of ANGLESEY" heading to the heading of the monthly list (line numbers found by eye)
+BOUNDS = {'1780': (595, 6078), '1783': (459, 5577), '1792': (491, 7036), '1816': (389, 5727)}
+
+MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec']
+MLEN = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
+FULL = {'january': 1, 'february': 2, 'march': 3, 'april': 4, 'may': 5, 'june': 6, 'july': 7, 'august': 8,
+        'september': 9, 'october': 10, 'november': 11, 'december': 12}
+# short forms and OCR variants, lower-cased, long s already turned to s
+VAR = {
+    'jan': 1, 'tan': 1, 'jau': 1, 'janu': 1,
+    'feb': 2, 'eb': 2, 'fcb': 2, 'fed': 2, 'feh': 2, 'febr': 2,
+    'mar': 3, 'marcli': 3, 'mareh': 3, 'marcb': 3, 'march': 3, 'mach': 3, 'arch': 3,
+    'apr': 4, 'apri': 4, 'aprii': 4, 'apiil': 4, 'aprl': 4, 'pril': 4, 'apil': 4, 'aptil': 4,
+    'may': 5, 'nay': 5, 'iniay': 5, 'ay': 5, 'mav': 5, 'maj': 5, 'mey': 5, 'iay': 5,
+    'jun': 6, 'jane': 6, 'une': 6, 'juue': 6, 'jnne': 6, 'jure': 6, 'juns': 6, 'juxe': 6,
+    'jul': 7, 'joly': 7, 'jaly': 7, 'uly': 7, 'juiy': 7, 'aly': 7, 'jnly': 7, 'julv': 7, 'ju1y': 7, 'jolly': 7, 'iuly': 7, 'tuly': 7,
+    'aug': 8, 'avg': 8, 'ang': 8, 'augult': 8, 'auguft': 8, 'gult': 8, 'gust': 8, 'avgust': 8, 'aag': 8, 'ag': 8, 'aog': 8, 'aug1': 8,
+    'auguit': 8, 'augoft': 8, 'augst': 8, 'augult': 8, 'auguſt': 8, 'ug': 8, 'aus': 8, 'auj': 8, 'aiig': 8, 'aufr': 8,
+    'sept': 9, 'sep': 9, 'ept': 9, 'tember': 9, 'pt': 9, 'sepr': 9, 'scpt': 9, 'sepf': 9, 'fept': 9, 'sopt': 9, 'seot': 9, 'sent': 9, 'spt': 9, 'sepl': 9,
+    'oct': 10, 'od': 10, 'oq': 10, 'o&': 10, 'oc': 10, 'ott': 10, 'oa': 10, 'ok': 10, 'tober': 10, 'ur': 10, 'gh': 10, 'ct': 10,
+    'oft': 10, 'ot': 10, 'ox': 10, '0d': 10, 'oet': 10, 'ocl': 10, 'oci': 10, 'ocf': 10, 'ocr': 10, 'oh': 10, 'ob': 10, 'oo': 10, 'og': 10, 'od:': 10,
+    '0ct': 10, 'oet.': 10, 'oqt': 10, 'odt': 10, 'on': None,
+    'nov': 11, 'ov': 11, 'nor': 11, 'noy': 11, 'nev': 11, 'now': 11, 'nav': 11, 'ncv': 11, 'nov.': 11, 'no\\^': 11, 'nuv': 11, 'kov': 11, 'xov': 11,
+    'dec': 12, 'dee': 12, 'dcc': 12, 'ec': 12, 'dsc': 12, 'der': 12, 'deo': 12, 'bec': 12, 'drc': 12,
+}
+CASE_VAR = {'OR': 10, 'Or': 10, 'OS': None, 'On': None, 'Old': None, 'Of': 10, 'ON': 10}   # case-sensitive ones ("or" the word is not October)
+
+CANON = [('jan', 1), ('feb', 2), ('march', 3), ('mar', 3), ('april', 4), ('may', 5), ('june', 6), ('july', 7), ('aug', 8), ('august', 8),
+         ('sept', 9), ('oct', 10), ('nov', 11), ('dec', 12)]
+STOP = set('''day and for the any not all fat fair cattle horses sheep toys ditto days say way hay lay pay near nor now new one two
+june july may march april mare mares each much such sort sorts set get let yet met lent kept sent rent step deep jury only duly
+fully truly holy ash aug oct nov dec jan feb sept apr mart maze male made make name came game same lane cane lace date late fate
+mark market mary man men van can ran fan dean lead meal real seal deal oxen oak oat oats out our old oil ore owe own decl
+neat next note noon none noted fen few fee fed feu web ebb junk jump just jug jay joy jar jam jaw'''.split())
+
+def month_of(tok, fuzzy=True):
+    """month number for a token that stands directly before a day number, or None"""
+    t0 = tok.strip('.,;:\'"*|()[]{}-_ ')
+    if t0 in CASE_VAR:
+        return CASE_VAR[t0]
+    t = t0.lower().replace('ſ', 's')
+    if t in FULL:
+        return FULL[t]
+    if t in VAR:
+        return VAR[t]
+    if len(t) >= 5 and t0[:1].isupper() or len(t) >= 6:
+        best = difflib.get_close_matches(t, list(FULL), n=1, cutoff=0.74)
+        if best:
+            return FULL[best[0]]
+    # any short token O?? / 0?? with a capital O is taken for Oct. (OR. Od. OQ. O&. Ock. Odd. OM. ...)
+    if re.fullmatch(r'[O0][A-Za-z&]{1,3}', t0) and t0 not in ('OS', 'Old', 'On', 'One', 'Our', 'Out', 'Oxen', 'Or'):
+        return 10
+    if fuzzy and re.fullmatch(r'[a-z]{3,6}', t) and t not in STOP:
+        sc = sorted(((difflib.SequenceMatcher(None, t, c).ratio(), k) for c, k in CANON), reverse=True)
+        if sc[0][0] >= 0.66 and (sc[0][0] - max([x[0] for x in sc if x[1] != sc[0][1]] + [0])) >= 0.08:
+            return sc[0][1]
+    return None
+
+DAYFIX = {'zo': 20, 'ro': 10, 'io': 10, 'lo': 10, 'Io': 10, '1o': 10, '1O': 10, 'IO': 10, 'i': 1, 'l': 1, 'I': 1, 'z': 2, 'zi': 21, 'z1': 21,
+          'zz': 22, 'z2': 22, '2z': 22, 'il': 11, 'ii': 11, 'll': 11, 'II': 11, 'Il': 11, 'lI': 11, 'iz': 12, 'lz': 12, 'Iz': 12, '1z': 12,
+          '2o': 20, '2O': 20, '3o': 30, '3O': 30, 'l2': 12, 'I2': 12, 'i2': 12, 'l3': 13, 'I3': 13, 'l4': 14, 'I4': 14, 'l5': 15, 'I5': 15,
+          'l6': 16, 'I6': 16, 'l7': 17, 'I7': 17, 'l8': 18, 'I8': 18, 'l9': 19, 'I9': 19, 'l0': 10, 'I0': 10, 't0': 10, '1l': 11, '1I': 11,
+          '1i': 11, 'l1': 11, 'I1': 11, '2l': 21, '2I': 21, '2i': 21, '3l': 31, '3I': 31, '3r': 31, '3i': 31, '2G': 26, '1G': 16, 'zo.': 20,
+          'z5': 25, 'z3': 23, 'z4': 24, 'z6': 26, 'z7': 27, 'z8': 28, 'z9': 29, 'r': 1, 'r1': 11, '1r': 11, 'r2': 12, 'r3': 13, 'r4': 14,
+          'r5': 15, 'r6': 16, 'r7': 17, 'r8': 18, 'r9': 19, 'g': 9, 'lS': 15, '1S': 15, 'iS': 15, '2S': 25}
+
+def day_of(tok):
+    """(day, strict?) for a token, or None"""
+    t = tok.strip('.,;:\'"*|)]}-_^ ')
+    if re.fullmatch(r'\d{1,2}', t):
+        d = int(t)
+        return (d, True) if 1 <= d <= 31 else None
+    if t in DAYFIX:
+        return (DAYFIX[t], False)
+    return None
+
+def doy(m, d):
+    return sum(MLEN[:m-1]) + d
+
+HEAD_RE = re.compile(r'FAIRS|FAIR[5S]\b|F A I R|L[iI1][sS5ſ] ?[tT]\b|OWEN|Owen|OwEN|OWwRN|OyEx|Owzv|OWIN', re.S)
+
+def part1_lines(ed):
+    lines = open(D + f'edition-{ed}.txt', encoding='utf-8', errors='replace').read().split('\n')
+    a, b = BOUNDS[ed]
+    return [(a + i, s) for i, s in enumerate(lines[a-1:b])]
+
+KEYW = set('''first firſt firft second ſecond fecond third fourth laſt last laft easter eaſter eaſt-er whit whitsun whit-monday whit-tuesday
+holy good ash aſh trinity palm shrove ſhrove monday tuesday tueſday wednesday wedneſday thursday thurſday friday saturday sunday
+old new-year candlemas lady midsummer michaelmas martinmas christmas chriſtmas ascension corpus maundy mid-lent midlent
+every ditto for cattle horſes horses sheep ſheep and of the a an in on at if note all hogs toys pedlary cheese cheeſe before after
+'''.split())
+
+def is_keyword(w):
+    w0 = w.lower().strip('.,;:\'"*-')
+    if w0 in KEYW:
+        return True
+    for k in ('whit', 'easter', 'eaſter', 'holy', 'trinity', 'shrove', 'ſhrove', 'tueſ', 'tues', 'wedn', 'thur', 'frid', 'satur', 'mond', 'sund', 'palm'):
+        if w0.startswith(k):
+            return True
+    return month_of(w) is not None and w0 not in ('may',) or w0 == 'may'
+
+ENTRY_RE = re.compile(r'^([A-Z][A-Za-zſæœ\'’\-]*(?:[ \.]{1,3}[A-Za-zſæœ\'’\-]+){0,4}?)\s*[\*®"\'°•♦^»«,]*\s*([\(\{\[]\s*[0-9A-Za-z^\.:\']{1,6}\s*[\)\}\]\^\-]{0,2}[\.,]?|[\.,])\s*(.*)$')
+DATEISH = re.compile(r'^[^A-Za-z0-9]*([A-Za-zſ&\-]+)')
+
+def entry_start(line):
+    """if the line looks like the start of an entry, return (name, has_distance) else None"""
+    s = re.sub(r'^[^A-Za-z]+', '', line.strip())
+    m = ENTRY_RE.match(s)
+    if not m:
+        return None
+    name, sep, rest = m.group(1), m.group(2), m.group(3)
+    words = name.replace('.', ' ').split()
+    if not words or len(name) < 3:
+        return None
+    if is_keyword(words[0]) and not (words[0].lower().startswith('new') or words[0].lower() in ('st', 'eaſt', 'east', 'eaft', 'old', 'holy', 'good', 'aſh', 'ash', 'lady')):
+        return None
+    if words[0].lower() in KEYW and words[0].lower() not in ('st', 'old', 'holy', 'ash', 'aſh', 'good', 'lady'):
+        return None
+    if sep[0] in '({[':
+        return (name, True)
+    # plain "Name. " : what follows must look like the start of a list of dates
+    m2 = DATEISH.match(rest)
+    if not m2:
+        return None
+    w = m2.group(1)
+    if is_keyword(w) and w.lower() not in ('for', 'cattle', 'and', 'of', 'the', 'a', 'an', 'in', 'on', 'at', 'if', 'note', 'all', 'hogs', 'toys',
+                                           'pedlary', 'cheese', 'cheeſe', 'horſes', 'horses', 'sheep', 'ſheep', 'ditto', 'before', 'after'):
+        if len(words) <= 4 and all(not is_keyword(x) or x.lower() in ('st', 'new', 'old', 'in', 'on', 'the', 'of', 'near', 'holy', 'ash', 'lady', 'good') for x in words[:1]):
+            return (name, False)
+    return None
+
+def prep(text):
+    """a month glued to its day ("July7", "May6") gets a space"""
+    return re.sub(r"\b(Jan|Feb|March|April|May|June|July|Aug|Sept|Oct|Nov|Dec|Auguſt|August)([\.,']?)(\d)", r"\1\2 \3", text)
+
+TOK_RE = re.compile(r"[A-Za-zſæœ&0-9\\^']+|[\.,;:\(\)]")
+REL = ('before', 'after', 'beſore', 'aſter', 'afrer', 'beſore', 'preceding', 'following', 'next', 'nearest', 'neareſt', 'bef', 'aft', 'betore', 'befcre')
+
+def dates_in(text):
+    """list of dicts: m, d, strict (digits read as printed), rel (reckoned from the day), pos"""
+    toks = [(m.group(0), m.start()) for m in TOK_RE.finditer(text)]
+    out = []
+    i = 0
+    n = len(toks)
+    while i < n:
+        t, pos = toks[i]
+        mo = month_of(t) if t not in '.,;:()' else None
+        if mo is None:
+            i += 1
+            continue
+        j = i + 1
+        while j < n and toks[j][0] in '.,;:' and j - i <= 2:
+            j += 1
+        if j >= n:
+            break
+        dd = day_of(toks[j][0])
+        if dd is None or (j > 0 and toks[j-1][0] == '('):
+            i += 1
+            continue
+        # reckoned from?  look back a few tokens
+        back = [x[0].lower().replace('ſ', 's') for x in toks[max(0, i-3):i]]
+        rel = any(b in REL or b.startswith('befor') or b.startswith('after') for b in back[-2:])
+        days = []
+        d, strict = dd
+        # a day split in two: "2 5," -> 25
+        if strict and d <= 3 and j + 1 < n and re.fullmatch(r'\d', toks[j+1][0]) and toks[j+1][1] - toks[j][1] <= 3 \
+                and (j + 2 >= n or toks[j+2][0] in '.,;:' ) and d * 10 + int(toks[j+1][0]) <= 31:
+            d = d * 10 + int(toks[j+1][0])
+            strict = False
+            j += 1
+        days.append((d, strict, toks[j][1]))
+        k = j + 1
+        # continuation: ", 15" or "and 21" or "& 6" (only numbers, and not when a month word follows the number)
+        while k + 1 < n:
+            sep = toks[k][0]
+            if sep in (',', 'and', '&'):
+                kk = k + 1
+                if sep == ',' and kk < n and toks[kk][0] in ('and', '&'):
+                    kk += 1
+                if kk < n and re.fullmatch(r'\d{1,2}', toks[kk][0]) and 1 <= int(toks[kk][0]) <= 31:
+                    nxt = toks[kk+1][0] if kk + 1 < n else ''
+                    # the next token must close the number: punctuation or "and"/"for"-like word, not a market letter like "S."
+                    if nxt in ('.', ',', ';', ':', 'and', '&', 'for', 'cattle') or nxt == '':
+                        d2 = int(toks[kk][0])
+                        if d2 > days[-1][0]:
+                            days.append((d2, True, toks[kk][1]))
+                            k = kk + 1
+                            continue
+            break
+        for idx, (d, strict, p) in enumerate(days):
+            if d <= MLEN[mo-1] or (mo == 2 and d == 29):
+                out.append(dict(m=mo, d=d, strict=strict, rel=rel, cont=idx > 0, pos=p))
+        i = k if len(days) > 1 else j + 1
+    return out
+
+def norm_name(s):
+    s = s.lower().replace('ſ', 's').replace('æ', 'w').replace('œ', 'oe')
+    return re.sub(r'[^a-z]', '', s)
+
+def entries(ed):
+    """split part 1 into entries: list of dict(name, nname, line, text, dates)"""
+    ents = []
+    cur = None
+    for ln, s in part1_lines(ed):
+        if HEAD_RE.search(s) and len(s) < 60:
+            continue
+        if re.search(r'Sends?|Members?|SHIRE\b|^\s*Shire of', s) and len(s) < 60 and not re.search(r'\d', s.replace('1', '').replace('2', '')):
+            # county heading lines: end the running entry
+            if cur:
+                cur = None
+            continue
+        st = entry_start(s)
+        if st:
+            cur = dict(name=st[0], nname=norm_name(st[0]), line=ln, text=s.strip(), dist=st[1])
+            ents.append(cur)
+        elif cur is not None:
+            t = s.strip()
+            if cur['text'].endswith('-') and t[:1].islower():
+                cur['text'] = cur['text'][:-1] + t
+            else:
+                cur['text'] += ' ' + t
+        else:
+            if s.strip():
+                cur = dict(name='', nname='', line=ln, text=s.strip(), dist=False)
+                ents.append(cur)
+    for e in ents:
+        e['text'] = prep(e['text'])
+        e['dates'] = dates_in(e['text'])
+    return ents
+
+def whole_dates(ed):
+    """dates read from the whole of part 1 without splitting into entries (for Q1, Q2)"""
+    buf = ''
+    for ln, s in part1_lines(ed):
+        if HEAD_RE.search(s) and len(s) < 60:
+            continue
+        t = s.strip()
+        if buf.endswith('-') and t[:1].islower():
+            buf = buf[:-1] + t
+        else:
+            buf += ' ' + t
+    buf = prep(buf)
+    return dates_in(buf), buf
+
+if __name__ == '__main__':
+    for ed in BOUNDS:
+        es = entries(ed)
+        nd = sum(len(e['dates']) for e in es)
+        wd, _ = whole_dates(ed)
+        print(ed, 'entries', len(es), 'with distance', sum(e['dist'] for e in es), 'unnamed', sum(1 for e in es if not e['name']),
+              'dates in entries', nd, 'dates in whole text', len(wd), 'strict', sum(x['strict'] for x in wd), 'reckoned', sum(x['rel'] for x in wd),
+              'continuation', sum(x['cont'] for x in wd))

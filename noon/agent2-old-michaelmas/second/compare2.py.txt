@@ -1,0 +1,418 @@
+#!/usr/bin/env python3
+"""compare2.py EDITION_A.txt EDITION_B.txt OUT.csv [CONTEXT.txt]
+
+WHAT I CHOSE AND WHY.  Part 1 of each edition is cut into ENTRIES (a line that opens
+with a place name followed by a miles bracket or by a full stop and a date); the two
+lists of entries, which stand in the same alphabetical order, are aligned by the
+spelling of the place name (one order-keeping fuzzy alignment of the whole list, helped by
+shared dates).  Inside a matched pair of entries the dates are
+aligned in order: dates equal in month, day and kind are matched first (longest common
+subsequence), and a date that DIFFERS is paired only when, between two equal
+neighbours, both editions have the same number of left-over dates with the same months
+and kinds in the same order -- so a date dropped or added in one edition leaves its
+neighbours unmatched instead of pairing "May 12" with a different fair on "May 13".
+I chose this over aligning the raw texts because the italic place names and the digits
+are both badly read: an alignment that leans on the digits can slide by one date, while
+this one can lose matches (a missed entry head, an unread month) but has to see the
+same place, the same month and the same count before it reports a changed day.
+Where a line inside an entry looks as if another entry begins there under a name I
+could not read, every date from that line to the next recognised head is left out.
+
+Columns: place_a, month_a (1-12), day_a, relative_a, month_b (1-12), day_b.
+The texts are read as data only.  Optional fourth argument: a file that receives, for
+every matched date whose day differs, the words of both entries.
+"""
+import csv
+import re
+import sys
+from difflib import SequenceMatcher
+
+MONTH_PATTERNS = [
+    (1, r'Jan(?:uary)?'), (2, r'Feb(?:ruary)?'), (3, r'Mar(?:ch)?'), (4, r'Apr(?:il)?'),
+    (5, r'May'), (6, r'June?|Jane'), (7, r'July|Jaly|Joly'),
+    (8, r'Aug(?:u[ſs]t|ult)?|Avg(?:u[ſs]t)?|Ang'), (9, r'Sep(?:t(?:ember)?)?'),
+    (10, r'Oct(?:ober)?|O[cdtRAKX&8]{1,2}'), (11, r'Nov(?:ember)?'),
+    (12, r'Dec(?:ember)?|Dee'),
+]
+STANDARD = {'jan': 1, 'feb': 2, 'mar': 3, 'apr': 4, 'may': 5, 'jun': 6, 'jul': 7,
+            'aug': 8, 'sep': 9, 'oct': 10, 'nov': 11, 'dec': 12}
+MONTH_RE = re.compile(
+    r'(?<![A-Za-zſ])(?:' + '|'.join('(?P<m%d>%s)' % (n, p) for n, p in MONTH_PATTERNS)
+    + r'|(?P<lc>january|february|march|april|june|july|august|auguſt|september|october|november|december))'
+    + r'(?![A-Za-zſ])')
+# what may stand between the month and its day
+DAY_RE = re.compile(r'\s*[.,:;]?\s*(?P<tok>[0-9A-Za-z]{1,3})(?![0-9A-Za-zſ])')
+MORE_DAY_RE = re.compile(r'\s*(?:,\s*(?:and\s+)?|\s+and\s+|\s*&\s*)(\d{1,2})(?![0-9A-Za-zſ)])')
+LOOKALIKE = set('zogiIlqOSsaTtrBc')
+WEEKDAY = r'(?:Mon|Tue[ſs]|Wedne[ſs]|Thur[ſs]|Fri|Satur|Sun)day|Tue[ſs]\.|Mond\.|Thur[ſs]\.'
+DATEISH_RE = re.compile(
+    r'(?:' + MONTH_RE.pattern + r')[.,:]?\s*\w|' + WEEKDAY
+    + r'|Fir[ſs]t\b|Second\b|Third\b|Fourth\b|La[ſs]t\b|Whit[- ⸗]?\s?(?:Mon|Tue|Wed|Thur|Fri|Sat|Sun|[ſs]un|week)'
+    + r'|Ea[ſsf]ter|Holy[- ]?\s?Thur|A[ſs]h[- ]?\s?Wed|A[ſs]cen[ſs]ion|Trinity|Palm[- ]|Good[- ]Fri|Shrove|Mid[- ]?[Ll]ent'
+    + r'|Rogation|Corpus|Lady[- ]day|Michaelmas|Candlemas|Chri[ſs]tmas|Old\s+(?:St|Mich|May|Mid|Lady|Chri)|St\.\s?\w+[- ]day')
+NOT_A_NAME_START = re.compile(r'^(?:' + DATEISH_RE.pattern + r'|Ditto\b|Sends\b)')
+SMALL_WORDS = {'near', 'in', 'on', 'upon', 'le', 'la', 'de', 'the', 'of', 'by', 'under',
+               'super', 'cum', 'juxta', 'iſle', 'isle', 'fair', 'bridge', 'hill', 'green',
+               'heath', 'end', 'croſs', 'cross', 'town', 'ſtreet', 'street', 'chapel'}
+BRACKET_HEAD_RE = re.compile(r'^(?P<name>.{0,45}?)\s*\(\s*\d{1,3}\s*[\d ]{0,3}\)?\s*[.,:;]?\s')
+PLAIN_HEAD_RE = re.compile(
+    r'^(?P<name>[A-Z][A-Za-zſ\'’\-]{1,}(?:[ ,.:\-]{1,2}[A-Za-zſ\'’\-]+){0,5}?)\s*\**\s*(?P<junk>[\d()]{0,6})\s*(?P<delim>[.,:])\s+(?=' + DATEISH_RE.pattern + r')')
+CALENDAR_WORDS = ['easter', 'trinity', 'whitsun', 'whitsunweek', 'whitmonday', 'whittuesday',
+                  'holythursday', 'ashwednesday', 'ascension', 'ascensionday', 'michaelmas',
+                  'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday',
+                  'january', 'february', 'march', 'april', 'june', 'july', 'august',
+                  'september', 'october', 'november', 'december', 'sept', 'lent', 'midlent',
+                  'palmsunday', 'goodfriday', 'shrovetuesday', 'first', 'second', 'third',
+                  'fourth', 'last', 'ditto', 'cattle', 'horses', 'sheep', 'trinitysunday',
+                  'trinitymonday', 'eastermonday', 'eastertuesday']
+
+
+def like_calendar_word(word):
+    w = letters(word)
+    return any(abs(len(w) - len(c)) <= 1 and SequenceMatcher(None, w, c).ratio() >= 0.72
+               for c in CALENDAR_WORDS)
+
+
+def read_text(path):
+    with open(path, encoding='utf-8', errors='replace') as f:
+        return f.read().splitlines()
+
+
+def letters(s):
+    return re.sub(r'[^a-z]', '', s.lower().replace('ſ', 's'))
+
+
+def find_part1(lines):
+    """Part 1 runs from the first 'Sends ... Member' line (or, failing that, the first
+    line that looks like an entry) to the monthly list.  The monthly list is known by a
+    heading if the heading can be read, and otherwise by its layout: of forty lines,
+    seven or more begin with a day number and a capital letter and ten or fewer hold a
+    month with a figure."""
+    start = None
+    for i, ln in enumerate(lines):
+        if re.search(r'Sends\b.{0,25}Member', ln, re.I):
+            start = i
+            break
+    if start is None:
+        for i, ln in enumerate(lines):
+            if BRACKET_HEAD_RE.match(ln.strip(' |')) and MONTH_RE.search(ln):
+                start = i
+                break
+    if start is None:
+        start = 0
+    else:
+        # back up to the county heading, which stands a few lines above 'Sends'
+        start = max(0, start - 4)
+    end = len(lines)
+    for i in range(start + 50, len(lines)):
+        up = re.sub(r'[^A-Z]', '', lines[i])
+        if len(lines[i]) < 40 and up and (
+                SequenceMatcher(None, up, 'MONTHLYLIST').ratio() >= 0.8
+                or 'MONTHLYLIST' in up):
+            end = i
+            break
+    idx = [i for i in range(start + 50, end) if lines[i].strip()]
+    dayled = [bool(re.match(r'^\W{0,4}\d{1,2}\s?[.,]\s+[A-Z]', lines[i])) for i in idx]
+    hasdate = [bool(MONTH_RE.search(lines[i]) and re.search(r'[A-Za-z]\W{0,3}\d', lines[i])) for i in idx]
+    W = 40
+    for k in range(0, max(0, len(idx) - W)):
+        if dayled[k] and sum(dayled[k:k + W]) >= 7 and sum(hasdate[k:k + W]) <= 10:
+            end = min(end, max(start, idx[k] - 3))
+            break
+    return start, end
+
+
+def parse_dates(text):
+    """Dates (month, day or None if the day cannot be read, relative flag, position)."""
+    out = []
+    pos = 0
+    prev_end = 0
+    while True:
+        m = MONTH_RE.search(text, pos)
+        if not m:
+            break
+        pos = m.end()
+        month = None
+        for n, _ in MONTH_PATTERNS:
+            if m.group('m%d' % n):
+                month = n
+        if month is None:
+            month = STANDARD[m.group('lc')[:3]]
+        d = DAY_RE.match(text, m.end())
+        if not d:
+            continue
+        tok = d.group('tok')
+        day = None
+        dm = re.fullmatch(r'(\d{1,2})(st|d|nd|rd|th)?', tok)
+        if dm and 1 <= int(dm.group(1)) <= 31:
+            day = int(dm.group(1))
+            if re.match(r'\s[0-9Il][,.;\s]', text[d.end():d.end() + 3]):
+                day = None      # 'March 2 5,' : one number read as two; which, I cannot say
+        elif (len(tok) <= 2 and all(c.isdigit() or c in LOOKALIKE for c in tok)
+              and text[d.end():d.end() + 1] in (',', '.', ';')
+              and (any(c.isdigit() for c in tok) or tok in ('zo', 'z', 'g', 'i', 'I', 'l', 'q', 'io', 'ro', 'to', 'lo'))):
+            day = None          # a day is printed here but cannot be read: keep its place
+        elif re.match(r'\d', tok):
+            day = None
+        else:
+            continue            # 'May fair', 'firſt Tueſday in June, ...': no day
+        between = text[prev_end:m.start()][-60:]
+        rel = 1 if is_relative(between) else 0
+        out.append([month, day, rel, m.start()])
+        pos = d.end()
+        prev_end = pos
+        last = day
+        while last is not None:
+            e = MORE_DAY_RE.match(text, pos)
+            if not e or not (last < int(e.group(1)) <= 31):
+                break
+            last = int(e.group(1))
+            out.append([month, last, rel, e.start(1)])
+            pos = e.end()
+            prev_end = pos
+    return out
+
+
+REL_WORD = re.compile(r'(?<![A-Za-zſ])(?:before|after|aſter|preceding|following|next|neareſt|nearest)(?![A-Za-zſ])', re.I)
+
+
+def is_relative(between):
+    """'Tueſday before Oct. 10', 'Thurſday before Old St. Michael, O. S. Oct. 10':
+    relative.  'Wedneſday after Trinity, Oct. 23': two fairs, the second not relative."""
+    found = list(REL_WORD.finditer(between))
+    if not found:
+        return False
+    rest = between[found[-1].end():]        # the LAST such word ('Eaſter' holds no 'aſter')
+    if re.search(r'\d', rest):
+        return False
+    rest = re.sub(r'-\s+', '', rest)                                     # Mi- chael
+    rest = re.sub(r'[,.]?\s*[ON0]\.?\s*[S8]\.?[,.]?\s*$', '', rest)      # O. S. / N. S.
+    if ',' in rest or ';' in rest:
+        return False
+    # nothing but a feast's name may stand between 'before'/'after' and the month
+    return re.fullmatch(r'[\s\-_|]*(?:the\s+)?(?:(?:[A-Z][A-Za-zſ\'’.\-]*|old|new|a|à|of|the|day)[\s\-_|]*){0,5}', rest) is not None
+
+
+def clean_name(s):
+    s = re.sub(r'[*|_"“”]+', ' ', s)
+    s = re.sub(r'^[^A-Za-zſ]+', '', s)
+    s = re.sub(r'[^A-Za-zſ\'’)]+$', '', s)
+    return re.sub(r'\s+', ' ', s).strip()
+
+
+def head_of(line):
+    """The place name if this line opens an entry, else None."""
+    s = re.sub(r'^[^A-Za-zſ(]+', '', line)
+    if not s:
+        return None
+    m = BRACKET_HEAD_RE.match(s)
+    if m:
+        name = m.group('name')
+        if (not MONTH_RE.search(name) and not re.search(r'\d', name)
+                and not NOT_A_NAME_START.match(name) and len(letters(name)) >= 3
+                and not re.search(r'\b(?:for|and|cattle|ditto|year)\b', name)):
+            return clean_name(name)
+    m = PLAIN_HEAD_RE.match(s)
+    if m:
+        name = m.group('name')
+        if NOT_A_NAME_START.match(name) or MONTH_RE.match(name):
+            return None
+        words = re.findall(r'[A-Za-zſ\'’\-]+', name)
+        if len(words[0]) < 3 and words[0] != 'St':
+            return None
+        if like_calendar_word(words[0]) or like_calendar_word(name):
+            return None
+        if m.group('delim') == ',' and (m.group('junk') or len(letters(name)) < 5
+                                        or not re.match(MONTH_RE.pattern + r'[.,:]?\s*\d', s[m.end():])):
+            return None
+        for w in words[1:]:
+            if not (w[0].isupper() or w.lower() in SMALL_WORDS):
+                return None
+        return clean_name(name)
+    return None
+
+
+def suspect_start(line):
+    """A line that is not a recognised entry head but may still open an entry (its
+    name misread): it begins with a capital that is no month, weekday or feast, and
+    holds a date.  The dates from such a line to the next recognised head are left
+    out altogether, since they may belong to another place."""
+    s = re.sub(r'^[^A-Za-zſ]+', '', line)
+    if not s or not s[0].isupper():
+        return False
+    if re.match(r'(?:Th|[MTWFS])\.(?:\s|$)', s):          # market-day letters
+        return False
+    if MONTH_RE.match(s) or NOT_A_NAME_START.match(s):
+        return False
+    first = re.match(r'[A-Za-zſ\'’\-]+', s).group(0)
+    if like_calendar_word(first):
+        return False
+    return bool(re.search('(?:' + MONTH_RE.pattern + r')[.,:;]?\s*[0-9A-Za-z]{0,2}\d', s) or DATEISH_RE.search(s))
+
+
+def entries_of(lines):
+    ents = []
+    cur = None
+    for ln in lines:
+        ln = ln.strip()
+        if not ln:
+            continue
+        h = head_of(ln)
+        if h is not None:
+            cur = {'name': h, 'key': letters(h), 'lines': [ln], 'tail': [], 'cut': False}
+            ents.append(cur)
+        elif cur is not None:
+            if not cur['cut'] and suspect_start(ln):
+                cur['cut'] = True          # an entry may begin here that I could not name
+            if cur['cut']:
+                cur['tail'].append(ln)
+            else:
+                cur['lines'].append(ln)
+    for e in ents:
+        text = ''
+        for ln in e['lines']:
+            if text.endswith('-') and ln[:1].islower():
+                text = text[:-1] + ln          # a word broken at the line's end
+            else:
+                text = (text + ' ' + ln) if text else ln
+        e['text'] = text
+        e['dates'] = parse_dates(text)
+        e['set'] = {(d[0], d[1]) for d in e['dates'] if d[1] is not None}
+    return ents
+
+
+def pair_score(a, b, cache):
+    k = (id(a), id(b))
+    if k in cache:
+        return cache[k]
+    ka, kb = a['key'], b['key']
+    if not ka or not kb or 2.0 * min(len(ka), len(kb)) / (len(ka) + len(kb)) < 0.5:
+        nr = 0.0
+    elif ka == kb:
+        nr = 1.0
+    else:
+        sm = SequenceMatcher(None, ka, kb, autojunk=False)
+        nr = sm.ratio() if sm.quick_ratio() >= 0.5 else 0.0
+    shared = 0.0
+    if a['set'] and b['set']:
+        shared = len(a['set'] & b['set']) / min(len(a['set']), len(b['set']))
+    ok = nr >= 0.75 or (nr >= 0.5 and shared >= 0.5)
+    cache[k] = (nr + 0.5 * shared) if ok else None
+    return cache[k]
+
+
+def align_entries(A, B):
+    """Best order-keeping pairing of the two lists of entries (both run through the
+    counties in the same order), found in a band about the diagonal."""
+    n, m = len(A), len(B)
+    if n == 0 or m == 0:
+        return []
+    cache = {}
+    band = max(300, max(n, m) // 4)
+    NEG = -1.0
+    S = [[0.0] * (m + 1) for _ in range(n + 1)]
+    for i in range(1, n + 1):
+        Si, Sp = S[i], S[i - 1]
+        c = i * m // n
+        lo, hi = max(1, c - band), min(m, c + band)
+        for j in range(1, m + 1):
+            if j < lo or j > hi:
+                Si[j] = Sp[j] if Sp[j] >= Si[j - 1] else Si[j - 1]
+                continue
+            best = Sp[j] if Sp[j] >= Si[j - 1] else Si[j - 1]
+            sc = pair_score(A[i - 1], B[j - 1], cache)
+            if sc is not None and Sp[j - 1] + sc > best:
+                best = Sp[j - 1] + sc
+            Si[j] = best
+    i, j = n, m
+    pairs = []
+    while i > 0 and j > 0:
+        sc = cache.get((id(A[i - 1]), id(B[j - 1])))
+        if sc is not None and abs(S[i][j] - (S[i - 1][j - 1] + sc)) < 1e-9:
+            pairs.append((i - 1, j - 1))
+            i -= 1
+            j -= 1
+        elif S[i][j] == S[i - 1][j]:
+            i -= 1
+        else:
+            j -= 1
+    pairs.reverse()
+    return pairs
+
+
+def lcs(x, y):
+    n, m = len(x), len(y)
+    L = [[0] * (m + 1) for _ in range(n + 1)]
+    for i in range(n - 1, -1, -1):
+        for j in range(m - 1, -1, -1):
+            L[i][j] = L[i + 1][j + 1] + 1 if x[i] == y[j] else max(L[i + 1][j], L[i][j + 1])
+    i = j = 0
+    res = []
+    while i < n and j < m:
+        if x[i] == y[j]:
+            res.append((i, j))
+            i += 1
+            j += 1
+        elif L[i + 1][j] >= L[i][j + 1]:
+            i += 1
+        else:
+            j += 1
+    return res
+
+
+def match_dates(ea, eb):
+    """Pairs (index in A, index in B) of dates judged the same fair."""
+    da, db = ea['dates'], eb['dates']
+    xa = [(d[0], d[1] if d[1] is not None else '?', d[2]) for d in da]
+    xb = [(d[0], d[1] if d[1] is not None else '?', d[2]) for d in db]
+    same = lcs(xa, xb)
+    pairs = []
+    pi = pj = 0
+    for i, j in same + [(len(da), len(db))]:
+        ga, gb = list(range(pi, i)), list(range(pj, j))
+        if ga and len(ga) == len(gb) and all(
+                da[p][0] == db[q][0] and da[p][2] == db[q][2] for p, q in zip(ga, gb)):
+            pairs.extend(zip(ga, gb))
+        if i < len(da):
+            pairs.append((i, j))
+        pi, pj = i + 1, j + 1
+    return [(p, q) for p, q in pairs if da[p][1] is not None and db[q][1] is not None]
+
+
+def main(argv):
+    if len(argv) not in (4, 5):
+        sys.exit('usage: compare2.py EDITION_A.txt EDITION_B.txt OUT.csv [CONTEXT.txt]')
+    la, lb = read_text(argv[1]), read_text(argv[2])
+    sa, ea_ = find_part1(la)
+    sb, eb_ = find_part1(lb)
+    A, B = entries_of(la[sa:ea_]), entries_of(lb[sb:eb_])
+    pairs = align_entries(A, B)
+    rows = []
+    ctx = []
+    for i, j in pairs:
+        for p, q in match_dates(A[i], B[j]):
+            a, b = A[i]['dates'][p], B[j]['dates'][q]
+            rows.append((A[i]['name'], a[0], a[1], a[2], b[0], b[1]))
+            if (a[0], a[1]) != (b[0], b[1]):
+                ctx.append('%s | A %d/%d rel=%d | B %d/%d\n  A: %s\n  B: %s\n' % (
+                    A[i]['name'], a[0], a[1], a[2], b[0], b[1],
+                    A[i]['text'][:400], B[j]['text'][:400]))
+    with open(argv[3], 'w', newline='', encoding='utf-8') as f:
+        w = csv.writer(f)
+        w.writerow(['place_a', 'month_a', 'day_a', 'relative_a', 'month_b', 'day_b'])
+        w.writerows(rows)
+    if len(argv) == 5:
+        with open(argv[4], 'w', encoding='utf-8') as f:
+            f.write('part 1: A lines %d-%d, B lines %d-%d; entries A %d, B %d; entry pairs %d\n\n'
+                    % (sa + 1, ea_, sb + 1, eb_, len(A), len(B), len(pairs)))
+            f.write('\n'.join(ctx))
+    same = sum(1 for r in rows if r[1] == r[4] and r[2] == r[5])
+    later = sum(1 for r in rows if r[1] == r[4] and r[5] - r[2] == 1)
+    earlier = sum(1 for r in rows if r[1] == r[4] and r[5] - r[2] == -1)
+    other = len(rows) - same - later - earlier
+    print('matched dates %d: same day %d, one day later in B %d, one day earlier in B %d, differ otherwise %d'
+          % (len(rows), same, later, earlier, other))
+
+
+if __name__ == '__main__':
+    main(sys.argv)

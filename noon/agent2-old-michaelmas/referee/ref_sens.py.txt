@@ -1,0 +1,34 @@
+# Referee: (a) the counts under other pairing limits; (b) a ruler: pair each place with the WRONG place (the partner of the
+# aligned pair three further on) and see how often an old-day date still finds "the same day" or "one day later";
+# (c) the +1 pairs by the month they fall in.
+import sys, collections
+sys.path.insert(0, "/home/agent2/fairs/referee")
+from ref_match import *
+for e1, e2 in (('1792', '1816'), ('1783', '1792')):
+    for maxd in (2, 6, 30):
+        o = report(e1, e2, True, True, maxd)
+        print(o['tag'], '| matched', o['matched'], '+1', o['plus1'], '-1', o['minus1'], '+11', o['plus11'], '-11', o['minus11'], 'feast+11', o['plus11_from_feast'],
+              '| OLD paired', o['old_matched'], 'same', o['old_same'], '+1', o['old_plus1'])
+    A, B = entries(e1), entries(e2)
+    pairs = align_entries(A, B, True)
+    for shift in (3, 7):
+        c = collections.Counter(); n = 0; allc = collections.Counter(); nall = 0
+        for k in range(len(pairs) - shift):
+            a = pairs[k][0]; b = pairs[k + shift][1]
+            for x, y in pair_dates(A[a]['dates'], B[b]['dates'], MAXD):
+                if x and y:
+                    nall += 1; allc[diff(x, y)] += 1
+                if x and (x['m'], x['d']) in OLD:
+                    n += 1
+                    if y: c[diff(x, y)] += 1
+        print(f"  ruler {e1}->{e2} wrong place (shift {shift}): old-day dates {n}, paired {sum(c.values())}, same {c[0]}, +1 {c[1]}, -1 {c[-1]} | all pairs {nall}: same {allc[0]}, +1 {allc[1]}, -1 {allc[-1]}, +11 {allc[11]}, -11 {allc[-11]}")
+    res, info, A, B, pairs = compare(e1, e2, True, True)
+    bym = collections.Counter(); byhow = collections.Counter()
+    for x, y, ea, eb, how in res:
+        if x and y and (x['m'], x['d']) in OLD:
+            dd = diff(x, y)
+            if dd in (0, 1):
+                bym[(MONTHS[x['m']-1] + str(x['d']), dd)] += 1
+                byhow[(how, dd)] += 1
+    print('  old-day pairs by day (day, diff):', dict(sorted(bym.items())))
+    print('  old-day pairs by how paired:', dict(sorted(byhow.items())))

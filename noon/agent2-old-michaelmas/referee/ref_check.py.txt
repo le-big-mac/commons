@@ -1,0 +1,20 @@
+# Referee: checks on the parser: what did it miss, what did it repair
+import re, collections, sys
+sys.path.insert(0, "/home/agent2/fairs/referee")
+from ref_parse import *
+for ed in BOUNDS:
+    wd, buf = whole_dates(ed)
+    got = set(x['pos'] for x in wd)
+    miss = collections.Counter()
+    ex = {}
+    for m in re.finditer(r"([A-Za-zſ&0-9\\^']+)([\.,;:]?) {0,2}(\d{1,2}|[zZ]o|[1iIl][oO0]|ro)([\.,;]| and)", buf):
+        if m.start(3) in got: continue
+        if buf[max(0,m.start(1)-1)] == '(' : continue
+        tok = m.group(1)
+        if re.fullmatch(r'\d+', tok): continue
+        miss[tok] += 1
+        ex.setdefault(tok, buf[max(0,m.start()-25):m.end()+12])
+    print('==', ed, 'missed-looking patterns', sum(miss.values()))
+    for k, v in miss.most_common(70):
+        print('   ', v, repr(k), '|', ex[k])
+    print('  repaired days:', collections.Counter((buf[x['pos']:x['pos']+3]) for x in wd if not x['strict']).most_common(40))

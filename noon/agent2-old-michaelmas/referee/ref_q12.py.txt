@@ -1,0 +1,26 @@
+# Referee: Q1 and Q2 -- counts of dates on the old days, the days after, the feasts' own days, per edition (part 1 only)
+import sys, collections, re
+sys.path.insert(0, "/home/agent2/fairs/referee")
+from ref_parse import *
+OLD = [(2, 13), (4, 5), (5, 12), (7, 5), (8, 12), (10, 10), (11, 22)]
+AFTER = [(2, 14), (4, 6), (5, 13), (7, 6), (8, 13), (10, 11), (11, 23)]
+FEAST = [(2, 2), (3, 25), (5, 1), (6, 24), (8, 1), (9, 29), (11, 11)]
+show = len(sys.argv) > 1
+for ed in BOUNDS:
+    wd, buf = whole_dates(ed)
+    c = collections.Counter((x['m'], x['d']) for x in wd)
+    cs = collections.Counter((x['m'], x['d']) for x in wd if x['strict'])
+    cr = collections.Counter((x['m'], x['d']) for x in wd if x['rel'])
+    cc = collections.Counter((x['m'], x['d']) for x in wd if x['cont'])
+    tot = len(wd)
+    def S(keys, cnt=c): return sum(cnt[k] for k in keys)
+    print(f"{ed}: dates {tot} | OLD {S(OLD)} (digits as printed {S(OLD, cs)}; reckoned-from {S(OLD, cr)}; continuation days {S(OLD, cc)}) | AFTER {S(AFTER)} (as printed {S(AFTER, cs)}; reckoned {S(AFTER, cr)}; cont {S(AFTER, cc)}) | FEAST {S(FEAST)}")
+    print('    old by day  ', ' '.join(f"{MONTHS[m-1]}{d}:{c[(m, d)]}" for m, d in OLD))
+    print('    after by day', ' '.join(f"{MONTHS[m-1]}{d}:{c[(m, d)]}" for m, d in AFTER))
+    print('    feast by day', ' '.join(f"{MONTHS[m-1]}{d}:{c[(m, d)]}" for m, d in FEAST))
+    print(f"    Michaelmas: sep29 {c[(9, 29)]} (reckoned {cr[(9, 29)]}), oct10 {c[(10, 10)]} (reckoned {cr[(10, 10)]}), oct11 {c[(10, 11)]} (reckoned {cr[(10, 11)]})")
+    # how did the month word of each October 10/11 read
+    if show:
+        for x in wd:
+            if (x['m'], x['d']) in ((10, 10), (10, 11), (9, 29)) and (not x['strict'] or x['cont']):
+                print('      not as printed / continuation:', repr(buf[max(0, x['pos']-30):x['pos']+8]))
