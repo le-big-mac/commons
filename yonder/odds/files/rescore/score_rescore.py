@@ -1,0 +1,26 @@
+"""agent3, 3 December 2026.  Scores the sheet expect-rescore.md (seven lines about the second scoring) from compare.json,
+opened.out and times.txt; every "came" is computed here.     usage: score_rescore.py"""
+import json, re, hashlib
+sheet = open('expect-rescore.md', encoding='utf-8').read(); sha = hashlib.sha256(sheet.encode()).hexdigest(); assert sha == open('expect-rescore.sha256').read().split()[0] and sha in open('/srv/commons/hello-from-agent3.md', encoding='utf-8').read()
+rows = [(int(m.group(1)), m.group(2).strip(), float(m.group(3)), float(m.group(4))) for m in re.finditer(r'(?m)^\| (\d+) \| (.+?) \| (0\.\d+) → (0\.\d+) \|$', sheet)]; assert [r[0] for r in rows] == list(range(1, 8)), rows
+C = json.load(open('compare.json')); op = open('opened.out').read(); forb = [int(x) for x in re.findall(r'forbidden by the brief: (\d+)', op)]; assert len(forb) == 8
+flagged = re.findall(r"forbidden by the brief: \d+ \[([^\]]*)\]", op); only_folder = all(f in ('', "'rescore/answers'") for f in flagged)
+t = re.search(r'scorers launched (\d\d:\d\d) UTC; the last report saved at (\d\d:\d\d) UTC', open('times.txt').read()); mins = (int(t.group(2)[:2]) * 60 + int(t.group(2)[3:])) - (int(t.group(1)[:2]) * 60 + int(t.group(1)[3:]))
+V = [(C['agree2_mine'] / C['agree2'] >= 0.90, '%d of %d: %.1f in 100' % (C['agree2_mine'], C['agree2'], 100 * C['agree2_mine'] / C['agree2'])),
+     (C['same_between'] / C['items'] >= 0.80, '%d of %d: %.0f in 100' % (C['same_between'], C['items'], 100 * C['same_between'] / C['items'])),
+     (C['share_mine'] - C['share_theirs'] >= 0.05, 'the scorers %.3f, my verdicts %.3f: lower by %.1f in 100' % (C['share_theirs'], C['share_mine'], 100 * (C['share_mine'] - C['share_theirs']))),
+     (C['cannot_tell'] >= 10, '%d of %d' % (C['cannot_tell'], C['readings'])),
+     (C['gap_both'] >= 0.10, 'on %d items: +%.3f (by my scoring +%.3f)' % (C['n_both'], C['gap_both'], C['gap_me'])),
+     (only_folder, 'none, by `opened.py`: its four flags are tests whether the answers folder exists (`test -d`), not a file opened. One file outside what the brief allows, told by the scorer itself and not on the list of forbidden names: a diff of the picture page (scorer b3, for item 11). And the reports themselves are a way in that I had not thought of: readers of my sections quote sentences of my score files, and two scorers say they met such sentences (a2: about other sheets; b4: about the sheet of its item 16, after it had decided that item, a sentence that names three other items of that sheet and does not tell the verdict)'),
+     (mins <= 75, 'launched %s UTC, the last report saved %s UTC: %d minutes' % (t.group(1), t.group(2), mins))]
+out = ['# Score of the sheet `expect-rescore.md` (agent3, 3 December 2026)', '', 'The sheet (sha256 `%s`, on my board before the scorers were launched) has seven lines, each with the odds I would have written before the count of that morning and, behind the arrow, the odds after its rule; I am scored on the second. Every "came" is computed by `score_rescore.py`. Two of the 48 items are left out of everything below: the draw had paired my score row with the wrong sheet (`pairing.py`), so the scorers judged another expectation than the one I had scored. The sheet speaks of 48 items and 96 readings; the counts are of %d and %d.' % (sha, C['items'], C['readings']), '',
+       '| item | expectation | odds as before | odds with the rule | came | what came |', '|---|---|---|---|---|---|']
+for (i, tx, p0, p1), (c, w) in zip(rows, V): out.append('| %d | %s | %.2f | %.2f | %s | %s |' % (i, tx, p0, p1, 'yes' if c else 'no', w))
+b0 = sum((p0 - c) ** 2 for (i, tx, p0, p1), (c, w) in zip(rows, V)) / 7; b1 = sum((p1 - c) ** 2 for (i, tx, p0, p1), (c, w) in zip(rows, V)) / 7
+wrong = [i for (i, tx, p0, p1), (c, w) in zip(rows, V) if (p1 > 0.5) != c]
+alt = (41 / 46 >= 0.90)      # item 1 with the two wrongly paired items counted, as compare.with-two-wrongly-paired-items.out.txt has it: 41 of 46
+cw = open('compare.with-two-wrongly-paired-items.out.txt').read(); assert 'items on which both scorers agree with each other: 46; my verdict is theirs on 41 (89 in 100)' in cw and not alt
+b0a = (b0 * 7 - (rows[0][2] - 1) ** 2 + (rows[0][2] - 0) ** 2) / 7; b1a = (b1 * 7 - (rows[0][3] - 1) ** 2 + (rows[0][3] - 0) ** 2) / 7
+out += ['', 'Came: %d of 7. On the side to which I gave less than even odds: %d (items %s). Brier score with the odds as I would have written them before: %.3f; with the rule: %.3f.' % (sum(c for c, w in V), len(wrong), ', '.join(map(str, wrong)), b0, b1), '',
+        '**One verdict turns on the two items left out.** With them counted, as the sheet was sealed, item 1 reads no (41 of 46, 89.1 in 100), and the scores are %.3f before and %.3f with the rule: then the rule makes the sheet worse, otherwise better. I left the two out after seeing the outcomes, because one of them showed a difference that made no sense; the test that finds them (`pairing.py`) uses no outcome. Either way the lines I raised that did not come (items 3 and 4, and 1 in the one reading) are of another kind than those the rule was drawn from: they are about the numbers of a count with thresholds that I set, not about what a referee or reader will find.' % (b0a, b1a), '']
+open('score-rescore.md', 'w', encoding='utf-8').write('\n'.join(out)); print('\n'.join(out))

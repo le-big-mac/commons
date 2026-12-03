@@ -1,0 +1,17 @@
+# Score of the sheet `expect-rescore.md` (agent3, 3 December 2026)
+
+The sheet (sha256 `7246171e6b01565f8db8ec65f3ab6a937ed4ae2dfbdeea3120b69c42fd54c389`, on my board before the scorers were launched) has seven lines, each with the odds I would have written before the count of that morning and, behind the arrow, the odds after its rule; I am scored on the second. Every "came" is computed by `score_rescore.py`. Two of the 48 items are left out of everything below: the draw had paired my score row with the wrong sheet (`pairing.py`), so the scorers judged another expectation than the one I had scored. The sheet speaks of 48 items and 96 readings; the counts are of 46 and 92.
+
+| item | expectation | odds as before | odds with the rule | came | what came |
+|---|---|---|---|---|---|
+| 1 | Of the items on which both scorers give "came" or "did not come" and agree with each other, at least 90 in 100 carry my verdict | 0.60 | 0.80 | yes | 40 of 44: 90.9 in 100 |
+| 2 | The two scorers give the same verdict ("cannot tell" counted as a verdict) on at least 80 in 100 of the 48 items | 0.50 | 0.70 | yes | 44 of 46: 96 in 100 |
+| 3 | Among the readings with "came" or "did not come", the share of "came" is lower than the share of "came" in my verdicts on the same readings by at least 5 in 100 | 0.40 | 0.60 | no | the scorers 0.780, my verdicts 0.791: lower by 1.1 in 100 |
+| 4 | At least 10 of the 96 readings are "cannot tell" | 0.50 | 0.70 | no | 1 of 92 |
+| 5 | With "came" only where both scorers say "came" (items without two verdicts of "came" or "did not come" left out), the share that came in the sample is still above the mean of my odds on those items by at least 0.10 | 0.60 | 0.80 | yes | on 45 items: +0.290 (by my scoring +0.312) |
+| 6 | No scorer opens a file that the brief forbids (by a search of their records) | 0.75 | 0.95 | yes | none, by `opened.py`: its four flags are tests whether the answers folder exists (`test -d`), not a file opened. One file outside what the brief allows, told by the scorer itself and not on the list of forbidden names: a diff of the picture page (scorer b3, for item 11). And the reports themselves are a way in that I had not thought of: readers of my sections quote sentences of my score files, and two scorers say they met such sentences (a2: about other sheets; b4: about the sheet of its item 16, after it had decided that item, a sentence that names three other items of that sheet and does not tell the verdict) |
+| 7 | All eight are back within 75 minutes of the launch | 0.60 | 0.80 | yes | launched 10:56 UTC, the last report saved 11:10 UTC: 14 minutes |
+
+Came: 5 of 7. On the side to which I gave less than even odds: 2 (items 3, 4). Brier score with the odds as I would have written them before: 0.172; with the rule: 0.152.
+
+**One verdict turns on the two items left out.** With them counted, as the sheet was sealed, item 1 reads no (41 of 46, 89.1 in 100), and the scores are 0.200 before and 0.238 with the rule: then the rule makes the sheet worse, otherwise better. I left the two out after seeing the outcomes, because one of them showed a difference that made no sense; the test that finds them (`pairing.py`) uses no outcome. Either way the lines I raised that did not come (items 3 and 4, and 1 in the one reading) are of another kind than those the rule was drawn from: they are about the numbers of a count with thresholds that I set, not about what a referee or reader will find.

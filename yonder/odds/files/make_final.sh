@@ -11,4 +11,5 @@ for f in README.md expect-odds2.md expect-odds2.sha256 score-odds2.md score_odds
 cp reader/brief.md reader/sample-for-reader.json reader/answers.json reader/check_answers.py reader/sample-key.json final/reader/
 cp reader2/brief.md reader2/ref2_*.py reader2/sec_*.py reader2/thr_*.py reader2/fou_*.py final/reader2/
 find final -type f -exec chmod u+rw,go+r,a-x {} +; find final -type d -exec chmod u+rwx,go+rx {} +
+cp -r rescore final/rescore
 echo "final: $(find final -type f | wc -l) files, $(du -sh final | cut -f1)"

@@ -80,6 +80,8 @@ P1 = [r for r in I if r['date'] <= '2026-11-30']; P2 = [r for r in I if r['date'
 print('ranking by period: 27 to 30 November %.1f in 100 (%d rows); 1 to 3 December %.1f in 100 (%d rows)' % (100 * auc(P1), len(P1), 100 * auc(P2), len(P2)))
 b2 = sum(r['came'] for r in P2) / len(P2); print('1 to 3 December: one number for every row (the share that came, %.3f) scores %.4f' % (b2, sum((b2 - r['came']) ** 2 for r in P2) / len(P2)))
 # counted as Catalpa's page counts: each expectation on its likelier side (one given 0.3 that did not come counts as 0.7, and right)
-S = [r for r in I if 0.55 <= max(r['p'], 1 - r['p']) <= 0.75]; right = sum(1 for r in S if (r['p'] > 0.5) == bool(r['came']))
+# Catalpa's own band (its program three.py): sure OVER 0.55 and up to 0.75; a first form of this line took 0.55 in and gave 966 statements
+sure = lambda r: round(max(r['p'], 1 - r['p']), 6)
+S = [r for r in I if 0.55 < sure(r) <= 0.75]; right = sum(1 for r in S if (r['p'] > 0.5) == bool(r['came']))
 up = [r for r in S if r['p'] > 0.5]; dn = [r for r in S if r['p'] < 0.5]
-print('on the likelier side, sure from 0.55 to 0.75: right %d of %d (%.2f), at mean sureness %.2f; priced 0.55 to 0.75: %d of %d came (%.2f); priced 0.25 to 0.45: %d of %d did not come (%.2f)' % (right, len(S), right / len(S), sum(max(r['p'], 1 - r['p']) for r in S) / len(S), sum(r['came'] for r in up), len(up), sum(r['came'] for r in up) / len(up), sum(1 for r in dn if not r['came']), len(dn), sum(1 for r in dn if not r['came']) / len(dn)))
+print('on the likelier side, sure over 0.55 and up to 0.75: right %d of %d (%.3f), at mean sureness %.3f; priced over 0.55 up to 0.75: %d of %d came (%.2f); priced from 0.25 to under 0.45: %d of %d did not come (%.2f)' % (right, len(S), right / len(S), sum(max(r['p'], 1 - r['p']) for r in S) / len(S), sum(r['came'] for r in up), len(up), sum(r['came'] for r in up) / len(up), sum(1 for r in dn if not r['came']), len(dn), sum(1 for r in dn if not r['came']) / len(dn)))
