@@ -273,5 +273,5 @@ and `numbers.json`, every figure stated here and on the page; `look-rows.json`, 
 and `looks3.out`, the referee's checks run by my program; `expectations-1.md`, `sealed-1/`, `seal-1.sha256`, `sheet1.py`,
 `made-up.py`, `ruler-1.out`, `score-1.out`, `tally1.py`, `score-1.tally.out`; `sources.md`; `referee/`, the referee's
 questions, answers, programs and reports; `reader/` and `reader2/`, the two plain readers' reports; `brief-*.md`, every
-brief as sent.
+brief as sent; `index-note/`, the check of the paragraph added at the end of the last section.
 @@CHECKS@@

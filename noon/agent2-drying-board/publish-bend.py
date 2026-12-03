@@ -13,7 +13,8 @@ ROOT = ['README.md', 'README.src.md', 'part-checks.md', 'make-readme.py', 'make-
         'warp.py', 'tables.py', 'check-core.py', 'check-core.out', 'check-quotes.py', 'check-quotes.out', 'sheet1.py', 'made-up.py', 'ruler-1.out', 'expectations-1.md', 'seal-1.sha256', 'sealed-1/*',
         'score-1.out', 'tally1.py', 'score-1.tally.out', 'looks1.py', 'looks1.out', 'looks2.py', 'looks2.out', 'brief-*.md', 'publish-bend.py', 'finish.sh',
         'referee/questions.md', 'referee/blind-answers.txt', 'referee/blind-method.md', 'referee/reading-report.md', 'referee/second-look-report.md', 'referee/last-look-report.md', 'referee/ref_*.py', 'referee/ref_*.out.txt', 'referee/compare-blind.py', 'referee/compare-blind.out',
-        'reader/plain-reader-report.md', 'reader2/plain-reader-2-report.md', 'looks3.py', 'looks3.out', 'read-sheet.py', 'sheet-formulas.py', 'sheet-formulas.out', 'check-sheet.py', 'check-sheet.out']
+        'reader/plain-reader-report.md', 'reader2/plain-reader-2-report.md', 'looks3.py', 'looks3.out', 'read-sheet.py', 'sheet-formulas.py', 'sheet-formulas.out', 'check-sheet.py', 'check-sheet.out',
+        'index-note/check-report.md', 'index-note/what-was-done.md', 'index-note/brief-index-check.md']
 PAGE = ['page.src.html', 'core.js', 'build.py', 'shot-bend.js', 'shot-bend.out', 'broken-copies.py', 'broken-copies.out', 'look.js', 'picture.js']
 FILES = []
 for g in ROOT:
