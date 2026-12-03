@@ -1,0 +1,29 @@
+#!/usr/bin/env python
+# Blind referee: Xiang's Table 1 against its own bottom rows; Kang & Lee Table 6 against Tables 4, 5.
+import math, os, statistics
+HERE = os.path.dirname(os.path.abspath(__file__))
+M = {'__file__': os.path.join(HERE, 'ref_model.py')}
+exec(compile(open(M['__file__']).read().replace('\nmain()\n', '\n'), 'ref_model.py', 'exec'), M)
+rows = M['read_xiang']()
+printed_avg = dict(tM=5.76, tU=8.25, tB=8.75, tP=8.93, wM=7.91, wU=11.73, wB=12.90, wP=11.89, rad=363.17, qU=1.85, qB=4.21, qP=0.12)
+printed_se = dict(tM=0.04, tU=0.09, tB=0.08, tP=0.08, wM=0.02, wU=0.08, wB=0.09, wP=0.08, rad=5.75, qU=0.04, qB=0.08, qP=0.07)
+print('column  mean   printed | sd/sqrt(20)  sd/20  printed "standard error"')
+for k in printed_avg:
+    v = [d[k] for d in rows]
+    sd = statistics.stdev(v)
+    print('%-4s %8.3f %8.2f %s | %8.3f %8.3f %8.2f' % (k, statistics.mean(v), printed_avg[k],
+          'ok ' if abs(statistics.mean(v) - printed_avg[k]) < 0.006 else 'NOT', sd / math.sqrt(20), sd / 20, printed_se[k]))
+print('pieces with Bark = Pith in all three blocks:', [d['name'] for d in rows if d['tB'] == d['tP'] and d['wB'] == d['wP'] and d['qB'] == d['qP']])
+print('negative pith-coated ratios:', [d['name'] for d in rows if d['qP'] < 0])
+print()
+print('Kang & Lee: oven-dry free shrinkage x 22/30 against the green-to-8 figures')
+for lab, v, p in (('tangential total 6.91', 6.91, '5.07 (Table 8)'), ('radial total 2.85', 2.85, '2.05 (Table 6 average)'),
+                  ('radial mixed (no pith pieces) 2.79', 2.79, '2.05 (Table 6 average)'),
+                  ('radial north 3.01 (Table 5)', 3.01, 'Table 6 total row prints north 1.93'),
+                  ('radial south 2.65 (Table 5)', 2.65, 'Table 6 total row prints south 2.21')):
+    print('  %-36s -> %.3f ; printed %s' % (lab, v * 22 / 30, p))
+n = [19, 17, 14, 25, 39]; av = [1.97, 1.98, 1.83, 2.20, 2.20]; no = [2.08, 2.09, 2.17, 2.27, 2.32]; so = [1.77, 1.93, 1.80, 2.09, 2.12]
+w = lambda x: sum(a * b for a, b in zip(n, x)) / sum(n)
+print('  Table 6 free radial, by-log rows weighted by n (sum %d): north %.3f south %.3f average %.3f ; Total row prints 1.93, 2.21, 2.05' % (sum(n), w(no), w(so), w(av)))
+act = [2.52, 3.20, 1.71, 3.35, 2.79]
+print('  Table 6 ratios actual/free by log:', ['%.3f' % (a / f) for a, f in zip(act, av)], 'printed 1.28 1.62 0.93 1.52 1.27; total %.3f printed 1.37' % (2.80 / 2.05))

@@ -1,0 +1,59 @@
+#!/usr/bin/env python
+# Blind referee: two more side checks (nothing here goes into blind-answers.txt).
+import math, os, statistics
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+M = {'__file__': os.path.join(HERE, 'ref_model.py')}
+exec(compile(open(M['__file__']).read().replace('\nmain()\n', '\n'), 'ref_model.py', 'exec'), M)
+Board, fractions, read_xiang, dist, signed_curv = (M[k] for k in ('Board', 'fractions', 'read_xiang', 'dist', 'signed_curv'))
+
+print('== a. Mitchell thickness as the mean distance between facing points at n stations across the width')
+print('   printed: flat 0.96, -3.84 %, 5.00 exhibited; bastard 0.94, -5.57 %, 7.27 exhibited')
+r, t = fractions(7)
+for n in range(2, 16):
+    row = []
+    for cx, cy in ((0.0, 14.0), (6.0, 7.0)):
+        b = Board(cx, cy, 10.0, 1.0)
+        top = b.dried_face(True, n, r, t); bot = b.dried_face(False, n, r, t)
+        dd = statistics.mean(dist(p, q) for p, q in zip(top, bot))
+        row.append((dd, -100 * (1 - dd), 100 * (1 - dd) * 30 / 23))
+    hit = ('%.2f' % row[0][1] == '-3.84') + ('%.2f' % row[1][1] == '-5.57') + ('%.2f' % row[0][2] == '5.00') + ('%.2f' % row[1][2] == '7.27')
+    print('n=%2d flat %.5f %.4f%% exhibited %.4f | bastard %.5f %.4f%% exhibited %.4f | printed figures met: %d of 4'
+          % (n, row[0][0], row[0][1], row[0][2], row[1][0], row[1][1], row[1][2], hit))
+
+print()
+print('== b. Xiang: table radius / my radius over the 16 pieces, under changed models (none is the paper\'s stated model)')
+rows = [d for d in read_xiang() if d['name'] not in ('F2A', 'F2C', 'F2D', 'F4D')]
+assert len(rows) == 16
+
+
+def med(fn):
+    q = [fn(d) for d in rows]
+    return statistics.median(q), min(q), max(q)
+
+
+def boardof(d):
+    th = math.radians(d['theta'])
+    return Board(d['R'] * math.cos(th), d['R'] * math.sin(th), d['W'], d['T'])
+
+
+print('stated model, M=6.5, mean of the two radii      : median %.4f min %.4f max %.4f' % med(lambda d: d['rad'] / abs(boardof(d).measures(*fractions(6.5))['rmean'])))
+print('stated model, bottom (pith-side) face only      : median %.4f min %.4f max %.4f' % med(lambda d: d['rad'] * abs(boardof(d).measures(*fractions(6.5))['kbot'])))
+print('stated model, oven-dry (M=0)                    : median %.4f min %.4f max %.4f' % med(lambda d: d['rad'] / abs(boardof(d).measures(*fractions(0.0))['rmean'])))
+
+
+def central(d, frac):
+    b = boardof(d)
+    r, t = fractions(6.5)
+    n = 2001
+    out = []
+    for top in (True, False):
+        f = b.dried_face(top, n, r, t)
+        i0 = int(round((n - 1) * (0.5 - frac / 2))); i1 = int(round((n - 1) * (0.5 + frac / 2)))
+        out.append(1 / signed_curv(f[i0], f[(n - 1) // 2], f[i1]))
+    return d['rad'] / abs(sum(out) / 2)
+
+
+print('stated model, circle over the middle tenth only : median %.4f min %.4f max %.4f' % med(lambda d: central(d, 0.1)))
+print('table radius / distance pith to middle (R)      : median %.4f min %.4f max %.4f' % med(lambda d: d['rad'] / d['R']))
+print('table radius / green width                      : median %.4f min %.4f max %.4f' % med(lambda d: d['rad'] / d['W']))

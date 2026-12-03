@@ -1,0 +1,24 @@
+#!/usr/bin/env python
+# Blind referee: for the four pieces out in part B, is there ANY angle (printed R) with both shrinkages within 0.2?
+import math, os
+HERE = os.path.dirname(os.path.abspath(__file__))
+M = {'__file__': os.path.join(HERE, 'ref_model.py')}
+exec(compile(open(M['__file__']).read().replace('\nmain()\n', '\n'), 'ref_model.py', 'exec'), M)
+r, t = M['fractions'](6.5)
+for d in M['read_xiang']():
+    if d['name'] not in ('F2A', 'F2C', 'F2D', 'F4D'):
+        continue
+    ok = []
+    best = None
+    for i in range(0, 3601):
+        a = i / 10
+        th = math.radians(a)
+        m = M['Board'](d['R'] * math.cos(th), d['R'] * math.sin(th), d['W'], d['T']).measures(r, t)
+        dw, dt = m['wshr'] - d['wM'], m['tshr'] - d['tM']
+        worst = max(abs(dw), abs(dt))
+        if worst <= 0.2:
+            ok.append(a)
+        if best is None or worst < best[0]:
+            best = (worst, a, dw, dt)
+    print('%s printed theta %.2f: angles (0 to 360 by 0.1) with both within 0.2: %d %s ; least worst-miss %.3f at %.1f (width %+.3f, thickness %+.3f)'
+          % (d['name'], d['theta'], len(ok), ('from %.1f to %.1f' % (min(ok), max(ok))) if ok else '', best[0], best[1], best[2], best[3]))

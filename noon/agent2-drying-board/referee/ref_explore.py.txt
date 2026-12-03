@@ -1,0 +1,97 @@
+#!/usr/bin/env python
+# Blind referee: side checks of other readings (nothing here goes into blind-answers.txt).
+import math, os, re, statistics, importlib.util, io, contextlib
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+spec = importlib.util.spec_from_file_location('ref_model', os.path.join(HERE, 'ref_model.py'))
+src = open(os.path.join(HERE, 'ref_model.py')).read().replace('\nmain()\n', '\n')
+M = {'__file__': os.path.join(HERE, 'ref_model.py')}
+exec(compile(src, 'ref_model.py', 'exec'), M)
+Board, fractions, read_xiang, dist, solve, move = (M[k] for k in
+                                                   ('Board', 'fractions', 'read_xiang', 'dist', 'solve', 'move'))
+
+print('== 1. Mitchell: other readings of "average thickness" (printed % change: flat -3.84, bastard -5.57)')
+r, t = fractions(7)
+for name, (cx, cy) in (('flat', (0.0, 14.0)), ('bastard', (6.0, 7.0))):
+    b = Board(cx, cy, 10.0, 1.0)
+    for n in (3, 5, 11, 20, 21, 41, 2001):
+        top = b.dried_face(True, n, r, t)
+        bot = b.dried_face(False, n, r, t)
+        dd = statistics.mean(dist(p, q) for p, q in zip(top, bot))
+        dy = statistics.mean(p[1] - q[1] for p, q in zip(top, bot))
+        print('%-8s n=%5d mean distance of facing points %.4f (%.3f%%)  mean y-difference %.4f (%.3f%%)'
+              % (name, n, dd, -100 * (1 - dd), dy, -100 * (1 - dy)))
+    # centre line only, and sides only
+    c1 = move((cx, cy + .5), b.c, r, t); c0 = move((cx, cy - .5), b.c, r, t)
+    print('%-8s thickness through the middle %.4f ; level extent of each side: ' % (name, dist(c1, c0)), end='')
+    top = b.dried_face(True, 3, r, t); bot = b.dried_face(False, 3, r, t)
+    print('left dy %.4f right dy %.4f ; side lengths %.4f %.4f' % (top[0][1] - bot[0][1], top[2][1] - bot[2][1],
+                                                                   dist(top[0], bot[0]), dist(top[2], bot[2])))
+    # widths another way
+    for n in (5, 2001):
+        lf = [move((cx - 5, cy - .5 + i / (n - 1)), b.c, r, t) for i in range(n)]
+        rf = [move((cx + 5, cy - .5 + i / (n - 1)), b.c, r, t) for i in range(n)]
+        print('%-8s width as mean x-difference of the sides, n=%d: %.4f ; mean distance %.4f'
+              % (name, n, statistics.mean(q[0] - p[0] for p, q in zip(lf, rf)),
+                 statistics.mean(dist(p, q) for p, q in zip(lf, rf))))
+
+print()
+print('== 2. Xiang Table 1: which angle (R as printed) would give the table\'s Model columns?')
+rows = read_xiang()
+r, t = fractions(6.5)
+for d in rows:
+    best = None
+    for i in range(0, 1801):
+        th = math.radians(i / 10)
+        b = Board(d['R'] * math.cos(th), d['R'] * math.sin(th), d['W'], d['T'])
+        m = b.measures(r, t)
+        e = math.hypot(m['wshr'] - d['wM'], m['tshr'] - d['tM'])
+        if best is None or e < best[0]:
+            best = (e, i / 10, m['wshr'], m['tshr'], abs(m['rmean']))
+    # R and theta swapped in meaning? board's edge upright? try theta from the upright
+    th = math.radians(90 - d['theta'])
+    b2 = Board(d['R'] * math.cos(th), d['R'] * math.sin(th), d['W'], d['T'])
+    m2 = b2.measures(r, t)
+    print('%s theta printed %6.2f | best angle %6.1f (miss %.3f): w %.2f t %.2f radius %.0f | table w %.2f t %.2f rad %.0f'
+          ' | with 90-theta: w %.2f t %.2f'
+          % (d['name'], d['theta'], best[1], best[0], best[2], best[3], best[4], d['wM'], d['tM'], d['rad'],
+             m2['wshr'], m2['tshr']))
+
+print()
+print('== 3. B at other tolerances; C over the 16 only; g by radii')
+for tol in (0.1, 0.15, 0.2, 0.25, 0.3, 0.5):
+    inn = []
+    for d in rows:
+        th = math.radians(d['theta'])
+        m = Board(d['R'] * math.cos(th), d['R'] * math.sin(th), d['W'], d['T']).measures(r, t)
+        if abs(m['wshr'] - d['wM']) <= tol and abs(m['tshr'] - d['tM']) <= tol:
+            inn.append(d['name'])
+    print('tolerance %.2f: %d within; out: %s' % (tol, len(inn), ','.join(x['name'] for x in rows if x['name'] not in inn)))
+out4 = {'F2A', 'F2C', 'F2D', 'F4D'}
+L16, L20, Lrad, Lall_M = [], [], [], {}
+for Mf in (6.5, 6.0, 7.0, 8.0):
+    Lall_M[Mf] = []
+for d in rows:
+    th = math.radians(d['theta'])
+    b = Board(d['R'] * math.cos(th), d['R'] * math.sin(th), d['W'], d['T'])
+    for Mf in Lall_M:
+        m0 = b.measures(*fractions(Mf))
+        s = solve(lambda s: b.measures(*fractions(Mf, s, s))['wshr'], d['wU'])
+        m1 = b.measures(*fractions(Mf, s, s))
+        left = d['qU'] / (m1['kmean'] / m0['kmean'])
+        Lall_M[Mf].append(left)
+        if Mf == 6.5:
+            L20.append(left)
+            if d['name'] not in out4:
+                L16.append(left)
+            Lrad.append(d['qU'] / (abs(m0['rmean']) / abs(m1['rmean'])))
+print('left-over, all 20: median %.4f ; the 16 only: median %.4f mean %.4f above 1: %d of 16'
+      % (statistics.median(L20), statistics.median(L16), statistics.mean(L16), sum(v > 1 for v in L16)))
+print('left-over with g taken as the ratio of mean RADII (without / with): median %.4f mean %.4f above 1: %d'
+      % (statistics.median(Lrad), statistics.mean(Lrad), sum(v > 1 for v in Lrad)))
+for Mf, v in Lall_M.items():
+    print('final moisture %.1f: left-over median %.4f mean %.4f above 1: %d' % (Mf, statistics.median(v), statistics.mean(v), sum(x > 1 for x in v)))
+qp = [d['qP'] for d in rows]
+print('pith-coated ratio column with the lost minus signs restored: mean %.3f (printed 0.12); taken without signs: %.3f'
+      % (statistics.mean(qp), statistics.mean(abs(x) for x in qp)))
+print('uncoated thickness: column mean %.3f, printed Average 8.25, text 8.30' % statistics.mean(d['tU'] for d in rows))

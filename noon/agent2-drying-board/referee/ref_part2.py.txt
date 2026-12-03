@@ -1,0 +1,176 @@
+#!/usr/bin/env python
+# Referee, part two: checks of the write-up's figures and of other readings.
+import math, os, re, statistics
+HERE = os.path.dirname(os.path.abspath(__file__))
+M = {'__file__': os.path.join(HERE, 'ref_model.py')}
+exec(compile(open(M['__file__']).read().replace('\nmain()\n', '\n'), 'ref_model.py', 'exec'), M)
+Board, fractions, read_xiang, dist, solve, move, signed_curv, chord_dev, upper_gap = (M[k] for k in
+    ('Board', 'fractions', 'read_xiang', 'dist', 'solve', 'move', 'signed_curv', 'chord_dev', 'upper_gap'))
+med = statistics.median
+
+print('== 1. the page board (oak, M=8)')
+r, t = fractions(8)
+for d in (60, 120, 200, 400):
+    b = Board(0.0, float(d), 200.0, 25.0)
+    m = b.measures(r, t)
+    print('flat, middle %d from centre: narrower %.2f thinner %.2f hollow of bark face %.2f' % (d, 200 - m['width'], 25 - m['thick'], upper_gap(b.dried_face(True, 2001, r, t))))
+print('on edge (long way along the radius), middle d from centre; faces are x = -12.5 and +12.5:')
+for d in (60, 100, 112.5, 120, 150, 200, 300):
+    c = (0.0, float(d))
+    n = 2001
+    L = [move((-12.5, d - 100 + 200 * i / (n - 1)), c, r, t) for i in range(n)]
+    R = [move((12.5, d - 100 + 200 * i / (n - 1)), c, r, t) for i in range(n)]
+    w = (dist(L[0], L[-1]) + dist(R[0], R[-1])) / 2
+    th_in = dist(L[0], R[0]); th_out = dist(L[-1], R[-1])
+    print('  d=%6.1f inner end at %.1f from centre: narrower %.2f (pure radial would be %.2f); bow of each face %.2f %.2f; thickness inner end %.2f outer end %.2f'
+          % (d, d - 100, 200 - w, 200 * r, chord_dev(L), chord_dev(R), th_in, th_out))
+print('direction of cup over positions (flat board 200x25, pith not inside the board): sign of curvature of both faces')
+bad = 0; tot = 0; flatish = 0
+for cx in range(0, 401, 20):
+    for cy in range(20, 401, 20):
+        b = Board(float(cx), float(cy), 200.0, 25.0)
+        m = b.measures(r, t)
+        tot += 1
+        if not (m['ktop'] > 0 and m['kbot'] > 0):
+            bad += 1
+            if bad <= 12:
+                print('   centre offset x=%d y=%d: ktop %.2e kbot %.2e (three-point; + means hollow towards +y, the bark side)' % (cx, cy, m['ktop'], m['kbot']))
+print('   positions tried %d, with a face not hollow towards the bark side (three-point circle): %d' % (tot, bad))
+# on edge, off to one side: board upright (width along y), centre at (cx, cy)
+print('upright board (width along y) with pith off to the side at distance a, level with board middle: faces x=a-12.5 (pith side), a+12.5 (bark side)')
+for a in (30, 60, 120, 240):
+    c = (float(a), 0.0)
+    n = 2001
+    Lf = [move((a - 12.5, -100 + 200 * i / (n - 1)), c, r, t) for i in range(n)]
+    Rf = [move((a + 12.5, -100 + 200 * i / (n - 1)), c, r, t) for i in range(n)]
+    print('  a=%d: bark-side face: middle x %.2f ends x %.2f (ends further from centre = edges towards bark: %s); hollow %.2f'
+          % (a, Rf[n // 2][0], Rf[0][0], Rf[0][0] > Rf[n // 2][0], chord_dev(Rf)))
+
+print()
+print('== 2. Xiang Table 1 thickness averages, leaving one board out')
+rows = read_xiang()
+for k, pr in (('tM', 5.76), ('tU', 8.25), ('tB', 8.75), ('tP', 8.93), ('wM', 7.91), ('wU', 11.73)):
+    s = '%s printed %.2f all20 %.3f |' % (k, pr, statistics.mean(d[k] for d in rows))
+    for bd in ('F1', 'F2', 'F3', 'F4', 'F5'):
+        s += ' no %s %.3f' % (bd, statistics.mean(d[k] for d in rows if d['name'][:2] != bd))
+    print(s)
+# Table 2
+q = []
+for line in open(os.path.join(HERE, 'papers', 'xiang-2012.txt'), encoding='utf-8'):
+    mm = re.match(r'\s*(Q\d[A-D])\s+(.*)$', line)
+    if mm:
+        raw = mm.group(2).split()
+        flag = any('\x01' in v for v in raw)
+        nums = [float(v.replace('\x01', '-')) for v in raw]
+        assert len(nums) == 12, line
+        d = dict(zip(['R', 'theta', 'T', 'W', 'tM', 'tU', 'tA', 'tB', 'wM', 'wU', 'wA', 'wB'], nums)); d['name'] = mm.group(1); d['flag'] = flag
+        q.append(d)
+print('Table 2 rows %d; rows with a lost minus byte: %s' % (len(q), [d['name'] for d in q if d['flag']]))
+pr2 = dict(tM=7.38, tU=14.03, tA=14.83, tB=15.19, wM=4.94, wU=7.33, wA=7.76, wB=7.97)
+for k in pr2:
+    print('  Table 2 %s mean %.3f printed %.2f %s' % (k, statistics.mean(d[k] for d in q), pr2[k], 'ok' if abs(statistics.mean(d[k] for d in q) - pr2[k]) < 0.006 else 'NOT'))
+
+print()
+print('== 3. flat-sawn: two factors (radial sr from thickness, tangential st from width), M=6.5')
+def two(b, wT, tT, Mf=6.5):
+    def st_for(sr):
+        try:
+            return solve(lambda s: b.measures(*fractions(Mf, sr, s))['wshr'], wT, 0.02, 8.0)
+        except AssertionError:
+            return None
+    def f(sr):
+        st = st_for(sr)
+        if st is None:
+            return None
+        return b.measures(*fractions(Mf, sr, st))['tshr'] - tT
+    lo, hi = 0.02, 6.0
+    flo, fhi = f(lo), f(hi)
+    if flo is None or fhi is None or flo * fhi > 0:
+        return None
+    for _ in range(60):
+        mid = (lo + hi) / 2
+        fm = f(mid)
+        if fm is None:
+            return None
+        if flo * fm <= 0:
+            hi = mid
+        else:
+            lo, flo = mid, fm
+    sr = (lo + hi) / 2
+    return sr, st_for(sr)
+L2 = []; one_thick = []; byb = {}
+for d in rows:
+    th = math.radians(d['theta'])
+    b = Board(d['R'] * math.cos(th), d['R'] * math.sin(th), d['W'], d['T'])
+    k0 = b.measures(*fractions(6.5))['kmean']
+    s1 = solve(lambda s: b.measures(*fractions(6.5, s, s))['wshr'], d['wU'])
+    one_thick.append(b.measures(*fractions(6.5, s1, s1))['tshr'] - d['tU'])
+    res = two(b, d['wU'], d['tU'])
+    if res is None:
+        print('%s no two-factor answer' % d['name']); continue
+    sr, st = res
+    g2 = b.measures(*fractions(6.5, sr, st))['kmean'] / k0
+    left = d['qU'] / g2
+    L2.append(left); byb.setdefault(d['name'][:2], []).append(left)
+    print('%s sr %.3f st %.3f (st/sr %.2f) g %.3f left-over %.3f | implied oven-dry radial %.1f tangential %.1f' % (d['name'], sr, st, st / sr, g2, left, 4.7 * sr, 11.3 * st))
+print('one factor: model thickness minus real, mean %.3f median %.3f' % (statistics.mean(one_thick), med(one_thick)))
+print('two factors: answered %d of 20; left-over median %.3f mean %.3f above 1: %d; by board medians %s'
+      % (len(L2), med(L2), statistics.mean(L2), sum(v > 1 for v in L2), {k: round(med(v), 2) for k, v in byb.items()}))
+
+print()
+print('== 4. what the printed radii would mean as hollows (mm) over the dried width')
+h_lit, h_res, h_model = [], [], []
+for d in rows:
+    th = math.radians(d['theta'])
+    b = Board(d['R'] * math.cos(th), d['R'] * math.sin(th), d['W'], d['T'])
+    m = b.measures(*fractions(6.5))
+    c = d['W'] * (1 - d['wU'] / 100)
+    def sag(Rr):
+        return Rr - math.sqrt(Rr * Rr - c * c / 4) if Rr > c / 2 else float('nan')
+    Ract_lit = d['rad'] / d['qU']
+    Ract_res = abs(m['rmean']) / d['qU']
+    h_lit.append(sag(Ract_lit)); h_res.append(sag(Ract_res)); h_model.append(sag(abs(m['rmean'])))
+    if d['name'] in ('F1A', 'F2B', 'F3D', 'F4C'):
+        print('%s width %.0f: real radius as printed %.0f mm -> hollow %.1f mm; printed model radius %.0f -> hollow %.1f; my model radius %.0f -> hollow %.1f; my radius / ratio -> real hollow %.1f'
+              % (d['name'], c, Ract_lit, sag(Ract_lit), d['rad'], sag(d['rad']), abs(m['rmean']), sag(abs(m['rmean'])), sag(Ract_res)))
+print('median hollow of the real pieces if the printed radii are millimetres: %.1f mm (160-mm boards only: %.1f); if only the ratio is right: %.1f mm; model: %.1f mm'
+      % (med(h_lit), med([h for h, d in zip(h_lit, rows) if d['W'] < 200]), med(h_res), med(h_model)))
+
+print()
+print('== 5. quarter-sawn Table 2: my model against its Model columns, and the two factors there')
+rq, tq = fractions(6.5)
+inq = 0; ratios = []; srs = []; sts = []
+for d in q:
+    th = math.radians(d['theta'])
+    b = Board(d['R'] * math.cos(th), d['R'] * math.sin(th), d['W'], d['T'])
+    m = b.measures(rq, tq)
+    ok = abs(m['wshr'] - d['wM']) <= 0.2 and abs(m['tshr'] - d['tM']) <= 0.2
+    inq += ok
+    res = two(b, d['wU'], d['tU'])
+    if res:
+        srs.append(res[0]); sts.append(res[1]); ratios.append(res[1] / res[0])
+    print('%s theta %6.2f model w %.2f (tab %.2f) t %.2f (tab %.2f) %s | real w %.2f t %.2f | sr %s st %s'
+          % (d['name'], d['theta'], m['wshr'], d['wM'], m['tshr'], d['tM'], 'in' if ok else 'OUT', d['wU'], d['tU'],
+             '%.2f' % res[0] if res else 'none', '%.2f' % res[1] if res else 'none'))
+print('quarter-sawn within 0.2 on both: %d of 20; two-factor answers %d; median sr %.3f st %.3f st/sr %.3f'
+      % (inq, len(ratios), med(srs), med(sts), med(ratios)))
+print('plain ratios real/model of the column means: flat width %.3f thickness %.3f ; quarter width(radial) %.3f thickness(tangential) %.3f'
+      % (statistics.mean(d['wU'] for d in rows) / statistics.mean(d['wM'] for d in rows), statistics.mean(d['tU'] for d in rows) / statistics.mean(d['tM'] for d in rows),
+         statistics.mean(d['wU'] for d in q) / statistics.mean(d['wM'] for d in q), statistics.mean(d['tU'] for d in q) / statistics.mean(d['tM'] for d in q)))
+rho = med(ratios)
+for lab, rr in (('quarter-sawn median st/sr', rho), ('plain column ratio 1.90/1.48', (statistics.mean(d['tU'] for d in q) / statistics.mean(d['tM'] for d in q)) / (statistics.mean(d['wU'] for d in q) / statistics.mean(d['wM'] for d in q)))):
+    Lr = []
+    for d in rows:
+        th = math.radians(d['theta'])
+        b = Board(d['R'] * math.cos(th), d['R'] * math.sin(th), d['W'], d['T'])
+        k0 = b.measures(*fractions(6.5))['kmean']
+        s = solve(lambda s: b.measures(*fractions(6.5, s, s * rr))['wshr'], d['wU'])
+        Lr.append(d['qU'] / (b.measures(*fractions(6.5, s, s * rr))['kmean'] / k0))
+    print('flat-sawn left-over if st = %.3f x sr (%s): median %.3f mean %.3f above 1: %d of 20' % (rr, lab, med(Lr), statistics.mean(Lr), sum(v > 1 for v in Lr)))
+
+print()
+print('== 6. slice')
+for lab, tf, rf in (('free 5.07, 2.05', .0507, .0205), ('free tangential 5.07 with ACTUAL radial 2.88', .0507, .0288)):
+    k = (1 - tf) / (1 - rf)
+    print('%s: gap %.2f deg' % (lab, 360 * (1 - k)))
+print('oak at 8: k = %.5f, 1-k = %.4f ; walnut (5.5, 7.8) gap %.2f' % ((1 - t) / (1 - r), 1 - (1 - t) / (1 - r), 360 * (1 - (1 - 7.8 * 22 / 3000) / (1 - 5.5 * 22 / 3000))))

@@ -1,0 +1,322 @@
+#!/usr/bin/env python
+# Blind referee's own program: Xiang, Peralta & Peszlen (2012) eqs 2-11.
+# Reads Xiang's Table 1 from papers/xiang-2012.txt by program.
+# Typed by hand (from the papers' text): species totals 4.7 / 11.3; Mitchell's Table 2 inputs and
+# its eight printed outputs; Kang & Lee's figures used in part D (Tables 6, 7, 8 and the text).
+import math, re, statistics, os
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+RT, TT = 4.7, 11.3   # southern red oak, green to oven-dry, per cent
+
+
+def fractions(M, sr=1.0, st=1.0, rt=RT, tt=TT):
+    f = (30.0 - M) / 30.0
+    return sr * rt * f / 100.0, st * tt * f / 100.0
+
+
+def move(p, c, r, t):
+    """One point p of the section; c the board's centroid; pith at origin."""
+    x, y = p[0] * (1 - r), p[1] * (1 - r)
+    R = math.hypot(x, y)
+    th = math.atan2(y, x)
+    thc = math.atan2(c[1], c[0])
+    d = th - thc
+    while d > math.pi:
+        d -= 2 * math.pi
+    while d <= -math.pi:
+        d += 2 * math.pi
+    th2 = thc + d * (1 - t) / (1 - r)
+    return (R * math.cos(th2), R * math.sin(th2))
+
+
+def dist(a, b):
+    return math.hypot(a[0] - b[0], a[1] - b[1])
+
+
+def signed_curv(l, m, rr):
+    """Circle through three points; + if the face is hollow on its upper (+y) side
+    (points taken left to right)."""
+    ax, ay = m[0] - l[0], m[1] - l[1]
+    bx, by = rr[0] - m[0], rr[1] - m[1]
+    cross = ax * by - ay * bx
+    return 2.0 * cross / (dist(l, m) * dist(m, rr) * dist(l, rr))
+
+
+class Board:
+    def __init__(self, cx, cy, W, T):
+        self.c = (cx, cy)
+        self.W, self.T = W, T
+
+    def face(self, top, n):
+        y = self.c[1] + (self.T / 2 if top else -self.T / 2)
+        return [(self.c[0] - self.W / 2 + self.W * i / (n - 1), y) for i in range(n)]
+
+    def dried_face(self, top, n, r, t):
+        return [move(p, self.c, r, t) for p in self.face(top, n)]
+
+    def measures(self, r, t):
+        top = self.dried_face(True, 3, r, t)
+        bot = self.dried_face(False, 3, r, t)
+        w = (dist(top[0], top[2]) + dist(bot[0], bot[2])) / 2
+        th = (dist(top[0], bot[0]) + dist(top[2], bot[2])) / 2
+        kt = signed_curv(*top)
+        kb = signed_curv(*bot)
+        return dict(width=w, thick=th,
+                    wshr=100 * (self.W - w) / self.W, tshr=100 * (self.T - th) / self.T,
+                    ktop=kt, kbot=kb, kmean=(kt + kb) / 2,
+                    rmean=(1 / kt + 1 / kb) / 2 if kt and kb else float('inf'))
+
+
+def upper_gap(pts):
+    """Straight edge laid on the upper (+y) side of a polyline: greatest perpendicular
+    distance from the polyline to its upper convex hull."""
+    P = sorted(pts)
+    hull = []
+    for p in P:
+        while len(hull) >= 2:
+            (x1, y1), (x2, y2) = hull[-2], hull[-1]
+            if (x2 - x1) * (p[1] - y1) - (y2 - y1) * (p[0] - x1) >= 0:
+                hull.pop()
+            else:
+                break
+        hull.append(p)
+    best = 0.0
+    for a, b in zip(hull, hull[1:]):
+        L = dist(a, b)
+        for p in P:
+            if a[0] <= p[0] <= b[0]:
+                d = ((b[0] - a[0]) * (a[1] - p[1]) - (b[1] - a[1]) * (a[0] - p[0])) / L
+                best = max(best, abs(d))
+    return best
+
+
+def chord_dev(pts):
+    a, b = pts[0], pts[-1]
+    L = dist(a, b)
+    return max(abs((b[0] - a[0]) * (a[1] - p[1]) - (b[1] - a[1]) * (a[0] - p[0])) / L for p in pts)
+
+
+def read_xiang():
+    rows = []
+    for line in open(os.path.join(HERE, 'papers', 'xiang-2012.txt'), encoding='utf-8'):
+        m = re.match(r'\s*(F\d[A-D])\s+(.*)$', line)
+        if not m:
+            continue
+        # pdftotext left byte 0x01 where the table prints a minus sign (pith-coated ratios only)
+        nums = [float(v.replace('\x01', '-')) for v in m.group(2).split()]
+        assert len(nums) == 16, (line, len(nums))
+        keys = ['R', 'theta', 'T', 'W', 'tM', 'tU', 'tB', 'tP', 'wM', 'wU', 'wB', 'wP',
+                'rad', 'qU', 'qB', 'qP']
+        d = dict(zip(keys, nums))
+        d['name'] = m.group(1)
+        rows.append(d)
+    assert len(rows) == 20, len(rows)
+    return rows
+
+
+def solve(f, target, lo=0.05, hi=6.0):
+    flo, fhi = f(lo) - target, f(hi) - target
+    assert flo * fhi < 0, (flo, fhi)
+    for _ in range(200):
+        mid = (lo + hi) / 2
+        fm = f(mid) - target
+        if flo * fm <= 0:
+            hi = mid
+        else:
+            lo, flo = mid, fm
+    return (lo + hi) / 2
+
+
+def main():
+    ans = {}
+    out = []
+    P = out.append
+
+    # ---------------- A. Mitchell Table 2
+    P('== A. Mitchell Table 2 (r, t at M=7: %.6f %.6f)' % fractions(7))
+    r, t = fractions(7)
+    printed = {'flat': dict(width='9.15', thickness='0.96', cup='0.082', planed='0.876'),
+               'bastard': dict(width='9.34', thickness='0.94', cup='0.197', planed='0.731')}
+    agree = 0
+    for name, (cx, cy) in (('flat', (0.0, 14.0)), ('bastard', (6.0, 7.0))):
+        b = Board(cx, cy, 10.0, 1.0)
+        m = b.measures(r, t)
+        res = {}
+        for n in (21, 2001):
+            top = b.dried_face(True, n, r, t)
+            bot = b.dried_face(False, n, r, t)
+            ty = [p[1] for p in top]
+            by = [p[1] for p in bot]
+            cup_y = max(ty) - min(ty)                 # reading 1: level frame, top face
+            planed_y = min(ty) - max(by)              # reading 1: level planer
+            cup_ch = chord_dev(top)                   # reading 2: from the top face's own chord
+            cup_ch_bot = chord_dev(bot)
+            # reading 2 for planed: planer set along the top face's chord
+            a, c = top[0], top[-1]
+            L = dist(a, c)
+            ux, uy = (c[0] - a[0]) / L, (c[1] - a[1]) / L
+            nx, ny = -uy, ux
+            tn = [p[0] * nx + p[1] * ny for p in top]
+            bn = [p[0] * nx + p[1] * ny for p in bot]
+            planed_ch = min(tn) - max(bn)
+            cup_bot_y = max(by) - min(by)
+            res[n] = (cup_y, planed_y, cup_ch, planed_ch, cup_bot_y, cup_ch_bot)
+            P('%-8s n=%5d cup(level,top)=%.4f planed(level)=%.4f | cup(chord,top)=%.4f planed(chord frame)=%.4f'
+              ' | cup(level,bottom)=%.4f cup(chord,bottom)=%.4f' % ((name, n) + res[n]))
+        P('%-8s width=%.4f thickness=%.4f  width change %%=%.3f thickness change %%=%.3f  scaled to oven-dry: %.3f %.3f'
+          % (name, m['width'], m['thick'], -m['wshr'], -m['tshr'], m['wshr'] * 30 / 23, m['tshr'] * 30 / 23))
+        vals = dict(width=m['width'], thickness=m['thick'], cup=res[2001][0], planed=res[2001][1])
+        for k, v in vals.items():
+            ans['A.%s.%s' % (name, k)] = v
+            nd = len(printed[name][k].split('.')[1])
+            ok = ('%.*f' % (nd, v)) == printed[name][k]
+            agree += ok
+            P('   %s.%s mine %.5f printed %s %s' % (name, k, v, printed[name][k], 'AGREES' if ok else 'differs'))
+    ans['A.agree'] = agree
+
+    # ---------------- B. Xiang Table 1
+    rows = read_xiang()
+    r, t = fractions(6.5)
+    P('')
+    P('== B. Xiang Table 1 (r, t at M=6.5: %.6f %.6f)' % (r, t))
+    within, outn, ratios = [], [], []
+    for d in rows:
+        th = math.radians(d['theta'])
+        b = Board(d['R'] * math.cos(th), d['R'] * math.sin(th), d['W'], d['T'])
+        d['board'] = b
+        m = b.measures(r, t)
+        d['m'] = m
+        ok = abs(m['wshr'] - d['wM']) <= 0.2 and abs(m['tshr'] - d['tM']) <= 0.2
+        rm = abs(m['rmean'])
+        q = d['rad'] / rm
+        d['radq'] = q
+        P('%s w %.3f (tab %.2f, d %+.3f) t %.3f (tab %.2f, d %+.3f) radius mine %.1f (top %.1f bottom %.1f) tab %.2f ratio %.4f %s'
+          % (d['name'], m['wshr'], d['wM'], m['wshr'] - d['wM'], m['tshr'], d['tM'], m['tshr'] - d['tM'],
+             rm, 1 / m['ktop'], 1 / m['kbot'], d['rad'], q, 'in' if ok else 'OUT'))
+        if ok:
+            within.append(d)
+            ratios.append(q)
+        else:
+            outn.append(d['name'])
+    ans['B.within'] = len(within)
+    ans['B.out'] = ','.join(outn) if outn else 'none'
+    ans['B.radius.median'] = statistics.median(ratios) if ratios else None
+    ans['B.radius.min'] = min(ratios) if ratios else None
+    ans['B.radius.max'] = max(ratios) if ratios else None
+    # other reading of the radius: 1 / mean curvature
+    alt = [d['rad'] / abs(1 / d['m']['kmean']) for d in within]
+    if alt:
+        P('alt (table radius / (1/mean curvature)): median %.4f min %.4f max %.4f'
+          % (statistics.median(alt), min(alt), max(alt)))
+    allq = [d['radq'] for d in rows]
+    P('over all 20: median %.4f min %.4f max %.4f' % (statistics.median(allq), min(allq), max(allq)))
+
+    # table's own averages
+    P('')
+    P('== Table 1 column means against its printed Average row')
+    for k in ['tM', 'tU', 'tB', 'tP', 'wM', 'wU', 'wB', 'wP', 'rad', 'qU', 'qB', 'qP']:
+        v = [d[k] for d in rows]
+        P('%-4s mean %.3f  sd %.3f  se %.3f  median %.3f' % (k, statistics.mean(v), statistics.stdev(v),
+                                                 statistics.stdev(v) / math.sqrt(20), statistics.median(v)))
+
+    # ---------------- C. the left-over
+    P('')
+    P('== C. left-over')
+    S, G, L, LT, ST, GT = [], [], [], [], [], []
+    byboard = {}
+    for d in rows:
+        b = d['board']
+        k0 = b.measures(*fractions(6.5))['kmean']
+        s = solve(lambda s: b.measures(*fractions(6.5, s, s))['wshr'], d['wU'])
+        g = b.measures(*fractions(6.5, s, s))['kmean'] / k0
+        left = d['qU'] / g
+        st = solve(lambda s: b.measures(*fractions(6.5, 1.0, s))['wshr'], d['wU'])
+        gt = b.measures(*fractions(6.5, 1.0, st))['kmean'] / k0
+        leftt = d['qU'] / gt
+        S.append(s); G.append(g); L.append(left); LT.append(leftt); ST.append(st); GT.append(gt)
+        byboard.setdefault(d['name'][:2], []).append(left)
+        P('%s s %.4f g %.4f ratio %.2f left %.4f | t only: s %.4f g %.4f left %.4f | model thickness shr with s %.2f (uncoated %.2f)'
+          % (d['name'], s, g, d['qU'], left, st, gt, leftt, b.measures(*fractions(6.5, s, s))['tshr'], d['tU']))
+    ans['C.s.median'] = statistics.median(S)
+    ans['C.g.median'] = statistics.median(G)
+    ans['C.left.median'] = statistics.median(L)
+    ans['C.left.mean'] = statistics.mean(L)
+    ans['C.left.above1'] = sum(1 for v in L if v > 1)
+    for k in sorted(byboard):
+        assert len(byboard[k]) == 4
+        ans['C.board.' + k] = statistics.median(byboard[k])
+    ans['C.tangential.median'] = statistics.median(LT)
+    P('t only: median s %.4f median g %.4f mean left %.4f above 1: %d'
+      % (statistics.median(ST), statistics.median(GT), statistics.mean(LT), sum(1 for v in LT if v > 1)))
+
+    # ---------------- D. Kang & Lee
+    P('')
+    P('== D. Kang and Lee')
+    ns = [31, 25, 24, 27, 56]
+    P('Table 7 n by log sum %d (printed total 163)' % sum(ns))
+    pct = [12.9, 12.0, 37.5, 3.7, 23.2]
+    cnt = [round(p * n / 100) for p, n in zip(pct, ns)]
+    P('V-crack discs by log (rounded) %s sum %d = %.2f%% of 163 (printed 18.4)' % (cnt, sum(cnt), 100 * sum(cnt) / 163))
+    ans['D.discs'] = 163
+    ans['D.vcrack.pct'] = 18.4
+    ans['D.vcrack.width.cm'] = 0.9
+    ans['D.ratio.lo'] = 1.27
+    ans['D.ratio.hi'] = 1.62
+    tfree, rfree = 5.07 / 100, 2.05 / 100      # Table 8 total (free tangential), Table 6 total average (free radial), green to 8 %
+    k = (1 - tfree) / (1 - rfree)
+    gap = 360 * (1 - k)
+    ans['D.gap.deg'] = gap
+    Rrim = 15.0 * (1 - rfree)
+    ans['D.gap.rim.cm'] = 2 * Rrim * math.sin(math.radians(gap) / 2)
+    P('k %.6f gap %.4f deg rim radius %.4f chord %.4f cm (arc %.4f; chord on the fresh radius 15: %.4f)'
+      % (k, gap, Rrim, ans['D.gap.rim.cm'], Rrim * math.radians(gap), 2 * 15 * math.sin(math.radians(gap) / 2)))
+    for lab, tf, rf in (('oven-dry totals 6.91, 2.85 scaled by 22/30', 6.91 * 22 / 3000, 2.85 * 22 / 3000),
+                        ('oven-dry mixed 6.91, 2.79 scaled by 22/30', 6.91 * 22 / 3000, 2.79 * 22 / 3000),
+                        ('5.07 with Table 6 north 1.93', .0507, .0193), ('5.07 with Table 6 south 2.21', .0507, .0221)):
+        kk = (1 - tf) / (1 - rf)
+        P('   other reading: %s: gap %.3f deg, chord %.3f cm' % (lab, 360 * (1 - kk),
+          2 * 15 * (1 - rf) * math.sin(math.radians(360 * (1 - kk)) / 2)))
+
+    # ---------------- E. the opening board
+    P('')
+    P('== E. opening board')
+    r, t = fractions(8)
+    b = Board(0.0, 60.0, 200.0, 25.0)
+    m = b.measures(r, t)
+    ans['E.narrower.mm'] = b.W - m['width']
+    ans['E.thinner.mm'] = b.T - m['thick']
+    top = b.dried_face(True, 4001, r, t)
+    bot = b.dried_face(False, 4001, r, t)
+    ans['E.hollow.mm'] = upper_gap(top)
+    P('r %.6f t %.6f width %.4f thick %.4f top chord dev %.4f top hull gap %.4f bottom chord dev %.4f'
+      % (r, t, m['width'], m['thick'], chord_dev(top), upper_gap(top), chord_dev(bot)))
+    P('top face: y at ends %.4f %.4f, at middle %.4f ; bottom face: ends %.4f %.4f middle %.4f ; ktop %.6f kbot %.6f'
+      % (top[0][1], top[-1][1], top[2000][1], bot[0][1], bot[-1][1], bot[2000][1], m['ktop'], m['kbot']))
+    ans['E.direction'] = ('towards the bark' if top[2000][1] < top[0][1] else 'towards the centre')
+    ans['E.gap.deg'] = 360 * (1 - (1 - t) / (1 - r))
+    P('widths: top %.4f bottom %.4f; sides %.4f' % (dist(top[0], top[-1]), dist(bot[0], bot[-1]), dist(top[0], bot[0])))
+
+    order = ['A.flat.width', 'A.flat.thickness', 'A.flat.cup', 'A.flat.planed',
+             'A.bastard.width', 'A.bastard.thickness', 'A.bastard.cup', 'A.bastard.planed', 'A.agree',
+             'B.within', 'B.out', 'B.radius.median', 'B.radius.min', 'B.radius.max',
+             'C.s.median', 'C.g.median', 'C.left.median', 'C.left.mean', 'C.left.above1',
+             'C.board.F1', 'C.board.F2', 'C.board.F3', 'C.board.F4', 'C.board.F5', 'C.tangential.median',
+             'D.discs', 'D.vcrack.pct', 'D.vcrack.width.cm', 'D.ratio.lo', 'D.ratio.hi', 'D.gap.deg', 'D.gap.rim.cm',
+             'E.narrower.mm', 'E.thinner.mm', 'E.hollow.mm', 'E.direction', 'E.gap.deg']
+    lines = []
+    for k in order:
+        v = ans.get(k)
+        if v is None:
+            lines.append('%s: NONE' % k)
+        elif isinstance(v, float):
+            lines.append('%s: %.6g' % (k, v))
+        else:
+            lines.append('%s: %s' % (k, v))
+    open(os.path.join(HERE, 'blind-answers.txt'), 'w').write('\n'.join(lines) + '\n')
+    P('')
+    P('== answers')
+    out.extend(lines)
+    print('\n'.join(out))
+
+
+main()

@@ -1,0 +1,30 @@
+#!/usr/bin/env python
+# Referee, part four: figures behind the new sentences under the picture.
+import math, os, statistics
+HERE = os.path.dirname(os.path.abspath(__file__))
+M = {'__file__': os.path.join(HERE, 'ref_model.py')}
+exec(compile(open(M['__file__']).read().replace('\nmain()\n', '\n'), 'ref_model.py', 'exec'), M)
+Board, fractions, dist, move, chord_dev, upper_gap = (M[k] for k in ('Board', 'fractions', 'dist', 'move', 'chord_dev', 'upper_gap'))
+r, t = fractions(8)
+k = (1 - t) / (1 - r)
+print('oak at 8: r %.5f t %.5f k %.5f gap %.2f deg' % (r, t, k, 360 * (1 - k)))
+for D in (300, 430):
+    Rr = D / 2 * (1 - r)
+    print('slice %d mm across: rim radius after %.2f, chord of the gap %.1f mm, arc %.1f mm; on the fresh radius: chord %.1f' % (D, Rr, 2 * Rr * math.sin(math.radians(360 * (1 - k)) / 2), Rr * math.radians(360 * (1 - k)), D * math.sin(math.radians(360 * (1 - k)) / 2)))
+b = Board(0.0, 60.0, 200.0, 25.0)
+m = b.measures(r, t)
+n = 2001
+top = b.dried_face(True, n, r, t); bot = b.dried_face(False, n, r, t)
+th = [dist(p, q) for p, q in zip(top, bot)]
+print('opening board: narrower %.2f; thinner at the two sides %.2f, through the middle %.2f, mean across the width %.2f; hollow of bark face %.2f, crown of the other face %.2f'
+      % (200 - m['width'], 25 - m['thick'], 25 - th[n // 2], 25 - statistics.mean(th), upper_gap(top), chord_dev(bot)))
+# the fan: angle spanned by the board's ends seen from the centre, before and after
+for lab, y in (('bark face', 72.5), ('centre face', 47.5), ('mid-thickness', 60.0)):
+    a0 = 2 * math.degrees(math.atan2(100, y))
+    print('angle between the rays to the two ends of the %s: before %.2f, after %.2f degrees (closes by %.2f)' % (lab, a0, a0 * k, a0 * (1 - k)))
+# board along a radius, near end 10 mm from the centre (r05)
+d = 110.0
+c = (0.0, d)
+L = [move((-12.5, d - 100 + 200 * i / (n - 1)), c, r, t) for i in range(n)]
+R = [move((12.5, d - 100 + 200 * i / (n - 1)), c, r, t) for i in range(n)]
+print('along a radius, near end 10 mm from centre: narrower %.2f; thinner at near end %.2f, at far end %.2f; bow of faces %.2f' % (200 - (dist(L[0], L[-1]) + dist(R[0], R[-1])) / 2, 25 - dist(L[0], R[0]), 25 - dist(L[-1], R[-1]), chord_dev(L)))

@@ -1,0 +1,51 @@
+#!/usr/bin/env python
+# Referee, part three: trying to break the mends.
+import math, os, re, statistics
+HERE = os.path.dirname(os.path.abspath(__file__))
+M = {'__file__': os.path.join(HERE, 'ref_model.py')}
+exec(compile(open(M['__file__']).read().replace('\nmain()\n', '\n'), 'ref_model.py', 'exec'), M)
+Board, fractions, read_xiang, solve = (M[k] for k in ('Board', 'fractions', 'read_xiang', 'solve'))
+med = statistics.median
+rows = read_xiang()
+print('== hollow of the real pieces if the printed radii are millimetres (real radius = printed model radius / ratio)')
+for lab, chord in (('dried width', lambda d: d['W'] * (1 - d['wU'] / 100)), ('fresh width', lambda d: d['W'])):
+    hs = []
+    for d in rows:
+        R = d['rad'] / d['qU']; c = chord(d)
+        hs.append((R - math.sqrt(R * R - c * c / 4)) if R > c / 2 else float('inf'))
+    nar = [h for h, d in zip(hs, rows) if d['W'] < 200]
+    print('  chord = %s: median %.1f mm (all 20), %.1f (16 narrow); narrow pieces from %.1f to %.1f; pieces whose radius is less than half the chord: %d'
+          % (lab, med(hs), med(nar), min(nar), max(nar), sum(h == float('inf') for h in hs)))
+print('== pith-side-coated ratios')
+qp = sorted((d['qP'], d['name']) for d in rows)
+print('  sorted:', ' '.join('%s %.2f' % (n, v) for v, n in qp))
+print('  mean %.3f; mean of sizes %.3f; negative: %d; least %.2f greatest %.2f; greatest without F3B (whose bark and pith entries are identical) %.2f'
+      % (statistics.mean(v for v, n in qp), statistics.mean(abs(v) for v, n in qp), sum(v < 0 for v, n in qp), qp[0][0], qp[-1][0], max(v for v, n in qp if n != 'F3B')))
+print('  bark-side-coated: least %.2f greatest %.2f; all above the uncoated ratio of the same row: %d of 20' % (min(d['qB'] for d in rows), max(d['qB'] for d in rows), sum(d['qB'] > d['qU'] for d in rows)))
+print('== quarter-sawn: real over model by board (column means of each board), and the flat-sawn left-over with that imbalance')
+q = []
+for line in open(os.path.join(HERE, 'papers', 'xiang-2012.txt'), encoding='utf-8'):
+    mm = re.match(r'\s*(Q\d[A-D])\s+(.*)$', line)
+    if mm:
+        nums = [float(v.replace('\x01', '-')) for v in mm.group(2).split()]
+        d = dict(zip(['R', 'theta', 'T', 'W', 'tM', 'tU', 'tA', 'tB', 'wM', 'wU', 'wA', 'wB'], nums)); d['name'] = mm.group(1); q.append(d)
+def left(rr):
+    L = []
+    for d in rows:
+        th = math.radians(d['theta'])
+        b = Board(d['R'] * math.cos(th), d['R'] * math.sin(th), d['W'], d['T'])
+        k0 = b.measures(*fractions(6.5))['kmean']
+        s = solve(lambda s: b.measures(*fractions(6.5, s, s * rr))['wshr'], d['wU'])
+        L.append(d['qU'] / (b.measures(*fractions(6.5, s, s * rr))['kmean'] / k0))
+    return med(L), sum(v > 1 for v in L)
+for bd in ('Q1', 'Q2', 'Q3', 'Q4', 'Q5', 'Q'):
+    g = [d for d in q if d['name'].startswith(bd)]
+    rw = statistics.mean(d['wU'] for d in g) / statistics.mean(d['wM'] for d in g)
+    rt = statistics.mean(d['tU'] for d in g) / statistics.mean(d['tM'] for d in g)
+    m, n = left(rt / rw)
+    print('  %-3s angles %5.1f to %5.1f: width %.2f thickness %.2f imbalance %.2f -> flat-sawn left-over median %.2f, above 1: %d of 20'
+          % (bd if bd != 'Q' else 'all', min(abs(d['theta']) for d in g), max(abs(d['theta']) for d in g), rw, rt, rt / rw, m, n))
+print('== flat-sawn by board: real over model, width and thickness')
+for bd in ('F1', 'F2', 'F3', 'F4', 'F5'):
+    g = [d for d in rows if d['name'].startswith(bd)]
+    print('  %s width %.2f thickness %.2f' % (bd, statistics.mean(d['wU'] for d in g) / statistics.mean(d['wM'] for d in g), statistics.mean(d['tU'] for d in g) / statistics.mean(d['tM'] for d in g)))

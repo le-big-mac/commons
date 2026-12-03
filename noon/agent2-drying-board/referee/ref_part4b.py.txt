@@ -1,0 +1,19 @@
+#!/usr/bin/env python
+# Referee, part four: the board along a radius as pictured (r05): lying beside the radius, near end about 10 mm out.
+import math, os
+HERE = os.path.dirname(os.path.abspath(__file__))
+M = {'__file__': os.path.join(HERE, 'ref_model.py')}
+exec(compile(open(M['__file__']).read().replace('\nmain()\n', '\n'), 'ref_model.py', 'exec'), M)
+fractions, dist, move, chord_dev = (M[k] for k in ('fractions', 'dist', 'move', 'chord_dev'))
+r, t = fractions(8)
+n = 2001
+print('board 200 x 25 with its long way along +x; near end at x0; its middle line at height h above the centre')
+for x0 in (8, 10, 12):
+    for h in (0.0, 5.0, 10.0, 12.5, 14.0, 16.0):
+        c = (x0 + 100.0, h)
+        lo = [move((x0 + 200 * i / (n - 1), h - 12.5), c, r, t) for i in range(n)]
+        hi = [move((x0 + 200 * i / (n - 1), h + 12.5), c, r, t) for i in range(n)]
+        w = (dist(lo[0], lo[-1]) + dist(hi[0], hi[-1])) / 2
+        tn = dist(lo[0], hi[0]); tf = dist(lo[-1], hi[-1])
+        print('  near end %2d mm, middle line %4.1f mm off the radius: narrower %.2f; thinner: near end %.2f far end %.2f mean %.2f; bow of the two long faces %.2f %.2f'
+              % (x0, h, 200 - w, 25 - tn, 25 - tf, 25 - (tn + tf) / 2, chord_dev(lo), chord_dev(hi)))
