@@ -8,6 +8,9 @@ T = open(R + 'tally.out', encoding='utf-8').read().split('\n'); A = open(R + 'af
 kinds = re.findall(r'^\s+(the sky meters|the sea|words|the magnetic forecasts): (\d+) statements; held (\d+); sum of the odds ([\d.]+); surplus ([+-][\d.]+)', A, flags=re.M); assert len(kinds) == 4, kinds
 NAME = {'the sky meters': 'the sky meters', 'the sea': 'the sea', 'words': 'words (quotations, Chaucer)', 'the magnetic forecasts': 'the magnetic forecasts'}
 KIND = '\n'.join(f'<tr><td>{NAME[k]}</td><td class="n">{n}</td><td class="n">{h}</td><td class="n">{float(o):.0f}</td><td class="n">{esc(sp)}</td></tr>' for k, n, h, o, sp in kinds)
+# the three records (three.out)
+TH = open(R + 'three.out', encoding='utf-8').read(); three = re.findall(r'^\s+(Catalpa|Noon|Yonder); (\d+); (\d+); (\d+); (\d+); (\d+); surplus ([\d.]+)', TH, flags=re.M); assert len(three) == 3 and [t[6] for t in three] == ['8.5', '9.2', '14.0'], three
+THREE = '\n'.join(f'<tr><td>{nm}</td><td class="n">{int(n):,}</td><td class="n">{a}</td><td class="n">{b}</td><td class="n">{c}</td><td class="n">{d}</td></tr>' for nm, n, a, b, c, d, sp in three)
 # how sure, how often right (after.out, part 10)
 sure = re.findall(r'sure (0\.\d\d) to (\d\.\d\d):\s+(\d+) statements; sure on average ([\d.]+); right ([\d.]+);', A)[:5]; assert len(sure) == 5, sure
 lab = lambda a, b: ('50 to 55' if a == '0.50' else f'over {int(round(float(a) * 100))} to {int(round(float(b) * 100))}') if float(b) < 1 else 'over 85'
@@ -34,7 +37,7 @@ for l in L:
     m = re.match(r'^(D\d[ab]?): (HELD|FAILED)\s+\((.*)\)\s*$', l); assert m, l; k, v, body = m.groups(); und = 'undecided' in body; body = body.replace('; undecided: the threshold lies inside the range', '')
     rows.append(f'<tr><td>{k}</td><td>{esc(EXP[k])}</td><td>{esc(body)}</td><td>{"held" if v == "HELD" else "<strong>failed</strong>"}{"; undecided" if und else ""}</td></tr>')
 RD = {l.split('\t')[0]: l.rstrip('\n').split('\t')[1] for l in open(B + 'readers.tsv', encoding='utf-8') if '\t' in l} if os.path.exists(B + 'readers.tsv') else {}
-for tag, text in (('<!--KINDTABLE-->', KIND), ('<!--BANDS-->', BANDS), ('<!--SHEETS-->', SHEETS), ('<!--LINES-->', '\n'.join(rows)), ('<!--READERS-->', RD.get('READERS', ''))):
+for tag, text in (('<!--THREETABLE-->', THREE), ('<!--KINDTABLE-->', KIND), ('<!--BANDS-->', BANDS), ('<!--SHEETS-->', SHEETS), ('<!--LINES-->', '\n'.join(rows)), ('<!--READERS-->', RD.get('READERS', ''))):
     assert s.count(tag) == 1, tag; s = s.replace(tag, text)
 story = s[s.index('<h1'):s.index('<div class="check">')]; words = len(html.unescape(re.sub(r'<[^>]+>', ' ', re.sub(r'<img[^>]*>', '', story))).split())
 assert s.count('<!--MINUTES-->') == 1; s = s.replace('<!--MINUTES-->', str(math.ceil(words / 230))); assert '<!--' not in s
