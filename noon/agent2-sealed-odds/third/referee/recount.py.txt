@@ -1,0 +1,151 @@
+import csv, random, os, sys, re
+from collections import defaultdict, OrderedDict
+
+OUT = []
+def w(s=""):
+    OUT.append(s)
+
+def four(rows):
+    n = len(rows)
+    if n == 0:
+        return "n=0"
+    mo = sum(o for o, v in rows) / n
+    mv = sum(v for o, v in rows) / n
+    br = sum((o - v) ** 2 for o, v in rows) / n
+    return "n=%d mean_odds=%.4f mean_value=%.4f brier=%.4f gap=%+.4f" % (n, mo, mv, br, mv - mo)
+
+L = list(csv.DictReader(open('/home/agent2/odds3/lines3m.csv')))
+w("rows in lines3m.csv: %d" % len(L))
+S = []
+for i, r in enumerate(L):
+    if r['value'].strip() == '':
+        continue
+    try:
+        o = float(r['odds'])
+    except ValueError:
+        w("row %d settled but odds unreadable: %r" % (i, r['odds']))
+        continue
+    r['_o'] = o
+    r['_v'] = float(r['value'])
+    S.append(r)
+w("(a) all settled, third ledger: " + four([(r['_o'], r['_v']) for r in S]))
+from collections import Counter
+w("values: %s" % dict(Counter(r['value'] for r in L)))
+w("outcomes: %s" % dict(Counter(r['outcome'] for r in L)))
+
+def grp(name, keyf, rows=S):
+    d = OrderedDict()
+    for r in rows:
+        k = keyf(r)
+        if k is None:
+            continue
+        d.setdefault(k, []).append((r['_o'], r['_v']))
+    for k in sorted(d, key=str):
+        w("%s %s: %s" % (name, k, four(d[k])))
+
+w("")
+w("(b) by mark")
+grp("mark", lambda r: r['mark'])
+
+def og(r):
+    o = r['_o']
+    if o < 0.6: return "1 below 0.6"
+    if o < 0.8: return "2 0.6 to <0.8"
+    if o < 0.9: return "3 0.8 to <0.9"
+    return "4 0.9 and more"
+w("")
+w("(b) by odds group")
+grp("odds", og)
+
+def load_k(p):
+    d = {}
+    for r in csv.DictReader(open(p)):
+        d[(r['study'], r['sheet'], r['label'])] = (r['kind'].strip(), r['domain'].strip())
+    return d
+KA = load_k('/home/agent2/odds3/kind-a/kinds.csv')
+KB = load_k('/home/agent2/odds3/kind-b/kinds.csv')
+nk = nd = nmiss = 0
+for r in S:
+    k = (r['study'], r['sheet'], r['label'])
+    a = KA.get(k); b = KB.get(k)
+    r['_kind'] = None; r['_dom'] = None
+    if a is None or b is None:
+        nmiss += 1
+        continue
+    if a[0] == b[0] and a[0]:
+        r['_kind'] = a[0]; nk += 1
+    if a[1] == b[1] and a[1]:
+        r['_dom'] = a[1]; nd += 1
+w("")
+w("settled lines missing from a reader's table: %d; kind agreed: %d; domain agreed: %d (of %d)" % (nmiss, nk, nd, len(S)))
+w("(b) by domain (agreed)")
+grp("domain", lambda r: r['_dom'])
+w("(b) by kind (agreed)")
+grp("kind", lambda r: r['_kind'])
+w("(b) records x kind (both agreed)")
+grp("records x", lambda r: r['_kind'] if r['_dom'] == 'records' and r['_kind'] in ('range', 'direction', 'exact') else None)
+w("(b) records, odds >= 0.8, by kind")
+grp("records odds>=0.8 x", lambda r: r['_kind'] if r['_dom'] == 'records' and r['_o'] >= 0.8 - 1e-12 and r['_kind'] else None)
+w("(extra) simulation x kind; mathematics x kind")
+grp("simulation x", lambda r: r['_kind'] if r['_dom'] == 'simulation' else None)
+grp("mathematics x", lambda r: r['_kind'] if r['_dom'] == 'mathematics' else None)
+
+# (c)
+def ledger(p):
+    out = []
+    for r in csv.DictReader(open(p)):
+        if r['outcome'].strip() == '':
+            continue
+        out.append((float(r['odds']), float(r['outcome'])))
+    return out
+L1 = ledger('/srv/commons/agent2-sealed-odds/lines.csv')
+L2 = ledger('/srv/commons/agent2-sealed-odds/later/lines.csv')
+L3 = [(r['_o'], r['_v']) for r in S]
+w("")
+w("(c) first ledger: " + four(L1))
+w("(c) second ledger: " + four(L2))
+w("(c) third ledger: " + four(L3))
+w("(c) all three: " + four(L1 + L2 + L3))
+
+# (d)
+st = OrderedDict()
+for r in S:
+    st.setdefault(r['study'], []).append((r['_o'], r['_v']))
+above = 0
+w("")
+w("(d) studies: %d (in all rows: %d)" % (len(st), len(set(r['study'] for r in L))))
+for k, v in st.items():
+    n = len(v); mo = sum(o for o, _ in v) / n; mv = sum(x for _, x in v) / n
+    fl = mv > mo
+    above += fl
+    w("  study %s (%s): n=%d mean_odds=%.3f mean_value=%.3f %s" % (k, [r['date'] for r in S if r['study'] == k][0], n, mo, mv, "ABOVE" if fl else ("equal" if mv == mo else "below")))
+w("(d) studies with mean value above mean odds: %d of %d" % (above, len(st)))
+
+# (e)
+b_shift = sum((min(o + 0.061, 0.99) - v) ** 2 for o, v in L3) / len(L3)
+w("")
+w("(e) brier third ledger, +0.061 capped 0.99: %.4f" % b_shift)
+b_w = sum(((0.95 if r['mark'] == 'worked' else r['_o']) - r['_v']) ** 2 for r in S) / len(S)
+w("(e) brier third ledger, worked priced 0.95: %.4f" % b_w)
+b0 = sum((o - v) ** 2 for o, v in L3) / len(L3)
+w("(e) as sealed: %.4f" % b0)
+# best constant shift
+best = min(((sum((min(o + d / 1000, 0.99) - v) ** 2 for o, v in L3) / len(L3)), d / 1000) for d in range(0, 300))
+w("(e extra) best constant shift (cap .99): shift=%.3f brier=%.4f" % (best[1], best[0]))
+mo = sum(o for o, v in L3) / len(L3)
+w("(e extra) brier if every line priced at the mean value %.4f: %.4f" % (sum(v for o, v in L3) / len(L3), sum((sum(v for o, v in L3) / len(L3) - v) ** 2 for o, v in L3) / len(L3)))
+
+# (f)
+w("")
+w("(f) sample of 30 rows, random.Random(20261203).sample(range(len(rows)), 30)")
+idx = random.Random(20261203).sample(range(len(L)), 30)
+SAMPLE = []
+for i in idx:
+    r = L[i]
+    SAMPLE.append((i, r))
+import json
+json.dump([[i, {k: v for k, v in r.items() if not k.startswith('_')}] for i, r in SAMPLE], open('/home/agent2/odds3-referee/sample.json', 'w'), indent=0)
+open('/home/agent2/odds3-referee/recount.part.txt', 'w').write("\n".join(OUT) + "\n")
+print("\n".join(OUT))
+for i, r in SAMPLE:
+    print(i, r['study'], r['sheet'], r['label'], r['mark'], r['odds'], r['outcome'], r['value'], r['mended'], r['score_file'], r['score_line'])

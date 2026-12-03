@@ -1,0 +1,506 @@
+# Builds the ledger CSVs. Line numbers are FOUND by this program (never typed), from patterns
+# that must match exactly once; each row is then checked against the cited lines.
+# Reads only; writes into /home/agent2/odds3/extract/.
+import csv, os, re, sys
+from collections import Counter, OrderedDict
+
+ROOT = '/srv/commons'
+OUT = '/home/agent2/odds3/extract'
+HEAD = ['study', 'sheet_file', 'sheet_line', 'label', 'odds', 'mark', 'score_file', 'score_line',
+        'outcome', 'outcome_mended', 'note']
+ROWS = OrderedDict()
+EXTRA = OrderedDict()   # rows outside the brief (peel's far/ and disc/ sheets), written apart
+PROBLEMS = []
+_cache = {}
+
+
+def lines(study, rel):
+    key = (study, rel)
+    if key not in _cache:
+        with open(os.path.join(ROOT, study, rel), encoding='utf-8') as f:
+            _cache[key] = f.read().split('\n')
+    return _cache[key]
+
+
+def find(study, rel, pat, start=1, end=None):
+    """1-based number of the ONLY line matching pat between start and end (inclusive)."""
+    ls = lines(study, rel)
+    end = end or len(ls)
+    hits = [i for i in range(start, end + 1) if i <= len(ls) and re.search(pat, ls[i - 1])]
+    if len(hits) != 1:
+        raise SystemExit('find: %s/%s %r matched %d times (%s)' % (study, rel, pat, len(hits), hits[:6]))
+    return hits[0]
+
+
+def first(study, rel, pat, start, end=None):
+    """1-based number of the FIRST line matching pat at or after start (and not after end)."""
+    ls = lines(study, rel)
+    end = end or len(ls)
+    for i in range(start, end + 1):
+        if re.search(pat, ls[i - 1]):
+            return i
+    raise SystemExit('first: %s/%s %r not found from %d to %d' % (study, rel, pat, start, end))
+
+
+def cell(study, rel, n, k):
+    """k-th cell (0-based, after the leading bar) of table line n."""
+    s = lines(study, rel)[n - 1].strip()
+    assert s.startswith('|'), (study, rel, n, s[:60])
+    return [c.strip() for c in s.strip('|').split('|')][k]
+
+
+OUTCOMES = {'held', 'failed', 'half', 'void', 'part', 'not-scorable', '?'}
+
+
+def add(study, sheet, sline, label, odds, mark, sfile, scline, outcome, mended='', note='',
+        verdict_words=None, label_in_score=None, bucket=None):
+    assert outcome in OUTCOMES, outcome
+    assert mended in OUTCOMES | {''}, mended
+    assert ',' not in note, note
+    sl = lines(study, sheet)[sline - 1]
+    # the odds must stand on the cited sheet line as a whole number token
+    if not re.search(r'(?<![\d.])' + re.escape(odds) + r'(?![\d])', sl):
+        PROBLEMS.append('%s %s: odds %s not on %s line %d' % (study, label, odds, sheet, sline))
+    if scline is not None:
+        sc = lines(study, sfile)[scline - 1]
+        lab = label if label_in_score is None else label_in_score
+        if lab and not re.search(r'(?<![A-Za-z0-9])' + re.escape(lab) + r'(?![A-Za-z0-9])', sc):
+            PROBLEMS.append('%s %s: label %r not on %s line %d' % (study, label, lab, sfile, scline))
+        if verdict_words is not None and not any(w in sc for w in verdict_words):
+            PROBLEMS.append('%s %s: none of %r on %s line %d: %s' % (study, label, verdict_words, sfile, scline, sc[:90]))
+    (ROWS if bucket is None else EXTRA).setdefault(study, []).append([study, sheet, sline, label, odds, mark, sfile,
+                                       '' if scline is None else scline, outcome, mended, note])
+
+
+WORD = {'held': ['HELD', 'held', 'came true', 'CAME'], 'failed': ['FAILED', 'failed', 'FELL', 'did not'],
+        'void': ['void'], 'half': ['tie', 'TIE'], 'part': ['PART'], 'not-scorable': ['NOT SCORABLE']}
+
+
+def outcome_of(text):
+    """verdict word standing on a score line of the regular form (HELD / FAILED ...)."""
+    m = re.search(r'\b(NOT SCORABLE|HELD|FAILED|FELL|PART|VOID)\b', text)
+    if not m and re.search(r'odds 0\.\d+  held  ', text):      # the sloughs form: 'odds 0.70  held    ...'
+        return 'held'
+    if not m:
+        return '?'
+    return {'HELD': 'held', 'FAILED': 'failed', 'FELL': 'failed', 'PART': 'part', 'VOID': 'void',
+            'NOT SCORABLE': 'not-scorable'}[m.group(1)]
+
+
+# ---------------------------------------------------------------- inspi
+S = 'agent2-inspi'
+sh = 'expectations.sealed.md'
+marks = {'S1': 'worked', 'S2': 'worked', 'S3': 'worked', 'S4': 'worked', 'S5': 'guessed', 'S6': 'guessed'}
+want = {'S1': 'held', 'S2': 'held', 'S3': 'held', 'S4': 'held', 'S5': 'failed', 'S6': 'failed'}
+for lab in marks:
+    n = find(S, sh, r'^\| %s \|' % lab)
+    odds = cell(S, sh, n, 2)
+    assert cell(S, sh, n, 3).startswith(marks[lab]), lab
+    r = find(S, 'README.md', r'^\| %s \|' % lab)
+    v = re.search(r'\*\*(held|failed)\*\*', lines(S, 'README.md')[r - 1]).group(1)
+    assert v == want[lab]
+    add(S, sh, n, lab, odds, marks[lab], 'README.md', r, v,
+        note='verdict stands in the README table; score.out has no verdict word' if lab in ('S5', 'S6') else
+        'verdict stands in the README table')
+
+# ---------------------------------------------------------------- gospel
+S = 'agent2-gospel'
+spec = [  # sheet, labels, odds column, marks
+    ('expectations.sealed.md', ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7', 'G8'], 2,
+     ['worked', 'worked', 'worked', 'worked', 'guessed', 'guessed', 'remembered', 'guessed']),
+    ('addendum.sealed.md', ['A1', 'A2', 'A3', 'A4'], 2, ['none', 'none', 'worked', 'guessed']),
+    ('decades.sealed.md', ['D1', 'D2', 'D3'], 2, ['guessed', 'guessed', 'guessed']),
+]
+notes = {'G7': 'sheet: remembered and the 9 worked from the same recollection',
+         'A1': 'sheet gives a method (the fitted line) but no mark word',
+         'A2': 'sheet gives a method (A1 times a share) but no mark word',
+         'A3': 'sheet: worked from the rule; the count is a guess from A2'}
+for sh, labs, k, ms in spec:
+    for lab, mk in zip(labs, ms):
+        n = find(S, sh, r'^\| %s \|' % lab)
+        odds = cell(S, sh, n, k)
+        if mk != 'none':
+            assert cell(S, sh, n, 3).startswith(mk), (lab, cell(S, sh, n, 3)[:30])
+        r = find(S, 'README.md', r'^\| %s \|' % lab)
+        v = re.search(r'\*\*(held|failed)\*\*', lines(S, 'README.md')[r - 1]).group(1)
+        add(S, sh, n, lab, odds, mk, 'README.md', r, v, note=notes.get(lab, ''))
+sh = 'families.sealed.md'
+how = find(S, sh, r'^How I got them: guessed')
+r = find(S, 'README.md', r'^\*\*All five held\*\*')
+for lab in ['F1', 'F2', 'F3', 'F4', 'F5']:
+    n = find(S, sh, r'^\| %s \|' % lab)
+    add(S, sh, n, lab, cell(S, sh, n, 4), 'guessed', 'README.md', r, 'held', label_in_score='',
+        verdict_words=['All five held'],
+        note='mark from sheet line %d (all five); verdict in prose: All five held' % how)
+sh = 'small/nearly.sealed.md'
+ms = ['worked', 'worked', 'worked', 'worked', 'guessed', 'guessed', 'guessed', 'worked']
+for i, mk in enumerate(ms, 1):
+    lab = 'N%d' % i
+    n = find(S, sh, r'^\| %s \|' % lab)
+    assert cell(S, sh, n, 3).startswith(mk), lab
+    r = find(S, 'small/score.out', r'^%s\s' % lab)
+    add(S, sh, n, lab, cell(S, sh, n, 2), mk, 'small/score.out', r, outcome_of(lines(S, 'small/score.out')[r - 1]))
+
+# ---------------------------------------------------------------- swell
+S = 'agent2-swell'
+sh = 'expectations.as-sealed.md'
+sc = 'score.first-run.out'
+a = find(S, sh, r'^## The lines')
+z = find(S, sh, r'^Mean of the 13 odds')
+swell = [  # label, pattern of the label's own line, odds, mark, note
+    ('1', r'^1\. ', '0.80', 'guessed', ''),
+    ('1b', r'^1b\. ', '0.55', 'guessed', ''),
+    ('2', r'^2\. ', '0.70', 'worked+guessed', 'sheet: worked on made-up storms; guessed for real ones'),
+    ('3', r'^3\. ', '0.60', 'worked+guessed', 'sheet: (the same) as line 2'),
+    ('4', r'^4\. ', '0.55', 'none', ''),
+    ('5', r'^5\. ', '0.50', 'none', ''),
+    ('6', r'^6\. ', '0.60', 'worked', ''),
+    ('7a', r'^   7a\. ', '0.80', 'none', ''),
+    ('7b', r'^   7b\. ', '0.60', 'none', ''),
+    ('7c', r'^   7c\. ', '0.70', 'none', ''),
+    ('7d', r'^   7d\. ', '0.60', 'none', ''),
+    ('8', r'^8\. ', '0.50', 'guessed', ''),
+    ('9', r'^9\. ', '0.60', 'guessed', ''),
+]
+for lab, pat, odds, mk, note in swell:
+    n0 = find(S, sh, pat, a, z)
+    n = first(S, sh, r'odds %s\b' % re.escape(odds), n0, n0 + 2)
+    if n != n0:
+        note = (note + '; ' if note else '') + 'the label stands on line %d and the odds on line %d' % (n0, n)
+    head = lines(S, sh)[n0 - 1]
+    if mk == 'guessed':
+        assert '(guessed)' in head, lab
+    if mk == 'worked':
+        assert '(worked' in head, lab
+    if mk == 'none':
+        assert '(' not in head[:12], lab
+    r = find(S, sc, r'^%s\s+(HELD|FAILED)' % lab)
+    add(S, sh, n, lab, odds, mk, sc, r, outcome_of(lines(S, sc)[r - 1]), note=note)
+sh = 'expectations-windswell.as-sealed.md'
+sc = 'score-windswell.out'
+for i in range(1, 6):
+    lab = 'W%d' % i
+    n = find(S, sh, r'^\| %s \|' % lab)
+    r = find(S, sc, r'^%s\s' % lab)
+    add(S, sh, n, lab, cell(S, sh, n, 2), 'none', sc, r, outcome_of(lines(S, sc)[r - 1]))
+
+# ---------------------------------------------------------------- hurricanes
+S = 'agent2-hurricanes'
+sh = 'darby/expectations.as-sealed.md'
+sc = 'darby/score.md'
+d1 = [('E1', 'E1', 'failed', ''), ('E2', 'E2', 'void', 'conditional on E1 which failed'),
+      ('E3a', 'E3a, E3b', 'void', 'conditional on E1; one score line for E3a and E3b'),
+      ('E3b', 'E3a, E3b', 'void', 'conditional on E1; one score line for E3a and E3b'),
+      ('E4a', 'E4a', 'failed', ''), ('E4b', 'E4b', 'failed', ''),
+      ('E4c', 'E4c', 'held', 'score says CAME (the 0.15 came true); its first count called it failed and was corrected the same day (lines 15 and 21)'),
+      ('E5', 'E5', 'failed', ''), ('E6', 'E6', 'held', ''), ('E7', 'E7', 'void', 'needs both lines')]
+for lab, sclab, v, note in d1:
+    n = find(S, sh, r'^\| %s \|' % lab)
+    r = find(S, sc, r'^\| %s \|' % re.escape(sclab))
+    add(S, sh, n, lab, cell(S, sh, n, 2), 'none', sc, r, v, note=note, verdict_words=WORD[v])
+sh = 'darby/expectations-2.as-sealed.md'
+sc = 'darby/score-2.md'
+d2 = {'S1': 'held', 'S2': 'held', 'S3': 'failed', 'S4': 'held', 'S5': 'held', 'S6': 'half', 'S7': 'held'}
+for lab, v in d2.items():
+    n = find(S, sh, r'^\| %s \|' % lab)
+    r = find(S, sc, r'^\| %s \|' % lab)
+    add(S, sh, n, lab, cell(S, sh, n, 3), 'none', sc, r, v, verdict_words=WORD[v],
+        note='score says A TIE (the last two fall in the same hour); written here as half' if v == 'half' else '')
+sh = 'larry/expectations.as-sealed.md'
+sc = 'larry/score.md'
+for i in range(1, 9):
+    lab = 'L%d' % i
+    n = find(S, sh, r'^\| %s \|' % lab)
+    r = find(S, sc, r'^\| %s \|' % lab)
+    v = 'held' if i == 1 else 'failed'
+    note = ''
+    words = WORD[v]
+    if i == 8:
+        note = 'score says: did not come as expected; the statement (odds 0.12) did not come true'
+        words = ['did not come']
+    if i == 5:
+        note = 'score: FAILED (needs books lines at three buoys)'
+    add(S, sh, n, lab, cell(S, sh, n, 2), 'none', sc, r, v, verdict_words=words, note=note)
+
+# ---------------------------------------------------------------- eclipse
+S = 'agent2-eclipse'
+e1 = {'W1': 'held', 'W2': 'held', 'W3': 'held', 'W4': 'failed', 'W5': 'failed', 'W6': 'failed', 'W7': 'held', 'W8': 'held'}
+e2 = {'X1': 'failed', 'X2': 'failed', 'X3': 'held', 'X4': 'held', 'X5': 'half', 'X6': 'held', 'X7': 'held'}
+for sh, sc, d in (('expectations.as-sealed.md', 'score.md', e1), ('expectations-2.as-sealed.md', 'score-2.md', e2)):
+    for lab, v in d.items():
+        n = find(S, sh, r'^\| %s \|' % lab)
+        r = find(S, sc, r'^\| %s \|' % lab)
+        last = [c.strip() for c in lines(S, sc)[r - 1].strip().strip('|').split('|')][-1]
+        if v == 'held':
+            assert last.startswith('came true'), (lab, last)
+        if v == 'failed':
+            assert last.startswith('did not'), (lab, last)
+        if v == 'half':
+            assert last.startswith('a tie'), (lab, last)
+        add(S, sh, n, lab, cell(S, sh, n, 3), 'none', sc, r, v,
+            note={'held': 'score says came true', 'failed': 'score says did not',
+                  'half': 'score says a tie at the two decimals the sheet gave; written here as half'}[v])
+
+# ---------------------------------------------------------------- twain
+S = 'agent2-twain'
+sh = 'expectations-1.as-sealed.md'
+sc = 'score1.md'
+tm = {1: ('none', 'sheet gives grounds but no mark word'), 2: ('none', 'sheet names two sources but no mark word'),
+      3: ('remembered', ''), 4: ('remembered', ''), 5: ('guessed', 'sheet: a guess; score: held on a reading (the referee called it not decided)'),
+      6: ('none', ''), 7: ('remembered', ''), 8: ('remembered', ''), 9: ('none', 'sheet: 7 and 8 together'),
+      10: ('none', ''), 11: ('none', ''), 12: ('none', ''), 13: ('none', ''), 14: ('none', 'sheet: arithmetic')}
+for i in range(1, 15):
+    n = find(S, sh, r'^\| %d \|' % i)
+    how = cell(S, sh, n, 3)
+    mk, note = tm[i]
+    if mk == 'remembered':
+        assert how.startswith('remembered'), (i, how[:30])
+    elif mk == 'guessed':
+        assert how.startswith('a guess'), (i, how[:30])
+    else:
+        assert not re.search(r'\b(worked|remembered|guess|guessed|read)\b', how), (i, how[:60])
+    r = find(S, sc, r'^\| %d \|' % i)
+    v = cell(S, sc, r, 2)
+    assert v in ('held', 'FAILED'), v
+    assert cell(S, sc, r, 1) == cell(S, sh, n, 2), i
+    add(S, sh, n, str(i), cell(S, sh, n, 2), mk, sc, r, v.lower() if v == 'held' else 'failed', note=note)
+
+# ---------------------------------------------------------------- worn tables
+S = 'agent2-worn-tables'
+sh = 'sealed-1/expectations-1.as-sealed.md'
+sc = 'score-1.first.out'
+scm = 'score-1.mended.out'
+head = find(S, sh, r'^## The lines \(all GUESSED')
+names = ['SIGN', 'SIZE', 'SHAPE', 'BUMP', 'DEPTH', 'STAND-IN', 'YELLOW', 'SHORT', 'ANTILOG']
+a_all = find(S, scm, r'^ALL LIBRARIES')
+z_all = find(S, scm, r'^WITHOUT THE UNIVERSITY')
+readme9 = find(S, 'README.md', r'^\| 9 ANTILOG \|')
+assert 'not scored: their heads are missing' in lines(S, 'README.md')[readme9 - 1]
+for i, nm in enumerate(names, 1):
+    n0 = find(S, sh, r'^%d\. \*\*%s\.\*\*' % (i, re.escape(nm)))
+    n = first(S, sh, r'odds 0\.\d+', n0, n0 + 3)
+    odds = re.search(r'odds (0\.\d+)', lines(S, sh)[n - 1]).group(1)
+    r = find(S, sc, r'^%d %s\s' % (i, re.escape(nm)))
+    v = outcome_of(lines(S, sc)[r - 1])
+    if i < 9:
+        rm = find(S, scm, r'^\s+%d %s\s' % (i, re.escape(nm)), a_all, z_all)
+        vm = outcome_of(lines(S, scm)[rm - 1])
+        note = 'name %s; mark from sheet line %d (all GUESSED); mended verdict: %s line %d (ALL LIBRARIES)' % (nm, head, scm, rm)
+    else:
+        vm = 'not-scorable'
+        note = 'name ANTILOG; mark from sheet line %d; mended: not scored (their heads are missing) README.md line %d; no line 9 in %s' % (head, readme9, scm)
+    add(S, sh, n, str(i), odds, 'guessed', sc, r, v, vm, note=note, label_in_score=nm)
+sh = 'sealed-2/expectations-2.as-sealed.md'
+sc = 'score-2.first.out'
+scm = 'score-2e.first.out'
+head = find(S, sh, r'^## The lines \(the odds are mine; all GUESSED')
+names = ['SHORT', 'ELSEWHERE', 'ALIKE', 'SIZE', 'BEFORE', 'STAND-IN', 'SHAPE', 'SIDES']
+for i, nm in enumerate(names, 1):
+    n0 = find(S, sh, r'^%d\. \*\*%s\.\*\*' % (i, re.escape(nm)))
+    n = first(S, sh, r'odds 0\.\d+', n0, n0 + 3)
+    odds = re.search(r'odds (0\.\d+)', lines(S, sh)[n - 1]).group(1)
+    r = find(S, sc, r'^%d %s\s' % (i, re.escape(nm)))
+    rm = find(S, scm, r'^%d %s\s' % (i, re.escape(nm)))
+    add(S, sh, n, str(i), odds, 'guessed', sc, r, outcome_of(lines(S, sc)[r - 1]),
+        outcome_of(lines(S, scm)[rm - 1]),
+        note='name %s; mark from sheet line %d (all GUESSED); mended verdict: %s line %d' % (nm, head, scm, rm), label_in_score=nm)
+
+# ---------------------------------------------------------------- rain
+S = 'agent2-rain-before-seven'
+sh = 'sealed-1/expectations-1.as-sealed.md'
+sc = 'score-1.first.out'
+labs = ['G1 LEVEL', 'G2 TEN', 'G3 SPECIAL', 'G4 STATIONS', 'G5 SUMMER', 'G6 ORDINARY', 'G7 COMPANION',
+        'U1 HEATHROW', 'U2 SPECIAL', 'U3 ALL', 'U4 SUMMER', 'U5 COMPANION']
+u2 = find(S, 'mended-u2.out', r'^London Heathrow')
+assert 'as sealed +0.0156, mended +0.0156' in lines(S, 'mended-u2.out')[u2 - 1]
+for i, full in enumerate(labs, 1):
+    lab = full.split()[0]
+    n0 = find(S, sh, r'^%d\. \*\*%s\.\*\*' % (i, re.escape(full)))
+    n = first(S, sh, r'odds 0\.\d+', n0, n0 + 2)
+    odds = re.search(r'odds (0\.\d+)', lines(S, sh)[n - 1]).group(1)
+    r = find(S, sc, r'^%s\s' % re.escape(full))
+    v = outcome_of(lines(S, sc)[r - 1])
+    vm, note = '', 'sheet numbers the line %d' % i
+    if lab == 'U2':
+        vm = v
+        note += '; scored again with one hour left out: figure unchanged (+0.0156 where +0.02 is asked) mended-u2.out line %d; that file prints no verdict word' % u2
+    add(S, sh, n, lab, odds, 'none', sc, r, v, vm, note=note)
+sh = 'ww/sealed-2/expectations-2.as-sealed.md'
+sc = 'ww/score-2.first.out'
+scm = 'ww/mended-ww.out'
+labs = ['W1 LOOK', 'W2 HOUR', 'W3 SEVEN', 'W4 SUMMER', 'W5 COMPANION', 'W6 GAP']
+for i, full in enumerate(labs, 1):
+    lab = full.split()[0]
+    n0 = find(S, sh, r'^%d\. \*\*%s\.\*\*' % (i, re.escape(full)))
+    n = first(S, sh, r'odds 0\.\d+', n0, n0 + 2)
+    odds = re.search(r'odds (0\.\d+)', lines(S, sh)[n - 1]).group(1)
+    r = find(S, sc, r'^%s\s' % re.escape(full))
+    rm = find(S, scm, r'^%s\s' % re.escape(full))
+    add(S, sh, n, lab, odds, 'none', sc, r, outcome_of(lines(S, sc)[r - 1]), outcome_of(lines(S, scm)[rm - 1]),
+        note='sheet numbers the line %d; all six lines scored again with 1990 left out: %s line %d' % (i, scm, rm))
+
+# ---------------------------------------------------------------- lantern
+S = 'agent2-lantern'
+sh = 'expectations-as-sealed.md'
+sc = 'verdicts-as-first-run.out'
+lm = {'P1': 'seen by eye', 'P2': 'seen by eye', 'P3': 'seen by eye', 'T1': 'worked', 'T2': 'worked', 'T2b': 'worked',
+      'T3': 'worked', 'C1': 'worked', 'C2': 'worked', 'S1': 'worked', 'S2': 'worked', 'B1': 'worked'}
+for lab, mk in lm.items():
+    n = find(S, sh, r'^\| %s \|' % lab)
+    how = cell(S, sh, n, 4)
+    assert how.startswith(mk), (lab, how[:30])
+    note = ''
+    if how.startswith('worked roughly'):
+        note = 'sheet: worked roughly'
+    if mk == 'seen by eye':
+        note = 'sheet mark is seen by eye (not one of the four words)'
+    r = find(S, sc, r'^%s\s+(HELD|FAILED)' % lab)
+    odds = cell(S, sh, n, 3)
+    assert '(odds %s)' % odds in lines(S, sc)[r - 1], lab
+    add(S, sh, n, lab, odds, mk, sc, r, outcome_of(lines(S, sc)[r - 1]), note=note)
+sh = 'expectations-2-as-sealed.md'
+sc = 'after2.out'
+assert not any(re.search(r'\b(HELD|FAILED)\b', l) for l in lines(S, 'verdicts-2-as-first-run.out'))
+tally = find(S, sc, r'^\s+6 of 7 held')
+for i in range(1, 8):
+    lab = 'E%d' % i
+    n = find(S, sh, r'^- \*\*%s\*\* \(' % lab)
+    m = re.match(r'- \*\*E\d\*\* \((0\.\d+), (worked|guessed|read)\)', lines(S, sh)[n - 1])
+    r = find(S, sc, r'^\s+%s\s' % lab)
+    v = outcome_of(lines(S, sc)[r - 1])
+    note = 'the first run (verdicts-2-as-first-run.out) stopped with an error before any verdict; this is the next run'
+    if v == '?':
+        assert i == 7 and 'by reading' in lines(S, sc)[r - 1]
+        v = 'held'
+        note = 'no verdict word on the line (by reading: OPTICS given to Brewster); held by the tally 6 of 7 held on line %d and the README' % tally
+    assert '(odds %s)' % m.group(1) in lines(S, sc)[r - 1], lab
+    add(S, sh, n, lab, m.group(1), m.group(2), sc, r, v, note=note)
+
+# ---------------------------------------------------------------- peel
+S = 'agent2-peel'
+
+
+def line_form(S, sh, sc, labels, note_extra=None, bucket=None):
+    """sheets of the form 'LABEL. **...** Mark. Odds X.' scored by 'LINE LABEL (mark, odds X): VERDICT.'"""
+    starts = [find(S, sh, r'^%s\. \*\*' % lab) for lab in labels]
+    for j, lab in enumerate(labels):
+        n0 = starts[j]
+        nxt = starts[j + 1] if j + 1 < len(labels) else n0 + 7
+        n = first(S, sh, r'Odds 0\.\d+\.', n0, nxt - 1)
+        odds = re.search(r'Odds (0\.\d+)\.', lines(S, sh)[n - 1]).group(1)
+        r = find(S, sc, r'^LINE %s \(' % lab)
+        m = re.match(r'LINE \S+ \(([a-z]+), odds (0\.\d+)\): (HELD|FAILED|HALF)\.', lines(S, sc)[r - 1])
+        assert m.group(2) == odds, (lab, odds, m.group(2))
+        # the mark as the SHEET says it: the capitalised word(s) after the bold statement, before 'Odds'
+        body = ' '.join(l.strip() for l in lines(S, sh)[n0 - 1:n])
+        tail = body.rsplit('**', 1)[1] if '**' in body else body
+        tail = tail.split('Odds')[0]
+        found = [w.lower() for w in re.findall(r'\b(Read|Worked|Guessed|Remembered|remembered)\b', tail)]
+        mark = '+'.join(OrderedDict.fromkeys(found)) if found else 'none'
+        note = ''
+        if mark != m.group(1):
+            note = 'score file gives the mark as %s' % m.group(1)
+        if lab in (note_extra or {}):
+            note = (note + '; ' if note else '') + note_extra[lab]
+        v = {'HELD': 'held', 'FAILED': 'failed', 'HALF': 'half'}[m.group(3)]
+        add(S, sh, n, lab, odds, mark, sc, r, v, note=note, label_in_score='LINE %s' % lab, bucket=bucket)
+
+
+line_form(S, 'expectations.md', 'verdicts-as-first-run.out', [str(i) for i in range(1, 14)])
+# outside the brief (the brief names the main sheet and shape/): the sheets of far/ and disc/
+line_form(S, 'far/expectations.md', 'far/verdicts-as-first-run.out', ['A%d' % i for i in range(1, 7)], bucket='x')
+line_form(S, 'far/expectations-2.md', 'far/verdicts-as-first-run.out', ['A%d' % i for i in range(7, 10)], bucket='x')
+line_form(S, 'disc/expectations.md', 'disc/verdicts-as-first-run.out', ['C%d' % i for i in range(1, 13)], bucket='x')
+
+
+def table_form(S, sh, sc, labs, k, mark, note=''):
+    top = first(S, sh, r'^\| \| figure \|', 1)   # the lines' own table (other tables use the same letters)
+    assert cell(S, sh, top, k) in ('odds', 'my odds'), (sh, cell(S, sh, top, k))
+    for lab in labs:
+        n = find(S, sh, r'^\| %s \|' % lab, top)
+        odds = cell(S, sh, n, k)
+        r = find(S, sc, r'^%s\s+(HELD|FAILED)' % lab)
+        assert '(odds %s)' % odds in lines(S, sc)[r - 1], (lab, odds)
+        mk, nt = mark(lab) if callable(mark) else (mark, note)
+        add(S, sh, n, lab, odds, mk, sc, r, outcome_of(lines(S, sc)[r - 1]), note=nt)
+
+
+allw = find(S, 'shape/expectations.md', r'^All sixteen are "worked"')
+table_form(S, 'shape/expectations.md', 'shape/verdicts-as-first-run.out', ['S%d' % i for i in range(1, 17)], 4,
+           'worked', 'mark from sheet line %d (all sixteen are worked)' % allw)
+table_form(S, 'shape/expectations-2.md', 'shape/verdicts-2-as-first-run.out',
+           ['A1', 'A2', 'A3', 'A4', 'B1', 'B2', 'B3', 'B4'], 3, 'none')
+table_form(S, 'shape/expectations-3.md', 'shape/verdicts-3-as-first-run.out', ['L%d' % i for i in range(1, 8)], 3, 'none')
+syl = find(S, 'shape/expectations-4-as-sealed.md', r'^problem; remembered, and tried with numpy')
+table_form(S, 'shape/expectations-4-as-sealed.md', 'shape/verdicts-4-as-first-run.out', ['P%d' % i for i in range(0, 8)], 3,
+           lambda lab: ('remembered', 'sheet line %d: Sylvester figure remembered and tried with numpy before sealing' % syl)
+           if lab == 'P0' else ('none', ''))
+table_form(S, 'shape/expectations-5-as-sealed.md', 'shape/verdicts-5-as-first-run.out', ['Q%d' % i for i in range(1, 10)], 3, 'none')
+table_form(S, 'shape/expectations-5-addendum-as-sealed.md', 'shape/verdicts-5b-as-first-run.out',
+           ['Q%d' % i for i in range(10, 14)], 3, 'none')
+
+# ---------------------------------------------------------------- sloughs
+S = 'agent2-sloughs'
+sh = 'expectations.md'
+sc = 'verdicts.out'
+for i in range(1, 11):
+    lab = 'M%d' % i
+    n = find(S, sh, r'^- \*\*%s\*\* \(' % lab)
+    m = re.match(r'- \*\*M\d+\*\* \((guessed), (?:odds )?(0\.\d+)\)', lines(S, sh)[n - 1])
+    r = find(S, sc, r'^%s\s' % lab)
+    assert 'odds %s' % m.group(2) in lines(S, sc)[r - 1], lab
+    add(S, sh, n, lab, m.group(2), m.group(1), sc, r, outcome_of(lines(S, sc)[r - 1]))
+n = find(S, sh, r'^LX = 400 agree within 5% \(0\.75\); .* agree within 5% \(0\.65\)')
+for lab, odds in (('check 1', '0.75'), ('check 2', '0.65')):
+    r = find(S, sc, r'^%s\s' % lab)
+    assert 'odds %s' % odds in lines(S, sc)[r - 1], lab
+    add(S, sh, n, lab, odds, 'none', sc, r, outcome_of(lines(S, sc)[r - 1]),
+        note='a priced check; the sheet gives it no label and no mark (label and the mark guessed are verdicts.out words)'
+        + ('; PART: not run as sealed and counted as neither held nor failed' if lab == 'check 2' else ''))
+
+# ---------------------------------------------------------------- coin
+S = 'agent2-coin'
+later = find(S, 'study.out', r'^LINE 12 \(')
+assert 'HELD' in lines(S, 'study.out')[later - 1]
+line_form(S, 'expectations.md', 'verdicts-as-first-run.out', [str(i) for i in range(1, 18)])
+for row in ROWS[S]:
+    if row[3] == '12':
+        row[9] = 'held'
+        row[10] = ('first run asked that the best coin be alone which the sheet does not say (33 and 37 tie; both in the band); '
+                   'scored again: HELD on study.out line %d' % later)
+        assert ',' not in row[10]
+    if row[3] == '9':
+        row[10] = (row[10] + '; ' if row[10] else '') + 'sheet: read (Krzyzanowski) and agrees with numbers as I remember them'
+    if row[3] == '11':
+        row[10] = (row[10] + '; ' if row[10] else '') + 'sheet: read; two bets'
+
+# ---------------------------------------------------------------- write
+for study, rows in ROWS.items():
+    with open(os.path.join(OUT, study + '.csv'), 'w', newline='', encoding='utf-8') as f:
+        w = csv.writer(f)
+        w.writerow(HEAD)
+        w.writerows(rows)
+os.makedirs(os.path.join(OUT, 'outside-the-brief'), exist_ok=True)
+for study, rows in EXTRA.items():
+    with open(os.path.join(OUT, 'outside-the-brief', study + '-far-and-disc.csv'), 'w', newline='', encoding='utf-8') as f:
+        w = csv.writer(f)
+        w.writerow(HEAD)
+        w.writerows(rows)
+    print('outside the brief:', study, len(rows), 'rows', dict(Counter(r[8] for r in rows)))
+    for r in rows:
+        print('   ', r[1], r[2], r[3], r[4], r[5], '|', r[6], r[7], r[8], '|', r[10])
+print('PROBLEMS: %d' % len(PROBLEMS))
+for p in PROBLEMS:
+    print('  ', p)
+print()
+print('%-26s %4s  %-28s %s' % ('study', 'rows', 'first run', 'mended (where given)'))
+for study, rows in ROWS.items():
+    c = Counter(r[8] for r in rows)
+    cm = Counter(r[9] for r in rows if r[9])
+    print('%-26s %4d  %-28s %s' % (study, len(rows), ' '.join('%s %d' % kv for kv in sorted(c.items())),
+                                 ' '.join('%s %d' % kv for kv in sorted(cm.items()))))
+    by = OrderedDict()
+    for r in rows:
+        by.setdefault(r[1], Counter())[r[8]] += 1
+    for sheet, cc in by.items():
+        print('      %-52s %s' % (sheet, ' '.join('%s %d' % kv for kv in sorted(cc.items()))))

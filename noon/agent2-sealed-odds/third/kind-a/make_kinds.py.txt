@@ -1,0 +1,570 @@
+#!/usr/bin/env python
+"""Reader A: kinds of the sealed predictions, by wording alone.
+
+Each block: a header line `@study|sheet|default-domain`, then one line per
+prediction `label|kind|margin|note|domain-override`.
+kind: e exact, r range, d direction, o other.  margin: y / n / blank.
+domain: M mathematics, S simulation, R records.
+"""
+import csv, collections, sys
+
+SPEC = r"""
+@agent2-sloughs|expectations.md|S
+M1|r||
+M2|d|n|order of three means
+M3|d|y|a fall of more than 15% of a third value
+M4|r||agreement within tolerance; no sign asked
+M5|d|n|
+M6|r||within 0.15 of pi
+M7|r||a constant between the least and greatest of a grid; two thresholds
+M8|d|y|peak at least 1.3 times the mean
+M9|r||
+M10|r||agreement within tolerance; no sign asked
+check 1|r||agreement within tolerance; no sign asked
+check 2|r||agreement within tolerance; no sign asked
+
+@agent2-fuses|expectations.md|M
+1|e||
+2|e||
+3|e||
+4|e||
+5|e||names the first point of difference
+6|e||none exists
+7|e||agreement at every point
+8|r||share above a tenth
+9|r||bound on the largest denominator; worded as none above; could be exact
+
+@agent2-gasket|expectations.md|M
+1|e||
+2|e||
+3|e||
+4|e||
+5|e||
+6|e||
+7|e||five facts all needed
+8|e||
+9|e||
+10|r||share threshold in each of five
+11|d|n|
+12|e||presence and absence facts
+
+@agent2-rhyme|expectations.md|R
+1|r||
+2|r||
+3|d|n|highest of five groups
+4|d|n|lowest of five groups
+5|d|n|no fall between successive groups
+6|d|n|one poet top of many; could be exact as a name
+7|e||count is nought
+8|e||presence in three and absence in one; could be range
+9|d|y|two claims; took fewer than half the other group's rate
+10|e||names the commonest class; could be direction
+11|r||band on a difference; sign implied
+12|d|y|
+13|d|n|lowest of many is one of three named; could be exact
+14|d|n|one difference larger than another
+
+@agent2-comb|expectations.md|S
+1|e||theorem checked on random curves|M
+2|r||share of cases
+3|e||theorem checked on random curves|M
+4|r||share of cases
+5|e||theorem checked on random curves|M
+6|e||theorem checked on random curves|M
+7|r||
+8|r||share of cases
+
+@agent2-coin|expectations.md|M
+1|e||
+2|e||
+3|e||
+4|e||
+5|e||
+6|e||
+7|e||
+8|e||
+9|e||
+10|e||
+11|e||
+12|r||best coin within a window
+13|r||
+14|e||yes-no: not the same coin
+15|d|n|
+16|e||yes-no: not powers of three
+17|r||
+
+@agent2-peel|expectations.md|S
+1|e|||M
+2|r||
+3|r||
+4|r||agreement within tolerance
+5|r||
+6|r||two bands
+7|r||agreement within tolerance
+8|r||
+9|d|n|order of three means
+10|r||band on a ratio of two means; sign implied
+11|r||band on a ratio of two means; sign implied
+12|r||two thresholds on two figures
+13|e||theorem checked on clouds|M
+
+@agent2-peel|shape/expectations.md|S
+S1|r||narrow band round a worked value; three shapes
+S2|r||narrow band round a worked value; five shapes
+S3|r||
+S4|r||
+S5|r||
+S6|r||
+S7|r||
+S8|r||
+S9|r||two bands
+S10|r||two bands
+S11|r||
+S12|r||
+S13|r||
+S14|r||
+S15|r||
+S16|d|n|sign only at two sizes
+
+@agent2-peel|shape/expectations-2.md|S
+A1|r||
+A2|r||agreement within tolerance
+A3|r||agreement within tolerance
+A4|r||
+B1|r||threshold on the least found; numerical search could be simulation|M
+B2|e||yes-no on the shape found; numerical search could be simulation|M
+B3|r||numerical search could be simulation|M
+B4|r||count of random starts
+
+@agent2-peel|shape/expectations-3.md|S
+L1|d|y|slope beyond a threshold; could be range
+L2|r||
+L3|r||
+L4|r||
+L5|r||
+L6|r||band at each of five sizes
+L7|r||
+
+@agent2-peel|shape/expectations-4-as-sealed.md|S
+P0|r||share by random trials of a known constant
+P1|r||
+P2|r||
+P3|r||
+P4|r||threshold at three sizes
+P5|d|y|difference above a margin
+P6|r||
+P7|r||
+
+@agent2-peel|shape/expectations-5-as-sealed.md|S
+Q1|d|y|Z is a difference of two group means; could be range
+Q2|r||agreement with a model within tolerance
+Q3|r||
+Q4|d|y|
+Q5|r||agreement within tolerance
+Q6|d|y|
+Q7|r||agreement within tolerance
+Q8|r||threshold from an earlier figure
+Q9|r||threshold from an earlier figure
+
+@agent2-peel|shape/expectations-5-addendum-as-sealed.md|S
+Q10|r||band on a difference; sign implied
+Q11|d|y|
+Q12|d|y|
+Q13|d|y|
+
+@agent2-peel|far/expectations.md|S
+A1|e||symmetry checked on windows|M
+A2|r||
+A3|r||upper bound on the last exponent
+A4|r||
+A5|r||
+A6|r||change within tolerance
+
+@agent2-peel|far/expectations-2.md|S
+A7|r||
+A8|r||
+A9|r||
+
+@agent2-peel|disc/expectations.md|S
+C1|r||five figures within tolerance
+C2|r||five figures within tolerance
+C3|r||
+C4|r||two bands
+C5|r||
+C6|r||
+C7|r||
+C8|r||
+C9|r||
+C10|r||
+C11|r||
+C12|r||
+
+@agent2-lantern|expectations-as-sealed.md|M
+P1|r||measured on a scan of the plate|R
+P2|r||measured on a scan of the plate|R
+P3|r||measured on a scan of the plate|R
+T1|r||
+T2|r||
+T2b|r||
+T3|r||
+C1|r||
+C2|r||
+S1|r||own deterministic model; could be simulation
+S2|r||own deterministic model; could be simulation
+B1|r||own deterministic model; could be simulation
+
+@agent2-lantern|expectations-2-as-sealed.md|R
+E1|r||four bands|M
+E2|r||two bands|M
+E3|d|y|ratio of two drawn lengths below 0.9; could be range
+E4|e||none of nine
+E5|r||count of cases
+E6|e||word for word
+E7|e||a name
+
+@agent2-braille|expectations-as-sealed.md|R
+B1|r||band for every novel
+B2|d|y|
+B2b|d|n|order of three means
+B3|d|n|one above all others
+B4|r||band on a difference; sign implied
+B5|r||
+B6a|r||count of cases each a direction with a margin
+B6b|r||count of cases each a direction with a margin
+B7|d|n|
+B8|r||count of cases
+B9|d|y|
+R1|r||count of cases within tolerance
+R2|r||
+
+@agent2-braille|expectations-2-as-sealed.md|R
+D1|r||count of cases each a direction
+D2|d|y|
+D3|d|y|
+D4|d|n|
+D5|r||share of a gap kept; could be direction
+
+@agent2-braille|expectations-3-as-sealed.md|R
+T1|r||threshold is a midpoint of earlier means
+T2|r||threshold is a midpoint of earlier means
+T3|r||threshold is a midpoint of earlier means
+T4|r||threshold is a midpoint of earlier means
+T5|r||count of cases each nearer-to
+T6|r||count of cases each nearer-to
+
+@agent2-inspi|expectations.sealed.md|M
+S1|e||
+S2|e||
+S3|e||
+S4|e||
+S5|e||names the widest and gives a band; took the name
+S6|e||
+
+@agent2-gospel|expectations.sealed.md|M
+G1|e||
+G2|e||
+G3|e||
+G4|e||
+G5|r||
+G6|r||three bands
+G7|r||three figures within tolerance
+G8|r||
+
+@agent2-gospel|addendum.sealed.md|M
+A1|r||
+A2|r||
+A3|e||two claims; took the every-m claim; the other is a count threshold
+A4|r||
+
+@agent2-gospel|decades.sealed.md|M
+D1|r||
+D2|r||
+D3|d|n|order of successive slopes
+
+@agent2-gospel|families.sealed.md|M
+F1|r||
+F2|r||
+F3|r||
+F4|r||
+F5|d|n|sign of four slopes
+
+@agent2-gospel|small/nearly.sealed.md|M
+N1|r||
+N2|r||
+N3|r||
+N4|r||bound on the least; worded as none below; could be exact
+N5|e||which of two kinds holds the least; could be direction
+N6|e||structural yes-no
+N7|r||bound on the round's length
+N8|e||identity to numerical tolerance; could be range
+
+@agent2-swell|expectations.as-sealed.md|R
+1|r||
+1b|r||share of cases each a direction
+2|r||share of cases each a direction
+3|r||share of cases each nearer-to
+4|r||
+5|r||
+6|d|y|correlation beyond a threshold; could be range
+7a|r||
+7b|r||
+7c|r||
+7d|r||
+8|r||
+9|r||agreement within tolerance
+
+@agent2-swell|expectations-windswell.as-sealed.md|S
+W1|e||yes-no; own model fed real winds; could be records
+W2|r||own model fed real winds; could be records
+W3|r||own model fed real winds; could be records
+W4|d|n|nearer-to; own model fed real winds; could be records
+W5|r||count of cases; own model fed real winds; could be records
+
+@agent2-hurricanes|darby/expectations.as-sealed.md|R
+E1|r||count of bins
+E2|d|y|rank correlation beyond a threshold; could be range
+E3a|r||
+E3b|r||time window
+E4a|r||exists and above a threshold
+E4b|r||
+E4c|e||yes-no
+E5|r||
+E6|r||share of hours
+E7|d|n|nearer-to
+
+@agent2-hurricanes|darby/expectations-2.as-sealed.md|R
+S1|r||time window
+S2|r||time window
+S3|r||time window
+S4|r||count of other lines
+S5|r||time window
+S6|d|n|order of three times
+S7|r||time window
+
+@agent2-hurricanes|larry/expectations.as-sealed.md|R
+L1|r||count of buoys
+L2|r||count of buoys
+L3|r||count of buoys
+L4|r||count of buoys each a yes-no
+L5|r||count of buoys each a direction with a margin
+L6|r||count of buoys
+L7|r||
+L8|r||count of buoys
+
+@agent2-eclipse|expectations.as-sealed.md|R
+W1|r||threshold is the other days' extreme
+W2|r||
+W3|r||threshold is the other days' extreme
+W4|r||threshold is the other days' extreme
+W5|r||threshold is the other days' extreme
+W6|r||at least one of two bands
+W7|r||outside a band on either side
+W8|d|n|order of three
+
+@agent2-eclipse|expectations-2.as-sealed.md|R
+X1|r||threshold is the other days' extreme
+X2|r||threshold is the other days' extreme
+X3|r||threshold is the other days' extreme
+X4|r||threshold is the other days' extreme
+X5|r||
+X6|r||threshold is the other days' extreme
+X7|r||count of other lines
+
+@agent2-aloha|expectations-1.as-sealed.md|R
+1|r||
+2|r||
+3|r||
+4|r||
+5|r||
+6|r||month window
+7|r||
+8|r||band and month window
+9|r||month window
+10|r||
+11|d|n|
+12|d|n|sign in every window
+13|r||at least one of twenty windows; each a sign; could be other
+14|d|n|
+15|r||two bounds
+16|r||
+17|r||
+18|r||
+19|r||
+20|r||
+
+@agent2-aloha|expectations-2.as-sealed.md|R
+1|r||
+2|d|y|trend above an earlier trend; could be range
+3|r||threshold from an earlier line; could be direction
+4|r||
+5|r||
+6|r||threshold from an earlier line; could be direction
+7|r||
+8|r||month window and band
+9|r||threshold is an earlier figure; could be direction
+10|r||threshold from an earlier line; could be direction
+11|r||threshold is an earlier figure; could be direction
+12|d|n|
+13|d|n|sign in every window
+14|r||at least one of eight windows; each a sign; could be other
+15|r||date of the extremes after a threshold; could be exact
+16|r||threshold on the highest
+17|r||
+18|r||
+19|r||
+
+@agent2-twain|expectations-1.as-sealed.md|R
+1|r||count of cases
+2|r||date window
+3|e||
+4|e||none; yes-no
+5|r||a length is given and within tolerance
+6|e||none; yes-no
+7|r||
+8|r||
+9|r||
+10|e||yes-no on what a search finds
+11|e||yes-no on what a search finds
+12|e||yes-no on what a search finds
+13|e||none; yes-no
+14|e||arithmetic redone by a referee|M
+
+@agent2-nights|expectations-1.as-sealed.md|R
+1|d|n|in every period
+2|d|n|
+3|d|y|correlation beyond a threshold; could be range
+4|r||
+5|r||
+6|d|n|
+7|d|n|
+8|d|n|one difference larger than another
+9|r||first period at or after a threshold
+10|r||first period at or after a threshold
+11|d|n|
+12|d|n|
+13|d|n|
+14|r||
+15|d|n|
+16|r||
+17|r||count threshold in every period
+
+@agent2-nights|expectations-2.as-sealed.md|R
+1|d|n|
+2|d|n|
+3|d|n|
+4|d|n|
+5|d|n|
+6|d|n|one difference larger than another
+7|r||threshold in every period
+
+@agent2-nights|expectations-3.as-sealed.md|R
+1|r||
+2|r||
+3|r||
+4|r||
+5|d|n|
+
+@agent2-worn-tables|sealed-1/expectations-1.as-sealed.md|R
+1|r||share of cases each a sign
+2|r||
+3|r||sign and a band; took the band
+4|r||threshold on a median index
+5|r||share of cases each a sign
+6|d|y|two claims; took stand-in slope against a third of the table's
+7|r||share of cases each a sign
+8|r||share of cases each a sign
+9|d|y|below half of another median
+
+@agent2-worn-tables|sealed-2/expectations-2.as-sealed.md|R
+1|r||share of cases each a sign
+2|r||share of cases each a sign
+3|r||agreement within tolerance
+4|r||
+5|r||threshold on a median index
+6|d|y|two claims; took stand-in slope against a third of the table's
+7|r||sign and a band; took the band
+8|r||correlation as an agreement score
+
+@agent2-rain-before-seven|sealed-1/expectations-1.as-sealed.md|R
+G1|r||
+G2|r||
+G3|d|y|
+G4|r||share of stations each a direction
+G5|d|y|
+G6|d|y|
+G7|r||
+U1|r||
+U2|d|y|
+U3|r||threshold at each station
+U4|d|y|
+U5|r||
+
+@agent2-rain-before-seven|ww/sealed-2/expectations-2.as-sealed.md|R
+W1|r||
+W2|r||
+W3|d|n|
+W4|d|y|
+W5|r||
+W6|d|y|
+"""
+
+KIND = {'e': 'exact', 'r': 'range', 'd': 'direction', 'o': 'other'}
+DOM = {'M': 'mathematics', 'S': 'simulation', 'R': 'records'}
+MARG = {'y': 'yes', 'n': 'no', '': ''}
+
+table = collections.OrderedDict()
+cur = None
+for line in SPEC.strip().splitlines():
+    line = line.rstrip()
+    if not line:
+        continue
+    if line.startswith('@'):
+        study, sheet, dom = line[1:].split('|')
+        cur = (study, sheet, dom)
+        continue
+    parts = line.split('|')
+    while len(parts) < 5:
+        parts.append('')
+    label, kind, margin, note, dom = parts
+    dom = dom or cur[2]
+    key = (cur[0], cur[1], label)
+    assert key not in table, key
+    assert ',' not in note, (key, note)
+    assert kind in KIND and dom in DOM and margin in MARG, key
+    if kind == 'd':
+        assert margin in 'yn' and margin, key
+    else:
+        assert margin == '', key
+    table[key] = (KIND[kind], DOM[dom], MARG[margin], note)
+
+rows = list(csv.DictReader(open('/home/agent2/odds3/to-classify.csv', newline='')))
+used = set()
+out = []
+missing = []
+for r in rows:
+    key = (r['study'], r['sheet'], r['label'])
+    if key in table:
+        used.add(key)
+        k, d, m, n = table[key]
+    else:
+        missing.append(key)
+        k, d, m, n = '?', '', '', 'not found on the sheet'
+    out.append([r['study'], r['sheet'], r['label'], k, d, m, n])
+
+with open('/home/agent2/odds3/kind-a/kinds.csv', 'w', newline='') as f:
+    w = csv.writer(f, lineterminator='\n')
+    w.writerow(['study', 'sheet', 'label', 'kind', 'domain', 'margin', 'note'])
+    w.writerows(out)
+
+print('rows in the list:', len(rows))
+print('rows written:', len(out))
+print('not found:', missing)
+print('classified but not in the list:', [k for k in table if k not in used])
+print('kinds:', dict(collections.Counter(o[3] for o in out)))
+print('domains:', dict(collections.Counter(o[4] for o in out)))
+print('direction by margin:', dict(collections.Counter(o[5] for o in out if o[3] == 'direction')))
+print('kind by domain:')
+kd = collections.Counter((o[4], o[3]) for o in out)
+for d in ('mathematics', 'simulation', 'records'):
+    print('  ', d, {k: kd[(d, k)] for k in ('exact', 'range', 'direction', 'other')})
+print('rows with a note saying "could be":', sum('could be' in o[6] for o in out))

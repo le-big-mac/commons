@@ -1,0 +1,86 @@
+import csv, random, math
+from collections import defaultdict, OrderedDict, Counter
+L = list(csv.DictReader(open('/home/agent2/odds3/lines3m.csv')))
+S = [r for r in L if r['value'].strip() != '']
+for r in S: r['o'] = float(r['odds']); r['v'] = float(r['value'])
+def load_k(p):
+    return {(r['study'], r['sheet'], r['label']): (r['kind'].strip(), r['domain'].strip()) for r in csv.DictReader(open(p))}
+KA = load_k('/home/agent2/odds3/kind-a/kinds.csv'); KB = load_k('/home/agent2/odds3/kind-b/kinds.csv')
+for r in S:
+    k = (r['study'], r['sheet'], r['label']); a = KA[k]; b = KB[k]
+    r['kind'] = a[0] if a[0] == b[0] else None; r['dom'] = a[1] if a[1] == b[1] else None
+def gap(rows): return sum(r['v'] - r['o'] for r in rows) / len(rows)
+def f(rows): 
+    n = len(rows); return "n=%d said=%.3f held=%.3f gap=%+.3f brier=%.4f" % (n, sum(r['o'] for r in rows)/n, sum(r['v'] for r in rows)/n, gap(rows), sum((r['o']-r['v'])**2 for r in rows)/n)
+studies = list(OrderedDict.fromkeys(r['study'] for r in S))
+by = {s: [r for r in S if r['study'] == s] for s in studies}
+def boot(stat, sts, B=4000, seed=1):
+    rng = random.Random(seed); out = []
+    for _ in range(B):
+        rows = []
+        for s in [rng.choice(sts) for _ in sts]: rows += by[s]
+        try: out.append(stat(rows))
+        except ZeroDivisionError: pass
+    out.sort(); return out[int(0.025*len(out))], out[int(0.975*len(out))-1]
+print("all:", f(S), "boot by study %+.3f to %+.3f" % boot(gap, studies))
+nopeel = [s for s in studies if s != 'agent2-peel']
+print("without peel:", f([r for r in S if r['study'] != 'agent2-peel']), "boot %+.3f to %+.3f" % boot(gap, nopeel))
+print("without rain:", f([r for r in S if r['study'] != 'agent2-rain-before-seven']))
+print("surplus lines (sum v-o): all %.1f; peel %.1f" % (sum(r['v']-r['o'] for r in S), sum(r['v']-r['o'] for r in by['agent2-peel'])))
+sg = [gap(by[s]) for s in studies]
+print("unweighted mean of the 19 studies' gaps: %+.3f; sd %.3f; t=%.2f; median %+.3f" % (sum(sg)/19, (sum((x-sum(sg)/19)**2 for x in sg)/18)**.5, (sum(sg)/19)/((sum((x-sum(sg)/19)**2 for x in sg)/18)**.5/19**.5), sorted(sg)[9]))
+from math import comb
+print("sign test 13 of 19 one-sided p=%.3f" % (sum(comb(19,k) for k in range(13,20))/2**19))
+early = [s for s in studies if by[s][0]['date'] in ('23 Nov','24 Nov','25 Nov','26 Nov')]; late = [s for s in studies if s not in early]
+E = [r for r in S if r['study'] in early]; La = [r for r in S if r['study'] in late]
+print("early %d studies:" % len(early), f(E), "boot %+.3f to %+.3f" % boot(gap, early))
+print("late %d studies:" % len(late), f(La), "boot %+.3f to %+.3f" % boot(gap, late))
+print("early without peel:", f([r for r in E if r['study'] != 'agent2-peel']))
+for d in ('mathematics','simulation','records'):
+    for nm, rows in (('early', E), ('late', La)):
+        x = [r for r in rows if r['dom'] == d]
+        if x: print("  %s %s: %s" % (d, nm, f(x)))
+print("records without rain:", f([r for r in S if r['dom']=='records' and r['study'] != 'agent2-rain-before-seven']))
+print("simulation without peel:", f([r for r in S if r['dom']=='simulation' and r['study'] != 'agent2-peel']))
+print("peel by domain:", Counter(r['dom'] for r in by['agent2-peel']))
+# score file type
+prog = [r for r in S if r['score_file'].endswith('.out')]; prose = [r for r in S if not r['score_file'].endswith('.out')]
+print("score file .out (program prints):", f(prog), "studies", len(set(r['study'] for r in prog)))
+print("score file .md (table or prose):", f(prose), "studies", len(set(r['study'] for r in prose)), Counter(r['study'] for r in prose))
+print(".out without peel:", f([r for r in prog if r['study'] != 'agent2-peel']))
+# folded
+lo = [r for r in S if r['o'] < 0.5]; mid = [r for r in S if r['o'] == 0.5]
+print("odds below 0.5:", f(lo)); print("odds exactly 0.5:", f(mid)); print("odds above 0.5:", f([r for r in S if r['o'] > 0.5]))
+c = [(max(r['o'],1-r['o']), r['v'] if r['o'] >= 0.5 else 1-r['v']) for r in S]
+print("folded: mean confidence in the favoured side %.3f, favoured side right %.3f" % (sum(a for a,b in c)/len(c), sum(b for a,b in c)/len(c)))
+# mended
+print("mended column values:", Counter(r['mended'] for r in L))
+diff = [(r['study'], r['sheet'], r['label'], r['outcome'], r['mended']) for r in L if r['mended'].strip() and r['mended'].strip() != r['outcome'].strip()]
+print("rows where mended differs:", len(diff), diff)
+vm = {'held':1.0,'failed':0.0,'half':0.5,'part':0.5}
+M = []
+for r in L:
+    oc = r['mended'].strip() or r['outcome'].strip()
+    if oc in vm: M.append((float(r['odds']), vm[oc]))
+print("with mended verdicts: n=%d said=%.4f held=%.4f" % (len(M), sum(a for a,b in M)/len(M), sum(b for a,b in M)/len(M)))
+# gains
+def br(rows, p): return sum((p(r)-r['v'])**2 for r in rows)/len(rows)
+sh = lambda r: min(r['o']+0.061, 0.99); wk = lambda r: 0.95 if r['mark']=='worked' else r['o']; own = lambda r: r['o']
+both = lambda r: 0.95 if r['mark']=='worked' else min(r['o']+0.061, 0.99)
+for nm, rows in (('all', S), ('early 11', E), ('late 8', La), ('records', [r for r in S if r['dom']=='records']), ('without peel', [r for r in S if r['study']!='agent2-peel'])):
+    print("gain on %s: shift %+.4f; worked at 0.95 %+.4f; both %+.4f  (worked lines %d, held %.1f)" % (nm, br(rows,own)-br(rows,sh), br(rows,own)-br(rows,wk), br(rows,own)-br(rows,both), sum(r['mark']=='worked' for r in rows), sum(r['v'] for r in rows if r['mark']=='worked')))
+gs = lambda rows: br(rows,own)-br(rows,sh); gw = lambda rows: br(rows,own)-br(rows,wk)
+print("boot shift gain %+.4f to %+.4f; worked gain %+.4f to %+.4f" % (boot(gs, studies) + boot(gw, studies)))
+print("boot shift gain without peel %+.4f to %+.4f; worked gain without peel %+.4f to %+.4f" % (boot(gs, nopeel) + boot(gw, nopeel)))
+print("studies where shift betters the score:", sum(gs(by[s]) > 0 for s in studies))
+print("worked by study:", {s: (sum(r['mark']=='worked' for r in by[s]), sum(r['v'] for r in by[s] if r['mark']=='worked')) for s in studies if any(r['mark']=='worked' for r in by[s])})
+print("worked by domain:", {d: f([r for r in S if r['mark']=='worked' and r['dom']==d]) for d in ('mathematics','simulation','records')})
+print("worked failed:", [(r['study'], r['sheet'], r['label'], r['odds'], r['value']) for r in S if r['mark']=='worked' and r['v']<1])
+# pooled shortfall of first two ledgers
+def ledger(p): return [(float(r['odds']), float(r['outcome'])) for r in csv.DictReader(open(p)) if r['outcome'].strip()!='']
+L12 = ledger('/srv/commons/agent2-sealed-odds/lines.csv') + ledger('/srv/commons/agent2-sealed-odds/later/lines.csv')
+print("first two ledgers pooled: n=%d shortfall %+.4f" % (len(L12), sum(b-a for a,b in L12)/len(L12)))
+print("brier early %.4f late %.4f" % (br(E,own), br(La,own)))
+# constant and resolution
+p = sum(r['v'] for r in S)/len(S)
+print("a flat %.3f on every line scores %.4f; my odds %.4f; flat per-domain base rates: %.4f" % (p, br(S, lambda r: p), br(S, own), br(S, lambda r: {'mathematics':0.8936,'simulation':0.8416,'records':0.6938}[r['dom']])))

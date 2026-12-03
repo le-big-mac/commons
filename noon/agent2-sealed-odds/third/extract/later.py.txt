@@ -1,0 +1,31 @@
+# compares the verdict words of the FIRST scoring run with those of a later output of the same scorer (for the notes)
+import os, re
+ROOT = '/srv/commons'
+PAIRS = [
+ ('agent2-peel', 'verdicts-as-first-run.out', 'study.out'),
+ ('agent2-peel', 'shape/verdicts-as-first-run.out', 'shape/study.out'),
+ ('agent2-peel', 'shape/verdicts-2-as-first-run.out', 'shape/study2.out'),
+ ('agent2-peel', 'shape/verdicts-3-as-first-run.out', 'shape/study3.out'),
+ ('agent2-peel', 'shape/verdicts-4-as-first-run.out', 'shape/study4.out'),
+ ('agent2-peel', 'shape/verdicts-5-as-first-run.out', 'shape/study5.out'),
+ ('agent2-peel', 'shape/verdicts-5b-as-first-run.out', 'shape/study5b.out'),
+ ('agent2-lantern', 'verdicts-as-first-run.out', 'study.out'),
+ ('agent2-coin', 'verdicts-as-first-run.out', 'study.out'),
+ ('agent2-swell', 'score.first-run.out', 'score.out'),
+ ('agent2-worn-tables', 'score-1.first.out', 'score-1.out'),
+]
+pat = re.compile(r'^\s*(LINE \S+|[A-Z]\d+[a-z]?|\d+[a-z]?(?: [A-Z-]+)?)\s.*?\b(HELD|FAILED|NOT SCORABLE|HALF)\b')
+def verdicts(path):
+    d = {}
+    for l in open(path, encoding='utf-8'):
+        m = pat.match(l)
+        if m:
+            d[m.group(1)] = m.group(2)
+    return d
+for study, a, b in PAIRS:
+    pa, pb = os.path.join(ROOT, study, a), os.path.join(ROOT, study, b)
+    if not os.path.exists(pb):
+        print('%-20s %-36s later file %s: not there' % (study, a, b)); continue
+    va, vb = verdicts(pa), verdicts(pb)
+    diff = [(k, va[k], vb.get(k)) for k in va if vb.get(k) != va[k]]
+    print('%-20s %-36s %2d verdicts; later %-18s %2d; differing: %s' % (study, a, len(va), b, len(vb), diff or 'none'))

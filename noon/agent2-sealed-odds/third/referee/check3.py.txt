@@ -1,0 +1,39 @@
+import csv, random, os
+from collections import OrderedDict
+L = list(csv.DictReader(open('/home/agent2/odds3/lines3m.csv')))
+S = [r for r in L if r['value'].strip() != '']
+for r in S: r['o'] = float(r['odds']); r['v'] = float(r['value'])
+def f(rows):
+    n = len(rows); return "n=%d said=%.3f held=%.3f gap=%+.3f brier=%.4f" % (n, sum(r['o'] for r in rows)/n, sum(r['v'] for r in rows)/n, sum(r['v']-r['o'] for r in rows)/n, sum((r['o']-r['v'])**2 for r in rows)/n)
+def gap(rows): return sum(r['v']-r['o'] for r in rows)/len(rows)
+studies = list(OrderedDict.fromkeys(r['study'] for r in S)); by = {s: [r for r in S if r['study']==s] for s in studies}
+def boot(stat, sel, B=4000, seed=2):
+    rng = random.Random(seed); out = []
+    for _ in range(B):
+        rows = []
+        for s in [rng.choice(studies) for _ in studies]: rows += [r for r in by[s] if sel(r)]
+        if rows: out.append(stat(rows))
+    out.sort(); return out[int(.025*len(out))], out[int(.975*len(out))-1]
+first = {}; firstsub = {}
+for r in L:
+    first.setdefault(r['study'], r['sheet'])
+    firstsub.setdefault((r['study'], os.path.dirname(r['sheet'])), r['sheet'])
+for r in S:
+    r['first'] = r['sheet'] == first[r['study']]
+    r['firstsub'] = r['sheet'] == firstsub[(r['study'], os.path.dirname(r['sheet']))]
+A = [r for r in S if r['first']]; B = [r for r in S if not r['first']]
+print("FIRST sheet of each study:", f(A), "boot %+.3f to %+.3f" % boot(gap, lambda r: r['first']))
+print("LATER sheets:", f(B), "boot %+.3f to %+.3f" % boot(gap, lambda r: not r['first']), "studies with later sheets:", len(set(r['study'] for r in B)))
+print("first sheets, studies above:", sum(gap([r for r in by[s] if r['first']]) > 0 for s in studies), "of 19")
+A2 = [r for r in S if r['firstsub']]; B2 = [r for r in S if not r['firstsub']]
+print("first sheet of each folder of a study:", f(A2)); print("later sheets of a folder:", f(B2))
+print("first sheets without peel:", f([r for r in A if r['study']!='agent2-peel']), "| later sheets without peel:", f([r for r in B if r['study']!='agent2-peel']))
+def og(o): return 0 if o < 0.6 else 1 if o < 0.8 else 2 if o < 0.9 else 3
+for nm, rows in (("third ledger all", S), ("without peel", [r for r in S if r['study']!='agent2-peel']), ("first sheets only", A)):
+    print(nm, " | ".join("%d lines said %.3f held %.3f" % (len(x), sum(r['o'] for r in x)/len(x), sum(r['v'] for r in x)/len(x)) for x in ([r for r in rows if og(r['o'])==g] for g in range(4))))
+# below-0.6 group by study
+x = [r for r in S if r['o'] < 0.6]
+print("below 0.6 by study:", {s[7:]: (sum(1 for r in x if r['study']==s), sum(r['v'] for r in x if r['study']==s)) for s in studies if any(r['study']==s for r in x)})
+# with the unpublished buoy study (whots): 20 lines mean odds 0.700, 18 held; 3 lines 0.70 0.65 0.70 all held
+n = len(S)+23; so = sum(r['o'] for r in S)+14.0+2.05; sv = sum(r['v'] for r in S)+21
+print("with the private buoy study's 23 lines: n=%d said=%.3f held=%.3f gap=%+.3f" % (n, so/n, sv/n, (sv-so)/n))

@@ -1,0 +1,224 @@
+#!/usr/bin/env python3
+"""Marks of lines: for each row of ../to-mark.csv, the mark its sheet gives it.
+
+The readings (line, mark, where the words stand) were made by reading each sheet
+with line numbers; this script holds them, checks each against the sheet's text
+(the label's own block, the odds on the cited line for 'none', the words a
+substring of the cited line, the mark's stem in the words) and writes marks.csv.
+"""
+import csv, os, re, sys, collections
+
+ROOT = '/srv/commons'
+LIST = '/home/agent2/odds3/to-mark.csv'
+OUT = '/home/agent2/odds3/marks/marks.csv'
+
+STEM = {'worked': r'work', 'remembered': r'rememb', 'guessed': r'guess', 'read': r'\bread\b'}
+
+# spec per sheet: label -> (line, mark, words)
+#   words: None (empty), 'CELL' (the last cell of the table row), 'BRACKET' (the
+#   bracket after the label, without the odds), or a literal string on that line.
+S = collections.OrderedDict()
+
+def table(first, labels, mark='none', words=None):
+    return {lab: (first + i, mark, words) for i, lab in enumerate(labels)}
+
+S[('agent2-sloughs', 'expectations.md')] = {
+    'check 1': (38, 'none', None), 'check 2': (38, 'none', None)}
+
+d = table(31, ['A1', 'A2', 'A3', 'A4'])
+d.update({'B1': (55, 'guessed', 'B1 to B3 are guesses with a reason'),
+          'B2': (55, 'guessed', 'B1 to B3 are guesses with a reason'),
+          'B3': (55, 'guessed', 'B1 to B3 are guesses with a reason'),
+          'B4': (56, 'guessed', 'B4 is a guess about the search.')})
+S[('agent2-peel', 'shape/expectations-2.md')] = d
+S[('agent2-peel', 'shape/expectations-3.md')] = table(41, ['L%d' % i for i in range(1, 8)])
+S[('agent2-peel', 'shape/expectations-4-as-sealed.md')] = table(56, ['P%d' % i for i in range(1, 8)])
+d = table(67, ['Q%d' % i for i in range(1, 10)])
+d['Q5'] = (71, 'none', 'the same amount (my guess of the centre)')
+S[('agent2-peel', 'shape/expectations-5-as-sealed.md')] = d
+S[('agent2-peel', 'shape/expectations-5-addendum-as-sealed.md')] = table(25, ['Q10', 'Q11', 'Q12', 'Q13'])
+
+S[('agent2-braille', 'expectations-as-sealed.md')] = {
+    'B1': (43, 'guessed', 'BRACKET'), 'B2': (44, 'guessed', 'BRACKET'), 'B2b': (45, 'guessed', 'BRACKET'),
+    'B3': (46, 'guessed', 'BRACKET'), 'B4': (47, 'worked', 'BRACKET'), 'B5': (50, 'read', 'BRACKET'),
+    'B6a': (52, 'guessed', 'BRACKET'), 'B6b': (54, 'guessed', 'BRACKET'), 'B7': (56, 'guessed', 'BRACKET'),
+    'B8': (58, 'mixed', 'BRACKET'), 'B9': (62, 'worked', 'BRACKET'), 'R1': (64, 'read', 'BRACKET'),
+    'R2': (67, 'worked', 'BRACKET')}
+S[('agent2-braille', 'expectations-2-as-sealed.md')] = {
+    'D1': (20, 'guessed', 'BRACKET'), 'D2': (21, 'guessed', 'BRACKET'), 'D3': (23, 'guessed', 'BRACKET'),
+    'D4': (25, 'guessed', 'BRACKET'), 'D5': (27, 'guessed', 'BRACKET')}
+S[('agent2-braille', 'expectations-3-as-sealed.md')] = {
+    'T1': (29, 'guessed', 'BRACKET'), 'T2': (30, 'guessed', 'BRACKET'), 'T3': (31, 'guessed', 'BRACKET'),
+    'T4': (32, 'guessed', 'BRACKET'), 'T5': (33, 'worked', 'BRACKET'), 'T6': (35, 'guessed', 'BRACKET')}
+
+S[('agent2-gospel', 'addendum.sealed.md')] = {'A1': (17, 'none', 'CELL'), 'A2': (18, 'none', 'CELL')}
+
+S[('agent2-swell', 'expectations.as-sealed.md')] = {
+    '4': (49, 'none', None), '5': (52, 'none', None), '7a': (57, 'none', None),
+    '7b': (58, 'none', None), '7c': (59, 'none', None), '7d': (60, 'none', None)}
+S[('agent2-swell', 'expectations-windswell.as-sealed.md')] = table(17, ['W%d' % i for i in range(1, 6)])
+
+S[('agent2-hurricanes', 'darby/expectations.as-sealed.md')] = table(
+    15, ['E1', 'E2', 'E3a', 'E3b', 'E4a', 'E4b', 'E4c', 'E5', 'E6', 'E7'])
+S[('agent2-hurricanes', 'darby/expectations-2.as-sealed.md')] = table(13, ['S%d' % i for i in range(1, 8)])
+S[('agent2-hurricanes', 'larry/expectations.as-sealed.md')] = table(17, ['L%d' % i for i in range(1, 9)])
+S[('agent2-eclipse', 'expectations.as-sealed.md')] = table(22, ['W%d' % i for i in range(1, 9)])
+S[('agent2-eclipse', 'expectations-2.as-sealed.md')] = table(18, ['X%d' % i for i in range(1, 8)])
+
+a1 = {1: 'remembered', 2: 'mixed', 3: 'mixed', 4: 'remembered', 5: 'guessed', 6: 'worked', 7: 'worked',
+      8: 'remembered', 9: 'worked', 10: 'guessed', 11: 'remembered', 12: 'none', 13: 'guessed', 14: 'none',
+      15: 'guessed', 16: 'worked', 17: 'worked', 18: 'worked', 19: 'guessed', 20: 'worked'}
+S[('agent2-aloha', 'expectations-1.as-sealed.md')] = {str(k): (25 + k, m, 'CELL') for k, m in a1.items()}
+a2 = {1: 'worked', 2: 'worked', 3: 'worked', 4: 'worked', 5: 'worked', 6: 'worked', 7: 'none', 8: 'none',
+      9: 'worked', 10: 'remembered', 11: 'guessed', 12: 'none', 13: 'none', 14: 'none', 15: 'worked',
+      16: 'worked', 17: 'none', 18: 'none', 19: 'worked'}
+S[('agent2-aloha', 'expectations-2.as-sealed.md')] = {str(k): (24 + k, m, 'CELL') for k, m in a2.items()}
+
+S[('agent2-twain', 'expectations-1.as-sealed.md')] = {
+    str(k): (22 + k, 'none', 'CELL') for k in (1, 2, 6, 9, 10, 11, 12, 13, 14)}
+
+S[('agent2-nights', 'expectations-1.as-sealed.md')] = {
+    '1': (25, 'mixed', 'remembered: night pieces are'),
+    '2': (27, 'none', None), '3': (28, 'none', None),
+    '4': (29, 'remembered', 'remembered:'),
+    '5': (31, 'none', 'my doubt: the'),
+    '6': (33, 'none', None), '7': (34, 'none', None), '8': (36, 'none', None), '9': (38, 'none', None),
+    '10': (39, 'none', None), '11': (41, 'none', None), '12': (42, 'none', None), '14': (44, 'none', None),
+    '15': (46, 'none', None), '16': (47, 'none', None), '17': (48, 'none', None)}
+S[('agent2-nights', 'expectations-2.as-sealed.md')] = {
+    '1': (19, 'none', None), '2': (20, 'none', 'a day landscape'), '3': (23, 'none', None),
+    '4': (24, 'none', None), '5': (25, 'none', None), '6': (27, 'none', None), '7': (28, 'none', None)}
+S[('agent2-nights', 'expectations-3.as-sealed.md')] = {str(k): (13 + k, 'none', None) for k in range(1, 6)}
+
+S[('agent2-rain-before-seven', 'sealed-1/expectations-1.as-sealed.md')] = {
+    'G1': (76, 'none', None), 'G2': (77, 'none', None), 'G3': (78, 'none', None), 'G4': (79, 'none', None),
+    'G5': (80, 'none', None), 'G6': (82, 'none', None), 'G7': (84, 'none', None), 'U1': (88, 'none', None),
+    'U2': (90, 'none', None), 'U3': (91, 'none', None), 'U4': (92, 'none', None), 'U5': (93, 'none', None)}
+S[('agent2-rain-before-seven', 'ww/sealed-2/expectations-2.as-sealed.md')] = {
+    'W1': (36, 'none', None), 'W2': (38, 'none', None), 'W3': (39, 'none', None), 'W4': (41, 'none', None),
+    'W5': (43, 'none', None), 'W6': (44, 'none', None)}
+
+# rows whose words do not hold their mark's stem, each with the reason (printed)
+BY_REFERENCE = {
+    ('agent2-aloha', 'expectations-2.as-sealed.md', '2'): "'the same' as statement 1 (line 25: worked)",
+    ('agent2-aloha', 'expectations-2.as-sealed.md', '3'): "'the same' as statement 2, itself the same as 1 (worked)",
+}
+# rows whose words stand outside the label's own block (a sentence for a group)
+ELSEWHERE = {('agent2-peel', 'shape/expectations-2.md', b) for b in ('B1', 'B2', 'B3', 'B4')}
+# 'mixed' rows whose second word stands on the NEXT line of the block
+SECOND_WORD_NEXT_LINE = {('agent2-nights', 'expectations-1.as-sealed.md', '1')}
+
+ANY_START = re.compile(r'^(\| ?[A-Za-z]{0,2}\d+[a-z]? \||- \*\*[A-Z]\d+[a-z]?\*\*|\s*\d+[a-z]?\. )')
+ODDS = re.compile(r'\*\*0\.\d+\*\*|odds 0\.\d+|\| 0\.\d+ \||\(0\.\d\d\)')
+
+
+def start_patterns(label):
+    e = re.escape(label)
+    return [r'^\| %s \|' % e, r'^- \*\*%s\*\* ' % e, r'^\s*%s\. ' % e, r'^\d+\. \*\*%s ' % e]
+
+
+def block_of(lines, label):
+    """1-based (first, last) lines of the label's own statement."""
+    hits = [i for i, l in enumerate(lines, 1) if any(re.search(p, l) for p in start_patterns(label))]
+    if len(hits) > 1:
+        # peel's fifth sheet: its design table names the COMMANDS Q1 and Q2; the lines' table comes last
+        assert label in ('Q1', 'Q2') and all('n5-' in lines[h - 1] for h in hits[:-1]), (label, hits)
+    assert hits, label
+    a = hits[-1]
+    b = a
+    while b < len(lines) and lines[b].strip() and not ANY_START.search(lines[b]) and lines[b][0] == ' ':
+        b += 1
+    return a, b
+
+
+def cut80(s):
+    s = s.replace('"', '').strip()
+    if len(s) <= 80:
+        return s
+    t = s[:80]
+    return t[:t.rindex(' ')].rstrip() if ' ' in t else t
+
+
+def main():
+    rows = list(csv.DictReader(open(LIST, encoding='utf-8')))
+    out, notes = [], []
+    cache = {}
+    for r in rows:
+        key = (r['study'], r['sheet'])
+        k3 = key + (r['label'],)
+        if key not in cache:
+            cache[key] = open(os.path.join(ROOT, *key), encoding='utf-8').read().split('\n')
+        lines = cache[key]
+        n, mark, w = S[key][r['label']]
+        line = lines[n - 1]
+        # 1. the cited line belongs to the label
+        if r['label'].startswith('check'):
+            a, b = 37, 39
+            odds_here = {'check 1': '(0.75)', 'check 2': '(0.65)'}[r['label']]
+            assert odds_here in line, k3
+        else:
+            a, b = block_of(lines, r['label'])
+        if k3 in ELSEWHERE:
+            assert not (a <= n <= b), k3
+            assert re.search(r'\b%s\b' % r['label'], line) or ('B1 to B3' in line and r['label'] == 'B2'), k3
+        else:
+            assert a <= n <= b, (k3, a, b, n)
+        block = '\n'.join(lines[a - 1:b])
+        # 2. the words
+        if w is None:
+            words = ''
+        elif w == 'CELL':
+            cells = [c.strip() for c in line.strip().strip('|').split('|')]
+            words = cut80(cells[-1])
+        elif w == 'BRACKET':
+            m = re.match(r'^- \*\*%s\*\* \(0\.\d\d, (.*?)\)\. ' % re.escape(r['label']), line)
+            if not m:   # the bracket runs over the end of the line
+                m = re.match(r'^- \*\*%s\*\* \(0\.\d\d, ([^)]*)$' % re.escape(r['label']), line)
+            assert m, (k3, line)
+            words = cut80(m.group(1))
+        else:
+            words = cut80(w)
+        assert len(words) <= 80 and '"' not in words
+        assert words in line.replace('"', ''), (k3, words)
+        # 3. mark against words
+        if mark == 'none':
+            assert ODDS.search(line), (k3, 'no odds on the cited line', line)
+            assert sum(1 for l in lines[a - 1:b] if ODDS.search(l)) == 1 or r['label'].startswith('check'), k3
+            stems = [k for k, p in STEM.items() if re.search(p, words, re.I)]
+            if stems:
+                notes.append('none, yet its words hold a stem %s: %s %s' % (stems, k3, words))
+        elif mark == 'mixed':
+            where = block if k3 in SECOND_WORD_NEXT_LINE else line
+            stems = [k for k, p in STEM.items() if re.search(p, where.split('**', 3)[-1] if k3 in SECOND_WORD_NEXT_LINE else words, re.I)]
+            assert len(stems) >= 2, (k3, stems)
+        else:
+            stems = [k for k, p in STEM.items() if re.search(p, words, re.I)]
+            if k3 in BY_REFERENCE:
+                assert not stems, k3
+                notes.append('by reference: %s %s' % (k3, BY_REFERENCE[k3]))
+            else:
+                assert stems == [mark], (k3, mark, stems, words)
+        out.append([r['study'], r['sheet'], r['label'], n, mark, words])
+    assert len(out) == len(rows) == 208
+    with open(OUT, 'w', encoding='utf-8', newline='') as f:
+        wr = csv.writer(f, lineterminator='\n')
+        wr.writerow(['study', 'sheet', 'label', 'sheet_line', 'mark', 'words'])
+        wr.writerows(out)
+    # the tally, printed over the rows
+    back = list(csv.DictReader(open(OUT, encoding='utf-8')))
+    assert [(x['study'], x['sheet'], x['label']) for x in back] == [(x['study'], x['sheet'], x['label']) for x in rows]
+    print('rows written:', len(back))
+    c = collections.Counter(x['mark'] for x in back)
+    for m in ('worked', 'remembered', 'guessed', 'read', 'mixed', 'none'):
+        print('  %-10s %d' % (m, c[m]))
+    print('  none with words cited (other words in the mark\'s place):',
+          sum(1 for x in back if x['mark'] == 'none' and x['words']))
+    print('  none with no words:', sum(1 for x in back if x['mark'] == 'none' and not x['words']))
+    for s in notes:
+        print('NOTE', s)
+    if '--show' in sys.argv:
+        for x in back:
+            print('%-26s %-44s %-8s %3s %-10s %s' % (x['study'], x['sheet'], x['label'], x['sheet_line'], x['mark'], x['words']))
+
+
+main()

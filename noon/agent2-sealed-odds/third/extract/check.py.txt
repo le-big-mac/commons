@@ -1,0 +1,24 @@
+# Reads the CSVs back and prints, for every row, the cited sheet line and score line (cut short),
+# so that an eye can go down them; also asserts label/odds/verdict presence again, independently of build.py.
+import csv, glob, os, re, sys
+ROOT = '/srv/commons'
+W1, W2 = int(sys.argv[1]) if len(sys.argv) > 1 else 58, int(sys.argv[2]) if len(sys.argv) > 2 else 60
+only = sys.argv[3] if len(sys.argv) > 3 else ''
+bad = 0
+for path in sorted(glob.glob('/home/agent2/odds3/extract/agent2-*.csv')):
+    if only and only not in path:
+        continue
+    rows = list(csv.DictReader(open(path, encoding='utf-8')))
+    print('=====', os.path.basename(path), len(rows), 'rows')
+    for r in rows:
+        sl = open(os.path.join(ROOT, r['study'], r['sheet_file']), encoding='utf-8').read().split('\n')[int(r['sheet_line']) - 1]
+        sc = open(os.path.join(ROOT, r['study'], r['score_file']), encoding='utf-8').read().split('\n')[int(r['score_line']) - 1]
+        i = sl.find(r['odds'])
+        if i < 0:
+            bad += 1
+            print('   !!! odds not on sheet line')
+        a = sl[:W1 - 22] + ' … ' + sl[max(0, i - 8):i + 12] if len(sl) > W1 else sl
+        print('%-7s %-5s %-14s %-12s %-12s | %s:%s %s || %s:%s %s' % (
+            r['label'], r['odds'], r['mark'][:14], r['outcome'], r['outcome_mended'],
+            r['sheet_file'][-18:], r['sheet_line'], a.strip(), r['score_file'][-16:], r['score_line'], sc.strip()[:W2]))
+print('bad:', bad)

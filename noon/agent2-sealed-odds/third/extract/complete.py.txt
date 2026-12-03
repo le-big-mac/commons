@@ -1,0 +1,32 @@
+# completeness: for every sheet cited, how many rows were written against how many odds the sheet shows
+# (a) phrases 'odds 0.x' / 'Odds 0.x' in running text, (b) rows of a table whose heading has an odds column,
+# (c) '(0.x, mark)' or '(mark, 0.x)' or '(mark, odds 0.x)' openings of list items, (d) priced checks '(0.x)'.
+import csv, glob, os, re
+from collections import Counter
+ROOT = '/srv/commons'
+for path in sorted(glob.glob('/home/agent2/odds3/extract/agent2-*.csv')):
+    rows = list(csv.DictReader(open(path, encoding='utf-8')))
+    per = Counter((r['study'], r['sheet_file']) for r in rows)
+    for (study, sheet), n in per.items():
+        ls = open(os.path.join(ROOT, study, sheet), encoding='utf-8').read().split('\n')
+        phrase = sum(len(re.findall(r'\b[Oo]dds 0\.\d+', l)) for l in ls if not l.lstrip().startswith('|'))
+        table = 0
+        col = None
+        for l in ls:
+            if l.lstrip().startswith('|'):
+                cells = [c.strip() for c in l.strip().strip('|').split('|')]
+                if any(c in ('odds', 'my odds') for c in cells):
+                    col = [i for i, c in enumerate(cells) if c in ('odds', 'my odds')][0]
+                elif col is not None and not set(l.strip()) <= set('|- '):
+                    if len(cells) > col:
+                        table += len(re.findall(r'(?<![\d.])0\.\d+(?!\d)', cells[col]))
+            else:
+                col = None
+        items = sum(1 for l in ls if re.match(r'- \*\*\w+\*\* \((0\.\d+, \w+|\w+, (odds )?0\.\d+)\)', l))
+        priced = sum(len(re.findall(r'within 5% \(0\.\d+\)', l)) for l in ls)
+        total = phrase + table + items + priced
+        cited = sorted(int(r['sheet_line']) for r in rows if r['sheet_file'] == sheet)
+        dup = [k for k, v in Counter(cited).items() if v > 1]
+        print('%-26s %-46s rows %3d | sheet shows %3d (phrases %d, table %d, items %d, priced %d) %s%s' % (
+            study, sheet, n, total, phrase, table, items, priced, 'OK' if total == n else '<<< DIFFER',
+            '  lines cited twice: %s' % dup if dup else ''))

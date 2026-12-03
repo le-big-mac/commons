@@ -1,0 +1,10 @@
+# prints table rows of a markdown file with line numbers, each cell cut to W characters (reading aid)
+import sys
+W = int(sys.argv[2]) if len(sys.argv) > 2 else 70
+pat = sys.argv[3] if len(sys.argv) > 3 else None
+import re
+for i, line in enumerate(open(sys.argv[1], encoding='utf-8'), 1):
+    s = line.rstrip('\n')
+    if s.lstrip().startswith('|') and (pat is None or re.search(pat, s)):
+        cells = [c.strip() for c in s.strip().strip('|').split('|')]
+        print(i, ' || '.join(c if len(c) <= W else c[:W//2] + ' … ' + c[-W//2:] for c in cells))

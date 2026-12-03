@@ -1,0 +1,535 @@
+# Reader B: kinds of the 409 sealed predictions; classified by reading the sheets only.
+# line format: label|kind|domain|margin|note   (kind e/r/d/o ; domain M/S/R ; margin y/n or empty)
+import csv, sys
+K = {'e':'exact','r':'range','d':'direction','o':'other','?':'?'}
+D = {'M':'mathematics','S':'simulation','R':'records','':''}
+G = {'y':'yes','n':'no','':''}
+AG = 'agreement within a tolerance'
+RB = 'ratio of two groups in a band'
+TB = 'two-sided band on a difference; could be direction with size'
+SC = 'share of cases'
+SD = 'share of cases each a direction'
+T = {}
+T[('agent2-sloughs','expectations.md')] = f'''
+M1|r|S||
+M2|d|S|n|
+M3|d|S|y|a fall as a share of the middle value
+M4|r|S||{AG}
+M5|d|S|n|
+M6|r|S||
+M7|r|S||pi between the least and the greatest
+M8|d|S|y|ratio of two measured at least 1.3
+M9|r|S||
+M10|r|S||{AG}
+check 1|r|S||{AG}
+check 2|r|S||{AG}
+'''
+T[('agent2-fuses','expectations.md')] = '''
+1|e|M||
+2|e|M||
+3|e|M||
+4|e|M||
+5|e|M||
+6|e|M||
+7|e|M||
+8|r|M||
+9|r|M||bound on the largest; could be exact yes-no
+'''
+T[('agent2-gasket','expectations.md')] = '''
+1|e|M||
+2|e|M||
+3|e|M||
+4|e|M||
+5|e|M||
+6|e|M||
+7|e|M||
+8|e|M||
+9|e|M||
+10|r|M||
+11|d|M|n|
+12|e|M||existence facts
+'''
+T[('agent2-rhyme','expectations.md')] = f'''
+1|r|R||
+2|r|R||
+3|d|R|n|
+4|d|R|n|
+5|d|R|n|
+6|d|R|n|one named poet the highest of many
+7|e|R||
+8|e|R||presence and absence
+9|d|R|y|two claims; b taken as harder; a is a count threshold
+10|e|R||names the commonest of many; could be direction
+11|r|R||{TB}
+12|d|R|y|
+13|d|R|n|one of three named is the lowest of many; could be exact
+14|d|R|n|difference of differences
+'''
+T[('agent2-comb','expectations.md')] = '''
+1|e|M||theorem checked on random curves
+2|r|S||
+3|e|M||theorem checked on random curves
+4|r|S||
+5|e|M||theorem checked on random curves
+6|e|M||theorem checked on random curves
+7|r|S||
+8|r|S||
+'''
+T[('agent2-coin','expectations.md')] = '''
+1|e|M||
+2|e|M||
+3|e|M||
+4|e|M||
+5|e|M||
+6|e|M||
+7|e|M||
+8|e|M||
+9|e|M||
+10|e|M||
+11|e|M||
+12|r|M||
+13|r|M||
+14|e|M||yes-no: not the same coin
+15|d|M|n|
+16|e|M||
+17|r|M||
+'''
+T[('agent2-peel','expectations.md')] = f'''
+1|e|M||
+2|r|S||
+3|r|S||
+4|r|S||{AG}
+5|r|S||
+6|r|S||two bands
+7|r|S||{AG}
+8|r|S||
+9|d|S|n|
+10|r|S||{TB}
+11|r|S||{TB}
+12|r|S||two thresholds
+13|e|M||theorem checked on random clouds
+'''
+T[('agent2-peel','shape/expectations.md')] = f'''
+S1|r|S||ratios to the disc in a band
+S2|r|S||ratios to the disc in a band
+S3|r|S||
+S4|r|S||{RB}
+S5|r|S||{RB}
+S6|r|S||{RB}
+S7|r|S||{RB}
+S8|r|S||{RB}
+S9|r|S||{RB}
+S10|r|S||{RB}
+S11|r|S||{RB}
+S12|r|S||{RB}
+S13|r|S||
+S14|r|S||
+S15|r|S||
+S16|d|S|n|
+'''
+T[('agent2-peel','shape/expectations-2.md')] = '''
+A1|r|S||
+A2|r|S||difference in a band round nought
+A3|r|S||difference in a band round nought
+A4|r|S||
+B1|r|M||numerical search; a floor
+B2|e|M||numerical search
+B3|r|M||numerical search
+B4|r|S||behaviour of a random search; share of cases
+'''
+T[('agent2-peel','shape/expectations-3.md')] = '''
+L1|d|S|y|slope beyond a threshold; could be range
+L2|r|S||
+L3|r|S||
+L4|r|S||
+L5|r|S||
+L6|r|S||
+L7|r|S||
+'''
+T[('agent2-peel','shape/expectations-4-as-sealed.md')] = '''
+P0|r|S||
+P1|r|S||
+P2|r|S||
+P3|r|S||
+P4|r|S||
+P5|d|S|y|difference of two measured beyond a threshold
+P6|r|S||
+P7|r|S||
+'''
+T[('agent2-peel','shape/expectations-5-as-sealed.md')] = f'''
+Q1|d|S|y|difference between two groups of sizes
+Q2|r|S||
+Q3|r|S||
+Q4|d|S|y|
+Q5|r|S||{AG}
+Q6|d|S|y|
+Q7|r|S||{AG}
+Q8|d|S|y|threshold is the disc's known value less a margin; could be range
+Q9|d|S|y|threshold is the disc's known value less a margin; could be range
+'''
+T[('agent2-peel','shape/expectations-5-addendum-as-sealed.md')] = '''
+Q10|r|S||two-sided band on a difference
+Q11|d|S|y|
+Q12|d|S|y|
+Q13|d|S|y|
+'''
+T[('agent2-peel','far/expectations.md')] = '''
+A1|e|M||theorem checked in the program
+A2|r|S||
+A3|r|S||
+A4|r|S||
+A5|r|S||
+A6|r|S||
+'''
+T[('agent2-peel','far/expectations-2.md')] = '''
+A7|r|S||ratio of two measured in a band
+A8|r|S||
+A9|r|S||
+'''
+T[('agent2-peel','disc/expectations.md')] = '''
+C1|r|S||
+C2|r|S||
+C3|r|S||ratio of two measured in a band
+C4|r|S||
+C5|r|S||
+C6|r|S||
+C7|r|S||
+C8|r|S||
+C9|r|S||
+C10|r|S||
+C11|r|S||
+C12|r|S||
+'''
+T[('agent2-lantern','expectations-as-sealed.md')] = '''
+P1|r|R||measured on a scan of the plate
+P2|r|R||measured on a scan of the plate
+P3|r|R||measured on a scan of the plate
+T1|r|M||
+T2|r|M||
+T2b|r|M||
+T3|r|M||
+C1|r|M||
+C2|r|M||
+S1|r|M||own model; a deterministic sum; could be simulation
+S2|r|M||own model; a deterministic sum; could be simulation
+B1|r|M||own model; a deterministic sum; could be simulation
+'''
+T[('agent2-lantern','expectations-2-as-sealed.md')] = f'''
+E1|r|M||
+E2|r|M||
+E3|d|R|y|ratio of two lengths below 0.9
+E4|e|R||
+E5|r|R||{SC}
+E6|e|R||
+E7|e|R||
+'''
+T[('agent2-braille','expectations-as-sealed.md')] = f'''
+B1|r|R||
+B2|d|R|y|
+B2b|d|R|n|
+B3|d|R|n|
+B4|r|R||{TB}
+B5|r|R||
+B6a|r|R||{SD} with margin
+B6b|r|R||{SD} with margin
+B7|d|R|n|
+B8|r|R||{SD}
+B9|d|R|y|
+R1|r|R||{SC}
+R2|r|R||
+'''
+T[('agent2-braille','expectations-2-as-sealed.md')] = f'''
+D1|r|R||{SD}
+D2|d|R|y|
+D3|d|R|y|
+D4|d|R|n|
+D5|r|R||ratio of two gaps beyond a threshold; could be direction
+'''
+T[('agent2-braille','expectations-3-as-sealed.md')] = '''
+T1|r|R||threshold is the midpoint of two eras
+T2|r|R||threshold is the midpoint of two eras
+T3|r|R||threshold is the midpoint of two eras
+T4|r|R||threshold is the midpoint of two eras
+T5|r|R||share of cases each a nearer-to
+T6|r|R||share of cases each a nearer-to
+'''
+T[('agent2-inspi','expectations.sealed.md')] = '''
+S1|e|M||
+S2|e|M||
+S3|e|M||
+S4|e|M||
+S5|e|M||a name and a range; the name taken as harder
+S6|e|M||
+'''
+T[('agent2-gospel','expectations.sealed.md')] = '''
+G1|e|M||
+G2|e|M||
+G3|e|M||
+G4|e|M||
+G5|r|M||
+G6|r|M||three bands
+G7|r|M||
+G8|r|M||
+'''
+T[('agent2-gospel','addendum.sealed.md')] = '''
+A1|r|M||
+A2|r|M||
+A3|e|M||joined with a count threshold; the universal claim taken as harder
+A4|r|M||slope in a band
+'''
+T[('agent2-gospel','decades.sealed.md')] = '''
+D1|r|M||
+D2|r|M||
+D3|d|M|n|order of three slopes
+'''
+T[('agent2-gospel','families.sealed.md')] = '''
+F1|r|M||slope in a band
+F2|r|M||slope in a band
+F3|r|M||slope in a band
+F4|r|M||slope in a band
+F5|d|M|n|
+'''
+T[('agent2-gospel','small/nearly.sealed.md')] = '''
+N1|r|M||
+N2|r|M||
+N3|r|M||
+N4|r|M||none below a threshold; could be exact yes-no
+N5|d|M|n|which of two groups holds the least; could be exact
+N6|e|M||
+N7|r|M||
+N8|r|M||a control
+'''
+T[('agent2-swell','expectations.as-sealed.md')] = f'''
+1|r|R||{SC}
+1b|r|R||{SD}
+2|r|R||{SD}
+3|r|R||share of cases each a nearer-to
+4|r|R||
+5|r|R||
+6|d|R|y|correlation beyond a threshold; could be range
+7a|r|R||
+7b|r|R||
+7c|r|R||
+7d|r|R||
+8|r|R||
+9|r|R||{AG}
+'''
+T[('agent2-swell','expectations-windswell.as-sealed.md')] = f'''
+W1|e|S||own model fed real winds; could be records
+W2|r|S||ratio to a fixed sealed distance; own model fed real winds
+W3|r|S||own model fed real winds
+W4|d|S|n|nearer to 1 than the other; own model fed real winds
+W5|r|S||{SC}; own model fed real winds
+'''
+T[('agent2-hurricanes','darby/expectations.as-sealed.md')] = f'''
+E1|r|R||{SC}
+E2|d|R|y|correlation at least 0.8; could be range
+E3a|r|R||
+E3b|r|R||
+E4a|r|R||
+E4b|r|R||
+E4c|e|R||
+E5|r|R||
+E6|r|R||
+E7|d|R|n|
+'''
+T[('agent2-hurricanes','darby/expectations-2.as-sealed.md')] = '''
+S1|r|R||time within a window
+S2|r|R||time within a window
+S3|r|R||time within a window
+S4|r|R||count of other lines
+S5|r|R||time within a window
+S6|d|R|n|order of three times
+S7|r|R||time within a window
+'''
+T[('agent2-hurricanes','larry/expectations.as-sealed.md')] = f'''
+L1|r|R||{SC}
+L2|r|R||{SC}
+L3|r|R||{SC}
+L4|r|R||{SC}; each an existence
+L5|r|R||{SD} with margin
+L6|r|R||{SC}
+L7|r|R||
+L8|r|R||{SC}
+'''
+BY = 'beyond all the other days; a stated threshold; could be range'
+T[('agent2-eclipse','expectations.as-sealed.md')] = f'''
+W1|d|R|n|{BY}
+W2|d|R|y|ratio to the other days at least 2; could be range
+W3|d|R|n|{BY}
+W4|d|R|n|{BY}
+W5|d|R|n|{BY}
+W6|d|R|n|either of two bands; {BY}
+W7|r|R||outside the other days' range either side; no sign; could be other
+W8|d|R|n|order of three
+'''
+T[('agent2-eclipse','expectations-2.as-sealed.md')] = f'''
+X1|d|R|n|{BY}
+X2|d|R|n|{BY}
+X3|d|R|n|{BY}
+X4|d|R|n|{BY}
+X5|r|R||
+X6|d|R|n|{BY}
+X7|r|R||count of other lines
+'''
+T[('agent2-aloha','expectations-1.as-sealed.md')] = '''
+1|r|R||trend in a band
+2|r|R||trend in a band
+3|r|R||trend in a band
+4|r|R||trend in a band
+5|r|R||trend in a band
+6|r|R||interval of months; could be exact list
+7|r|R||
+8|r|R||a band and an interval of months
+9|r|R||interval of months; could be exact list
+10|r|R||trend in a band
+11|d|R|n|
+12|d|R|n|sign of trends in every window
+13|r|R||at least one case of a sign; could be direction
+14|d|R|n|
+15|r|R||
+16|r|R||
+17|r|R||
+18|r|R||
+19|r|R||
+20|r|R||
+'''
+FP = "against the first part's known value; could be range"
+T[('agent2-aloha','expectations-2.as-sealed.md')] = f'''
+1|r|R||trend in a band
+2|d|R|n|{FP}
+3|d|R|n|{FP}
+4|r|R||
+5|r|R||trend in a band
+6|d|R|n|{FP}
+7|r|R||
+8|r|R||an interval of months and a band
+9|d|R|n|{FP}
+10|d|R|y|{FP}
+11|d|R|n|{FP}
+12|d|R|n|
+13|d|R|n|sign of trends in every window
+14|r|R||at least one case of a sign; could be direction
+15|r|R||date of an extreme after a threshold; could be direction
+16|r|R||the highest above a threshold
+17|r|R||
+18|r|R||
+19|r|R||trend in a band
+'''
+T[('agent2-twain','expectations-1.as-sealed.md')] = f'''
+1|r|R||{SC}
+2|r|R||date in an interval
+3|e|R||
+4|e|R||
+5|r|R||exists and within 15 miles
+6|e|R||
+7|r|R||
+8|r|R||
+9|r|R||
+10|e|R||what a search finds
+11|e|R||what a search finds
+12|e|R||what a search finds
+13|e|R||
+14|e|M||what a referee computes; arithmetic
+'''
+T[('agent2-nights','expectations-1.as-sealed.md')] = '''
+1|d|R|n|in every period
+2|d|R|n|
+3|d|R|y|correlation beyond a threshold; could be range
+4|r|R||
+5|r|R||
+6|d|R|n|
+7|d|R|n|
+8|d|R|n|difference of differences
+9|r|R||period of first crossing a threshold
+10|r|R||period of first crossing a threshold
+11|d|R|n|
+12|d|R|n|
+14|r|R||
+15|d|R|n|
+16|r|R||a count
+17|r|R||a count threshold in every period; could be exact yes-no
+'''
+T[('agent2-nights','expectations-2.as-sealed.md')] = '''
+1|d|R|n|
+2|d|R|n|
+3|d|R|n|
+4|d|R|n|
+5|d|R|n|
+6|d|R|n|difference of differences
+7|r|R||
+'''
+T[('agent2-nights','expectations-3.as-sealed.md')] = '''
+1|r|R||
+2|r|R||
+3|r|R||
+4|r|R||
+5|d|R|n|
+'''
+T[('agent2-worn-tables','sealed-1/expectations-1.as-sealed.md')] = f'''
+1|r|R||{SD}
+2|r|R||
+3|r|R||a sign and a band; the band taken as harder
+4|r|R||median ratio at least 0.5; glossed as nearer-to; could be direction
+5|r|R||{SD}
+6|d|R|y|a sign and a comparison of two groups by a factor
+7|r|R||{SD}
+8|r|R||{SD}
+9|d|R|y|below half of the other group's
+'''
+T[('agent2-worn-tables','sealed-2/expectations-2.as-sealed.md')] = f'''
+1|r|R||{SD}
+2|r|R||{SD}
+3|r|R||{AG}
+4|r|R||
+5|r|R||
+6|d|R|y|a sign and a comparison of two groups by a factor
+7|r|R||a sign and a band; the band taken as harder
+8|r|R||correlation of two sides at least 0.5; agreement; could be direction
+'''
+T[('agent2-rain-before-seven','sealed-1/expectations-1.as-sealed.md')] = f'''
+G1|r|R||
+G2|r|R||
+G3|d|R|y|
+G4|r|R||{SD}
+G5|d|R|y|
+G6|d|R|y|
+G7|r|R||
+U1|r|R||
+U2|d|R|y|
+U3|r|R||a threshold at every station
+U4|d|R|y|
+U5|r|R||
+'''
+T[('agent2-rain-before-seven','ww/sealed-2/expectations-2.as-sealed.md')] = '''
+W1|r|R||
+W2|r|R||
+W3|d|R|n|
+W4|d|R|y|
+W5|r|R||
+W6|d|R|y|
+'''
+look = {}
+for key, text in T.items():
+    for line in text.strip().split('\n'):
+        lab, k, d, m, note = line.split('|')
+        assert ',' not in note, (key, lab, note)
+        assert k in K and d in D and m in G, (key, lab)
+        assert (k == 'd') == (m != ''), (key, lab, 'margin only for direction')
+        assert (key, lab) not in look, (key, lab)
+        look[(key, lab)] = (K[k], D[d], G[m], note)
+rows = list(csv.DictReader(open('/home/agent2/odds3/to-classify.csv')))
+used = set()
+out = open('/home/agent2/odds3/kind-b/kinds.csv', 'w', newline='')
+w = csv.writer(out, lineterminator='\n')
+w.writerow(['study','sheet','label','kind','domain','margin','note'])
+missing = []
+for r in rows:
+    key = ((r['study'], r['sheet']), r['label'])
+    if key in look:
+        k, d, m, note = look[key]; used.add(key)
+    else:
+        k, d, m, note = '?', '', '', 'not classified by reader B'; missing.append(key)
+    w.writerow([r['study'], r['sheet'], r['label'], k, d, m, note])
+out.close()
+print('rows written', len(rows), 'missing', missing, 'unused', sorted(set(look) - used))
