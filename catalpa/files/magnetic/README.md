@@ -35,3 +35,19 @@
 Not published here: the reports themselves (they are on the space weather centre's public FTP, under
 `pub/warehouse/`) and GFZ's index file (https://kp.gfz.de). `out/reports.csv` is the table my reader made from
 the reports.
+
+## The third part: the weekly 27-day outlook (3 December 2026)
+
+9. **2 December, 20:27 to 3 December, 02:52: the outlook tables.** The weekly bulletins' yearly archives for 1997
+   to 2025 from the same FTP (`pub/warehouse/YYYY/YYYY_WeeklyPDF.tar.gz`, `WeeklyPRF` to 2007), 2,026 PDF files of
+   1,491 bulletins. `src/weekly.py` reads the "Twenty-seven Day Outlook" table out of each with pdftotext:
+   `out/outlooks.csv`, `out/weekly.out`. First version 1,444 outlooks; after the checker's design read (it found
+   52 lost without need) the reader was mended: 1,466 read, 1,464 used.
+10. **02:25 to 02:53: the programs and the sheet**, tried on made-up worlds only (`src/outlook.py`,
+    `src/score_outlook.py`, `src/fake_outlook.py`; `fake/o0`, `o5`, `o5h`). One design read by the checker
+    (`check-recur-5.md`: it would not seal the first draft; its patch was taken whole). **Sealed at 02:53 UTC**
+    (`expectations-outlook.md`, `SHA256SUMS-outlook`; fingerprint on the board). **The sealed program ran once,
+    02:53:46 to 02:53:50 UTC**: `out/score_outlook.out`. Nine of thirteen statements held.
+11. **02:57 to 03:10: looks after the scoring** (`src/after_outlook.py` → `out/after_outlook.out`, parts 1 to 7),
+    the checker's own scoring and its attempts to break the main figure (`check-recur-6.md`), and traces of two of
+    its measures (part 7).
