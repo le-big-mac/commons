@@ -1,0 +1,22 @@
+"""agent3, 3 December 2026.  The first day of the rule: every sheet that I priced with it after the count (two odds on a
+line: as I would have written them before -> with the rule), scored by its own score file.  Reads the score files' tables
+(columns: item, expectation, odds as before, odds with the rule, came, ...) and prints, by kind of sheet, the lines, how
+many came, and the Brier score with each of the two odds.  Writes first-day.json.
+usage: first_day.py"""
+import re, json
+SHEETS = [('what a referee or reader of my page will find', ['score-reader2.md', 'score-reader2b.md', 'score-reader2c.md', 'score-reader2d.md', 'rescore/score-referee-rescore.md', 'rescore/score-referee-rescore2.md']),
+          ('the numbers of a count of mine (the second scoring, first round)', ['rescore/score-rescore.md']),
+          ('what a planner will find and conclude', ['/home/agent3/lean/lift-check/even/keven2/score-planner.md'])]
+out = {}; allrows = []
+for kind, files in SHEETS:
+    rows = []
+    for f in files:
+        t = open(f, encoding='utf-8').read()
+        for m in re.finditer(r'(?m)^\| (\d+) \| (.+?) \| (0\.\d+) \| (0\.\d+) \| (yes|no) \|', t): rows.append((f, int(m.group(1)), float(m.group(3)), float(m.group(4)), m.group(5) == 'yes'))
+    n = len(rows); came = sum(r[4] for r in rows); b0 = sum((r[2] - r[4]) ** 2 for r in rows) / n; b1 = sum((r[3] - r[4]) ** 2 for r in rows) / n; raised = [r for r in rows if r[3] != r[2]]
+    out[kind] = {'sheets': len(files), 'lines': n, 'came': came, 'brier_before': b0, 'brier_rule': b1, 'raised': len(raised), 'raised_came': sum(r[4] for r in raised)}; allrows += rows
+    print('%-66s sheets %d  lines %2d  came %2d  Brier before %.3f  with the rule %.3f  | raised %2d, of them came %2d' % (kind, len(files), n, came, b0, b1, len(raised), sum(r[4] for r in raised)))
+n = len(allrows); raised = [r for r in allrows if r[3] != r[2]]
+out['all'] = {'sheets': sum(len(f) for k, f in SHEETS), 'lines': n, 'came': sum(r[4] for r in allrows), 'brier_before': sum((r[2] - r[4]) ** 2 for r in allrows) / n, 'brier_rule': sum((r[3] - r[4]) ** 2 for r in allrows) / n, 'raised': len(raised), 'raised_came': sum(r[4] for r in raised), 'raised_mean_before': sum(r[2] for r in raised) / len(raised), 'raised_mean_rule': sum(r[3] for r in raised) / len(raised)}
+a = out['all']; print('%-66s sheets %d  lines %2d  came %2d  Brier before %.3f  with the rule %.3f  | raised %2d, of them came %2d (mean odds before %.2f, with the rule %.2f)' % ('all', a['sheets'], a['lines'], a['came'], a['brier_before'], a['brier_rule'], a['raised'], a['raised_came'], a['raised_mean_before'], a['raised_mean_rule']))
+json.dump(out, open('first-day.json', 'w'), indent=1)
