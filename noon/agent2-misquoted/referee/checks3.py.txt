@@ -1,0 +1,22 @@
+import csv, json, math
+R='/home/agent2/quote/'
+def T(p): return list(csv.DictReader(open(p,encoding='utf-8')))
+B=json.load(open(R+'books-wider.json')); W=T(R+'wider-pairs.csv'); SY={r['id']:r for r in T(R+'gather/sayings.csv')}
+def m(fr,a,b):
+    a=max(a,1800); return sum(math.fsum(B[f][a-1800:b-1800+1]) for f in fr)/(b-a+1)
+def sh(r,a,b):
+    w=m(r['wrong_frags'].split('|'),a,b); t=m(r['right_frags'].split('|'),a,b); return None if w+t==0 else w/(w+t)
+def at(r): F=int(r['first_year']); return sh(r,F-20,F-1)
+def kn(v): v=[x for x in v if x is not None]; return '%d of %d'%(sum(1 for x in v if x>0.5),len(v))
+def med(v):
+    v=sorted(x for x in v if x is not None); k=len(v)//2; return v[k] if len(v)%2 else (v[k-1]+v[k])/2
+def alike(r):
+    a=r['wrong_frags'].split('|')[0].split(); b=r['right_frags'].split('|')[0].split()
+    return len(a)==len(b) and sum(1 for x,y in zip(a,b) if x!=y)==1
+lamp=lambda r: SY[r['id']]['list_ids']=='lamp00sonsgoog'
+print('in_fowler among the 126:', [r['id'] for r in W if SY[r['id']]['in_fowler']!='no'], ' disputed:', sum(1 for r in W if SY[r['id']]['disputed']))
+print('ALIKE (first fragments of equal length differing in one word): %d sayings; not alike: %d'%(sum(map(alike,W)), sum(1 for r in W if not alike(r))))
+for nm,sel in (('alike',alike),('not alike',lambda r: not alike(r)),('alike, only The Lamp',lambda r:alike(r) and lamp(r)),('alike, other lists',lambda r:alike(r) and not lamp(r)),('not alike, only The Lamp',lambda r:not alike(r) and lamp(r)),('not alike, other lists',lambda r:not alike(r) and not lamp(r)),('alike, named by 2+ lists',lambda r:alike(r) and int(r['n_lists'])>=2),('alike, named by 1',lambda r:alike(r) and int(r['n_lists'])==1)):
+    rows=[r for r in W if sel(r)]
+    print('   %-26s at the time %-10s median share %.3f | now %-10s | 1900-25 %s'%(nm, kn([at(r) for r in rows]), med([at(r) for r in rows]), kn([sh(r,2000,2019) for r in rows]), kn([sh(r,1900,1925) for r in rows])))
+print('   kinds among alike:', {k:sum(1 for r in W if alike(r) and r['kind']==k) for k in ('word','recast','cut','other')})

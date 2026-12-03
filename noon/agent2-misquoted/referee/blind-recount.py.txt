@@ -1,0 +1,401 @@
+#!/usr/bin/env python3
+"""Blind recount by the referee, written from questions.md alone.
+Reads only the JSON and CSV files that questions.md names.
+Run: ~/vuza/.venv/bin/python -I blind-recount.py > blind-answers.txt
+"""
+import csv
+import json
+import math
+import sys
+from fractions import Fraction
+
+Q = '/home/agent2/quote/'
+Y0 = 1800
+Y1 = 2019
+THEN = (1900, 1925)
+NOW = (2000, 2019)
+
+notes = []
+
+
+def load(name):
+    with open(Q + name) as f:
+        return json.load(f)
+
+
+def table(path):
+    with open(path, newline='') as f:
+        return list(csv.DictReader(f))
+
+
+def frags(cell):
+    return [x for x in cell.split('|') if x != '']
+
+
+def fmean(series, a, b):
+    """mean of yearly numbers over a..b inclusive, cut to 1800..2019; None if empty"""
+    a2 = max(a, Y0)
+    b2 = min(b, Y1)
+    if a2 > b2:
+        return None
+    xs = series[a2 - Y0:b2 - Y0 + 1]
+    return math.fsum(xs) / len(xs)
+
+
+def side(book, fr, a, b, tag):
+    tot = 0.0
+    for f in fr:
+        if f not in book:
+            notes.append('MISSING fragment %r in %s' % (f, tag))
+            continue
+        m = fmean(book[f], a, b)
+        if m is None:
+            return None
+        tot += m
+    return tot
+
+
+def WR(book, row, a, b, tag):
+    w = side(book, frags(row['wrong_frags']), a, b, tag)
+    r = side(book, frags(row['right_frags']), a, b, tag)
+    if w is None or r is None:
+        return None
+    return w, r
+
+
+def share(wr):
+    if wr is None:
+        return None
+    w, r = wr
+    if w + r == 0:
+        return None
+    return w / (w + r)
+
+
+def total(wr):
+    if wr is None:
+        return None
+    return wr[0] + wr[1]
+
+
+def median(xs):
+    xs = sorted(xs)
+    n = len(xs)
+    if n == 0:
+        return None
+    if n % 2:
+        return xs[n // 2]
+    return (xs[n // 2 - 1] + xs[n // 2]) / 2
+
+
+def in100(x):
+    if x is None:
+        return 'nodata'
+    return str(int(math.floor(x * 100 + 0.5)))
+
+
+def pct(k, n):
+    if n == 0:
+        return 'nodata'
+    return str(int(math.floor(Fraction(k * 100, n) + Fraction(1, 2))))
+
+
+out = []
+
+
+def say(name, val):
+    out.append('%s %s' % (name, val))
+
+
+def count_lead(book, rows, a, b, tag):
+    k = n = 0
+    for row in rows:
+        s = share(WR(book, row, a, b, tag))
+        if s is None:
+            continue
+        n += 1
+        if s > 0.5:
+            k += 1
+    return k, n
+
+
+def paper_share(papers, row, tag):
+    w = 0
+    r = 0
+    for f in frags(row['wrong_frags']):
+        if f not in papers:
+            notes.append('MISSING paper fragment %r in %s' % (f, tag))
+            continue
+        w += papers[f]
+    for f in frags(row['right_frags']):
+        if f not in papers:
+            notes.append('MISSING paper fragment %r in %s' % (f, tag))
+            continue
+        r += papers[f]
+    return w, r
+
+
+choices = [
+    ('sealed', Q + 'referee/sealed-pairs.csv', 'books-fowler.json', 'papers-fowler.json'),
+    ('alt', Q + 'blind-frags/pairs.csv', 'books-alt.json', 'papers-alt.json'),
+    ('mended', Q + 'mended-pairs.csv', 'books-mended.json', 'papers-mended.json'),
+]
+
+for X, pairs, bfile, pfile in choices:
+    rows = table(pairs)
+    assert len(rows) == 19, (X, len(rows))
+    assert [int(r['n']) for r in rows] == list(range(1, 20)), X
+    book = load(bfile)
+    papers = load(pfile)
+    then_ahead = now_ahead = strong = fell = faded = 0
+    ratios = []
+    news_ahead = news_above = news_strong = 0
+    news_nodata = 0
+    nodata_then = nodata_now = 0
+    for row in rows:
+        t = WR(book, row, THEN[0], THEN[1], X)
+        nw = WR(book, row, NOW[0], NOW[1], X)
+        st, sn = share(t), share(nw)
+        if st is None:
+            nodata_then += 1
+        if sn is None:
+            nodata_now += 1
+        if st is not None and st > 0.5:
+            then_ahead += 1
+        if sn is not None and sn > 0.5:
+            now_ahead += 1
+        if st is not None and st >= 0.75:
+            strong += 1
+        if st is not None and sn is not None and sn < st:
+            fell += 1
+        if total(nw) < total(t):
+            faded += 1
+        if total(t) > 0:
+            ratios.append(total(nw) / total(t))
+        pw, pr = paper_share(papers, row, X)
+        if pw > pr:
+            news_ahead += 1
+        if pw + pr == 0:
+            news_nodata += 1
+        else:
+            ps = pw / (pw + pr)
+            if st is not None and ps > st:
+                news_above += 1
+            if ps >= 0.75:
+                news_strong += 1
+    say('then_ahead_' + X, then_ahead)
+    say('now_ahead_' + X, now_ahead)
+    say('strong_then_' + X, strong)
+    say('fell_' + X, fell)
+    say('faded_' + X, faded)
+    assert len(ratios) == 19, (X, len(ratios))
+    say('left_' + X, '%.3f' % median(ratios))
+    say('news_ahead_' + X, news_ahead)
+    say('news_above_' + X, news_above)
+    say('news_strong_' + X, news_strong)
+    if nodata_then or nodata_now or news_nodata:
+        notes.append('%s: no data THEN for %d, NOW for %d, no newspaper page for %d'
+                     % (X, nodata_then, nodata_now, news_nodata))
+
+# mended only
+rows = table(Q + 'mended-pairs.csv')
+book = load('books-mended.json')
+for d in range(1800, 2020, 10):
+    k, n = count_lead(book, rows, d, d + 9, 'mended')
+    say('dec_%d' % d, k)
+    if n != 19:
+        notes.append('dec_%d: only %d of 19 have data' % (d, n))
+for a, b in [(1800, 1849), (1850, 1899), (1926, 1969), (1970, 1999)]:
+    k, n = count_lead(book, rows, a, b, 'mended')
+    say('st_%d_%d' % (a, b), k)
+    if n != 19:
+        notes.append('st_%d_%d: only %d of 19 have data' % (a, b, n))
+for tag, bf in [('gb', 'books-mended-gb.json'), ('us', 'books-mended-us.json')]:
+    bk = load(bf)
+    for nm, (a, b) in [('then', THEN), ('now', NOW)]:
+        k, n = count_lead(bk, rows, a, b, 'mended-' + tag)
+        say('%s_%s' % (tag, nm), k)
+        if n != 19:
+            notes.append('%s_%s: only %d of 19 have data' % (tag, nm, n))
+bk = load('books-mended-fiction.json')
+for nm, (a, b) in [('then', THEN), ('m1', (1926, 1969)), ('m2', (1970, 1999)), ('now', NOW)]:
+    k, n = count_lead(bk, rows, a, b, 'mended-fiction')
+    say('fic_%s' % nm, k)
+    if n != 19:
+        notes.append('fic_%s: only %d of 19 have data' % (nm, n))
+rs = []
+for row in rows:
+    t = total(WR(book, row, THEN[0], THEN[1], 'mended'))
+    m = total(WR(book, row, 1970, 1999, 'mended'))
+    rs.append(m / t)
+say('left_7099', '%.3f' % median(rs))
+for row in rows:
+    N = int(row['n'])
+    for suf, (a, b) in [('e', (1800, 1849)), ('t', THEN), ('m', (1926, 1969)), ('n', NOW)]:
+        say('s_%d_%s' % (N, suf), in100(share(WR(book, row, a, b, 'mended'))))
+row2 = [r for r in rows if int(r['n']) == 2][0]
+first = 'never'
+for d in range(1800, 2020, 10):
+    s = share(WR(book, row2, d, d + 9, 'mended'))
+    if s is not None and s > 0.5:
+        first = d
+        break
+say('first_lead_2', first)
+for N in (14, 3):
+    row = [r for r in rows if int(r['n']) == N][0]
+    t = total(WR(book, row, THEN[0], THEN[1], 'mended'))
+    nw = total(WR(book, row, NOW[0], NOW[1], 'mended'))
+    say('ratio_%d' % N, '%.1f' % (nw / t))
+bb = 0
+for row in rows:
+    best = None
+    for d in range(1800, 2020, 10):
+        t = total(WR(book, row, d, d + 9, 'mended'))
+        if best is None or t > best[0]:
+            best = (t, d)
+    if best[1] < 1900:
+        bb += 1
+say('best_before_1900', bb)
+
+# the 126 older sayings
+wrows = table(Q + 'wider-pairs.csv')
+assert len(wrows) == 126, len(wrows)
+wb = load('books-wider.json')
+
+
+def w_stretch(row, off_a, off_b):
+    F = int(row['first_year'])
+    return F + off_a, F + off_b
+
+
+def w_wr(row, a, b):
+    if b > Y1:
+        return None          # a stretch that would end after 2019 is left out
+    return WR(wb, row, a, b, 'wider')
+
+
+def AT(row):
+    a, b = w_stretch(row, -20, -1)
+    return w_wr(row, a, b)
+
+
+def BEFORE(row):
+    a, b = w_stretch(row, -60, -41)
+    return w_wr(row, a, b)
+
+
+def WNOW(row):
+    return WR(wb, row, NOW[0], NOW[1], 'wider')
+
+
+def kn(rows_, f):
+    k = n = 0
+    for row in rows_:
+        s = share(f(row))
+        if s is None:
+            continue
+        n += 1
+        if s > 0.5:
+            k += 1
+    return k, n
+
+
+k, n = kn(wrows, AT)
+say('w_at_k', k)
+say('w_at_n', n)
+many = [r for r in wrows if int(r['n_lists']) >= 2]
+one = [r for r in wrows if int(r['n_lists']) == 1]
+assert len(many) + len(one) == 126
+k, n = kn(many, AT)
+say('w_many_k', k)
+say('w_many_n', n)
+k, n = kn(one, AT)
+say('w_one_k', k)
+say('w_one_n', n)
+k, n = kn(wrows, WNOW)
+say('w_now_k', k)
+say('w_now_n', n)
+k = n = 0
+for row in wrows:
+    sa, sn = share(AT(row)), share(WNOW(row))
+    if sa is None or sn is None:
+        continue
+    n += 1
+    if sn < sa:
+        k += 1
+say('w_fell_k', k)
+say('w_fell_n', n)
+k = n = 0
+rs = []
+for row in wrows:
+    ta = total(AT(row))
+    if ta is None or ta <= 0:
+        continue
+    tn = total(WNOW(row))
+    n += 1
+    if tn < ta:
+        k += 1
+    rs.append(tn / ta)
+say('w_faded_k', k)
+say('w_faded_n', n)
+say('w_left', '%.3f' % median(rs))
+kinds = sorted(set(r['kind'] for r in wrows))
+notes.append('kinds in wider-pairs.csv: ' + ', '.join('%s=%d' % (kd, sum(1 for r in wrows if r['kind'] == kd)) for kd in kinds))
+rc = [share(AT(r)) for r in wrows if r['kind'] in ('recast', 'cut')]
+rc = [x for x in rc if x is not None]
+wd = [share(AT(r)) for r in wrows if r['kind'] == 'word']
+wd = [x for x in wd if x is not None]
+say('w_recast', '%.3f' % median(rc))
+say('w_word', '%.3f' % median(wd))
+notes.append('w_recast over %d sayings with data AT, w_word over %d' % (len(rc), len(wd)))
+k = n = 0
+for row in wrows:
+    sa, sb = share(AT(row)), share(BEFORE(row))
+    if sa is None or sb is None:
+        continue
+    n += 1
+    if sa > sb:
+        k += 1
+say('w_rise_k', k)
+say('w_rise_n', n)
+cn = {}
+for nm, off in [('c_m100', -100), ('c_m80', -80), ('c_m60', -60), ('c_m40', -40), ('c_m20', -20),
+                ('c_p0', 0), ('c_p20', 20), ('c_p40', 40), ('c_p60', 60), ('c_p80', 80)]:
+    k, n = kn(wrows, lambda row, off=off: w_wr(row, *w_stretch(row, off, off + 19)))
+    say(nm, pct(k, n))
+    cn[nm] = (k, n)
+notes.append('c_ stretches k/n: ' + ', '.join('%s=%d/%d' % (a, b[0], b[1]) for a, b in cn.items()))
+
+# ---- two counts of my own ----
+# own_1: sign test with the size of the lead: of Fowler's 19 (mended), how many have the wrong form
+# at least TWICE as common as the true form THEN (share >= 2/3) -- "more often wrongly than rightly"
+# read with a margin; and the same NOW.
+k_then = k_now = 0
+for row in rows:
+    st = share(WR(book, row, THEN[0], THEN[1], 'mended'))
+    sn = share(WR(book, row, NOW[0], NOW[1], 'mended'))
+    if st is not None and st >= 2 / 3:
+        k_then += 1
+    if sn is not None and sn >= 2 / 3:
+        k_now += 1
+say('own_1', '%d then, %d now  (Fowler 19, mended, books: wrong form at least twice the true, share >= 2/3)'
+    % (k_then, k_now))
+# own_2: how many of the 19 change SIDE of 0.5 between THEN and NOW, in each direction (mended, books)
+down = up = 0
+for row in rows:
+    st = share(WR(book, row, THEN[0], THEN[1], 'mended'))
+    sn = share(WR(book, row, NOW[0], NOW[1], 'mended'))
+    if st > 0.5 and not sn > 0.5:
+        down += 1
+    if not st > 0.5 and sn > 0.5:
+        up += 1
+say('own_2', '%d lost the lead, %d gained it  (Fowler 19, mended, books: crossings of 0.5 from THEN to NOW)'
+    % (down, up))
+
+print('\n'.join(out))
+seen = []
+for x in notes:
+    if x not in seen:
+        seen.append(x)
+for x in seen:
+    print('# ' + x)

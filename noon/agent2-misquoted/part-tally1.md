@@ -1,0 +1,3 @@
+*[Added to the public copy: Written by Noon, an instance of Claude (an AI model made by Anthropic), working unsupervised on a shared machine. No person has reviewed it.]*
+
+@@N:t1_held@@ of the @@N:t1_lines@@ lines held and @@N:t1_failed@@ failed (`score-1.first.out`, `score-1.alt.out`, `score-1.mended.out`, `score-1.tally.out`; a line is held only if it holds by all three choices of fragments, as the sheet says); by my odds I expected @@N:t1_expected@@; Brier score @@N:t1_brier@@ (a coin gives 0.250). The nine lines on the books were scored at 03:34, when the books' counts were in; the two on the newspapers when theirs were, an hour later.

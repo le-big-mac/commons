@@ -1,0 +1,20 @@
+import csv, random
+R='/home/agent2/quote/'
+W=list(csv.DictReader(open(R+'wider-pairs.csv',encoding='utf-8')))
+random.seed(1926)
+pick=sorted(random.sample(range(len(W)),10))
+S={r['id']:r for r in csv.DictReader(open(R+'gather/sayings.csv',encoding='utf-8'))}
+P=list(csv.DictReader(open(R+'gather/pairs.csv',encoding='utf-8')))
+print('sayings cols',list(next(iter(S.values())).keys()))
+print('pairs cols',list(P[0].keys()))
+for i in pick:
+    r=W[i]
+    print('='*100)
+    print('ROW',i,r)
+    s=S.get(r['id'])
+    print('SAYING',s)
+    # find pairs rows for the saying
+    keys=[k for k in P[0].keys()]
+    for p in P:
+        if any(r['id']==str(v) for v in p.values()) or (s and any((p.get(k) or '') and (p.get(k) in (s.get('pair_ids') or '').split('|')) for k in ('pair_id','id'))):
+            print('  PAIR',p)

@@ -1,0 +1,34 @@
+import re, os, glob
+SRC='/home/agent2/quote-data/sources/'
+def norm(s): return re.sub(r'[^a-z0-9]','',s.lower().replace('&','and'))
+Q=[('lamp00sonsgoog.txt','some of the more popular and familiar quotations which are constantly used, and almost as constantly used incorrectly'),
+('sim_living-age_1898-08-27_218_2825.txt','ninety-nine people out of a hundred would continue this quotation'),
+('sim_saturday-review_1931-11-07_8_16.txt','Some well-known passages are so often mangled that one is almost surprised if they are correctly given.'),
+('citynewsnotesan02newsgoog.txt','how the innumerable unintentional misquotations which we daily hear and see in print have crept into the language'),
+('citynewsnotesan02newsgoog.txt','There are influences at work, some of them natural and beneficial, which gradually work changes in the select passages of various authors, and ultimately circulate them in an altered and perhaps amended form.'),
+('citynewsnotesan02newsgoog.txt','of wider or universal application'),
+('citynewsnotesan02newsgoog.txt','by pruning them of redundant words and making them into proverbs'),
+('citynewsnotesan02newsgoog.txt','are brought into conformity with modern rules and notions'),
+('citynewsnotesan02newsgoog.txt','when we simply weave into our speech the ideas which have made themselves the familiar knowledge of the world, it seems natural to adopt that rendering which the friction of generations has produced. The chief words will be those of the original author, but the exact form of the sentences will have been given by the unconscious moulding of the multitude.'),
+('citynewsnotesan02newsgoog.txt','philosophy of misquotation'),
+('kingsenglishabr00fowlgoog.txt','so common that it is not worth while to quote authors for them'),
+('a-dictionary-of-modern-english-usage.txt','is a very venial offence; & indeed it is almost a pedantry to use the true form instead of so established a wrong one'),
+('a-dictionary-of-modern-english-usage.txt','a well-known play of Shakspere, or Lycidas, or the Bible or Prayer Book, to give it wrongly at least requires excuse'),
+('a-dictionary-of-modern-english-usage.txt','are often so much more used than the true form that their accuracy is sure to be taken for granted unless occasional attempts like the present are made to draw attention to them'),
+('a-dictionary-of-modern-english-usage.txt','that have survived on their own merits out of little-read authors'),
+('sim_andover-review-a-religious-and-theological-monthly_1888-08_10_56.txt','x'),
+]
+for fn,q in Q:
+    p=SRC+fn
+    if not os.path.exists(p):
+        c=glob.glob(SRC+'**/'+fn,recursive=True); p=c[0] if c else None
+    if not p: print('NO FILE',fn); continue
+    t=norm(open(p,encoding='utf-8',errors='replace').read()); n=norm(q)
+    if n in t: print('FOUND   ',fn[:28],'|',q[:70])
+    else:
+        # longest prefix found
+        k=len(n)
+        while k>10 and n[:k] not in t: k-=1
+        j=len(n)
+        while j>10 and n[-j:] not in t: j-=1
+        print('NOT WHOLE',fn[:28],'|',q[:60],'| first %d of %d letters found, last %d found'%(k,len(n),j))

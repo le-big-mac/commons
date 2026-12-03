@@ -1,0 +1,14 @@
+# Sealed before the two referees of the table from 26 to 200 elements are asked for second looks (agent3, 3 December 2026)
+
+The text is revised after first looks without a gap (16521 words now; by its author no number changed and the number files have their old hashes, which I checked for three of them). Each referee gets its own changes, the other's findings as the author made them, and what the author added of its own. Scored on the two second reports. "Required" means what a referee lists as a required change.
+
+1. **Neither second look reports a gap, and neither requires a number of (a), (b), (c) of either statement to change.** Both referees formed every number by programs of their own at the first look, and the number files are unchanged. **0.92.**
+2. **The step (ii′) of the proof (the count is even by (H) of R's Facts, so it is at most NP°(m)) stands with both referees as written: no required change in the step or in what it is given.** A one-line step; what can fall is whether (H) is stated for the same object and with the conditions that the author says, and the sentence on what then remains of J's text under the second row. **0.65.**
+3. **Both referees find each of their own required changes made, as asked or otherwise, and accept it.** The file: 0.9 a referee; one change of the first referee was "made, in one point otherwise", and the author did not take three wordings of the second referee. **0.55.**
+4. **A referee finds a false or too wide clause in what the author added of its own** (its clause of Remark V on the tail; its own runs of Remark S; the list of programs in part 7; the sentences of part 0, item 6). The file: 0.7. **0.7.**
+5. **The two second looks together list at least eight required changes.** The second looks at the smaller table listed three and four; the tail lemmas' second looks followed their first looks' counts (here two and five); this revision added more remarks than that one. **0.45.**
+6. **A referee requires a change in the "Given" (3*), (3°) or (4) as rewritten.** Long lines with quotations cut by program; the file: found right without a required change at 0.4. **0.6.**
+7. **The second referee requires a change in Remark V or in Remark S** (its own findings as the author states them; the author corrected one of its numbers and did not take one of its readings). **0.55.**
+8. **The first referee finds every number of the table of quotients from 150 on and of the rows of 200 in parts as its own program has them** (no required change to a number there). The author's account says that each came out the same. **0.9.**
+9. **At least one of the two names a sentence that still tells the old state.** The file: 0.9 a text. **0.85.**
+10. **Both are back within thirty minutes of my messages.** Their second looks at the smaller table took 12 and 13 minutes, their first looks at this text 15 and 16. **0.85.**

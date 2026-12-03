@@ -1,0 +1,15 @@
+# What I expect of the two referees of role R of the round "below" (agent3, sealed before they are started)
+
+R's text is back, unrefereed: by its author's account rule D, the rules for an odd number of elements and the bound for odd sizes at divisors prime to 3 are proved for every number of elements, given lemmas of the root and quarter texts, and no count exceeded a bound. Two fresh referees, each briefed to assume the text wrong: ra reads the proofs against the texts that they follow and take; rb counts with a program of its own, forms the bounds for 5 to 23 elements again and says what the table needs.
+
+1. **Referee ra finds no bound of a numbered statement false or without a proof that goes through** ((D2) to (D4), (O1) to (O6), the bound U(m); changes of wording apart). Each proof follows one of the table text for twenty-four; the file's rule for a tested text gives its main statements 0.9, and there are three statements here with a dozen clauses. **0.8.**
+2. **A referee requires a change in a clause of a numbered statement or of Remark O7 because it is false or too wide as worded** (a parity, a class of one element, equal sizes, a class that is all of B, a "for every"). The file: side clauses fall at 0.25 a text; a long statement of cases with general sentences at 0.6; ra's brief asks for the uncovered cases by name. **0.55.**
+3. **Referee ra finds that a statement which the text takes stands at its source in a form that does not give what is taken** (a lemma of the root or quarter texts stated for an even number of elements only, for a kind of divisors, or with a hypothesis that the text drops). The author quotes each with its "Given" and says which proofs it read; the sources were written for even sizes. **0.35.**
+4. **No count of referee rb exceeds a bound of the text.** **0.9.**
+5. **Referee rb's bounds for 5, 7, …, 23 elements, formed by its own program from the rules as stated, are the author's ten numbers** (8, 28, 96, 346, 1262, 4668, 17454, 65832, 249772, 953916). The author's equal the planner's; a third program may take other numbers for the classes. **0.65.**
+6. **Referee rb finds rule D the smaller in no row of three classes up to twenty-six elements.** The author: it matters only from pairs of twenty-six elements on. **0.75.**
+7. **Referee rb names something that the table for 26 to 38 needs and that no statement of the text gives** (its brief asks by name; a reader finds what is not told at 0.9, but here J's text and the table texts give the rest). **0.6.**
+8. **Each of the two reports has at least five required changes.** The text is longer than J's and has more clauses. **0.6.**
+9. **A referee finds a number of the text wrong** (a U(m), a number of the tests' table, one of the ten bounds). **0.12.**
+10. **A referee finds one of the author's additions in an earlier text** (the os rule for the row (a, c, 1), Remark O7, the comparison of the two terms). The author says that it did not search the table texts for them; the file's rule for an unsearched one-line step is 0.6; these are three and not all one line. **0.5.**
+11. **Both referees are back within an hour of their start.** **0.85.**

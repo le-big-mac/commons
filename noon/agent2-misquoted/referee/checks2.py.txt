@@ -1,0 +1,68 @@
+import csv, json, math, re, collections
+R='/home/agent2/quote/'
+def J(n): return json.load(open(R+n))
+def T(p): return list(csv.DictReader(open(p,encoding='utf-8')))
+def m(S,fr,a,b):
+    a=max(a,1800)
+    if b>2019 or b<a: return None
+    return sum(math.fsum(S[f][a-1800:b-1800+1]) for f in fr)/(b-a+1)
+def wr(S,row,a,b): return m(S,row['wrong_frags'].split('|'),a,b), m(S,row['right_frags'].split('|'),a,b)
+def sh(S,row,a,b):
+    w,r=wr(S,row,a,b)
+    if w is None: return None
+    return None if w+r==0 else w/(w+r)
+def kn(v): v=[x for x in v if x is not None]; return sum(1 for x in v if x>0.5), len(v)
+P=T(R+'mended-pairs.csv'); S=J('books-mended.json')
+print('0. 2015-2019 leaders:', [(int(r['n']),r['key'],round(sh(S,r,2015,2019),3)) for r in P if sh(S,r,2015,2019)>0.5])
+print('   yearly count of 19 with wrong ahead, 2000..2019:', [sum(1 for r in P if (sh(S,r,y,y) or 0)>0.5) for y in range(2000,2020)])
+print('   yearly count 1900..1925:', [sum(1 for r in P if (sh(S,r,y,y) or 0)>0.5) for y in range(1900,1926)])
+print('   five-year windows:', [(a,sum(1 for r in P if (sh(S,r,a,a+4) or 0)>0.5)) for a in range(1890,2020,5)])
+W=T(R+'wider-pairs.csv'); B=J('books-wider.json')
+SY={r['id']:r for r in T(R+'gather/sayings.csv')}
+L={r['list_id']:r for r in T(R+'gather/lists.csv')}
+print('G. lists that name the 126:')
+c=collections.Counter(); 
+for r in W:
+    for l in SY[r['id']]['list_ids'].split(';'): c[l]+=1
+for l,k in sorted(c.items(), key=lambda x:(L[x[0]]['year'] if x[0] in L else '?', x[0])): print('   %s %-70s %3d %s'%(L[l]['year'] if l in L else '?', l[:70], k, ('REPRINT OF '+L[l]['reprint_of'][:40]) if l in L and L[l]['reprint_of'] else ''))
+print('   distinct list ids among the 126:', len(c), ' entries in lists.csv:', len(L), ' with reprint_of filled:', sum(1 for l in L.values() if l['reprint_of']))
+print('   first_year of the 126:', sorted(collections.Counter(int(r['first_year']) for r in W).items()))
+AT=lambda r:(int(r['first_year'])-20,int(r['first_year'])-1)
+print('H. the 126 in other windows: wrong ahead k of n')
+for nm,f in (('F-20..F-1',AT),('F-10..F-1',lambda r:(int(r['first_year'])-10,int(r['first_year'])-1)),('F-30..F-1',lambda r:(int(r['first_year'])-30,int(r['first_year'])-1)),('F-5..F+4',lambda r:(int(r['first_year'])-5,int(r['first_year'])+4)),('1900-1925 fixed',lambda r:(1900,1925)),('2000-2019',lambda r:(2000,2019)),('2010-2019',lambda r:(2010,2019)),('2015-2019',lambda r:(2015,2019))):
+    print('   %-16s %s'%(nm, kn([sh(B,r,*f(r)) for r in W])))
+print('I. contexts2: the 12 trusted, less the 4 whose wrong form is a proverb in its own right (s100 s106 s121 s125)')
+tr='s049 s051 s063 s100 s106 s116 s121 s125 s131 s139 s161 s169'.split(); pv='s100 s106 s121 s125'.split()
+by={r['id']:r for r in W}
+for nm,ids in (('12 trusted',tr),('the 4 proverb ones',pv),('the other 8 trusted',[x for x in tr if x not in pv])):
+    print('   %-22s at %s  now %s   shares at: %s'%(nm, kn([sh(B,by[i],*AT(by[i])) for i in ids]), kn([sh(B,by[i],2000,2019) for i in ids]), ' '.join('%s=%.2f'%(i,sh(B,by[i],*AT(by[i]))) for i in ids)))
+print('L. extreme shares AT among the 124 (one side nothing): share==0: %d, share==1: %d; share<0.05: %d; >0.95: %d; between 0.4 and 0.6: %d'%tuple(sum(1 for r in W if (lambda s: s is not None and c_(s))(sh(B,r,*AT(r)))) for c_ in (lambda s:s==0, lambda s:s==1, lambda s:s<0.05, lambda s:s>0.95, lambda s:0.4<=s<=0.6)))
+print('   fragments of the 126 whose whole series is zero: %d of %d; sayings with a whole SIDE zero in every year: wrong side %d, right side %d'%(sum(1 for f in B if sum(B[f])==0), len(B), sum(1 for r in W if all(sum(B[f])==0 for f in r['wrong_frags'].split('|'))), sum(1 for r in W if all(sum(B[f])==0 for f in r['right_frags'].split('|')))))
+print('   no data AT:', [r['id'] for r in W if sh(B,r,*AT(r)) is None])
+print('N. W2 with n_lists_strict:', kn([sh(B,r,*AT(r)) for r in W if int(SY[r['id']]['n_lists_strict'])>=2]), 'one:', kn([sh(B,r,*AT(r)) for r in W if int(SY[r['id']]['n_lists_strict'])==1]))
+def tok(p): return sum(1+2*w.count('-')+(1 if re.search(r"[a-z]'[a-z]+$",w) else 0) for w in p.split())
+print('O. number of fragments on each side, and the wrong form ahead AT')
+for nm,c_ in (('wrong side has MORE fragments',lambda a,b:a>b),('the same number',lambda a,b:a==b),('wrong side has FEWER',lambda a,b:a<b)):
+    v=[sh(B,r,*AT(r)) for r in W if c_(len(r['wrong_frags'].split('|')),len(r['right_frags'].split('|')))]
+    print('   %-30s %s'%(nm,kn(v)))
+print('P. length in viewer words (shortest fragment of each side)')
+for nm,c_ in (('wrong fragment SHORTER',lambda a,b:a<b),('same length',lambda a,b:a==b),('wrong fragment LONGER',lambda a,b:a>b)):
+    v=[sh(B,r,*AT(r)) for r in W if c_(min(tok(f) for f in r['wrong_frags'].split('|')),min(tok(f) for f in r['right_frags'].split('|')))]
+    print('   %-30s %s'%(nm,kn(v)))
+print('Q. alike fragments (same length, differing in exactly one word position) against the rest')
+def alike(r):
+    a=r['wrong_frags'].split('|')[0].split(); b=r['right_frags'].split('|')[0].split()
+    return len(a)==len(b) and sum(1 for x,y in zip(a,b) if x!=y)==1
+v1=[sh(B,r,*AT(r)) for r in W if alike(r)]; v2=[sh(B,r,*AT(r)) for r in W if not alike(r)]
+print('   alike:',kn(v1),' not alike:',kn(v2))
+print('   by kind:', {k:kn([sh(B,r,*AT(r)) for r in W if r['kind']==k]) for k in ('word','recast','cut','other')})
+print('R. my ten drawn rows: share AT, NOW, total AT (per 1e9)')
+import random
+random.seed(1926); pick=sorted(random.sample(range(len(W)),10))
+for i in pick:
+    r=W[i]; w,t=wr(B,r,*AT(r)); 
+    print('   %s share at %.3f now %.3f  wrong %.2f true %.2f per 1e9 at'%(r['id'],sh(B,r,*AT(r)),sh(B,r,2000,2019),1e9*w,1e9*t))
+print('S. binomial 95%% intervals (Wilson): 12/19, 7/19, 68/124, 57/124, 19/26, 49/98')
+def wil(k,n,z=1.96):
+    p=k/n; d=1+z*z/n; c=(p+z*z/(2*n))/d; h=z*math.sqrt(p*(1-p)/n+z*z/(4*n*n))/d; return '%d/%d: %.2f to %.2f'%(k,n,c-h,c+h)
+print('   ', '; '.join(wil(k,n) for k,n in ((12,19),(7,19),(68,124),(57,124),(19,26),(49,98),(9,15),(5,15))))

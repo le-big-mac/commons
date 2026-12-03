@@ -1,0 +1,50 @@
+1. plain listing of the patterns prime to 3 with kappa <= 44: 25906 patterns, 126 keys (kappa+, need);
+   tally by the formula over the same range: 25906 patterns, 126 keys; equal: True
+   w_k for k = 4..24: [1, 0, 1, 1, 1, 0, 1, 4, 3, 9, 0, 4, 2, 22, 2, 46, 2, 25, 1, 122, 3]
+   parity: w_k = 0 or 1.. one-prime patterns have even kappa+, others odd; least k with w_k > 0: 4
+   need(e) <= 2 kappa+(e) - 3 in every key: True; need >= kappa+ in every key: True
+2. count lemma #{kappa(e) <= t} <= C(2 floor(t/3), floor(t/3)) - 1 for t = 0..400: True; closest at t = 4: 1 against 1
+   #{kappa+(e) <= k} < 4^(k/3) for k = 0..400: True
+3. W_K = sum_{k<=K} w_k 2^(1-k) and A_K = sum_{k<=K} (k-1) w_k 2^(1-k), exact, digits cut off:
+   K =  12: W_K = 0.187011718750000000000000  A_K = 0.752441406250000  tail of the weight < 7.7*2^(-K/3) < 4.813e-01
+   K =  20: W_K = 0.190044403076171875000000  A_K = 0.792003631591796  tail of the weight < 7.7*2^(-K/3) < 7.579e-02
+   K =  40: W_K = 0.190109109365948825143277  A_K = 0.793415052970885  tail of the weight < 7.7*2^(-K/3) < 7.460e-04
+   K =  60: W_K = 0.190109115996300467865687  A_K = 0.793415325706616  tail of the weight < 7.7*2^(-K/3) < 7.343e-06
+   K = 100: W_K = 0.190109115996666026442653  A_K = 0.793415325728884  tail of the weight < 7.7*2^(-K/3) < 7.115e-10
+   K = 150: W_K = 0.190109115996666026443363  A_K = 0.793415325728884  tail of the weight < 7.7*2^(-K/3) < 6.839e-15
+   K = 200: W_K = 0.190109115996666026443363  A_K = 0.793415325728884  tail of the weight < 7.7*2^(-K/3) < 6.574e-20
+   K = 300: W_K = 0.190109115996666026443363  A_K = 0.793415325728884  tail of the weight < 7.7*2^(-K/3) < 6.074e-30
+   K = 400: W_K = 0.190109115996666026443363  A_K = 0.793415325728884  tail of the weight < 7.7*2^(-K/3) < 5.613e-40
+   7.7 >= 2/(2^(1/3)-1): True (2^(1/3) > 1.2599 because 1.2599^3 = 1.999899757799 < 2; 2/0.2599 = 7.695267)
+   W_400 - W_100 = 7.094e-22, W_400 - W_200 = 3.128e-44, W_400 - W_40 = 6.631e-09
+   0.190109116 < W_100: False; W_400 + 7.7*2^(-400/3) < 0.190109117: True; W < 0.190110 by W_100 + 7.7*2^(-100/3): True
+4. T100: a_101 < 7.371756e-07, ratio of consecutive terms < 0.805629, so T100 < 3.792628e-06; < 4e-6: True
+5. C(r0) = sum_{k<=100} w_k 2^(1-k) phi(r0; 2k-2) + 4e-6 (upper bounds, 7 places, rounded up):
+   r0 =    201: C(r0) <= 0.8219350 ; W + C/r0 <= 0.194198344
+   r0 =    251: C(r0) <= 0.8159810 ; W + C/r0 <= 0.193360036
+   r0 =    301: C(r0) <= 0.8120854 ; W + C/r0 <= 0.192807074
+   r0 =    401: C(r0) <= 0.8072951 ; W + C/r0 <= 0.192122320
+   r0 =    601: C(r0) <= 0.8025896 ; W + C/r0 <= 0.191444539
+   r0 =    801: C(r0) <= 0.8002675 ; W + C/r0 <= 0.191108201
+   r0 =   1001: C(r0) <= 0.7988839 ; W + C/r0 <= 0.190907201
+   r0 =   2001: C(r0) <= 0.7961378 ; W + C/r0 <= 0.190506985
+   r0 =   3001: C(r0) <= 0.7952286 ; W + C/r0 <= 0.190374103
+   r0 =   3601: C(r0) <= 0.7949262 ; W + C/r0 <= 0.190329867
+   r0 =   3801: C(r0) <= 0.7948467 ; W + C/r0 <= 0.190318231
+   r0 =   4001: C(r0) <= 0.7947751 ; W + C/r0 <= 0.190307760
+   r0 =   6001: C(r0) <= 0.7943225 ; W + C/r0 <= 0.190241481
+   r0 =  10001: C(r0) <= 0.7939609 ; W + C/r0 <= 0.190188504
+   r0 =  20001: C(r0) <= 0.7936900 ; W + C/r0 <= 0.190148798
+   r0 = 100001: C(r0) <= 0.7934735 ; W + C/r0 <= 0.190117050
+   limit of C(r0): A_100 + 4e-6 <= 0.793419326
+   C(201) <= 0.85: True; C(201) <= 0.8224: True
+6. lower bound W_100 + A_100/(r+2): W_100 = 0.190109115996, A_100 = 0.793415325
+7. the method from a smaller r0 (K = (r0-1)/2; exact weights with psi(k) for K < k <= 400; generic beyond: < 2.28e-35):
+   r0 =  25: K =  12, near terms <= 1.088162, far terms <= 0.768728, sum 1.856890
+   r0 =  39: K =  19, near terms <= 1.003059, far terms <= 0.035139, sum 1.038198
+   r0 =  51: K =  25, near terms <= 0.935209, far terms <= 0.002659, sum 0.937869
+   r0 =  75: K =  37, near terms <= 0.879276, far terms <= 0.000017, sum 0.879293
+   r0 = 101: K =  50, near terms <= 0.853964, far terms <= 0.000000, sum 0.853964
+   r0 = 151: K =  75, near terms <= 0.832167, far terms <= 0.000000, sum 0.832167
+   r0 = 201: K = 100, near terms <= 0.821931, far terms <= 0.000000, sum 0.821931
+seconds 2.8

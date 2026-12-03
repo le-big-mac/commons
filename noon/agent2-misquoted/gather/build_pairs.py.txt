@@ -1,0 +1,639 @@
+# build_pairs.py -- writes pairs.csv and lists.csv (lists of misquotations, 1800-1935) and checks every row
+# against the OCR text: the first four words of `right` (and of `wrong` where wrong_given is yes) must stand
+# within 40 lines of `line`, lower-cased, letters only.  Reads the source texts as data only.
+import csv, re, os, sys, collections
+SRC = '/home/agent2/quote-data/sources/'
+OUT = '/home/agent2/quote/gather/'
+Y, W, N = 'yes', 'word', 'no'
+L = []   # (list_id, year, work, heading, file, first, last, skipped, reprint_of, claim, rows)
+
+def add(list_id, year, work, heading, file, first, last, skipped, reprint_of, claim, rows):
+    L.append((list_id, year, work, heading, file, first, last, skipped, reprint_of, claim, rows))
+
+# ---------------------------------------------------------------- Fowler 1926
+add('a-dictionary-of-modern-english-usage', 1926, 'H. W. Fowler, A Dictionary of Modern English Usage', 'MISQUOTATION',
+    'a-dictionary-of-modern-english-usage.txt', 50183, 50302, 0, '',
+    'a few familiar sayings that are more often wrongly than rightly quoted', [
+ (50236, "In the sweat of thy brow shalt thou eat bread", W, "In the sweat of thy face shalt thou eat bread", "", "word", "list: (not brow)"),
+ (50239, "gild the lily", Y, "To gild refined gold, to paint the lily", "", "recast", "list: (not gild the lily)"),
+ (50242, "pride before a fall", Y, "Pride goeth before destruction, and an haughty spirit before a fall", "", "cut", "list: (not pride before a fall); and for &"),
+ (50246, "Screw your courage to the sticking-point", W, "Screw your courage to the sticking-place", "", "word", "list: (not point); OCR 'potnt' mended"),
+ (50249, "", N, "I will a round unvarnished tale deliver.", "", "other", "no wrong form printed for this one (the brief expected a bracket)"),
+ (50229, "A poor thing, but my own", Y, "An ill-favoured thing, sir, but mine own", "", "recast", "wrong form printed whole in the preamble (line 50229); the entry itself (50252) has (not poor)"),
+ (50255, "Let not him that putteth on his harness boast himself as he that putteth it off", W, "Let not him that girdeth on his harness boast himself as he that putteth it off", "", "word", "list: (not putteth on); OCR 'pulteth' mended"),
+ (50259, "That last infirmity of noble minds", W, "That last infirmity of noble mind", "", "word", "list: (not minds)"),
+ (50262, "Make assurance doubly sure", W, "Make assurance double sure", "", "word", "list: (not doubly)"),
+ (50265, "Tomorrow to fresh fields and pastures new", W, "Tomorrow to fresh woods and pastures new", "", "word", "list: (not fields); OCR 'ficlds' mended; and for &"),
+ (50268, "The devil can quote Scripture for his purpose", W, "The devil can cite Scripture for his purpose", "", "word", "list: (not quote)"),
+ (50271, "A goodly apple rotten at the core", W, "A goodly apple rotten at the heart", "", "word", "list: (not core)"),
+ (50274, "Chewing the cud of sweet and bitter fancy", W, "Chewing the food of sweet and bitter fancy", "", "word", "list: (not cud); and for &"),
+ (50277, "I am escaped by the skin of my teeth", W, "I am escaped with the skin of my teeth", "", "word", "list: (not by)"),
+ (50290, "", N, "And, like this insubstantial pageant faded, Leave not a rack behind.", "", "other", "right form only; the preamble (50200-50218) says the usual change shifts 'the baseless fabric of a vision' into it"),
+ (50293, "", N, "Passing rich with forty pounds a year.", "", "other", "right form only"),
+ (50296, "", N, "He that complies against his will Is of his own opinion still.", "", "other", "right form only"),
+ (50299, "Small by degrees and beautifully less.", W, "Fine by degrees and beautifully less.", "Prior (named in the preamble)", "word", "wrong word given in the preamble (50189-50191: 'usually changed to Small'); and for &"),
+ (50301, "", N, "When Greeks joined Greeks, then was the tug of war.", "", "other", "right form only; OCR 'Grecks' mended"),
+])
+
+# ---------------------------------------------------------------- The King's English (abridged, 1908)
+KE = "right form given only by the word(s) in brackets; put in by me"
+add('kingsenglishabr00fowlgoog', 1908, "H. W. and F. G. Fowler, The King's English (abridged edition; first published 1906)",
+    'We conclude with some misquotations', 'kingsenglishabr00fowlgoog.txt', 6369, 6441, 7, '',
+    'The first few are so common that it is not worth while to quote authors for them.', [
+ (6373, "A poor thing, sir, but mine own.", Y, "An ill-favoured thing, sir, but mine own.", "", "word", KE + " (an ill-favoured)"),
+ (6375, "Small by degrees and beautifully less", Y, "Fine by degrees and beautifully less", "", "word", KE + " (fine)"),
+ (6377, "The last infirmity of noble minds", Y, "That last infirmity of noble mind", "", "word", KE + " (that : mind)"),
+ (6379, "Make assurance doubly sure", Y, "Make assurance double sure", "", "word", KE + " (double)"),
+ (6381, "To-morrow to fresh fields and pastures new.", Y, "To-morrow to fresh woods and pastures new.", "", "word", KE + " (woods)"),
+ (6383, "The devil can quote Scripture for his purpose", Y, "The devil can cite Scripture for his purpose", "", "word", KE + " (cite)"),
+ (6385, "Chewing the cud of sweet and bitter fancy", Y, "Chewing the food of sweet and bitter fancy", "", "word", KE + " (food)"),
+ (6387, "A goodly apple rotten at the core", Y, "A goodly apple rotten at the heart", "", "word", KE + " (heart)"),
+ (6389, "Now for the trappings and the weeds of woe.", Y, "Now for the trappings and the suits of woe.", "slip by S. Ferrier", "slip", KE + " (suits)"),
+ (6391, "She felt her genius repressed by her, as Julius Caesar's was by Cassius.", Y, "She felt her genius rebuked by her, as Mark Antony's was by Caesar.", "slip by S. Ferrier", "slip", KE + " (rebuked, Mark Antonys, Caesar)"),
+ (6394, "The new drama represented the very age and body of the time, his form and feature.", Y, "The new drama represented the very age and body of the time, his form and pressure.", "slip by J. R. Green", "slip", KE + " (pressure)"),
+ (6397, "Other moving incidents by flood and field.", Y, "Other moving accidents by flood and field.", "slip in 'T.' (the list's mark for a newspaper)", "slip", KE + " (accidents)"),
+ (6399, "To him this rough world was but too literally a rack.", Y, "who would, upon the rack of this tough world, stretch him out longer", "slip by Lowell", "slip", "right form is the whole bracket"),
+ (6402, "Having once begun, they found returning more tedious than giving o'er.", Y, "returning were as tedious as go o'er", "slip by Lowell", "slip", "right form is the whole bracket; OCR 'tinaxk' mended to 'than'"),
+ (6413, "Let not him that putteth on his armour boast as him that taketh it off.", Y, "Let not him that girdeth on his harness boast himself as he that putteth it off.", "slip in 'W. G.'", "slip", KE + " (girdeth, harness, boast himself, he, putteth); OCR 'boost' mended"),
+ (6416, "to mine open pipe inclined her ear", Y, "to mine oaten pipe inclined her ear", "slip by J. R. Green (quoting Spenser)", "slip", KE + " (oaten)"),
+ (6429, "under the fall of Mole, that mountain hoar", Y, "under the foot of Mole, that mountain hoar", "slip by J. R. Green", "slip", KE + " (foot)"),
+ (6432, "Petty spites of the village squire.", Y, "Pigmy spites of the village spire.", "slip in 'S.'", "slip", KE + " (pigmy : spire)"),
+ (6438, "Obstinate questionings of invisible things", Y, "Obstinate questionings of sense and outward things", "slip by J. R. Green", "slip", "right given as: On the contrary, 'sense and outward things'; put in by me"),
+])
+
+# ---------------------------------------------------------------- Manchester City News N and Q, 1879
+add('citynewsnotesan02newsgoog#1226', 1879, 'Manchester City News Notes and Queries, vol. 2 (16 Aug 1879)', 'Inaccuracy in Quotation [1,226], signed F.',
+    'citynewsnotesan02newsgoog.txt', 53433, 53523, 1, '',
+    'the innumerable unintentional misquotations which we daily hear and see in print', [
+ (53441, "The thing itself is neither rich nor rare; The wonder is however it got there.", Y, "The wonder's how the devil it got there.", "Pope; an intentional change by Bishop Fraser", "slip", "F. gives only the last line as right; replies [1,242] by G. and A. H. R. (lines 54690, 54761) say F.'s own form is wrong: 'The things, we know, are neither rich nor rare, But wonder how the devil they got there.'"),
+ (53459, "Small by degrees and beautifully less.", Y, "Fine by degrees and beautifully less.", "Prior", "word", ""),
+ (53467, "A man convinced against his will, Is of the same opinion still.", Y, "He who complies against his will, Is of the same opinion still.", "Butler", "recast", "OCR 'sjB^ainst his wHl' mended; G.'s reply (line 54708) corrects F.'s right form to 'He that complies against his will Is of his own opinion still'"),
+ (53477, "Fresh fields and pastures new.", Y, "Fresh woods and pastures new.", "Milton", "word", ""),
+ (53489, "When Greek meets Greek then comes the tug of war.", Y, "When Greek met Greek, then was the tug of war.", "Lee's Alexander", "word", "G.'s reply (line 54715) corrects F.'s right form to 'When Greeks join'd Greeks then was the tug of war'"),
+ (53504, "And Kosciusko shrieked when Freedom fell.", Y, "And Freedom shrieked when Kosciusko fell.", "Campbell; slip by 'a Lancashire editor'", "slip", "OCR 'Kosdusko', 'Kosciufto' mended; G. (line 54719) gives 'Freedom shrieked as Koskiusco fell'"),
+])
+add('citynewsnotesan02newsgoog#keyworth', 1879, 'Manchester City News Notes and Queries, vol. 2 (30 Aug 1879)',
+    "Inaccuracy in Quotation: Thomas Keyworth's reply ('the Philosophy of Misquotation')",
+    'citynewsnotesan02newsgoog.txt', 55395, 55580, 4, '',
+    'This is often altered thus', [
+ (55437, "For 'tis their nature to.", Y, "For 'tis their nature too.", "Dr. Watts", "word", "the whole verse 'Let dogs delight to bark and bite...' is printed for the wrong form; OCR 'thoir' mended"),
+ (55452, "God tempers the wind to the shorn lamb.", W, "God tempers the wind, said Maria, to the shorn lamb.", "Sterne's Sentimental Journey", "cut", "the list says only that the words 'said Maria' are left out"),
+ (55459, "", N, "When Greeks join'd Greeks, then was the tug of war.", "Nat Lee's Alexander the Great", "other", "wrong form not printed whole: 'is better given in the present tense'; 'meets' for 'join'd'"),
+ (55488, "He wears his heart upon his sleeve.", Y, "But I will wear my heart upon my sleeve For daws to peck at.", "Shakspere", "recast", "OCR 'sleeye' mended"),
+ (55495, "Appetite grows by what it feeds on.", Y, "As if increase of appetite had grown By what it fed on.", "Hamlet", "recast", ""),
+ (55501, "To make assurance doubly sure.", Y, "I'll make assurance double sure.", "Macbeth", "word", ""),
+ (55507, "The snake is scotched not kill'd.", Y, "We have scotched the snake not kill'd it.", "Macbeth", "recast", "OCR 'kiird' mended"),
+ (55513, "The wish was father to the thought.", Y, "Thy wish was father, Harry, to that thought.", "King Henry IV.", "recast", ""),
+ (55526, "Discretion is the better part of valour.", Y, "The better part of valour is discretion,", "Shakspere", "recast", ""),
+ (55533, "Out of sight out of mind.", Y, "And out of mind as soon as out of sight.", "Lord Brooke", "recast", "OCR 'eight' mended to 'sight'"),
+ (55539, "There's method in his madness", Y, "Though this be madness, yet there's method in it.", "Shakspere", "recast", ""),
+ (55547, "Words are wise men's counters and the money of fools.", Y, "For words are wise men's counters: they do but reckon by them; but they are the money of fools.", "Lord Bacon (so the list)", "cut", "OCR 'moaey' mended; the list's attribution left as printed"),
+ (55557, "A straw will show which way the wind is.", Y, "Take a straw and throw it up into the air; you may see by that which way the wind is.", "John Selden", "recast", ""),
+])
+
+# ---------------------------------------------------------------- The Minim 1899
+add('sim_minim_1899-03_6_66', 1899, 'The Minim (March 1899)', 'Some Everyday Misquotations', 'sim_minim_1899-03_6_66.txt', 4424, 4507, 1, '',
+    'a few misquotations which we find frequently in various newspapers or magazines, or hear recorded by our acquaintances in our daily intercourse. Perhaps the commonest of all is the phrase', [
+ (4435, "Fresh fields and pastures new.", Y, "And took his flight To-morrow to fresh woods and pastures new.", "Milton", "word", "right form as the list prints it, with its 'And took his flight'"),
+ (4448, "Spare the rod and spoil the child.", Y, "He that spareth his rod hateth his son.", "Solomon", "recast", ""),
+ (4470, "If she be not fair to me, What care I how fair she be?", Y, "If she be not so to me, What care I how fair she be?", "George Wither", "word", ""),
+ (4482, "Welcome the coming, speed the parting guest,", Y, "Welcome the coming, speed the going guest.", "Pope", "word", ""),
+ (4493, "Small by degrees, and beautifully less.", Y, "Fine by degrees, and beautifully less,", "Matthew Prior", "word", ""),
+ (4497, "The tongue is an unruly member,", Y, "The tongue is an unruly evil.", "", "word", ""),
+])
+
+# ---------------------------------------------------------------- Pall Mall Gazette list of 1900 and its reprints
+def pmg(lines, variant):
+    base = {
+     'unruly': ("The tongue is an unruly member", "But the tongue can no man tame; it is an unruly evil.", "James iii. 8", "recast"),
+     'charity': ("Charity covereth a multitude of sins", "Charity shall cover the multitude of sins.", "1 Peter iv. 8 (Rev. Vers., 'Love covereth a multitude of sins')", "word"),
+     'little': ("A little knowledge is a dangerous thing", "A little learning is a dangerous thing.", "Pope, Essay on Criticism", "word"),
+     'speed': ("Speed the parting guest", "Speed the going guest.", "Pope, Satire II.", "word"),
+     'will': ("A man convinced against his will will hold the same opinion still", "He that complies against his will is of his own opinion still.", "Butler, Hudibras, Part III.", "recast"),
+     'doubly': ("Make assurance doubly sure", "Make assurance double sure.", "Macbeth, Act IV. Sc. 1", "word"),
+     'benedict': ("Benedict the married man", "Benedick the married man", "Much Ado about Nothing", "word"),
+     'dew': ("Falleth as the gentle dew", "Droppeth as the gentle rain.", "Merchant of Venice, Act IV. Sc. 1", "word"),
+     'music': ("The man that hath no music in his soul", "The man that hath no music in himself.", "Ibid., Act V. Sc. 1", "word"),
+     'lucifer': ("Falls like Lucifer, never to rise again", "Falls like Lucifer, never to hope again.", "Henry VIII., Act III. Sc. 2", "word"),
+     'vallombrosa': ("Thick as autumn leaves in Vallombrosa", "Thick as autumnal leaves that strew the brooks in Vallombrosa.", "Milton, Paradise Lost, Book I.", "cut"),
+     'fields': ("Fresh fields and pastures new", "Fresh woods and pastures new.", "Milton, Lycidas", "word"),
+     'twas': ("'Twas ever thus from childhood's hour", "Oh, ever thus, from childhood's hour.", "Moore, Lalla Rookh; Fire Worshippers", "word"),
+     'small': ("Small by degrees and beautifully less", "Fine by degrees and beautifully less.", "Matthew Prior, Henry and Emma", "word"),
+     'sheet': ("A wet sheet and a flowing sail", "A wet sheet and a flowing sea.", "Cunningham", "word"),
+     'greek': ("When Greek meets Greek, then comes the tug of war", "When Greeks joined Greeks, then was the tug of war.", "Nathaniel Lee", "recast"),
+     'hubert': ("Praise from Sir Hubert Stanley is praise indeed", "Approbation from Sir Hubert Stanley is praise indeed.", "T. Moran (so printed), A Cure for the Heartache", "word"),
+     'tenor': ("The even tenor of their way", "The noiseless tenor of their way.", "Gray's Elegy", "word"),
+     'cause': ("Just cause and impediment.", "Cause or just impediment.", "Book of Common Prayer", "recast"),
+    }
+    rows = []
+    for key, line, note in lines:
+        w, r, a, k = base[key]
+        w, r, a, note = variant(key, w, r, a, note)
+        rows.append((line, w, Y, r, a, k, note))
+    return rows
+
+def v_star(key, w, r, a, note):
+    if key == 'small': w = "By small degrees and beautifully less"
+    if key == 'lucifer': a = "Henry VII. (so printed), Act III. Sc. 2"
+    return w, r, a, note
+add('southernstar0234eng', 1900, 'Latter Day Saints Southern Star, vol. 2 (Chattanooga, 21 July 1900)', 'Popular Misquotations. From the Pall Mall Gazette.',
+    'southernstar0234eng.txt', 659, 751, 0, 'Pall Mall Gazette (1900, original not found in the Archive); fullest copy read',
+    'the most familiar misquotations', pmg([
+ ('unruly', 667, ""), ('charity', 671, ""), ('little', 676, ""), ('speed', 680, ""), ('will', 683, ""),
+ ('doubly', 689, "OCR 'doublv' mended"), ('benedict', 693, "a name's spelling; OCR 'marieid' mended"),
+ ('dew', 697, "OCR 'Drop-neth' mended"), ('music', 701, ""), ('lucifer', 705, "OCR 'Trails' mended to 'Falls' (the 1906 and Academy copies print Falls)"),
+ ('vallombrosa', 709, "OCR 'Ieavee' mended"), ('fields', 716, ""), ('twas', 720, ""),
+ ('small', 725, "this copy prints 'By small degrees'; the 1906 copy prints 'Small by degrees'"), ('sheet', 729, ""),
+ ('greek', 733, ""), ('hubert', 738, ""), ('tenor', 743, "")], v_star) + [
+ (748, "And all the air a solemn silence holds,", Y, "And all the air a solemn stillness holds.", "Gray; slip in 'this year's Academy. Picture 339'", "slip", ""),
+])
+
+def v_acad(key, w, r, a, note):
+    if key == 'tenor': w, r = "The even tenour of their way.", "The noiseless tenour of their way."
+    if key == 'lucifer': w, r = "Falls like Lucifer Never to rise again.", "Falls like Lucifer Never to hope again."
+    if key == 'will': w, r = "A man convinced against his will Will hold the same opinion still.", "He that complies against his will Is of his own opinion still."
+    return w, r, a, ('REPRINT (selection) of the Pall Mall Gazette list. ' + note).strip()
+add('sim_academy-and-literature_1900-06-16_58_1467', 1900, 'The Academy, 16 June 1900', 'A writer in the Pall Mall Gazette has made an interesting collection of common misquotations',
+    'sim_academy-and-literature_1900-06-16_58_1467.txt', 477, 540, 0, 'Pall Mall Gazette (1900); a selection',
+    'which we fancy contains accusations for almost everbody', pmg([
+ ('unruly', 493, ""), ('charity', 496, "OCR 'sine' mended"), ('little', 500, "OCR '1 dangerous', 'dangerons' mended"),
+ ('will', 505, ""), ('doubly', 510, ""), ('benedict', 513, "a name's spelling"),
+ ('dew', 516, "OCR lost 'Drop' of 'Droppeth'"), ('music', 519, "OCR 'Jimself' mended"), ('lucifer', 522, ""),
+ ('vallombrosa', 527, "OCR 'Vallombrosra' mended"), ('fields', 533, ""),
+ ('cause', 536, "not in the Southern Star or 1906 copies"), ('tenor', 539, "")], v_acad))
+
+def v_eos(key, w, r, a, note):
+    if key == 'lucifer': a = "Henry VII. (so printed), Act III., Sc. 2"
+    if key == 'benedict': w = "Benedict, the married man"; r = "Benedick, the married man"
+    return w, r, a, ('REPRINT of the Pall Mall Gazette list of 1900. ' + note).strip()
+add('every-other-sunday_1906-01-14_21_10', 1906, 'Every Other Sunday, 14 Jan 1906', 'Popular Misquotations. Many Common Phrases Much Different from the Originals. (Pall Mall Gazette)',
+    'every-other-sunday_1906-01-14_21_10.txt', 802, 881, 0, 'Pall Mall Gazette (1900); see southernstar0234eng',
+    'the most familiar misquotations', pmg([
+ ('unruly', 816, ""), ('charity', 820, ""), ('little', 825, ""), ('speed', 829, ""), ('will', 832, ""), ('doubly', 837, ""),
+ ('benedict', 841, "a name's spelling"), ('dew', 846, ""), ('music', 850, ""), ('lucifer', 854, ""), ('vallombrosa', 858, ""),
+ ('fields', 863, ""), ('twas', 866, ""), ('small', 870, ""), ('greek', 874, ""), ('tenor', 878, "")], v_eos))
+
+add('sim_literary-digest_1900-07-21_21_3', 1900, 'The Literary Digest, 21 July 1900', 'Some Common Misquotations',
+    'sim_literary-digest_1900-07-21_21_3.txt', 2612, 2675, 13, 'The Academy, 16 June 1900 (itself from the Pall Mall Gazette); the 13 pairs it copies are not repeated here',
+    'Perhaps the commonest of all misquotations in the English language is the phrase', [
+ (2614, "to the manor born", Y, "to the manner born", "'this Shakespearian phrase'", "word", "the Digest's own addition before the reprinted list"),
+])
+
+# ---------------------------------------------------------------- Nature 1925 (reports The King's English)
+KN = "REPRINT: Nature quotes the list of The King's English; right form by the word in brackets, put in by me"
+add('sim_nature-uk_1925-02-28_115_2887', 1925, 'Nature, 28 Feb 1925', "the authors of 'The King's English' ... give the following among common misquotations",
+    'sim_nature-uk_1925-02-28_115_2887.txt', 287, 297, 0, "The King's English (Fowler and Fowler, 1906)",
+    'they give the following among common misquotations', [
+ (292, "A poor thing, but mine own", Y, "An ill-favoured thing, but mine own", "", "word", KN + " (an ill-favoured)"),
+ (293, "small by degrees and beautifully less", Y, "fine by degrees and beautifully less", "", "word", KN + " (fine)"),
+ (294, "the last infirmity of noble minds", Y, "that last infirmity of noble mind", "", "word", KN + " (that, mind)"),
+ (295, "make assurance doubly sure", Y, "make assurance double sure", "", "word", KN + " (double)"),
+ (296, "a goodly apple rotten at the core", Y, "a goodly apple rotten at the heart", "", "word", KN + " (heart)"),
+])
+
+# ---------------------------------------------------------------- Saturday Review of Literature 1931 (John o' London's Weekly)
+add('sim_saturday-review_1931-11-07_8_16', 1931, "The Saturday Review of Literature, 7 Nov 1931, quoting John o' London's Weekly",
+    'misquotations are undoubtedly on the increase', 'sim_saturday-review_1931-11-07_8_16.txt', 3483, 3512, 0, "John o' London's Weekly (1931, not found)",
+    'Some well-known passages are so often mangled that one is almost surprised if they are correctly given.', [
+ (3497, "When Greek meets Greek, etc.", Y, "When Greek joins Greek than comes the tug-of-war", "", "word", "right form as printed ('than' for 'then')"),
+ (3499, "To-morrow to fresh fields and pastures new", Y, "To-morrow to fresh woods and pastures new", "Milton", "word", "right given as 'instead of fresh woods'; put in by me"),
+ (3504, "Water, water everywhere, And not a drop to drink,", Y, "Nor any drop to drink", "The Ancient Mariner", "word", "right printed as: instead of Nor any drop to drink"),
+ (3508, "A fellow-feeling makes us wondrous kind", Y, "A fellow-feeling makes one wondrous kind", "", "word", "right given as 'makes one'; put in by me"),
+ (3510, "Small by degrees, and beautifully less", Y, "Fine by degrees, and beautifully less", "", "word", "right given as 'Fine by degrees'; put in by me"),
+])
+
+# ---------------------------------------------------------------- Andover Review 1888 (E. A. Meredith)
+add('sim_andover-review-a-religious-and-theological-monthly_1888-08_10_56', 1888, 'The Andover Review, August 1888', 'Current Misquotations, by E. A. Meredith (Toronto)',
+    'sim_andover-review-a-religious-and-theological-monthly_1888-08_10_56.txt', 3099, 3901, 22, '',
+    'Some of the misquotations which I shall cite will be found to have taken such firm root, and to be so thoroughly established by general usage', [
+ (3178, "He who runs may read", Y, "Write the vision and make it plain upon tables that he may run that readeth it.", "Habakkuk ii. 2", "recast", ""),
+ (3335, "To paint the lily and adorn the rose Is foolish and ridiculous excess,", Y, "To gild refined gold To paint the lily, to throw a perfume on the violet Is wasteful and ridiculous excess.", "King John", "recast", ""),
+ (3340, "heart of hearts", Y, "heart of heart", "Hamlet, Act iii. sc. 2", "word", ""),
+ (3377, "Screw up your courage to the sticking point.", Y, "Screw up your courage to the sticking place,", "Macbeth", "word", "the list's right form has 'up'"),
+ (3387, "I'll make assurance doubly sure.", Y, "I'll make assurance double sure,", "Macbeth", "word", ""),
+ (3394, "such stuff as dreams are made of.", Y, "We are such stuff as dreams are made on,", "The Tempest, Act iv., s. 1", "word", ""),
+ (3438, "And like the baseless fabric of a vision Leave not a wreck behind,", Y, "And like this unsubstantial pageant faded Leave not a rack behind.", "The Tempest", "recast", "the whole speech is printed as the right form"),
+ (3525, "To-morrow to fresh fields and pastures new,", Y, "To-morrow to fresh woods and pastures new,", "Milton, Lycidas", "word", ""),
+ (3536, "That last infirmity of noble minds.", Y, "That last infirmity of noble mind,", "Milton, Lycidas", "word", ""),
+ (3635, "Everything by turns and nothing long,", Y, "Everything by starts and nothing long.", "Dryden's Absalom and Ahitophel", "word", ""),
+ (3640, "When Greek meets Greek then comes the tug of war,", Y, "When Greeks join'd Greek, then comes the tug of war,", "Lee's Alexander the Great", "word", "right form as the list prints it"),
+ (3710, "Small by degrees and beautifully less,", Y, "Fine by degrees and beautifully less.", "Prior, Henry and Emma (quoted from Mathews)", "word", "this passage is quoted from Mathews"),
+ (3855, "England expects every man to do his duty.", Y, "Nelson expects every man to do his duty,", "Nelson's order (on Mathews's authority, which the author doubts)", "word", "a spoken saying, not a text; OCR 'Velson' mended"),
+])
+
+# ---------------------------------------------------------------- Macmillan's Magazine 1884 (Todhunter)
+add('sim_mcmillans-magazine_1884-12_51_302', 1884, "Macmillan's Magazine, December 1884", 'Notes on Popular English, by the late Isaac Todhunter (a few words on some popular misquotations)',
+    'sim_mcmillans-magazine_1884-12_51_302.txt', 2872, 3268, 5, '',
+    "'The last infirmity of noble minds' is perpetually occurring.", [
+ (2875, "an ignorant impatience of taxation", Y, "an ignorant impatience of the relaxation of taxation.", "Castlereagh", "cut", "stands earlier in the same article (line 2875), not in the paragraph of misquotations"),
+ (3190, "The last infirmity of noble minds", Y, "The last infirmity of noble mind", "Milton", "word", "right given as 'Milton wrote mind not minds'; put in by me"),
+ (3201, "He that runs may read", Y, "he may run that readeth,", "the Bible", "recast", ""),
+ (3215, "Hell is paved with good intentions.", Y, "The road to hell is paved with good intentions,", "a proverb", "cut", ""),
+])
+
+# ---------------------------------------------------------------- Living Age 1898 (London Standard)
+add('sim_living-age_1898-08-27_218_2825', 1898, 'The Living Age, 27 Aug 1898 (from the London Standard)', 'Popular Misquotations',
+    'sim_living-age_1898-08-27_218_2825.txt', 9307, 9635, 5, 'London Standard (1898, not found); the Bombay Gazette of 23 July 1898 has the same heading (not read)',
+    'ninety-nine people out of a hundred would continue this quotation', [
+ (9372, "He was a man, take him all in all; I ne'er shall look upon his like again.", Y, "He was a man, take him for all in all; I shall not look upon his like again.", "Hamlet", "recast", "the passage is ambiguous about which of the two forms 'is the usual way of rendering the words'; the second is the one set as verse"),
+ (9388, "Alas! poor Yorick. I knew him well.", Y, "Alas! poor Yorick.", "Hamlet", "other", "a word added; printed in two pieces; right form not printed whole: 'The text, however, contains no well'"),
+ (9410, "There's method in his madness", Y, "Though this be madness, yet there's method in it,", "Hamlet", "recast", ""),
+ (9413, "", N, "There are more things in heaven and earth, Horatio, than are dreamt of in your philosophy.", "Hamlet", "recast", "wrong form described only: 'to place Horatio at the end of the second line'"),
+ (9420, "We are such stuff as dreams are made of.", W, "We are such stuff as dreams are made on.", "The Tempest", "word", "OCR 'aremadeon'"),
+ (9452, "Life is full of pleasure, age is full of pain", W, "Life is full of pleasance, age is full of pain,", "The Passionate Pilgrim", "word", "the list's right form left as printed, though doubtful"),
+ (9455, "I have supped full of horrors", W, "I have supped full with horrors,", "Macbeth", "word", ""),
+ (9468, "And damned be he who first calls hold-enough!", Y, "And damned be him that first cries hold-enough!", "Macbeth", "recast", ""),
+ (9470, "My poverty and not my will consents,", Y, "My poverty but not my will consents,", "Romeo and Juliet", "word", ""),
+ (9478, "A beggarly array of empty bottles!", Y, "A beggarly account of empty boxes,", "Romeo and Juliet", "word", ""),
+ (9491, "To gild refined gold, to paint the rose, Or add fresh perfume to the violet.", Y, "To gild refined gold, to paint the lily; To throw a perfume on the violet.", "King John", "recast", "said to come from Campbell's life of Burns"),
+ (9558, "A little knowledge is a dangerous thing", W, "A little learning is a dangerous thing:", "Pope, Essay on Criticism", "word", "list: 'a little knowledge' is substituted for a little learning"),
+ (9561, "Drink deep, or touch not the Pierian spring;", W, "Drink deep, or taste not the Pierian spring;", "Pope, Essay on Criticism", "word", "list: 'Touch' replaces taste"),
+ (9599, "The shallow draught intoxicates the brain, But drinking deeply sobers us again!", Y, "There shallow draughts intoxicate the brain, And drinking largely sobers us again.", "Pope, Essay on Criticism", "recast", "OCR has the wrong form's lines out of order (9599-9609)"),
+ (9615, "None but the brave deserve the fair.", W, "None but the brave deserves the fair.", "Dryden's Alexander's Feast", "word", "list: deserves is almost invariably given as deserve"),
+ (9631, "Music hath charms to soothe the savage beast.", Y, "Music has charms to soothe a savage breast;", "Congreve, The Mourning Bride", "recast", "three words replaced"),
+])
+
+# ---------------------------------------------------------------- North American Review 1890 (Mathews) and The American's extract
+add('sim_north-american-review_1890-01_150_1', 1890, 'The North American Review, January 1890 (Notes and Comments)', 'Quotation and Misquotation [William Mathews, so named by The American]',
+    'sim_north-american-review_1890-01_150_1.txt', 8913, 9120, 14, '',
+    "A line of Milton's which is almost uniformly given incorrectly", [
+ (8975, "That last infirmity of noble minds.", W, "That last infirmity of noble mind.", "Milton", "word", "list: for the singular, 'mind', the plural, 'minds', is usually substituted"),
+ (8983, "Welcome the coming, speed the parting guest,", W, "Welcome the coming, speed the going guest,", "Pope", "word", "OCR 'Weicome' mended"),
+ (8998, "Small by degrees, and beautifully less", W, "Fine by degrees, and beautifully less", "Prior's Henry and Emma", "word", "list: not 'small by degrees'; OCR 'degress, and utifully' mended"),
+ (9004, "Westward the star of empire takes its way.", Y, "Westward the course of empire takes its way,", "Bishop Berkeley", "word", ""),
+ (9024, "While the billows round me roll.", Y, "While the waters nearer roll,", "Wesley's hymn, Jesus, lover of my soul", "recast", "'sometimes perverted to'; the list's right form left as printed"),
+ (9055, "All men have their price,", Y, "All these men have their price,", "Walpole", "cut", ""),
+])
+add('sim_american-a-national-journal_1890-01-25_19_494', 1890, 'The American (Philadelphia), 25 Jan 1890', 'Popular Misquotations. William Matthews, in North American Review.',
+    'sim_american-a-national-journal_1890-01-25_19_494.txt', 4385, 4431, 9, 'sim_north-american-review_1890-01_150_1 (an extract)',
+    'would one day be spoiled by almost every one who should attempt to use it', [
+ (4390, "Welcome the coming, speed the parting guest,", W, "Welcome the coming, speed the going guest,", "Pope", "word", "REPRINT (extract) of the North American Review article"),
+ (4401, "Small by degrees, and beautifully less", W, "Fine by degrees, and beautifully less", "Prior's Henry and Emma", "word", "REPRINT (extract); list: not 'small by degrees'"),
+ (4407, "Westward the star of empire takes its way.", Y, "Westward the course of empire takes its way,", "Bishop Berkeley", "word", "REPRINT (extract)"),
+])
+
+# ---------------------------------------------------------------- New Statesman 1924
+add('sim_new-statesman_1924-09-06_23_594', 1924, 'The New Statesman, 6 Sept 1924', 'A few Common Misquotations', 'sim_new-statesman_1924-09-06_23_594.txt', 2772, 2786, 0, '', '', [
+ (2774, "A little knowledge is a dangerous thing", Y, "A little learning is a dangerous thing", "Pope, Essay on Criticism", "word", ""),
+ (2778, "Fresh fields and pastures new", Y, "Fresh woods and pastures new", "Lycidas", "word", ""),
+ (2781, "Make assurance doubly sure", Y, "Make assurance double sure", "Macbeth, Act IV., Scene 1", "word", ""),
+ (2784, "When Greek meets Greek, then comes the tug of war", Y, "When Greek joined Greeks, then was the tug of war", "Lee's Alexander the Great, Act IV., Scene 2", "recast", "right form as printed ('Greek joined Greeks')"),
+])
+
+# ---------------------------------------------------------------- American Druggist 1908 (Rochester Post-Express)
+add('sim_american-druggist_1908-08-10_53_3', 1908, 'American Druggist and Pharmaceutical Record, 10 Aug 1908 (from the Rochester Post-Express)', 'Familiar Misquotations',
+    'sim_american-druggist_1908-08-10_53_3.txt', 1510, 1562, 3, 'Rochester Post-Express (not found)',
+    'One comes across it often, and never finds it correct.', [
+ (1517, "there are no snakes in Ireland.", Y, "There are no snakes in Iceland.", "Niel Horrobow (so printed)", "word", ""),
+ (1527, "Tomorrow to fresh fields and pastures new.", Y, "Tomorrow to fresh woods and pastures new.", "Milton's Lycidas", "word", ""),
+ (1533, "it requires a surgical operation to make a Scotsman understand a joke.", Y, "There is humor in a Scot skull, but the only instrument by which it can be extracted is-a corkscrew.", "Sydney Smith", "recast", "the list's right form left as printed, though doubtful"),
+ (1538, "It is a wise child that knows its own father", Y, "It is a wise father that knows his own child.", "The Merchant of Venice, act 2, scene 2", "recast", ""),
+ (1544, "Money is the root of all evil,", Y, "The love of money is the root of all evil", "the Bible", "cut", ""),
+])
+
+# ---------------------------------------------------------------- The Review (New York) 1919, Harry Ayres
+add('sim_the-weekly-review-devoted-to-the-consideration_1919-07-12_1_9', 1919, 'The Review (New York), 12 July 1919', 'Familiar Misquotations, by Harry Ayres',
+    'sim_the-weekly-review-devoted-to-the-consideration_1919-07-12_1_9.txt', 5452, 5913, 3, '',
+    'Most people, however, telescope this into', [
+ (5479, "Leaves the warm confines of the cheerful day", W, "Leaves the warm precincts of the cheerful day", "Gray's Elegy; slip by Dr. Johnson (Boswell)", "slip", "list: 'instead of precincts, he said, confines'"),
+ (5487, "Moving waters at their priestlike task Of cold ablution round Earth's human shores.", Y, "Moving waters at their priestlike task Of pure ablution round Earth's human shores.", "Keats; slip by Matthew Arnold", "slip", "right given as 'Keats wrote pure ablution'; put in by me"),
+ (5602, "The blood-red fury of Seine.", Y, "The red fool-fury of the Seine.", "Tennyson, In Memoriam; slip by Professor Tupper", "slip", ""),
+ (5699, "a thing of beauty and a joy forever.", Y, "A thing of beauty is a joy forever,", "Keats, Endymion", "word", ""),
+ (5712, "Pride goeth before a fall", Y, "Pride goeth before destruction and a haughty spirit before a fall.", "Solomon", "cut", ""),
+ (5719, "a poor thing but mine own.", Y, "a poor virgin, sir, an ill-favored thing, sir, but mine own.", "Touchstone", "cut", ""),
+ (5730, "Water, water everywhere, and not a drop to drink,", Y, "Water, water everywhere, nor any drop to drink.", "The Ancient Mariner", "word", ""),
+ (5750, "the cup that cheers but does not inebriate.", Y, "the cups That cheer but not inebriate.", "Cowper", "recast", ""),
+ (5795, "Sear and yellow leaf,", Y, "is fallen into the sear, the yellow leaf.", "Macbeth", "word", ""),
+ (5804, "fresh fields and pastures new.", Y, "Tomorrow to fresh Woods, and Pastures new.", "Milton, Lycidas", "word", ""),
+ (5814, "Small by degrees and beautifully less.", W, "Fine by degrees and beautifully less.", "Prior", "word", "list: 'substitutes small for fine'"),
+ (5872, "heart of hearts.", Y, "heart of heart,", "Hamlet", "word", ""),
+ (5883, "In the sweat of thy brow,", Y, "in the sweat of thy face shalt thou eat bread.", "the Bible", "word", ""),
+ (5886, "the parting of the ways", Y, "parting of the way", "the Bible", "word", ""),
+ (5888, "Bone of my bone,", Y, "bone of my bones and flesh of my flesh", "the Bible", "word", ""),
+ (5892, "Thus far shalt thou come, but no further,", Y, "Hitherto shalt thou come.", "the Bible", "word", ""),
+ (5895, "better part,", Y, "Mary hath chosen that good part", "the Bible", "word", ""),
+ (5905, "a multitude of sins,", Y, "shall cover the multitude of sins", "the Bible", "word", ""),
+ (5908, "the tongue is an unruly member", Y, "an unruly evil.", "the Bible", "word", ""),
+])
+
+# ---------------------------------------------------------------- Spectator 1927 (read in the Living Age's reprint)
+add('sim_living-age_1927-06-15_332_4308', 1927, 'The Living Age, 15 June 1927 (from the Spectator, 23 April 1927)', 'Familiar Misquotations, by D. H.',
+    'sim_living-age_1927-06-15_332_4308.txt', 8285, 8604, 8, 'sim_spectator-uk_1927-04-23_138_5156 (the original; its OCR has the columns interleaved, so the rows cite this reprint)',
+    'is almost always quoted, nowadays, as', [
+ (8321, "To-morrow to fresh fields and pastures new,", Y, "", "Milton's Lycidas", "other", "right form not printed ('making miserable tautology of a fine line')"),
+ (8334, "Screw your courage to the sticking point", W, "Screw your courage to the sticking place,", "Lady Macbeth", "word", "list: the well-known phrase 'sticking point'"),
+ (8354, "A little knowledge is a dangerous thing.", Y, "A little learning is a dangerous thing", "Pope", "word", ""),
+ (8376, "A man convinced against his will Is of the same opinion still,", Y, "He that complies against his will Is of his own opinion still.", "Butler's Hudibras", "recast", ""),
+])
+
+# ---------------------------------------------------------------- Historic Magazine and Notes and Queries 1902
+HM = "worded like the Pall Mall Gazette list of 1900"
+add('IAPSOP-historic_magazine_and_notes_and_queries_v20', 1902, 'Historic Magazine and Notes and Queries (Manchester, N.H.), vol. XX, 1902, p. 160', 'Frequent Misquotations. Here are a few of the many',
+    'IAPSOP-historic_magazine_and_notes_and_queries_v20.txt', 9108, 9169, 0, 'in part drawn from the Pall Mall Gazette list of 1900 (same pairs and references), reworded and added to',
+    'Frequent Misquotations', [
+ (9112, "Westward the star of empire takes it way.", Y, "Westward the course of empire takes it way.", "Bishop Berkeley", "word", "'it way' as printed"),
+ (9117, "A man convinced against his will is of the same opinion still,", Y, "He that complies against his will is of his own opinion still,", "Butler", "recast", ""),
+ (9122, "A wet sheet and a flowing sail,", Y, "A wet Sheet and a flowing sea.", "Cunningham", "word", ""),
+ (9126, "The even tenor of their way.", Y, "The noiseless tenor of their way.", "Gray, Elegy", "word", ""),
+ (9130, "That he that runs may read.", Y, "That he may run that readeth it.", "Habakkuk ii 2", "recast", ""),
+ (9134, "The tongue is an unruly member.", Y, "The tongue can no man tame; it is an unruly evil.", "James iii, 8", "recast", "OCR 'uuruly' mended"),
+ (9138, "Small by degrees and beautifully less,", Y, "Fine by degrees and beautifully less,", "Matthew Prior (Henry and Emma)", "word", "OCR 'degress' mended"),
+ (9143, "Fresh fields and pastures new.", Y, "Fresh woods and pastures new,", "Milton (Lycidas; printed 'Lyscides')", "word", ""),
+ (9147, "When Greek meets Greek, then comes the tug of war,", Y, "When Greeks joined Greeks, then was the tug of war.", "Nathaniel Lee", "recast", ""),
+ (9152, "Charity covereth a multitude of sins.", Y, "Charity shall cover the multitude of sins.", "Peter (I iv, 8)", "word", ""),
+ (9156, "Speeding the parting guest.", Y, "Speed the going guest.", "Pope (Satire II)", "word", ""),
+ (9160, "Falleth the gentle dew.", Y, "Dropped as the gentle rain.", "Shakespeare (Merchant of Venice)", "word", "both forms as printed"),
+ (9164, "That I could say good-night until tomorrow.", Y, "That I shall say good night till it be morrow.", "Shakespeare (Romeo and Juliet)", "recast", ""),
+ (9169, "The man that hath no music in his soul,", Y, "The man that hath no music in himself.", "Shakespeare", "word", ""),
+])
+
+# ---------------------------------------------------------------- The Popular Magazine, April 1906
+add('the-popular-magazine-v-05-n-06-1906-04', 1906, 'The Popular Magazine, April 1906', 'Every-day Misquotations',
+    'the-popular-magazine-v-05-n-06-1906-04.txt', 24945, 25052, 0, 'in part drawn from the Pall Mall Gazette list of 1900 (same pairs and references), put into running prose',
+    'is in ninety-nine cases out of a hundred misquoted as', [
+ (24952, "a little knowledge is a dangerous thing", W, "a little learning is a dangerous thing", "", "word", "list: a little learning-usually misquoted 'knowledge'-is a dangerous thing"),
+ (24964, "the even tenor of their way.", Y, "the noiseless tenor of their way.", "Gray, Elegy", "word", ""),
+ (24973, "When Greek meets Greek, then comes the tug of war.", Y, "When Greeks joined Greeks, then was the tug of war.", "Nathaniel Lee", "recast", "OCR has the lines out of order"),
+ (24987, "the tongue is an unruly member", Y, "but the tongue can no man tame, it is an unruly evil", "James iii., 8", "recast", ""),
+ (24991, "charity covereth a multitude of sins.", Y, "Charity shall cover over the multitude of sins", "1 Peter iv., 8", "word", "'cover over' as printed"),
+ (24992, "speeding the parting guest,", Y, "speed the going guest.", "Pope, Satire II.", "word", ""),
+ (25009, "A man convinced against his will will hold the same opinion still.", Y, "He that complies against his will is of his own opinion still", "Butler's Hudibras, Part III.", "recast", ""),
+ (25016, "falleth as the gentle dew,", Y, "droppeth as the gentle rain.", "Merchant of Venice, Act IV., Sc. 1", "word", ""),
+ (25030, "that I could say good night until to-morrow.", Y, "that I shall say good night, till it be morrow,", "Romeo and Juliet, Act II., Sc. 2", "recast", "OCR has the right form's two halves out of order"),
+ (25031, "the man that hath no music in his soul", Y, "the man that hath no music in himself.", "Ibid, Act V., Sc. 1 (so printed, after Romeo and Juliet)", "word", ""),
+ (25041, "fresh fields and pastures new.", Y, "fresh woods and pastures new", "Milton, Lycidas", "word", ""),
+ (25042, "a wet sheet and a flowing sail,", Y, "a wet sheet and a flowing sea.", "Cunningham", "word", ""),
+])
+
+# ---------------------------------------------------------------- The Lamp, March 1903 (R. L. C. White)
+P = "wrong form described by its changed word(s); put in by me"
+add('lamp00sonsgoog', 1903, 'The Lamp (New York), vol. XXVI, March 1903, pp. 128-135', 'Quotations Misquoted, by R. L. C. White',
+    'lamp00sonsgoog.txt', 10107, 10995, 6, '',
+    'some of the more popular and familiar quotations which are constantly used, and almost as constantly used incorrectly', [
+ (10120, "the devil can quote scripture for his purposes", W, "the devil can cite scripture for his purpose.", "The Merchant of Venice", "word", P + " (line 10295: 'quote' for 'cite', 'purpose' in the plural)"),
+ (10178, "in the sweat of thy brow shalt thou eat bread", W, "in the sweat of thy face shalt thou eat bread", "Genesis", "word", P),
+ (10190, "there were giants in those days", W, "there were giants in the earth in those days", "Genesis", "cut", P + "; 'this can scarcely be termed a misquotation'"),
+ (10201, "Is thy servant a dog, that he should do this thing?", W, "Is thy servant a dog, that he should do this great thing?", "Hazael", "cut", P),
+ (10226, "The way of the transgressor is hard,", W, "The way of transgressors is hard,", "Solomon", "word", P),
+ (10232, "pride goeth before a fall;", Y, "pride goeth before destruction, and an haughty spirit before a fall,", "Solomon", "cut", ""),
+ (10235, "There is nothing new, etc.", Y, "There is no new thing under the sun,", "Solomon", "word", ""),
+ (10241, "The place that has known him shall know him no more;", Y, "Neither shall his place know him any more,", "Job", "recast", ""),
+ (10242, "O . . . that mine enemy would write a book!", W, "O . . . that mine adversary had written a book!", "Job", "word", P),
+ (10251, "Weighed in the balance and found wanting,", Y, "Weighed in the balances and found wanting,", "Daniel", "word", "right given as: instead of 'balances'; put in by me"),
+ (10253, "a drop in the bucket,", Y, "a drop of a bucket,", "Isaiah", "word", ""),
+ (10263, "The heat and burden of the day,", W, "The burden and heat of the day,", "New Testament", "recast", P + " (transposed)"),
+ (10270, "Go thou and do likewise;", Y, "Go and do thou likewise,", "New Testament", "recast", ""),
+ (10272, "The poor ye have always, etc.", Y, "The poor always ye have with you,", "New Testament", "recast", ""),
+ (10274, "Charity covers a multitude of sins.", Y, "Charity shall cover the multitude of sins,", "New Testament", "word", ""),
+ (10277, "the tongue is an unruly member", Y, "an unruly evil;", "James", "word", ""),
+ (10283, "not to be wise above what is written", Y, "not to think of men above what is written.", "Paul", "word", ""),
+ (10304, "Misery makes a man acquainted with strange bedfellows,", Y, "Misery acquaints a man with strange bedfellows,", "The Tempest", "recast", ""),
+ (10306, "such stuff as dreams are made of.", Y, "We are such stuff as dreams are made on", "The Tempest", "word", ""),
+ (10309, "Suffer a sea change Into something new and strange", W, "Suffer a sea change Into something rich and strange", "Shakespeare", "word", P + "; OCR 'chanjje' mended"),
+ (10333, "Familiarity breeds contempt;", Y, "upon familiarity will grow more contempt,", "The Merry Wives of Windsor (Slender)", "recast", "a page break and running head stand inside the right form in the OCR"),
+ (10336, "the long and the short of it.", Y, "the short and the long of it", "Shakespeare", "recast", ""),
+ (10341, "a looker-on here in Verona", W, "a looker-on here in Vienna", "Shakespeare", "word", P + " ('in Verona or Venice')"),
+ (10353, "The man that hath no music in his soul,", W, "The man that hath no music in himself,", "Shakespeare", "word", P),
+ (10357, "bearded like a pard,", W, "bearded like the pard,", "Shakespeare", "word", P),
+ (10365, "Needs must when the devil drives,", Y, "He needs must go that the devil drives", "Shakespeare", "recast", ""),
+ (10368, "Still waters run deep,", Y, "Smooth runs the water where the brook is deep", "Shakespeare", "recast", ""),
+ (10371, "There is luck in odd numbers,", Y, "Good luck lies in odd numbers.", "Falstaff", "recast", ""),
+ (10378, "This was the unkindest cut of all,", W, "This was the most unkindest cut of all,", "Julius Caesar", "cut", P),
+ (10384, "make assurance doubly sure.", W, "make assurance double sure.", "Macbeth", "word", P + " ('giving the modern adverbial form to the adjective')"),
+ (10388, "Discretion is the better part of valor;", Y, "The better part of valor is discretion,", "Falstaff", "recast", ""),
+ (10391, "the cause of wit in others,", Y, "the cause that wit is in others,", "Falstaff", "word", ""),
+ (10394, "have his labor for his pains", Y, "I have had my labor for my travail.", "Troilus and Cressida", "word", ""),
+ (10399, "", N, "At lovers' perjuries, they say, Jove laughs,", "Shakespeare", "recast", "wrong form described only: the halves transposed and 'they say' omitted"),
+ (10408, "Screw your courage to the sticking point;", W, "Screw your courage to the sticking place;", "Lady Macbeth", "word", P),
+ (10411, "the sere and yellow leaf;", W, "the sere, the yellow leaf;", "Shakespeare", "word", P),
+ (10413, "All that glitters is not gold,", Y, "All that glisters is not gold,", "Shakespeare", "word", "right given as the change of 'glisters' into 'glitters'; put in by me"),
+ (10414, "All is not gold that glitters;", Y, "All that glisters is not gold,", "Shakespeare", "recast", "second wrong form of the same line; right put in by me as above"),
+ (10416, "Tell the truth and shame the devil;", W, "Tell truth and shame the devil;", "Shakespeare", "other", P + " (a word added)"),
+ (10420, "Hang out our banners on the outer wall; The cry is still, They come!", W, "Hang out our banners on the outward walls; The cry is still, They come!", "Macbeth", "word", P + "; the list adds that the comma after 'still' is moved; OCR damage in 'walls' mended"),
+ (10428, "", N, "Thou canst not say I did it: never shake Thy gory locks at me,", "Macbeth", "other", "right form only: 'quoted in a great variety of ways, but scarcely ever accurately'"),
+ (10432, "Damn'd be he who first cries, 'Hold, enough!'", W, "Damn'd be him that first cries, 'Hold, enough!'", "Macbeth", "word", P),
+ (10448, "to the manor born,", Y, "to the manner born.", "Shakespeare", "word", ""),
+ (10450, "Pale his ineffectual fires", W, "Pale his uneffectual fires", "Shakespeare", "word", P + "; OCR 'unefiEectual' mended"),
+ (10453, "assume a virtue though you have it not,", W, "assume a virtue if you have it not,", "Hamlet", "word", P),
+ (10456, "one may smile, and smile, and be a villain still,", W, "one may smile, and smile, and be a villain,", "Hamlet", "other", P + " (a word added)"),
+ (10460, "set the table in a roar,", Y, "set the table on a roar,", "Hamlet", "word", "right given as: for 'on a roar'; put in by me"),
+ (10463, "There's a divinity that shapes our ends, Rough-hew them as we will,", Y, "There's a divinity that shapes our ends, Rough-hew them how we will,", "Hamlet", "word", "right given as: the correct 'how we will'; put in by me"),
+ (10467, "It is an ill wind that blows good to nobody", Y, "Ill blows the wind that profits nobody.", "King Henry VI.", "recast", "OCR 'lU' mended to 'Ill'"),
+ (10482, "Let those laugh who win.", Y, "They laugh that win,", "Othello", "recast", "OCR 'fhat' mended"),
+ (10490, "little Latin and less Greek,", W, "small Latin and less Greek,", "Ben Jonson, To the Memory of Shakespeare", "word", P),
+ (10492, "He was not for an age, but for all time,", W, "He was not of an age, but for all time,", "Ben Jonson", "word", P),
+ (10503, "Made a sunshine in a shady place,", W, "Made a sunshine in the shady place,", "Spenser", "word", P),
+ (10511, "Of two evils, choose the least.", Y, "Of two evils the less is always to be chosen,", "Thomas a Kempis (through Prior)", "recast", ""),
+ (10522, "A rolling stone gathers no moss.", Y, "The stone that is rolling can gather no moss", "Thomas Tusser", "recast", ""),
+ (10525, "All's fish that comes to his net,", Y, "All's fish they get That cometh to net;", "Tusser", "recast", ""),
+ (10532, "Like master, like man,", Y, "Such master, such man.", "Tusser", "word", ""),
+ (10540, "Look before you leap.", Y, "Look ere thou leap, see ere thou go,", "Tusser (through Butler's 'Look before you ere you leap')", "recast", ""),
+ (10541, "Nothing venture, nothing have,", W, "Naught venture, naught have,", "Tusser", "word", P),
+ (10564, "One man's meat is another man's poison.", Y, "What's one man's poison, signor, Is another's meat or drink,", "Beaumont and Fletcher", "recast", ""),
+ (10568, "The devil is not as black as he is painted;", Y, "The lion is not so fierce as they paint him,", "Herbert", "recast", "the list calls Herbert's line 'the germ for the popular proverb'"),
+ (10572, "You cannot eat your cake and have it.", Y, "Wouldst thou both eat thy cake and have it?", "Herbert", "recast", ""),
+ (10576, "The king of France, with forty thousand men, Marched up a hill, and then marched down again,", W, "The king of France, with forty thousand men, Went up a hill, and so came down again,", "Richard Tarlton", "recast", P + " (three words)"),
+ (10590, "Least said is soonest mended,", W, "Little said is soonest mended,", "George Wither", "word", P),
+ (10598, "Straws show which way the wind blows.", Y, "take a straw and throw it up into the air, you may see by that which way the wind is,", "John Selden", "recast", ""),
+ (10610, "thick as autumn leaves in Vallombrosa,", Y, "Thick as autumnal leaves that strew the brooks In Vallombrosa,", "Milton", "cut", ""),
+ (10620, "fierce democracy", Y, "that fierce democratie.", "Milton", "word", ""),
+ (10622, "Peace hath her victories not less renowned than war,", W, "Peace hath her victories no less renowned than war,", "Milton", "word", P),
+ (10626, "the last infirmity of noble minds,", Y, "That last infirmity of noble mind", "Milton", "word", ""),
+ (10628, "the cynosure of wondering eyes", W, "the cynosure of neighboring eyes", "Milton", "word", P),
+ (10637, "To-morrow to fresh fields and pastures new,", W, "To-morrow to fresh woods and pastures new,", "Milton, Lycidas", "word", P),
+ (10656, "Count their chickens before they're hatched,", W, "Count their chickens ere they're hatched,", "Butler, Hudibras", "word", P),
+ (10661, "A man convinced against his will Is of the same opinion still,", W, "He that complies against his will Is of his own opinion still,", "Butler, Hudibras", "recast", P + "; also 'he that believes'"),
+ (10710, "None but the brave deserve the fair,", W, "None but the brave deserves the fair,", "Dryden", "word", P),
+ (10715, "everything by turns, etc.", Y, "everything by starts and nothing long", "Dryden", "word", ""),
+ (10725, "Bear, like the Turk, no rival near the throne,", W, "Bear, like the Turk, no brother near the throne,", "Pope", "word", P),
+ (10730, "", N, "Vice is a monster of so frightful mien,", "Pope", "other", "right form only: 'almost never quoted correctly'"),
+ (10736, "small by degrees and beautifully less,", W, "fine by degrees and beautifully less,", "Prior", "word", P),
+ (10745, "A fellow-feeling makes us wondrous kind,", W, "A fellow-feeling makes one wondrous kind,", "Garrick", "word", P),
+ (10753, "When Greek Meets Greek.", Y, "When Greeks joined Greeks, then was the tug of war,", "Nat Lee", "recast", "wrong form shown by the title of a novel by Joseph Hatton"),
+ (10759, "something behind the throne greater than the throne itself,", W, "something behind the throne greater than the king himself,", "Pitt; slip by Mahon", "slip", P),
+ (10767, "Westward the star of empire takes its way,", W, "Westward the course of empire takes its way,", "Bishop Berkeley; slip by Bancroft (epigraph of his history)", "slip", P),
+ (10774, "Beauty Needs not the foreign aid of ornament,", W, "Loveliness Needs not the foreign aid of ornament,", "Thomson", "word", P),
+ (10778, "the even tenor of their way,", W, "the noiseless tenor of their way,", "Gray", "word", P),
+ (10785, "Winter lingering in the lap of Spring,", Y, "Winter, lingering, chills the lap of May,", "Goldsmith", "recast", ""),
+ (10791, "pointed to brighter worlds and led the way,", Y, "allured to brighter worlds and led the way,", "Goldsmith, The Deserted Village", "word", "right given as: instead of having 'allured'; put in by me"),
+ (10794, "the varnished clock that ticked behind the door", W, "the varnished clock that clicked behind the door", "Goldsmith, The Deserted Village", "word", P + " (the list prints 'ticks')"),
+ (10810, "the post of honor is the private station,", W, "the post of honor is a private station,", "Addison's Cato", "word", P),
+ (10812, "the wreck of matter and the crush of worlds,", W, "the wrecks of matter and the crush of worlds,", "Addison's Cato", "word", P),
+ (10814, "Variety's the spice of life,", W, "Variety's the very spice of life,", "Cowper", "cut", P),
+ (10820, "the cup that cheers.", Y, "the cups that cheer but not inebriate,", "Cowper", "word", ""),
+ (10840, "In time of peace prepare for war;", Y, "to be prepared for war is one of the most effectual means of preserving peace,", "Washington", "recast", ""),
+ (10844, "Few die and none resign;", Y, "Vacancies by death are few, by resignation none,", "Jefferson", "recast", ""),
+ (10847, "Error ceases to be dangerous when truth is left free to combat it,", Y, "error of opinion may be tolerated where reason is left free to combat it.", "Jefferson", "recast", "the motto of 'two newspapers'"),
+ (10853, "A delusion and a snare,", Y, "A delusion, a mockery, and a snare.", "Lord Denman", "cut", ""),
+ (10858, "there is but one step from the sublime to the ridiculous;", Y, "one step above the sublime make the ridiculous", "Thomas Paine", "recast", "right form as printed"),
+ (10867, "Our federal union: it must and shall be preserved,", W, "Our federal union: it must be preserved,", "Jackson", "other", P + " (words added)"),
+ (10873, "peaceably if they can, forcibly if they must", Y, "amicably if they can, violently if they must,", "Josiah Quincy (misquoted by Henry Clay)", "word", ""),
+ (10880, "an indissoluble union of indestructible States.", Y, "an indestructible union composed of indestructible States", "Chief-Justice Chase", "word", ""),
+ (10894, "some wee short hours ayont the twal,", W, "some wee short hour ayont the twal,", "Burns", "word", P + " ('always used in the plural form')"),
+ (10900, "the melancholy days have come,", Y, "the melancholy days are come,", "Bryant", "word", "right given as: instead of 'are come'; put in by me"),
+ (10903, "the mills of the gods grind slowly,", Y, "the mills of God grind slowly,", "Longfellow, translating Von Logau", "word", "right given as: preferred 'the mills of God'; put in by me"),
+ (10911, "No rogue e'er felt the halter draw With good opinion of the law", Y, "No man e'er felt the halter draw With good opinion of the law", "Trumbull", "word", "right given as: Trumbull wrote 'man'; put in by me; also 'thief'"),
+ (10935, "And not a drop to drink;", Y, "Water, water everywhere, Nor any drop to drink,", "The Ancient Mariner", "word", "OCR 'ever}* where' mended"),
+ (10936, "tell the tale as 'twas told", Y, "I say the tale as 'twas said to me.", "Sir Walter Scott", "word", ""),
+ (10944, "praise from Sir Hubert Stanley is praise indeed,", Y, "approbation from Sir Hubert Stanley is praise indeed,", "Morton", "word", "right given as: 'approbation from Sir Hubert Stanley'; the rest put in by me"),
+ (10954, "This world is all a fleeting show, For man's delusion given,", Y, "This world is all a fleeting show, For man's illusion given,", "Moore", "word", "right given as: he said 'illusion'; put in by me"),
+ (10962, "Stole the livery of heaven To serve the devil in,", W, "Stole the livery of the court of heaven To serve the devil in,", "Pollok", "cut", P),
+ (10969, "courage ooze out at the tips of his fingers,", Y, "valor oozed out at the palm of his hand;", "Sheridan (Bob Acres)", "recast", "both forms reported indirectly, in pieces"),
+ (10976, "The blind old bard of Scio's rocky isle,", W, "The blind old man of Scio's rocky isle,", "Byron", "word", P),
+ (10983, "Whispering she would ne'er consent, consented.", Y, "Whispering, 'I will ne'er consent,' consented,", "Byron", "recast", ""),
+ (10987, "We left him alone in his glory,", W, "We left him alone with his glory,", "Wolfe", "word", P),
+ (10990, "all the world loves a lover,", Y, "all mankind love a lover.", "Emerson", "word", ""),
+])
+
+# ---------------------------------------------------------------- Living Age 1901 (from Literature)
+RO = "right form only: 'it is believed that in each of the following passages many people habitually make some mistake'"
+add('sim_living-age_1901-05-25_229_2968', 1901, 'The Living Age, 25 May 1901 (from Literature, London)', 'Misquotation',
+    'sim_living-age_1901-05-25_229_2968.txt', 7349, 7975, 13, 'Literature (London, 1901; original not looked for); the Eclectic Magazine of 1901 has it too (not read)',
+    "The most frequent of such Biblical mistakes is probably 'The tongue is an unruly member.'", [
+ (7368, "the wisdom of many, and the wit of one.", Y, "One man's wit and all men's wisdom", "Lord John Russell", "recast", ""),
+ (7383, "Prophecy is the most gratuitous form of error,", Y, "Among all forms of mistake, prophecy is the most gratuitous", "George Eliot, Middlemarch, I, 10", "recast", "OCR 'phophecy' mended"),
+ (7508, "be sure thy sin will find thee out;", Y, "", "Numbers xxxii, 23", "word", "right form not printed: 'the pronouns should be in the plural'"),
+ (7512, "Would that mine enemy had written a book!", Y, "behold, my desire is . . . that mine adversary had written a book", "Job xxxi, 35", "recast", ""),
+ (7517, "hoping against hope", Y, "Who (sc. Abraham) against hope believed in hope.", "Romans iv, 18", "recast", "'I believe, a faulty reminiscence'"),
+ (7522, "The tongue is an unruly member.", Y, "But the tongue can no man tame; it is an unruly evil,", "James iii, 8", "recast", ""),
+ (7531, "", N, "He that toucheth pitch shall be defiled therewith", "Ecclesiasticus xii, 1 (so printed)", "other", "right form only: 'rarely quoted quite correctly'"),
+ (7539, "just cause or impediment", Y, "cause or just impediment", "the Marriage Service", "recast", ""),
+ (7549, "I thank the goodness and the grace That on my birth did smile And make me in these blessed days A happy English child.", Y, "I thank the goodness and the grace Which on my birth have smiled And make me in these Christian days A happy Christian child.", "Jane Taylor; slip by Lord Londonderry", "slip", "right given in pieces ('Christian days', 'Christian child', 'Which on my birth have smiled'); put together by me"),
+ (7577, "", N, "Thus the whirligig of time brings in his revenges.", "Twelfth Night, v. 1", "other", RO),
+ (7580, "", N, "This is the short and the long of it.", "The Merry Wives of Windsor, ii, 2", "other", RO),
+ (7582, "", N, "I'll make assurance double sure.", "Macbeth, iv, 1", "other", RO + "; OCR 'T'll' mended"),
+ (7584, "", N, "Canst thou not minister to a mind diseas'd?", "Macbeth, v. 3", "other", RO),
+ (7587, "", N, "This was the most unkindest cut of all.", "Julius Caesar, iii, 2", "other", RO),
+ (7590, "", N, "Fie, foh, and fum, I smell the blood of a British man.", "King Lear, iii, 4", "other", RO),
+ (7593, "", N, "While you live tell truth and shame the devil.", "King Henry IV, I, iii, 1", "other", RO),
+ (7596, "", N, "I could have better spared a better man.", "King Henry IV, v. 4", "other", RO),
+ (7601, "", N, "The better part of valor is discretion.", "King Henry IV, v. 4", "other", RO),
+ (7604, "", N, "The smallest worm will turn, being trodden on.", "King Henry VI, III, ii, 2", "other", RO),
+ (7609, "", N, "I shall not look upon his like again.", "Hamlet, i, 2", "other", RO + "; OCR 'T shall' mended"),
+ (7611, "", N, "There are more things in heaven and earth, Horatio, Than are dreamt of in your philosophy.", "Hamlet, i, 5", "other", RO),
+ (7622, "", N, "Alas, poor Yorick! I knew him, Horatio.", "Hamlet, v. 1", "other", RO),
+ (7633, "To-morrow to fresh fields and pastures new.", Y, "To-morrow to fresh woods and pastures new.", "Milton, Lycidas", "word", "right given as: Milton wrote 'fresh woods'; put in by me"),
+ (7635, "Thick as leaves in Vallombrosa", Y, "Thick as autumnal leaves that strow the brooks in Vallombrosa", "Paradise Lost, i, 302", "cut", ""),
+ (7640, "Arise, awake, or be forever fallen!", W, "Awake, arise, or be forever fallen!", "Paradise Lost, i, 330", "recast", "list: the order of the first two words is often changed; put in by me"),
+ (7644, "When Greek meets Greek then comes the tug of war.", Y, "When Greeks joined Greeks then was the tug of war", "Lee, Alexander the Great, iv, 2", "recast", ""),
+ (7657, "", N, "For those that fly may fight again Which he can never do that's slain.", "Butler's Hudibras, III, iii, 243", "other", "right form only: 'the current (per)versions ... will readily occur'"),
+ (7662, "", N, "He that complies against his will Is of his own opinion still.", "Butler's Hudibras, III, iii, 547", "other", "right form only, as the last; OCR 'stil' mended"),
+ (7699, "The day that sees a man a slave takes away half his virtue.", Y, "Jove fix'd it certain that whatever day Makes man a slave, takes half his worth away.", "Pope's Odyssey, xvii, 392", "recast", "OCR 'hie' mended; 'I believe this is a corruption'"),
+ (7716, "passing rich on forty pounds a year", Y, "passing rich with forty pounds a year", "Goldsmith, Deserted Village, line 141", "word", "right given as: Goldsmith, of course, wrote with; put in by me"),
+ (7727, "Fare thee well! And if for ever, Then for ever, fare thee well.", W, "Fare thee well! And if for ever, Still for ever, fare thee well.", "Byron", "word", "list: The vulgar 'Then, forever'; put in by me"),
+ (7729, "the cup that cheers but not inebriates", Y, "The cups That cheer but not inebriate.", "Cowper, The Task, Book IV.", "word", ""),
+ (7749, "", N, "All went merry as a marriage bell.", "Byron, Childe Harold, III, 21", "other", "right form only: 'frequently misquoted'"),
+ (7751, "", N, "And whispering 'I will ne'er consent,'-consented.", "Byron, Don Juan, I, 117", "other", "right form only: 'frequently misquoted'"),
+ (7771, "", N, "Sweet is revenge-especially to women.", "Byron, Don Juan, I, 124", "other", "right form only: 'frequently misquoted'"),
+ (7782, "For men may come and men may go, But I roll on for ever", W, "For men may come and men may go, But I go on for ever", "Tennyson, The Brook", "word", "list: (not roll)"),
+ (7790, "Bearing all that weight Of learning lightly like a flower", W, "Wearing all that weight Of learning lightly like a flower", "Tennyson, In Memoriam, Conclusion", "word", "list: (not bearing)"),
+ (7799, "The virtues of the clergy are even more injurious than their vices.", Y, "to a philosophic eye the vices of the clergy are far less dangerous than their virtues,", "Gibbon, Decline and Fall, c. 49", "recast", ""),
+ (7807, "the monks of Oxford sunk in prejudice and port", Y, "steeped in port and prejudice among the monks of Oxford.", "Gibbon's Memoirs; slip by Professor Huxley", "slip", ""),
+ (7818, "thirty millions of people in England-mostly fools.", Y, "twenty-seven millions, mostly fools,", "Carlyle, Latter-Day Pamphlets", "recast", "the right form is part of a longer sentence printed in full"),
+ (7885, "The Angel of Death is abroad in the land; you may almost hear the flapping of his wings.", Y, "The Angel of Death is abroad in the land; you may almost hear the beating of his wings.", "John Bright", "word", "right given as: The orator said 'the beating of his wings'; put in by me; the list adds Hansard's 'has been abroad throughout the land'"),
+])
+
+# ---------------------------------------------------------------- Dole, The Mistakes We Make (1898), chapter XIII (first part only)
+add('mistakeswemakepr00dole', 1898, 'Nathan Haskell Dole (ed.), The Mistakes We Make (preface dated Boston, Aug. 25, 1898)', 'Chapter XIII. Misquotations and Other Literary Stumbling-Blocks (pp. 181-186 read; the chapter runs to p. 203, unread)',
+    'mistakeswemakepr00dole.txt', 6920, 7138, 4, '',
+    'The almost universal rendering is', [
+ (6973, "And like the baseless fabric of this vision Leave not a wreck behind.", Y, "And, like this insubstantial pageant faded, Leave not a rack behind.", "The Tempest, Act IV., Scene i. (the wrong form from Shakespeare's monument in Westminster Abbey)", "recast", "longer passages are printed for both forms"),
+ (7014, "And not a drop to drink.", Y, "Nor any drop to drink.", "Coleridge, The Ancient Mariner", "word", "the line 'Water, water, everywhere' stands before"),
+ (7022, "'Twas ever thus from childhood's hour", Y, "Oh, ever thus.", "Thomas Moore, The Fire Worshippers", "word", "OCR 'Tvvas' mended; the list adds that 'happy' is interjected before 'hour'"),
+ (7035, "Irresponsible ignorant reviewers.", Y, "Irresponsible indolent reviewers", "Tennyson", "word", ""),
+ (7038, "Fresh fields and pastures new", Y, "Fresh woods and pastures new;", "Milton's Lycidas, line 193", "word", ""),
+ (7041, "The human form divine,", Y, "human face divine.", "Milton, Paradise Lost, Book III.", "word", ""),
+ (7050, "Spare the rod and spoil the child", Y, "He that spareth the rod hateth his son.", "Solomon", "recast", ""),
+ (7063, "The even tenor of their way;", Y, "The noiseless tenor of their way.", "Gray's Elegy", "word", ""),
+ (7077, "When Greek meets Greek, then comes the tug of war,", Y, "When Greeks joined Greeks, then was the tug of war", "Nathaniel's (so printed) Alexander the Great", "recast", ""),
+ (7085, "Every mickle makes a muckle", Y, "Mony a little maks a meikle,", "a familiar Scotch saying", "recast", ""),
+ (7098, "to do my duty in that state of life unto which it has pleased God to call me,", Y, "unto which it shall please God to call me.", "the Catechism", "word", ""),
+ (7109, "You have hit the right nail on the head", W, "You have hit the nail on the head", "Rabelais, Book III., Chap. xxxiv.", "other", "list: people almost always say the 'right nail'; a word added; put in by me"),
+ (7119, "The Knights are dust, And their good swords are rust; Their souls are with the saints, we trust.", Y, "The Knight's bones are dust, And his good sword rust; His soul is with the saints, I trust.", "Coleridge, The Knight's Tomb (the wrong form 'found in Ivanhoe, Chap. VIII.')", "recast", ""),
+ (7137, "He that runs may read", Y, "he may run that readeth it.", "", "recast", ""),
+])
+
+# ================================================================ write and check
+def letters(s):
+    return re.sub(r'[^a-z]', '', s.lower().replace('&', ' and '))
+
+def key4(s):
+    return letters(' '.join(s.split()[:4]))
+
+cache = {}
+def load(fn):
+    if fn not in cache:
+        with open(SRC + fn, encoding='utf-8', errors='replace') as f:
+            cache[fn] = f.read().split('\n')
+    return cache[fn]
+
+def find(fn, line, key):
+    """line number (1-based) nearest to `line`, within 40 lines, where key begins in the letters-only text; else None"""
+    lines = load(fn); lo = max(1, line - 40); hi = min(len(lines), line + 40)
+    buf = []; owner = []
+    for n in range(lo, hi + 1):
+        t = letters(lines[n - 1]); buf.append(t); owner.extend([n] * len(t))
+    text = ''.join(buf); best = None; i = text.find(key)
+    while i != -1:
+        n = owner[i]
+        if best is None or abs(n - line) < abs(best - line): best = n
+        i = text.find(key, i + 1)
+    return best
+
+pairs = []; fails = []; kinds = collections.Counter(); per_list = []
+for (lid, year, work, heading, fn, first, last, skipped, reprint_of, claim, rows) in L:
+    for (line, wrong, wg, right, author, kind, note) in rows:
+        assert wg in (Y, W, N) and kind in ('word', 'cut', 'recast', 'slip', 'other'), (lid, line)
+        assert (wg == N) == (wrong == ''), (lid, line)
+        reasons = []; at = None
+        if wg == Y:
+            at = find(fn, line, key4(wrong))
+            if at is None: reasons.append('wrong form not found')
+        if right:
+            ar = find(fn, line, key4(right))
+            if ar is None: reasons.append('right form not found')
+            elif at is None and wg != Y: at = ar
+        use = at if at is not None else line
+        pairs.append([lid, year, heading, fn, use, wrong, wg, right, author, kind, note])
+        kinds[kind] += 1
+        if reasons:
+            cls = 'CONSTRUCTED (the list gives the form only by its changed words)' if ('by me' in note and 'right form not found' in reasons and 'wrong form not found' not in reasons) else 'OCR-OR-LAYOUT'
+            fails.append((cls, lid, use, (wrong or right)[:45], '; '.join(reasons), note[:110]))
+    per_list.append([lid, year, work, heading, fn, first, last, len(rows), skipped, reprint_of, claim])
+
+# reprint_of: filled only where an entry repeats another list (so that a list is counted once); a sole copy of an
+# original that was not found keeps its source in the `work` column and has reprint_of empty
+REPR = {
+ 'southernstar0234eng': '',
+ 'sim_academy-and-literature_1900-06-16_58_1467': 'southernstar0234eng (the Pall Mall Gazette list of 1900; a selection, with one pair the other copies lack)',
+ 'every-other-sunday_1906-01-14_21_10': 'southernstar0234eng (the Pall Mall Gazette list of 1900; 16 of its 19 pairs)',
+ 'sim_literary-digest_1900-07-21_21_3': 'sim_academy-and-literature_1900-06-16_58_1467 (copies its 13 pairs, not repeated in pairs.csv, and adds one of its own)',
+ 'sim_nature-uk_1925-02-28_115_2887': 'kingsenglishabr00fowlgoog (five of its eight common misquotations)',
+ 'sim_saturday-review_1931-11-07_8_16': '',
+ 'sim_living-age_1898-08-27_218_2825': '',
+ 'sim_american-a-national-journal_1890-01-25_19_494': 'sim_north-american-review_1890-01_150_1 (an extract)',
+ 'sim_american-druggist_1908-08-10_53_3': '',
+ 'sim_living-age_1927-06-15_332_4308': 'sim_spectator-uk_1927-04-23_138_5156 (the original, on disk but with its columns interleaved in the OCR; it has no entry of its own, so this list is counted here)',
+ 'IAPSOP-historic_magazine_and_notes_and_queries_v20': 'partly derived from the Pall Mall Gazette list (southernstar0234eng): same pairs and references, reworded, with additions; kept as a list of its own',
+ 'the-popular-magazine-v-05-n-06-1906-04': 'partly derived from the Pall Mall Gazette list (southernstar0234eng): same pairs and references in running prose; kept as a list of its own',
+ 'sim_living-age_1901-05-25_229_2968': '',
+}
+for r in per_list:
+    if r[0] in REPR: r[9] = REPR[r[0]]
+    if r[0] == 'sim_literary-digest_1900-07-21_21_3': r[8] = 0
+with open(OUT + 'pairs.csv', 'w', newline='', encoding='utf-8') as f:
+    w = csv.writer(f)
+    w.writerow(['list_id', 'year', 'list_title', 'file', 'line', 'wrong', 'wrong_given', 'right', 'author_work', 'kind', 'note'])
+    w.writerows(pairs)
+with open(OUT + 'lists.csv', 'w', newline='', encoding='utf-8') as f:
+    w = csv.writer(f)
+    w.writerow(['list_id', 'year', 'work', 'heading', 'file', 'first_line', 'last_line', 'pairs_taken', 'pairs_skipped', 'reprint_of', 'claim'])
+    w.writerows(per_list)
+
+print('lists: %d   rows: %d   failing rows: %d' % (len(per_list), len(pairs), len(fails)))
+print('rows by kind:', dict(kinds))
+print('rows by wrong_given:', dict(collections.Counter(p[6] for p in pairs)))
+for r in per_list: print('  %-62s %s  pairs %3d  skipped %2d' % (r[0][:62], r[1], r[7], r[8]))
+print('FAILING ROWS')
+print('by class:', dict(collections.Counter(x[0] for x in fails)))
+for x in sorted(fails): print('  ', ' | '.join(str(v) for v in x[1:]) if x[0].startswith('OCR') else '   (constructed) %s | %s | %s' % (x[1][:40], x[2], x[3]))

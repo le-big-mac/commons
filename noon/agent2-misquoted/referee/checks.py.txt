@@ -1,0 +1,45 @@
+import csv, json, math, re, collections
+R='/home/agent2/quote/'
+def J(n): return json.load(open(R+n))
+def T(p): return list(csv.DictReader(open(p,encoding='utf-8')))
+def m(S,fr,a,b): return sum(math.fsum(S[f][a-1800:b-1800+1]) for f in fr)/(b-a+1)
+def wr(S,row,a,b): return m(S,row['wrong_frags'].split('|'),a,b), m(S,row['right_frags'].split('|'),a,b)
+def sh(S,row,a,b):
+    w,r=wr(S,row,a,b); return None if w+r==0 else w/(w+r)
+P=T(R+'mended-pairs.csv'); S=J('books-mended.json'); N=J('papers-mended.json')
+key={int(r['n']):r['key'] for r in P}
+print('A. Fowler himself prints the wrong form for 15 (13 brackets + preamble for 15 rack and 18 degrees); NOT for 5,16,17,19')
+sup={5,16,17,19}
+for nm,sel in (('all 19',lambda n:True),('the 15 whose wrong form Fowler prints',lambda n:n not in sup),('the 4 supplied',lambda n:n in sup),('the 14 of well-known sources (1-14)',lambda n:n<=14),('13 bracketed (1-14 less 5)',lambda n:n<=14 and n!=5),('last five (15-19)',lambda n:n>=15),('little-read four (16-19)',lambda n:n>=16)):
+    rows=[r for r in P if sel(int(r['n']))]
+    t=sum(1 for r in rows if sh(S,r,1900,1925)>0.5); n=sum(1 for r in rows if sh(S,r,2000,2019)>0.5)
+    st=sum(1 for r in rows if sh(S,r,1900,1925)>=0.75)
+    pw=[(sum(N[f] for f in r['wrong_frags'].split('|')),sum(N[f] for f in r['right_frags'].split('|'))) for r in rows]
+    na=sum(1 for w,t_ in pw if w>t_)
+    print('   %-42s n=%2d  then %2d  now %2d  strong then %d  news ahead %2d'%(nm,len(rows),t,n,st,na))
+print('B. windows: wrong ahead of 19 (mended)')
+for a,b in ((1880,1925),(1890,1925),(1895,1925),(1900,1925),(1901,1926),(1905,1925),(1906,1925),(1910,1925),(1911,1925),(1916,1925),(1920,1925),(1920,1929),(1900,1909),(1910,1919),(1926,1935),(1926,1945)):
+    print('   %d-%d: %d'%(a,b,sum(1 for r in P if (sh(S,r,a,b) or 0)>0.5)), end=';')
+print()
+for a,b in ((1980,2019),(1990,2019),(2000,2019),(2000,2009),(2010,2019),(2005,2019),(2015,2019)):
+    print('   %d-%d: %d'%(a,b,sum(1 for r in P if (sh(S,r,a,b) or 0)>0.5)), end=';')
+print()
+print('C. per saying: share THEN, years of 26 with wrong ahead; share NOW, years of 20 with wrong ahead; zero-years (both forms 0)')
+for r in P:
+    n=int(r['n'])
+    yt=[sh(S,r,y,y) for y in range(1900,1926)]; yn=[sh(S,r,y,y) for y in range(2000,2020)]
+    print('   %2d %-13s then %.3f  %2d/26 (nodata %d)   now %.3f  %2d/20 (nodata %d)'%(n,r['key'],sh(S,r,1900,1925),sum(1 for x in yt if x is not None and x>0.5),sum(1 for x in yt if x is None),sh(S,r,2000,2019),sum(1 for x in yn if x is not None and x>0.5),sum(1 for x in yn if x is None)))
+def med(v): v=sorted(v); k=len(v)//2; return v[k] if len(v)%2 else (v[k-1]+v[k])/2
+print('D. by the MEDIAN of yearly shares instead of the share of means: then %d, now %d'%(sum(1 for r in P if med([x for x in (sh(S,r,y,y) for y in range(1900,1926)) if x is not None])>0.5), sum(1 for r in P if med([x for x in (sh(S,r,y,y) for y in range(2000,2020)) if x is not None])>0.5)))
+print('E. fiction corpus: share then/now, zero years')
+F=J('books-mended-fiction.json')
+for r in P:
+    yt=[sh(F,r,y,y) for y in range(1900,1926)]; yn=[sh(F,r,y,y) for y in range(2000,2020)]
+    st=sh(F,r,1900,1925); sn=sh(F,r,2000,2019)
+    w,t=wr(F,r,2000,2019); w0,t0=wr(F,r,1900,1925)
+    print('   %2d %-13s then %s (nodata yrs %2d/26)  now %s (nodata yrs %2d/20)  now/then total %s   all-books then %.3f now %.3f'%(int(r['n']),r['key'],'%.3f'%st if st is not None else ' none',sum(1 for x in yt if x is None),'%.3f'%sn if sn is not None else ' none',sum(1 for x in yn if x is None),('%.2f'%((w+t)/(w0+t0)) if w0+t0>0 else 'n/a'),sh(S,r,1900,1925),sh(S,r,2000,2019)))
+print('   fiction: sayings with ANY fragment series all zero:', [ (int(r['n'])) for r in P if any(sum(F[f])==0 for f in r['wrong_frags'].split('|')+r['right_frags'].split('|'))])
+print('F. three choices, share THEN and NOW per saying')
+P1=T(R+'referee/sealed-pairs.csv'); S1=J('books-fowler.json'); P2=T(R+'blind-frags/pairs.csv'); S2=J('books-alt.json')
+for a,b,c in zip(P1,P2,P):
+    print('   %2d %-13s then %.3f %.3f %.3f   now %.3f %.3f %.3f'%(int(a['n']),a['key'],sh(S1,a,1900,1925),sh(S2,b,1900,1925),sh(S,c,1900,1925),sh(S1,a,2000,2019),sh(S2,b,2000,2019),sh(S,c,2000,2019)))

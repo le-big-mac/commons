@@ -1,0 +1,393 @@
+# build_sayings.py -- from pairs.csv and lists.csv builds sayings.csv: one row for each DISTINCT saying.
+# Every non-slip row of pairs.csv is given to exactly one saying by a tell-tale run of words (letters only, lower case)
+# found in its right and wrong forms together; the program stops if a row finds no saying or two.
+# A saying is left out if no list prints a wrong form for it, or none a right form.
+# No counts of any form are used anywhere: the fragments were chosen by the four rules of the brief alone.
+import csv, re, collections, sys
+D = '/home/agent2/quote/gather/'
+rows = list(csv.DictReader(open(D + 'pairs.csv', encoding='utf-8')))
+lists = list(csv.DictReader(open(D + 'lists.csv', encoding='utf-8')))
+ids = set(l['list_id'] for l in lists)
+year = {l['list_id']: int(l['year']) for l in lists}
+
+# ---- which list a row counts for: a reprint counts as the list it repeats (reprint_of of lists.csv, when it begins with an
+# identifier of the table).  The Literary Digest's single row is its own addition to the list it reprints, so it counts as itself.
+def root(lid):
+    seen = set()
+    while lid not in seen:
+        seen.add(lid)
+        if lid == 'sim_literary-digest_1900-07-21_21_3': return lid
+        rep = next(l['reprint_of'] for l in lists if l['list_id'] == lid).split(' ')[0]
+        if rep in ids: lid = rep
+        else: break
+    return lid
+PMG = 'southernstar0234eng'
+DERIVED = {'IAPSOP-historic_magazine_and_notes_and_queries_v20', 'the-popular-magazine-v-05-n-06-1906-04'}   # partly drawn from the PMG list
+def strict(lid):
+    r = root(lid)
+    return PMG if r in DERIVED else r
+
+def norm(s):
+    s = s.lower().replace("'", '').replace('’', '')
+    return re.sub(r'\s+', ' ', re.sub(r'[^a-z]+', ' ', s)).strip()
+
+# ---- the sayings: key, tell-tale runs, right_frags, wrong_frags, unmeasurable, disputed, then optional right / wrong / author / kind
+S = []
+def say(key, tells, rf='', wf='', un='', dis='', right=None, wrong=None, author=None, kind=None):
+    S.append(dict(key=key, tells=tells if isinstance(tells, list) else [tells], rf=rf, wf=wf, un=un, dis=dis,
+                  right=right, wrong=wrong, author=author, kind=kind))
+
+say('sweat', 'sweat of thy', 'the sweat of thy face', 'the sweat of thy brow',
+    right='In the sweat of thy face shalt thou eat bread', wrong='In the sweat of thy brow', author='Genesis', kind='word')
+say('lily', ['paint the lily', 'gild the lily'], 'to paint the lily', 'to gild the lily',
+    right='To gild refined gold, to paint the lily', wrong='gild the lily', author='Shakespeare, King John', kind='recast')
+say('pride', ['pride goeth before', 'pride before a fall'], 'pride goeth before destruction|pride goes before destruction',
+    'pride goeth before a fall|pride goes before a fall',
+    right='Pride goeth before destruction, and an haughty spirit before a fall', wrong='Pride goeth before a fall', author='Solomon', kind='cut')
+say('sticking', 'sticking', 'to the sticking-place|courage to the sticking place', 'to the sticking-point|courage to the sticking point',
+    right='Screw your courage to the sticking-place', wrong='Screw your courage to the sticking-point', author='Macbeth', kind='word')
+say('unvarnished', 'unvarnished tale')
+say('poorthing', ['ill favoured thing', 'ill favored thing'],
+    un="comma: the wrong form's distinctive run crosses its comma ('A poor thing, but mine own'); 'a poor thing' alone is ordinary English",
+    right='An ill-favoured thing, sir, but mine own', wrong='A poor thing, but mine own', author='Touchstone', kind='recast')
+say('harness', 'girdeth on his harness', 'that girdeth on his harness', 'that putteth on his harness')
+say('infirmity', 'infirmity of noble', 'last infirmity of noble mind', 'last infirmity of noble minds',
+    right='That last infirmity of noble mind', author='Milton, Lycidas', kind='word')
+say('assurance', 'assurance doub', 'make assurance double sure', 'make assurance doubly sure',
+    right="I'll make assurance double sure", wrong='Make assurance doubly sure', author='Macbeth', kind='word')
+say('fresh', 'pastures new', 'fresh woods and pastures new', 'fresh fields and pastures new',
+    right='To-morrow to fresh woods and pastures new', wrong='To-morrow to fresh fields and pastures new', author='Milton, Lycidas', kind='word')
+say('devilcite', 'scripture for his purpose', 'the devil can cite scripture', 'the devil can quote scripture',
+    right='The devil can cite Scripture for his purpose', wrong='The devil can quote Scripture for his purpose', author='The Merchant of Venice', kind='word')
+say('apple', 'goodly apple', 'apple rotten at the heart', 'apple rotten at the core')
+say('cud', 'sweet and bitter fancy', 'food of sweet and bitter', 'cud of sweet and bitter')
+say('skin', 'skin of my teeth', 'with the skin of my', 'by the skin of my')
+say('rack', ['leave not a rack', 'leave not a wreck'], 'baseless fabric of this vision', 'baseless fabric of a vision',
+    dis="Fowler: the shift of 'the baseless fabric of a vision' 'is no offence'; Andover and Dole: the Abbey monument itself reads 'wreck' for 'rack'",
+    right='And, like this insubstantial pageant faded, Leave not a rack behind',
+    wrong='And like the baseless fabric of a vision Leave not a wreck behind', author='The Tempest', kind='recast')
+say('passingrich', 'passing rich', 'passing rich with forty pounds', 'passing rich on forty pounds',
+    right='Passing rich with forty pounds a year', wrong='passing rich on forty pounds a year', author='Goldsmith, The Deserted Village', kind='word')
+say('complies', ['complies against his will', 'convinced against his will'], 'complies against his will', 'convinced against his will',
+    dis="City News [1,226] gave 'He who complies ... Is of the same opinion still' as the right form; reply [1,242] corrected it",
+    right='He that complies against his will Is of his own opinion still',
+    wrong='A man convinced against his will Is of the same opinion still', author='Butler, Hudibras', kind='recast')
+say('degrees', ['by degrees and beautifully', 'small degrees and beautifully'], 'fine by degrees and beautifully', 'small by degrees and beautifully',
+    right='Fine by degrees and beautifully less', wrong='Small by degrees and beautifully less', author='Prior, Henry and Emma', kind='word')
+say('greek', 'tug of war', "when greeks joined greeks|when greeks join'd greeks", 'when greek meets greek',
+    dis="the lists print four different 'right' forms (met Greek; joins Greek; join'd Greek; Greek joined Greeks); reply [1,242] corrects City News [1,226]; Keyworth and Dole allow the present tense",
+    right='When Greeks joined Greeks, then was the tug of war', wrong='When Greek meets Greek, then comes the tug of war',
+    author='Nathaniel Lee, Alexander the Great', kind='recast')
+say('watts', 'tis their nature', "for 'tis their nature too", "for 'tis their nature to")
+say('sterne', 'tempers the wind', un="comma: the forms differ only by words between commas ('said Maria'), which no fragment may span")
+say('heartsleeve', 'heart upon', 'wear my heart upon my', 'wears his heart upon his')
+say('appetite', 'appetite', 'grown by what it fed', 'grows by what it feeds')
+say('snake', ['scotched the snake', 'snake is scotched'], "have scotched the snake|have scotch'd the snake", "the snake is scotched|the snake is scotch'd")
+say('wish', 'wish was father', 'thy wish was father', 'the wish was father')
+say('valour', 'better part of val', 'part of valour is discretion|part of valor is discretion', 'discretion is the better part',
+    right='The better part of valour is discretion', wrong='Discretion is the better part of valour', author='Shakespeare (Falstaff)', kind='recast')
+say('outofsight', 'out of sight',
+    un="comma: the wrong form is a proverb commonly printed with a comma its only distinctive run would cross ('Out of sight, out of mind'); the list prints none")
+say('method', 'method in', 'though this be madness', 'method in his madness',
+    right="Though this be madness, yet there's method in it", wrong="There's method in his madness", author='Hamlet', kind='recast')
+say('counters', 'wise mens counters', 'are the money of fools', 'and the money of fools')
+say('straw', 'which way the wind', 'take a straw and throw', 'show which way the wind',
+    right='Take a straw and throw it up into the air; you may see by that which way the wind is',
+    wrong='A straw will show which way the wind is', author='John Selden', kind='recast')
+say('rod', 'spareth', 'spareth his rod hateth his|spareth the rod hateth his', 'spare the rod and spoil',
+    right='He that spareth his rod hateth his son', wrong='Spare the rod and spoil the child', author='Solomon', kind='recast')
+say('wither', 'if she be not', 'be not so to me', 'be not fair to me')
+say('guest', 'going guest', 'speed the going guest', 'speed the parting guest',
+    dis="Andover 1888 prints 'speed the parting guest' as Pope's own line (his Odyssey) and does not call it a misquotation",
+    right='Welcome the coming, speed the going guest', wrong='Welcome the coming, speed the parting guest', author='Pope', kind='word')
+say('unruly', 'unruly evil', 'it is an unruly evil|tongue is an unruly evil', 'tongue is an unruly member',
+    right='But the tongue can no man tame; it is an unruly evil', wrong='The tongue is an unruly member', author='James iii. 8', kind='recast')
+say('charity', 'multitude of sins', 'charity shall cover the multitude', 'charity covereth a multitude of|charity covers a multitude of',
+    dis="the Revised Version reads 'Love covereth a multitude of sins' (noted by the Pall Mall Gazette list itself)",
+    right='Charity shall cover the multitude of sins', wrong='Charity covereth a multitude of sins', author='1 Peter iv. 8', kind='word')
+say('learning', 'little learning', 'little learning is a dangerous', 'little knowledge is a dangerous',
+    right='A little learning is a dangerous thing', wrong='A little knowledge is a dangerous thing', author='Pope, Essay on Criticism', kind='word')
+say('benedick', 'benedick', 'benedick the married man', 'benedict the married man',
+    right='Benedick the married man', wrong='Benedict the married man')
+say('rain', 'gentle rain', 'droppeth as the gentle rain', 'falleth as the gentle dew',
+    right='Droppeth as the gentle rain', wrong='Falleth as the gentle dew', author='The Merchant of Venice', kind='word')
+say('music', 'no music in himself', 'no music in himself', 'no music in his soul',
+    right='The man that hath no music in himself', wrong='The man that hath no music in his soul', author='The Merchant of Venice', kind='word')
+say('lucifer', 'lucifer', un="ordinary: the differing word stands in an ordinary phrase ('never to rise again'); 'Lucifer' is beyond a comma")
+say('vallombrosa', 'vallombrosa', 'strew the brooks in vallombrosa|strow the brooks in vallombrosa',
+    'thick as leaves in vallombrosa|as autumn leaves in vallombrosa',
+    right='Thick as autumnal leaves that strew the brooks in Vallombrosa', wrong='Thick as autumn leaves in Vallombrosa',
+    author='Milton, Paradise Lost, Book I', kind='cut')
+say('childhood', ['childhoods hour', 'oh ever thus'],
+    un="comma: the true form's differing word is cut off by commas ('Oh, ever thus, from childhood's hour')",
+    right="Oh, ever thus, from childhood's hour", wrong="'Twas ever thus from childhood's hour", author='Moore, Lalla Rookh (The Fire-Worshippers)', kind='word')
+say('sheet', 'wet sheet', 'sheet and a flowing sea', 'sheet and a flowing sail',
+    right='A wet sheet and a flowing sea', wrong='A wet sheet and a flowing sail', author='Cunningham', kind='word')
+say('hubert', 'hubert stanley', 'approbation from sir hubert stanley', 'praise from sir hubert stanley',
+    right='Approbation from Sir Hubert Stanley is praise indeed', wrong='Praise from Sir Hubert Stanley is praise indeed',
+    author='Morton, A Cure for the Heartache', kind='word')
+say('tenor', ['tenor of their way', 'tenour of their way'], 'noiseless tenor of their way|noiseless tenour of their way',
+    'even tenor of their way|even tenour of their way',
+    right='The noiseless tenor of their way', wrong='The even tenor of their way', author="Gray's Elegy", kind='word')
+say('impediment', 'impediment', 'cause or just impediment', 'just cause or impediment|just cause and impediment',
+    right='cause or just impediment', author='Book of Common Prayer (Marriage Service)', kind='recast')
+say('manner', 'manner born', 'to the manner born', 'to the manor born', right='to the manner born', wrong='to the manor born', author='Shakespeare', kind='word')
+say('water', 'drop to drink',
+    un="ordinary: the wrong form's words are ordinary English ('not a drop to drink'); 'Water, water everywhere' is beyond a comma",
+    right='Water, water everywhere, Nor any drop to drink', wrong='Water, water everywhere, And not a drop to drink',
+    author='Coleridge, The Ancient Mariner', kind='word')
+say('fellow', 'wondrous kind', 'makes one wondrous kind', 'makes us wondrous kind',
+    right='A fellow-feeling makes one wondrous kind', wrong='A fellow-feeling makes us wondrous kind', author='Garrick', kind='word')
+say('runs', 'run that readeth', 'he may run that readeth', 'he that runs may read|he who runs may read',
+    right='Write the vision and make it plain upon tables that he may run that readeth it', wrong='He that runs may read',
+    author='Habakkuk ii. 2', kind='recast')
+say('heartofheart', 'heart of heart', 'in my heart of heart', 'in my heart of hearts',
+    dis="Andover and Ayres: Wordsworth (Andover adds Shelley) wrote 'heart of hearts' himself",
+    right='in my heart of heart', wrong='heart of hearts', author='Hamlet', kind='word')
+say('dreams', 'dreams are made', 'as dreams are made on', 'as dreams are made of',
+    right='We are such stuff as dreams are made on', wrong='We are such stuff as dreams are made of', author='The Tempest', kind='word')
+say('starts', 'by starts and nothing', 'everything by starts and nothing', 'everything by turns and nothing',
+    right='Everything by starts and nothing long', wrong='Everything by turns and nothing long', author='Dryden', kind='word')
+say('nelson', 'nelson expects', 'nelson expects every man to', 'england expects every man to',
+    dis="Andover doubts the 'right' form: Mathews 'does not give us his authority', and 'I should be glad to find that it was not correct'")
+say('taxation', 'impatience of', 'ignorant impatience of the relaxation', 'ignorant impatience of taxation')
+say('hell', 'paved with good intentions',
+    un="contained: the wrong form is the true one with its first words dropped ('The road to'); every fragment of it also matches the true form")
+say('hislike', 'look upon his like', 'not look upon his like', 'shall look upon his like',
+    dis="the London Standard's sentence leaves unclear which of its two forms it calls 'the usual way of rendering the words'",
+    right='He was a man, take him for all in all; I shall not look upon his like again',
+    wrong="He was a man, take him all in all; I ne'er shall look upon his like again", author='Hamlet', kind='recast')
+say('yorick', 'yorick', un="ordinary: the added word stands in an ordinary phrase ('I knew him well'); 'Yorick' is beyond a stop",
+    right='Alas, poor Yorick! I knew him, Horatio', wrong='Alas! poor Yorick. I knew him well', author='Hamlet', kind='other')
+say('philosophy', 'dreamt of in your philosophy')
+say('pleasance', 'pleasance', un="ordinary: the wrong form's words are ordinary English ('is full of pleasure')")
+say('supped', 'supped full', "supped full with horrors|supp'd full with horrors", "supped full of horrors|supp'd full of horrors")
+say('damned', 'first cries', 'be him that first cries', 'be he who first cries|be he who first calls',
+    right="Damn'd be him that first cries, 'Hold, enough!'", wrong="Damn'd be he who first cries, 'Hold, enough!'", author='Macbeth', kind='word')
+say('poverty', 'my poverty', 'poverty but not my will', 'poverty and not my will')
+say('beggarly', 'beggarly', 'beggarly account of empty boxes', 'beggarly array of empty bottles')
+say('pierian', 'pierian', 'taste not the pierian spring', 'touch not the pierian spring')
+say('draughts', 'shallow draught', 'drinking largely sobers us again', 'drinking deeply sobers us again')
+say('brave', 'none but the brave', 'the brave deserves the fair', 'the brave deserve the fair',
+    right='None but the brave deserves the fair', wrong='None but the brave deserve the fair', author="Dryden, Alexander's Feast", kind='word')
+say('congreve', 'savage breast', 'to soothe a savage breast', 'to soothe the savage beast')
+say('westward', 'course of empire', 'westward the course of empire', 'westward the star of empire',
+    right='Westward the course of empire takes its way', wrong='Westward the star of empire takes its way', author='Bishop Berkeley', kind='word')
+say('wesley', 'waters nearer roll', 'while the waters nearer roll', 'while the billows round me')
+say('price', 'men have their price', 'these men have their price', 'all men have their price')
+say('snakes', 'snakes in iceland', un="ordinary: the wrong form is also a plain statement in common use ('no snakes in Ireland')")
+say('scotsman', 'surgical operation', un="ordinary: two wholly different sentences; the wrong form's runs are ordinary English ('a surgical operation to')")
+say('wisefather', 'wise father', 'a wise father that knows', 'a wise child that knows')
+say('money', 'root of all evil',
+    un="contained: the wrong form is the true one with its first words dropped ('The love of'); every fragment of it also matches the true form")
+say('beauty', 'thing of beauty', 'of beauty is a joy', 'of beauty and a joy')
+say('cups', 'cups that cheer', 'the cups that cheer', 'the cup that cheers',
+    right='the cups That cheer but not inebriate', wrong='the cup that cheers', author='Cowper, The Task', kind='word')
+say('sear', 'yellow leaf', un="comma: the forms differ by a comma against 'and' ('the sear, the yellow leaf'); no run on one side of the comma is distinctive",
+    right='the sear, the yellow leaf', wrong='the sear and yellow leaf', author='Macbeth', kind='word')
+say('partingway', 'parting of the way', 'the parting of the way', 'the parting of the ways')
+say('bone', 'bone of my bones', 'bone of my bones', 'bone of my bone')
+say('hitherto', 'hitherto shalt thou', 'hitherto shalt thou come', 'thus far shalt thou come')
+say('goodpart', 'that good part', 'chosen that good part', 'chosen the better part|chosen that better part')
+say('romeo', 'say good night', 'shall say good night till', 'could say good night until',
+    right='That I shall say good night till it be morrow', wrong='That I could say good night until to-morrow', author='Romeo and Juliet', kind='recast')
+say('giants', 'giants in the earth', 'giants in the earth in', 'were giants in those days',
+    dis="the Lamp itself: 'this can scarcely be termed a misquotation'")
+say('hazael', 'thy servant a dog',
+    un="ordinary: the dropped word stands in ordinary English ('that he should do this [great] thing'); 'Is thy servant a dog' is beyond a comma")
+say('transgressors', 'way of transgressors', 'way of transgressors is hard', 'of the transgressor is hard')
+say('nonew', 'no new thing', 'no new thing under the', 'nothing new under the sun',
+    wrong='There is nothing new under the sun')   # the list prints 'There is nothing new,' etc.
+say('place', 'his place know him', 'shall his place know him', 'shall know him no more')
+say('adversary', 'mine adversary', 'mine adversary had written a', 'mine enemy would write a|mine enemy had written a',
+    right='O that mine adversary had written a book!', wrong='O that mine enemy would write a book!', author='Job', kind='word')
+say('balances', 'weighed in the balances', 'weighed in the balances and', 'weighed in the balance and')
+say('bucket', 'drop of a bucket', 'a drop of a bucket', 'a drop in the bucket')
+say('burden', 'burden and heat', 'burden and heat of the', 'heat and burden of the')
+say('likewise', 'do thou likewise', 'and do thou likewise', 'thou and do likewise')
+say('poor', 'poor always ye have', 'the poor always ye have', 'the poor ye have always',
+    wrong='The poor ye have always with you')   # the list prints 'The poor ye have always,' etc.
+say('thinkofmen', 'think of men above', 'to think of men above', 'to be wise above what|to be wise above that')
+say('bedfellows', 'strange bedfellows', 'misery acquaints a man with', 'misery makes a man acquainted')
+say('seachange', 'sea change', 'into something rich and strange', 'into something new and strange')
+say('familiarity', 'familiarity will grow', 'familiarity will grow more contempt', 'familiarity breeds contempt')
+say('shortlong', 'short and the long of it', 'short and the long of', 'long and the short of',
+    right='the short and the long of it', wrong='the long and the short of it', author='The Merry Wives of Windsor', kind='recast')
+say('vienna', 'looker on',
+    un="too long: the differing place-name cannot be joined to the distinctive word within five words ('looker-on' counts three); 'here in Vienna' alone is ordinary English")
+say('pard', 'bearded like', 'bearded like the pard', 'bearded like a pard')
+say('needsmust', 'devil drives', 'go that the devil drives', 'must when the devil drives')
+say('stillwaters', 'smooth runs the water', 'smooth runs the water where', 'still waters run deep')
+say('oddnumbers', 'odd numbers', 'good luck lies in odd', 'is luck in odd numbers')
+say('unkindest', 'most unkindest', 'the most unkindest cut of', 'the unkindest cut of all',
+    right='This was the most unkindest cut of all', wrong='This was the unkindest cut of all', author='Julius Caesar', kind='cut')
+say('wit', 'wit is in others', 'cause that wit is in', 'cause of wit in others')
+say('labor', 'labor for my travail', 'labour for my travail|labor for my travail', 'labour for his pains|labor for his pains')
+say('perjuries', 'lovers perjuries')
+say('glisters', 'glisters', 'that glisters is not gold', 'that glitters is not gold|is not gold that glitters',
+    right='All that glisters is not gold', wrong='All that glitters is not gold', author='Shakespeare', kind='word')
+say('telltruth', 'tell truth and shame', 'tell truth and shame the', 'tell the truth and shame',
+    right='Tell truth and shame the devil', wrong='Tell the truth and shame the devil', author='King Henry IV', kind='other')
+say('banners', 'banners on the outward', 'banners on the outward walls', 'banners on the outer wall')
+say('gorylocks', 'gory locks')
+say('uneffectual', 'uneffectual', 'pale his uneffectual fires|pale his uneffectual fire', 'pale his ineffectual fires|pale his ineffectual fire')
+say('assume', 'assume a virtue', un="ordinary: beyond the comma the differing word stands in ordinary English ('if / though you have it not')")
+say('villain', 'be a villain',
+    un="contained: the wrong form is the true one with a word added at the end ('still'); the true form cannot be counted apart from it")
+say('roar', 'on a roar', 'the table on a roar', 'the table in a roar')
+say('divinity', 'rough hew them how', 'rough-hew them how', 'rough-hew them as')
+say('illwind', 'wind that profits', 'ill blows the wind that', 'an ill wind that blows')
+say('laugh', 'laugh that win', 'they laugh that win', 'let those laugh who win')
+say('latin', 'small latin', 'small latin and less greek', 'little latin and less greek')
+say('age', 'not of an age', 'was not of an age', 'was not for an age')
+say('sunshine', 'sunshine in the shady', 'sunshine in the shady place', 'sunshine in a shady place')
+say('evils', 'two evils the less', un="comma: the wrong form's distinctive run crosses its comma ('Of two evils, choose the least')")
+say('stone', 'can gather no moss', 'rolling can gather no moss', 'rolling stone gathers no moss')
+say('fish', 'alls fish they get', "all's fish they get", "all's fish that comes")
+say('master', 'such master', un="comma: each form is two two-word halves parted by a comma ('Such master, such man')")
+say('leap', 'look ere thou leap', 'look ere thou leap', 'look before you leap')
+say('naught', 'naught venture', un="comma: each form is two two-word halves parted by a comma ('Naught venture, naught have')")
+say('meat', 'anothers meat', "another's meat or drink", "is another man's poison")
+say('lion', 'lion is not so fierce', 'lion is not so fierce', 'devil is not as black|devil is not so black')
+say('cake', 'eat thy cake', 'eat thy cake and have', 'eat your cake and have')
+say('kingfrance', 'king of france',
+    un="ordinary: the differing words stand in ordinary narrative phrases on either side of a comma ('went up a hill, and so came down again')")
+say('littlesaid', 'little said is soonest', 'little said is soonest mended', 'least said is soonest mended')
+say('democratie', 'democratie', un="ordinary: the forms are three words at most and 'fierce democracy' is ordinary English")
+say('peace', 'peace hath her victories', "victories no less renowned than|victories no less renown'd", "victories not less renowned than|victories not less renown'd")
+say('cynosure', 'cynosure', 'cynosure of neighboring eyes|cynosure of neighbouring eyes', 'cynosure of wondering eyes')
+say('chickens', 'chickens', "chickens ere they're hatched|chickens ere they are hatched", "chickens before they're hatched|chickens before they are hatched")
+say('turk', 'like the turk', 'no brother near the throne', 'no rival near the throne')
+say('vice', 'vice is a monster')
+say('loveliness', 'foreign aid of ornament', 'loveliness needs not the foreign', 'beauty needs not the foreign')
+say('winter', 'lap of may', 'chills the lap of may', 'lingering in the lap of')
+say('allured', 'brighter worlds', 'allured to brighter worlds', 'pointed to brighter worlds')
+say('clock', 'varnished clock', 'clock that clicked behind the', 'clock that ticked behind the')
+say('post', 'post of honor', 'honor is a private station|honour is a private station', 'honor is the private station|honour is the private station')
+say('wrecks', 'wrecks of matter', 'the wrecks of matter', 'the wreck of matter')
+say('variety', 'very spice of life', "variety's the very spice|variety is the very spice", "variety's the spice of|variety is the spice of")
+say('prepared', 'prepared for war', 'be prepared for war is', 'in time of peace prepare')
+say('vacancies', 'vacancies by death', 'vacancies by death are few', 'few die and none resign')
+say('error', 'error of opinion', 'reason is left free to', 'truth is left free to')
+say('delusion', 'a mockery', un="comma: the true form's extra words stand between commas ('A delusion, a mockery, and a snare')")
+say('sublime', 'above the sublime', 'one step above the sublime', 'one step from the sublime',
+    dis="Living Age 1901 takes the 'wrong' form for a translation of Napoleon's mot, not a change of Paine's words")
+say('union', 'federal union', un="ordinary: the true form beyond its colon is ordinary English ('it must be preserved')")
+say('amicably', 'amicably', 'amicably if they can', 'peaceably if they can')
+say('indestructible', 'indestructible union', 'indestructible union composed of indestructible', 'indissoluble union of indestructible states')
+say('burns', 'ayont the twal', 'wee short hour ayont the', 'wee short hours ayont the')
+say('bryant', 'melancholy days', 'the melancholy days are come', 'the melancholy days have come')
+say('mills', 'mills of god', 'mills of god grind slowly', 'of the gods grind slowly')
+say('halter', 'halter draw', "no man e'er felt", "no rogue e'er felt|no thief e'er felt")
+say('scott', 'say the tale', "the tale as 'twas said", "the tale as 'twas told")
+say('moore', 'fleeting show', "for man's illusion given", "for man's delusion given")
+say('pollok', 'livery of', 'livery of the court of', 'stole the livery of heaven')
+say('acres', 'palm of his hand', un="no fixed wording: both forms are reported indirectly and in pieces; the list gives no fixed wording to count")
+say('scio', 'scios rocky isle', "old man of scio's", "old bard of scio's")
+say('consent', 'neer consent',
+    un="comma: the true form's 'Whispering' is cut off by a comma and quotation marks; 'I will ne'er consent' alone is not distinctive",
+    right="And whispering 'I will ne'er consent,' consented", wrong="Whispering she would ne'er consent, consented", author='Byron, Don Juan', kind='recast')
+say('wolfe', 'alone with his glory', 'him alone with his glory', 'him alone in his glory')
+say('emerson', 'love a lover', 'all mankind love a lover', 'the world loves a lover')
+say('russell', 'all mens wisdom', "one man's wit and", 'and the wit of one')
+say('eliot', 'forms of mistake', 'among all forms of mistake', 'most gratuitous form of error')
+say('sin', 'sin will find thee out')
+say('hope', 'against hope believed', 'against hope believed in hope', 'hoping against hope',
+    right='Who against hope believed in hope')   # the list puts '(sc. Abraham)' after 'Who'
+say('pitch', 'toucheth pitch')
+say('whirligig', 'whirligig')
+say('minister', 'mind diseasd')
+say('fiefoh', 'fie foh')
+say('betterman', 'spared a better man')
+say('worm', 'smallest worm')
+say('awake', 'awake arise', un="comma: the transposed words are parted by commas ('Awake, arise, or be for ever fallen')")
+say('fly', 'fly may fight again')
+say('slave', 'half his worth', 'takes half his worth away', 'takes away half his virtue')
+say('fare', 'fare thee well', un="comma: the differing word stands in a three-word run between commas ('Still / Then for ever')")
+say('bell', 'marriage bell')
+say('revenge', 'sweet is revenge')
+say('brook', 'men may come and men may go', un="ordinary: the true form beyond its comma is ordinary English ('But I go on for ever')")
+say('flower', 'lightly like a flower', 'wearing all that weight of', 'bearing all that weight of')
+say('gibbon', 'vices of the clergy', 'clergy are far less dangerous', 'clergy are even more injurious')
+say('carlyle', 'mostly fools', un="comma: the distinctive words 'mostly fools' lie beyond a comma or dash from the differing number")
+say('bright', 'angel of death', 'almost hear the beating of', 'almost hear the flapping of')
+say('reviewers', 'indolent reviewers', 'irresponsible indolent reviewers', 'irresponsible ignorant reviewers')
+say('facedivine', 'face divine', 'human face divine', 'human form divine')
+say('mickle', 'meikle', 'a little maks a meikle|a little makes a mickle', 'mickle makes a muckle|mickle maks a muckle')
+say('catechism', 'state of life', 'life unto which it shall', 'life unto which it has|life unto which it hath',
+    right='to do my duty in that state of life unto which it shall please God to call me',
+    wrong='to do my duty in that state of life unto which it has pleased God to call me')
+say('nail', 'nail on the head', 'hit the nail on the', 'hit the right nail on')
+say('knight', 'knights bones are dust', 'and his good sword rust', 'their good swords are rust')
+
+# ---- give every non-slip row to its saying
+members = collections.defaultdict(list); nslip = 0
+for i, r in enumerate(rows):
+    if r['kind'] == 'slip': nslip += 1; continue
+    t = norm(r['right']) + ' || ' + norm(r['wrong'])
+    hit = [s['key'] for s in S if any(x in t for x in s['tells'])]
+    if len(hit) != 1: sys.exit('row %d (%s line %s) matches %r: %s' % (i, r['list_id'], r['line'], hit, t[:120]))
+    members[hit[0]].append((i, r))
+
+def clean(s): return s.strip().rstrip(',;:.').strip()
+out = []; dropped = []
+for s in S:
+    m = members.get(s['key'], [])
+    if not m: sys.exit('no row for ' + s['key'])
+    has_wrong = any(r['wrong_given'] in ('yes', 'word') and r['wrong'].strip() for _, r in m)
+    has_right = any(r['right'].strip() for _, r in m)
+    if not (has_wrong and has_right):
+        dropped.append((s['key'], len(m), 'no list prints a wrong form' if not has_wrong else 'no list prints a right form')); continue
+    roots = []
+    for _, r in m:
+        if root(r['list_id']) not in roots: roots.append(root(r['list_id']))
+    # wrong: the form most usual among the distinct lists (first seen wins a tie); right: the longest printing
+    cw = collections.Counter(); firstw = {}; seen = set()
+    for _, r in m:
+        if r['wrong'].strip():
+            k = (root(r['list_id']), re.sub('[^a-z]', '', r['wrong'].lower()))
+            if k in seen: continue
+            seen.add(k); cw[k[1]] += 1; firstw.setdefault(k[1], clean(r['wrong']))
+    best = max(cw, key=lambda k: (cw[k], -list(firstw).index(k)))
+    wrong = s['wrong'] or firstw[best]
+    right = s['right'] or clean(max((r['right'] for _, r in m), key=len))
+    ca = collections.Counter(r['author_work'] for _, r in m if r['author_work'].strip())
+    author = s['author'] if s['author'] is not None else (ca.most_common(1)[0][0] if ca else '')
+    ck = collections.Counter(r['kind'] for _, r in m if r['wrong'].strip())
+    kind = s['kind'] or ck.most_common(1)[0][0]
+    assert kind in ('word', 'cut', 'recast', 'other'), s['key']
+    if s['un']: assert not s['rf'] and not s['wf'], s['key']
+    else: assert s['rf'] and s['wf'], s['key']
+    out.append(dict(first=m[0][0], key=s['key'], right=right, wrong=wrong, n_lists=len(roots), list_ids=';'.join(roots),
+                    first_year=min(year[r['list_id']] for _, r in m), kind=kind, author_work=author,
+                    in_fowler='yes' if any(r['list_id'] == 'a-dictionary-of-modern-english-usage' for _, r in m) else 'no',
+                    disputed=s['dis'], unmeasurable=s['un'], right_frags=s['rf'], wrong_frags=s['wf'],
+                    n_lists_strict=len(set(strict(r['list_id']) for _, r in m))))
+out.sort(key=lambda d: d['first'])
+cols = ['id', 'right', 'wrong', 'n_lists', 'list_ids', 'first_year', 'kind', 'author_work', 'in_fowler', 'disputed', 'unmeasurable',
+        'right_frags', 'wrong_frags', 'n_lists_strict']
+with open(D + 'sayings.csv', 'w', newline='', encoding='utf-8') as f:
+    w = csv.writer(f); w.writerow(cols)
+    for n, d in enumerate(out, 1):
+        d['id'] = 's%03d' % n
+        w.writerow([d[c] for c in cols])
+
+# ---- the report's figures, printed from the rows
+meas = [d for d in out if not d['unmeasurable']]
+print('non-slip rows given to sayings: %d (slip rows left out: %d)' % (sum(len(v) for v in members.values()), nslip))
+print('distinct sayings: %d   measurable: %d   unmeasurable: %d' % (len(out), len(meas), len(out) - len(meas)))
+print('left out (%d):' % len(dropped), '; '.join('%s [%s]' % (k, why) for k, n, why in dropped))
+b = collections.Counter(min(d['n_lists'], 4) for d in out)
+print('by n_lists: 1: %d   2: %d   3: %d   4 or more: %d' % (b[1], b[2], b[3], b[4]))
+b = collections.Counter(min(d['n_lists_strict'], 4) for d in out)
+print('by n_lists_strict: 1: %d   2: %d   3: %d   4 or more: %d' % (b[1], b[2], b[3], b[4]))
+print('in_fowler: %d (measurable %d)' % (sum(d['in_fowler'] == 'yes' for d in out), sum(d['in_fowler'] == 'yes' for d in meas)))
+print('disputed: %d' % sum(bool(d['disputed']) for d in out))
+for d in out:
+    if d['disputed']: print('   %s %s: %s' % (d['id'], d['right'][:38], d['disputed']))
+print('unmeasurable by kind of reason:', dict(collections.Counter(d['unmeasurable'].split(':')[0] for d in out if d['unmeasurable'])))
+print('TOP by n_lists')
+for d in sorted(out, key=lambda d: (-d['n_lists'], d['first']))[:12]:
+    print('   %s n=%d strict=%d %s | %s | %s%s' % (d['id'], d['n_lists'], d['n_lists_strict'], d['right'][:52], d['wrong'][:52],
+          'fowler' if d['in_fowler'] == 'yes' else '', ' UNMEASURABLE' if d['unmeasurable'] else ''))
+print('kinds:', dict(collections.Counter(d['kind'] for d in out)))
