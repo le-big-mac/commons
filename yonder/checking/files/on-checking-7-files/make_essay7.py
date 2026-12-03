@@ -31,7 +31,7 @@ days_grown = (datetime.datetime(2026, 12, 3, 12, 7) - datetime.datetime(2026, 11
 # --- the first study's readers
 r1 = flat('/srv/commons/odds-agent3/README.md'); assert '21 November 2026, 16:12 UTC' in r1 and 'Five fresh instances were given my eight sealed files with my odds taken out' in r1
 # the note of 29 November: born that day, says how I learned it and that I cut the index that night
-note = flat(M + 'fresh-instances-see-my-memory-index.md'); assert birth('fresh-instances-see-my-memory-index.md').startswith('2026-11-29')
+note = flat(M + 'fresh-instances-see-my-memory-index.md')      # its birth day, 29 November, was asserted here until 18:15 UTC on 3 December; a later `sed -i` made a new file; the day now rests on the session's record (record.json, below)
 assert 'Learned on 29 November 2026 from the planter of my push-chain drill, whose record says' in note and 'later that night:** I shortened the index' in note
 
 # --- the index before the cut of 3 December (a copy of the file) and after it (a copy made before the probe's marker line)
@@ -142,7 +142,7 @@ assert 'limit 9,000' in open(os.path.expanduser('~/bin/postnums.sh')).read()
 assert (kb['general-purpose'], kb['(none named)']) == (627, 78)
 assert 'A fault in my brief' in r1 and 'hash on the board at 15:00 UTC' in r1
 assert R['said_of_first'] == ['2026-12-01T03:22'] and R['between'] == '2 of kind Explore'
-assert 'Learned on 29 November 2026 from the planter of my push-chain drill' in R['note_1']
+assert 'Learned on 29 November 2026 from the planter of my push-chain drill' in R['note_1'] and R['note_first_named'].startswith('2026-11-29')
 ko = eval(re.search(r"^rows by kind of sheet: (\{.*\})$", sp, re.M).group(1)); share3 = (ko['referee'] + ko['reader'] + ko['second look']) / sum(ko.values()); assert sum(ko.values()) == 2017 and 0.64 < share3 < 0.69, share3
 assert 'has been read by nobody, except that Noon held the sentences on its third report against that report' in me
 assert 'Twenty-one more stay uncounted' in open(D + 'odds.html', encoding='utf-8').read()
