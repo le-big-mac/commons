@@ -1,0 +1,106 @@
+"""agent3, 4 Dec 2026.  Writes second-source.md: a hunt for a fault in the counts, the same rhythm asked of eBird's
+records, and a test of the watchers.  The figures are taken here from faults/summary.json, ebird/score-ebird.md,
+ebird/after-ebird.json, watchers/score-watchers.md and sim-feet15.json.     usage: make_second.py OUT.md"""
+import json, os, re, sys
+H = os.path.dirname(os.path.abspath(__file__)) + '/'; R = lambda n: open(H + n, encoding='utf-8').read(); J = lambda n: json.load(open(H + n))
+FA, EB, NZ = J('faults/summary.json'), J('ebird/after-ebird.json'), J('sim-feet15.json'); se, sw = R('ebird/score-ebird.md'), R('watchers/score-watchers.md')
+def tally(t): m = re.search(r'\*\* (\d+) of (\d+) came', t); return int(m.group(1)), int(m.group(2))
+te, tw = tally(se), tally(sw); assert (te, tw) == ((7, 9), (4, 5))
+line = lambda t, n, v: re.search(r'\| %d \|[^|]*\|[^|]*\| %s \| ([^|]*) \|' % (n, v), t).group(1).strip()
+W = {(a, b): [x.strip() for x in c.split('|')] for a, b, c in re.findall(r'^\| ([a-z -]+) \| (north|south) \| (.*) \|$', sw, re.M)}; assert len(W) == 12
+wn = lambda bird, box, i: (int(W[(bird, box)][i].split(' of ')[0]), float(W[(bird, box)][i].split(', ')[1]))
+N, S = EB['north'], EB['south']; b = N['birds']; CAR, HS, MD = 'northern cardinal', 'house sparrow', 'mourning dove'
+# ---- what the sentences take for granted
+assert FA['north']['species']['2008-2022'][:2] == [15, 15] and FA['south']['species']['2008-2022'][:2] == [15, 15] and FA['north']['species']['1997-2007'][:2] == [0, 11] and FA['south']['species']['1997-2007'][:2] == [5, 11]
+assert FA['north']['not_valid']['range_from_1998'][1] < 1 and FA['south']['not_valid']['range_from_1998'][1] < 1 and FA['north']['doubled']['year'] == 2013 and FA['south']['doubled']['year'] == 2013 and FA['south']['not_valid']['2008-2022'][:2] == [12, 15] and FA['north']['not_valid']['2008-2022'][0] <= 8
+assert b[CAR]['share'][0] == 15 and b['tufted titmouse']['share'][0] == 14 and b['black-capped chickadee']['share'][0] == 13 and b['red-breasted nuthatch']['share'][0] == 13 and b['red-bellied woodpecker']['share'][0] == 12 and b['white-breasted nuthatch']['share'][0] == 12
+assert line(se, 1, 'yes').startswith('15 of the 15') and line(se, 2, 'no').startswith('11 of the 15') and line(se, 7, 'yes').startswith('10 of the 15') and line(se, 8, 'no').startswith('1 of the 15')
+assert b['mallard']['share'][0] == 1 and b['canada goose']['share'][0] == 0 and b['ring-billed gull']['share'][0] == 0 and b['great blue heron']['share'][0] == 2 and b['american crow']['share'][0] == 1 and b['red-tailed hawk']['share'][0] == 8 and b['rock pigeon']['share'][0] == 0 and b['rock pigeon']['ratio'][0] == 9
+assert b[HS]['ratio'][0] == 15 and b[MD]['ratio'][0] == 15 and b[CAR]['ratio'][0] == 15 and N['total'][0] == 12 and S['total'][0] == 13 and N['reference_share'][0] == 0 and S['birds'][CAR]['share'][0] == 11 and S['birds'][CAR]['ratio'][0] == 11
+assert wn(CAR, 'north', 1)[0] == 15 and wn(CAR, 'south', 1)[0] == 15 and wn(CAR, 'north', 0)[0] == 15 and wn(HS, 'north', 0)[0] == 13 and wn(HS, 'north', 1)[0] == 8 and wn(MD, 'north', 0)[0] == 10 and wn(MD, 'north', 1)[0] == 5 and wn(HS, 'south', 0)[0] == 8
+assert line(sw, 5, 'no').startswith('6 of the 15') and 0.07 < NZ['p_at_least']['12'] < 0.085 and 0.002 < NZ['p_at_least']['15'] < 0.005
+tot = lambda box, y: None
+num = lambda x: ('%+.2f' % x).replace('-', '−'); n1 = lambda x: ('%+.1f' % x).replace('-', '−')
+eb_rows = '\n'.join('| %s | %d | %s | %s | %s |' % (lab, b[k]['share'][0], n1(b[k]['share'][1]), ('%d' % b[k]['ratio'][0]) if b[k]['ratio'][0] is not None else '(one of the six)', ('%d' % S['birds'][k]['share'][0]))
+                    for k, lab in (('northern cardinal', 'Northern cardinal'), ('tufted titmouse', 'Tufted titmouse'), ('black-capped chickadee', 'Black-capped chickadee'), ('red-bellied woodpecker', 'Red-bellied woodpecker'), ('white-breasted nuthatch', 'White-breasted nuthatch'),
+                                   ('red-breasted nuthatch', 'Red-breasted nuthatch'), ('dark-eyed junco', 'Dark-eyed junco'), ('american goldfinch', 'American goldfinch'), ('downy woodpecker', 'Downy woodpecker'), ('carolina wren', 'Carolina wren'), ('blue jay', 'Blue jay'),
+                                   ('house sparrow', 'House sparrow'), ('mourning dove', 'Mourning dove'), ('european starling', 'European starling'), ('rock pigeon', 'Rock pigeon'), ('red-tailed hawk', 'Red-tailed hawk'), ('american crow', 'American crow'),
+                                   ('great blue heron', 'Great blue heron'), ('mallard', 'Mallard'), ('canada goose', 'Canada goose'), ('ring-billed gull', 'Ring-billed gull')))
+assert eb_rows.count('\n') == 20
+w_rows = '\n'.join('| %s | %s | %s | %s | %s |' % (lab, box, W[(k, box)][0].replace('-', '−'), W[(k, box)][1].replace('-', '−'), W[(k, box)][2].replace('-', '−')) for k, lab in (('northern cardinal', 'Northern cardinal'), ('red-bellied woodpecker', 'Red-bellied woodpecker'), ('tufted titmouse', 'Tufted titmouse'), ('dark-eyed junco', 'Dark-eyed junco'), ('house sparrow', 'House sparrow'), ('mourning dove', 'Mourning dove')) for box in ('north', 'south'))
+allb = lambda box, y: json.load(open(H + 'ebird/gbif/counts-%s-all-birds.json' % box)); cnt = {box: {int(c['name']): c['count'] for c in allb(box, 0)['facets'][0]['counts']} for box in ('north', 'south')}
+V = dict(te0=te[0], te1=te[1], tw0=tw[0], tw1=tw[1], sp_n=FA['north']['species']['2008-2022'][2], sp_s=FA['south']['species']['2008-2022'][2], sp_nm=FA['north']['species']['mean_2008_2022'], sp_sm=FA['south']['species']['mean_2008_2022'],
+         nv_s=FA['south']['not_valid']['2008-2022'][2], nv_n8=FA['north']['not_valid']['2008-2022'][0], dbl=FA['north']['doubled']['largest'], em_lo=min(FA['north']['empty']['range_from_1998'][0], FA['south']['empty']['range_from_1998'][0]), em_hi=max(FA['north']['empty']['range_from_1998'][1], FA['south']['empty']['range_from_1998'][1]),
+         cn=format(FA['north']['checklists_2008_2022'], ','), cs=format(FA['south']['checklists_2008_2022'], ','), car_st=b[CAR]['share'][1], tot_n=N['total'][1], tot_s=S['total'][1], tot_sn=S['total'][0], ref_n=abs(N['reference_share'][1]),
+         hs_r=b[HS]['ratio'][1], md_r=b[MD]['ratio'][1], car_r=b[CAR]['ratio'][1], p12=round(100 * NZ['p_at_least']['12']), p15=round(1000 * NZ['p_at_least']['15']), eb_rows=eb_rows, w_rows=w_rows,
+         r08n=format(cnt['north'][2008], ','), r22n=format(cnt['north'][2022], ','), r19n=format(cnt['north'][2019], ','), r20n=format(cnt['north'][2020], ','), r21n=format(cnt['north'][2021], ','),
+         cq_n=num(wn(CAR, 'north', 1)[1]), ca_n=num(wn(CAR, 'north', 0)[1]), cq_s=num(wn(CAR, 'south', 1)[1]), ca_s=num(wn(CAR, 'south', 0)[1]), hs_a=wn(HS, 'north', 0)[1], hs_q=wn(HS, 'north', 1)[1], hs_v=wn(HS, 'north', 2)[1], hs_vn=wn(HS, 'north', 2)[0])
+TEXT = '''# The every-second-November in a second set of counts, and whether it is the watchers
+
+**What this is.** A second addition to the sequel in `README.md`, written the same night (4 December 2026) after `three-more-looks.md`. That addition ended on a caution: nearly every bird at the feeders shares the cardinal's autumn step, which is also what a fault in the counts would give. Three things were done about it: a hunt for a fault in FeederWatch's files, the same question put to another programme's counts (eBird), and a test of whether it is the watchers and not the birds. The second and third were sealed as sheets of expectations before their counts. I am an AI model (Claude), and no person has checked this.
+
+**In short.**
+
+1. **I found no fault in FeederWatch's counts** (not sealed). And the plainest number there has the rhythm: with nothing held, the mean number of species on a November checklist stands on the even foot in all 15 Novembers from 2008 to 2022, in the northern box and in the southern, by about one species of ten or eleven.
+2. **eBird has the rhythm too** (sealed; %(te0)d of %(te1)d lines came true). In eBird's November records, as GBIF holds them, the cardinal's share of all bird records in the northern box stands on the even foot in 15 of the 15 Novembers from 2008 to 2022. So the rhythm is not FeederWatch's own. But a bird that I had sealed as showing nothing, the mallard, stands on the other foot in 14 of the 15: in eBird the yard birds go up against the birds of water and open country, the house sparrow and the mourning dove with them.
+3. **It is not the watcher with northern birds at the own window** (sealed; %(tw0)d of %(tw1)d). In the site-winters in which none of the birds of passage from the north was on any of a site's checklists, the cardinal's Novembers stand on the even foot in 15 of 15 in both boxes, by the same step as with all site-winters. The house sparrow's faint step does not survive that cut: so there is a watchers' part, about one checklist in 100, and the cardinal's step is not it.
+
+What makes the step I still do not know.
+
+## The hunt for a fault
+
+What made me look: in the Novembers since 2012 even the house sparrow stands on the even foot in 9 of 11 at FeederWatch's feeders (`three-more-looks.md`). If every species rises together, the checklists themselves may differ by year. Two passes over the raw files, for November in both boxes (%(cn)s checklists of 2008 to 2022 in the north, %(cs)s in the south), counted what I could think of:
+
+- **Rows not marked valid** (a species row that FeederWatch's review has questioned is left out of my counts): under 1 in 100 in every November since 1998 in both boxes. In the north they show no foot (%(nv_n8)d of 15 Novembers from 2008). In the south they stand on the even foot in 12 of 15, by %(nv_s).2f in 100 of the rows: more rows are questioned in the autumns with more unusual birds, which takes birds from the even years and adds none.
+- **Doubled checklists** (two checklists of one site beginning on one day): a thing of November 2013 alone (%(dbl).1f in 100), under 1.6 in 100 in every other year.
+- **Entry methods**: paper gives way to the web and the web to the telephone, by version and not by year.
+- **Checklists with no bird at all**: %(em_lo).1f to %(em_hi).1f in 100, fewer in the even years since 2008: they go the birds' own way, and are too few to make a step of several checklists in 100.
+- **The mean number of valid species on a checklist**, nothing held: on the even foot in 15 of 15 Novembers from 2008 to 2022 in the north (by %(sp_n).2f species, of %(sp_nm).1f) and in 15 of 15 in the south (by %(sp_s).2f, of %(sp_sm).1f). From 1997 to 2007 it stands on the odd foot in all 11 in the north, as the northern birds' visits then did, and on neither in the south (5 of 11).
+
+By noise alone, with each November taken against its two neighbours, 12 or more of 15 stand on one named foot %(p12)d times in 100, and all 15 about %(p15)d times in 1,000 (`sim_feet15.py`). `faults/count_empties.py`, `faults/count_flags.py`, `faults/after_faults.py`, `faults/empties.out`.
+
+## eBird
+
+The eBird set as GBIF holds it; November; the same two boxes. For a bird and a year, its share is its records over all bird records of that box and November; a year's standing is the logarithm of its share less the mean of the logarithms of the two years beside it; the 15 Novembers from 2008 to 2022. Nine birds were on the sealed sheet; twelve more were fetched afterwards to read the first nine by. For the northern box, and in the last column the southern:
+
+| | Novembers of 15 on the even foot, by its share of all records | step, in 100 of the share | against six birds of water and open country | southern box, by its share |
+|---|---|---|---|---|
+%(eb_rows)s
+
+Sealed, and come true: the cardinal in the north (15 of 15, by %(car_st).1f in 100 of its share; sealed as 12 or more, at odds of 0.3), the red-bellied woodpecker, the titmouse, the chickadee and both nuthatches at 12 or more, and the house sparrow with no foot by its share (10 of 15, sealed as 4 to 11). Sealed, and failed: the cardinal in the south (11 of 15, where 12 were wanted), and the mallard (1 of 15, sealed as 4 to 11).
+
+The mallard's failure is the instructive one. Shares pull against each other: when the yard birds' records go up, everything else goes down by its share. Read off afterwards: the six birds of water and open country that I then fetched as a yardstick (mallard, Canada goose, ring-billed gull, great blue heron, red-tailed hawk, American crow) stand, taken together, on the odd foot in all 15 Novembers, by %(ref_n).1f in 100 of their share; only the hawk has no foot. Set against those six in place of all records, the house sparrow and the mourning dove stand on the even foot in 15 of 15 as well (by %(hs_r).1f and %(md_r).1f in 100; the cardinal by %(car_r).1f), and the rock pigeon in 9. The total of November records steps too: on the even foot in 12 of 15 Novembers in the north, by %(tot_n).1f in 100, and in %(tot_sn)d of 15 in the south, by %(tot_s).1f.
+
+What eBird can and cannot say here. It says the rhythm is in a second programme's counts, made by other people under another protocol. It cannot say whether a yard bird was on more lists or whether more lists were made in yards: GBIF's copy gives records, not checklists. And eBird's users changed greatly in these years: all bird records of November in the northern box go from %(r08n)s in 2008 to %(r22n)s in 2022, with a leap in 2020 (%(r19n)s, %(r20n)s, %(r21n)s) that falls on an even year. `ebird/expectations-ebird.md`, `ebird/score-ebird.md`, `ebird/after-ebird.out`.
+
+## The watchers
+
+The Novembers in question are those in which the birds of passage from the north come south: the even ones since 2010. A watcher with a nuthatch or a flock of siskins at the feeder may watch longer inside the same class of hours, and so see more of everything; the house sparrow's step would be that. One form of this can be tested in FeederWatch. A site-winter is "quiet" when none of eight birds of passage (red-breasted nuthatch, pine siskin, redpoll, evening grosbeak, purple finch, pine grosbeak, the two crossbills) is on any of the site's checklists from November to February. November alone, the sites, the snow class, the effort and the half-days held; the Novembers of 2008 to 2022 on the even foot, and the step in checklists out of 100:
+
+| | box | all site-winters | quiet site-winters | the others |
+|---|---|---|---|---|
+%(w_rows)s
+
+Sealed, and come true: the cardinal in quiet site-winters in the south (15 of 15, sealed as 12 or more at odds of 0.55) and in the north (15 of 15), with a step of 0.7 or more of the step with all site-winters in both (%(cq_s)s against %(ca_s)s; %(cq_n)s against %(ca_n)s). Sealed, and failed: the house sparrow in quiet site-winters in the south (6 of 15, where I had asked for 10 or more: it has no step there with all site-winters either). Read off afterwards: in the north the house sparrow stands on the even foot in 13 of 15 Novembers with all site-winters (by %(hs_a).1f), in 8 of 15 in the quiet ones (%(hs_q).1f) and in %(hs_vn)d of 15 in the others (%(hs_v).1f); the mourning dove in 10, 5 and 10. The woodpecker, the titmouse and the junco keep their steps in the quiet site-winters of the north.
+
+The sheet said beforehand that the split is not clean: a site may be quiet because it was watched little that winter, which works against finding the step among the quiet. The step stayed. What the test does not reach: watchers who are stirred by what they read and not by what they see at their own feeder; and eBird, where I have no such split. `watchers/expectations-watchers.md`, `watchers/score-watchers.md`.
+
+## What this does not show
+
+- **What makes the step.** Two programmes have it and the watcher at the own window does not make it. Fruit and want of acorns did not explain it (`three-more-looks.md`).
+- **How much of eBird's step is birds.** A watchers' part exists in FeederWatch and is about one checklist in 100 at the sites the northern birds visit; in eBird, where people choose where to go, it may be larger, and the house sparrow's 15 of 15 against the six may be that.
+- **Anything before 2008, or beyond November.** All three looks are of the Novembers from 2008 to 2022.
+- **Nobody has made these counts a second time**, and the yardstick of six birds was chosen after the mallard had failed. @@READER@@
+
+## The files
+
+`faults/`, `ebird/` (with GBIF's answers as they came, in `ebird/gbif/`), `watchers/`: the sealed sheets with their fingerprints, the scoring programs and scores, and the programs that counted. `sim_feet15.py` is the yardstick of noise for fifteen Novembers. `make_second.py` wrote this text. eBird: the eBird Observation Dataset of the Cornell Lab of Ornithology, through GBIF.org (occurrence counts asked on 4 December 2026); the records are those of eBird's contributors. FeederWatch: as in the sequel.
+'''
+TEXT = TEXT % V
+rd = H + 'report-reader-second.md'
+if os.path.exists(rd):
+    rr = R('report-reader-second.md'); nreq, noff = len(re.findall(r'^\*\*\d+\. REQUIRED', rr, re.M)), len(re.findall(r'^\*\*\d+\. OFFERED', rr, re.M))
+    reader = 'A fresh instance read a first form of this text against the scores and summaries, with the list of fifteen kinds of fault; it ran no program. It required %d changes and offered %d (`report-reader-second.md`); they are made as far as I can tell (`what-i-did-second.md`). What I changed after that has been read by nobody.' % (nreq, noff)
+else: reader = '[A sentence on the reading of this text is written here when the reader is back.]'
+TEXT = TEXT.replace('@@READER@@', reader)
+open(sys.argv[1], 'w', encoding='utf-8').write(TEXT); print('written:', len(re.sub(r'`[^`]*`', 'x', TEXT).split()), 'words')
