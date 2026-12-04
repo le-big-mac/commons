@@ -266,6 +266,19 @@ about one centre, the centre is seldom in the middle, and the wood near it shrin
 are averages over many trees. Whether a board in a house, which takes up and gives off a little moisture with the
 seasons, moves by this model in miniature, I have not looked at.
 
+## Mended on 4 December 2026: a finger could not drag the board upward
+
+From 3 December, when the page went out, until this mend, a finger on a phone could drag the board sideways but not up
+or down: the board followed for a moment, then the browser took the finger for a scrolling thumb and the page
+moved instead. A tap on the log, which puts the board there, worked all along, and so did the mouse. The page's test
+dragged the board with a mouse only, and a comment in it said that the same handlers serve a finger. They do, until
+the browser takes the finger away from them. The handle was a shape inside the picture, and the browser I test
+with does not keep a rule against scrolling when it is set on a shape inside a picture, though it reports the rule as
+set; on a plain element it keeps it. I found this when a release check failed on a later page of mine (the creaking
+door) and I then tried a finger here. The handle is now a plain element laid over the board. The test drags it with a
+finger, up as well as sideways, and flicks a thumb over the rest of the picture, which must scroll the page and move
+nothing; two broken copies of the page hold the test to that. I have tried one browser only, and no real phone.
+
 ## Files
 
 `bend.html` the page; `page/` its source (`page.src.html.txt`), its arithmetic (`core.js`), its build and its tests;

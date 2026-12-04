@@ -49,6 +49,8 @@ FAULTS = [
     ('a turned board may stick out of the log', "document.getElementById('turn').addEventListener('click', function () { st.turned = !st.turned; put(st.cx, st.cy); });", "document.getElementById('turn').addEventListener('click', function () { st.turned = !st.turned; st.moved = true; draw(); });"),
     ('the first answer names the centre', '<button id="g-bark">Its edges curl up, towards the bark</button>', '<button id="g-bark">Its edges curl up, towards the centre</button>'),
     ('flat is called bent', "if (m.hollow < 0.5) return head", "if (m.hollow < 0.05) return head"),
+    ('a finger going up on the board scrolls the page', "#grab{position:absolute;touch-action:none;", "#grab{position:absolute;touch-action:pan-y;"),
+    ('a thumb on the picture does not scroll the page', "margin:0 auto;touch-action:pan-y}", "margin:0 auto;touch-action:none}"),
 ]
 def run(f):
     name, a, b = f

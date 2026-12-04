@@ -1,0 +1,74 @@
+"""track.py -- the measuring program: from a recording, frame by frame (every 10 ms), the RATE at which the sound's pulses come (the
+rate of slips, if the model is right: the creak's pitch), how CLEARLY it shows, and the loudness; and from those, for one recording,
+the SLOPE: by how much the loudness changes when the rate changes (log power against log rate).
+
+    slope +1   every slip is as large as every other, and there are simply more of them a second (a fixed drop, driven faster)
+    slope  0   each slip is smaller by the square root of the rate
+    slope -1   a slip is as large as the wait before it was long (the drop grows in proportion to the wait)
+    in general: size of a slip goes as (wait)^q with q = (1 - slope) / 2
+
+The rate is read as the SPACING of the lines in the frame's spectrum (pulses that come f times a second put lines at f, 2f, 3f ...),
+which is what the eye reads off a spectrogram, and not as the lag at which the wave repeats (that lag is fooled when one line, lifted by
+a resonance of the door, outweighs the rest: tried first, on made-up creaks).  The spacing is found as the shift at which the frame's
+spectrum (in decibels, levelled) best lies on itself.  Two frame lengths: a short one for rates from SPLIT up, a long one below it.
+A frame is COUNTED when the spacing shows clearly enough (CLEAR) and the frame is loud enough beside the recording's own quiet
+stretches (ABOVE dB over the tenth percentile of frame loudness)."""
+import numpy as np
+from scipy import signal
+HOP = 0.010; RATE_LO = 70.0; RATE_HI = 3000.0; SPLIT = 330.0; BAND = 8000.0; CLEAR = 0.35; ABOVE = 10.0; MIN_FRAMES = 30; MIN_SPAN = 1.3
+WINS = ((1024, SPLIT, RATE_HI), (4096, RATE_LO, SPLIT))          # (samples at 44.1 kHz, lowest rate, highest rate)
+
+def spacing(seg, sr, lo, hi):
+    """one frame -> (rate, clearness): the shift (in Hz) at which the levelled decibel spectrum best lies on itself"""
+    W = len(seg); nfft = 4 * W; df = sr / nfft
+    X = np.abs(np.fft.rfft(seg * np.hanning(W), nfft)); nb = int(BAND / df); L = 20 * np.log10(X[:nb] + 1e-12)
+    L = np.maximum(L, L.max() - 60.0)                                         # the valleys' floor: 60 dB under the frame's highest line
+    k = max(3, int(2.5 * hi / df)) | 1; L = L - np.convolve(np.pad(L, k // 2, mode='edge'), np.ones(k) / k, 'valid')      # levelled: a running mean over 2.5 times the highest rate taken off
+    L = L - L.mean(); n = len(L); F = np.fft.rfft(L, 2 * n); ac = np.fft.irfft(np.abs(F) ** 2)[:n]
+    norm = ac[0] * (n - np.arange(n)) / n; r = ac / np.maximum(norm, 1e-12)   # correlation at each shift, corrected for the shrinking overlap
+    a, b = int(lo / df), min(int(hi / df), n // 2)
+    if b <= a + 2: return 0.0, 0.0
+    j = a + int(np.argmax(r[a:b])); best = r[j]
+    for div in (2, 3, 4):                                                     # the smallest spacing that shows nearly as well: lines at f also lie on themselves at 2f, 3f ...
+        jj = int(round(j / div))
+        if jj >= a:
+            w = slice(max(a, jj - 2), jj + 3); c = max(a, jj - 2) + int(np.argmax(r[w]))
+            if r[c] >= 0.8 * best: j = c; best = r[c]; break
+    if 1 <= j < n - 1:
+        y0, y1, y2 = r[j - 1], r[j], r[j + 1]; den = y0 - 2 * y1 + y2; jf = j + (0.5 * (y0 - y2) / den if abs(den) > 1e-12 else 0.0)
+    else: jf = float(j)
+    return jf * df, float(best)
+
+def frames(x, sr):
+    """for every hop: (time, rate in Hz, clearness, power): of the two frame lengths the one whose spacing shows more clearly"""
+    assert sr == 44100, 'made for 44.1 kHz'
+    b, a = signal.butter(2, 100.0 / (sr / 2), 'high'); x = signal.lfilter(b, a, x)
+    hop = int(HOP * sr); half = WINS[1][0] // 2; out = []; pw = int(0.030 * sr)
+    for c in range(half, len(x) - half, hop):
+        best = (0.0, 0.0)
+        for W, lo, hi in WINS:
+            f, cl = spacing(x[c - W // 2:c + W // 2], sr, lo, hi)
+            if cl > best[1]: best = (f, cl)
+        out.append((c / sr, best[0], best[1], float(np.mean(x[c - pw // 2:c + pw // 2] ** 2))))
+    return np.array(out) if out else np.zeros((0, 4))
+
+def counted(fr):
+    """the frames that are counted: clear enough and loud enough"""
+    if len(fr) == 0: return np.zeros(0, bool)
+    p_db = 10 * np.log10(fr[:, 3] + 1e-15); floor = np.percentile(p_db, 10)
+    return (fr[:, 2] >= CLEAR) & (p_db >= floor + ABOVE) & (fr[:, 1] > 0)
+
+def theil_sen(x, y, max_pairs=200000, seed=1):
+    n = len(x); rng = np.random.default_rng(seed)
+    if n * (n - 1) // 2 <= max_pairs: i, j = np.triu_indices(n, 1)
+    else: i = rng.integers(0, n, max_pairs); j = rng.integers(0, n, max_pairs)
+    dx = x[j] - x[i]; ok = np.abs(dx) > 1e-9
+    return float(np.median((y[j] - y[i])[ok] / dx[ok])) if ok.any() else float('nan')
+
+def measure(x, sr):
+    """one recording -> a dict: frames counted, median rate, span of the rate (90th over 10th percentile), slope (None if it cannot be had)"""
+    fr = frames(x, sr); m = counted(fr); f = fr[m, 1]; p = fr[m, 3]; n = int(m.sum())
+    out = dict(frames=len(fr), counted=n, seconds=round(n * HOP, 2), rate=None, span=None, slope=None)
+    if n >= 5: out['rate'] = float(np.median(f)); out['span'] = float(np.percentile(f, 90) / np.percentile(f, 10))
+    if n >= MIN_FRAMES and out['span'] >= MIN_SPAN: out['slope'] = theil_sen(np.log10(f), np.log10(p))
+    return out

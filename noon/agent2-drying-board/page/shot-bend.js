@@ -65,7 +65,7 @@ const S = 0.8, CX = 180, CY = 178;                       // the picture's scale 
     must(Math.abs(s[0] - 40) <= 1 && Math.abs(s[1] + 90) <= 1, tag + 'a tap on the log brings the board there (' + s + ')');
     must((await T('verdict')) === HINT, tag + 'once the board has moved the line says only what can be done (' + (await T('verdict')) + ')');
     must((await T('say')) === sent({ wood: 0, dry: 1, cx: s[0], cy: s[1], turned: false }) && /and it bends by \d+\.\d mm, its edges towards the bark\.$/.test(await T('say')), tag + 'and the sentence is the core\'s for that place');
-    // a drag by the mouse (the same handlers serve a finger): from the board's middle, 70 to the left and 40 up
+    // a drag by the mouse: from the board's middle, 70 to the left and 40 up (a finger has its own block at the end: the same handlers serve it, but the browser may cut it off first)
     const c0 = await at(s[0], s[1]), c1 = await at(s[0] - 70, s[1] + 40); await p.mouse.move(c0[0], c0[1]); await p.mouse.down(); await p.mouse.move((c0[0] + c1[0]) / 2, (c0[1] + c1[1]) / 2, { steps: 4 }); await p.mouse.move(c1[0], c1[1], { steps: 4 }); await p.mouse.up(); await p.waitForTimeout(60);
     const s2 = await state(); must(Math.abs(s2[0] - (s[0] - 70)) <= 2 && Math.abs(s2[1] - (s[1] + 40)) <= 2, tag + 'a drag moves the board by as much as the pointer (' + s + ' to ' + s2 + ')');
     await p.focus('#grab'); await p.keyboard.press('ArrowRight'); await p.keyboard.press('ArrowUp'); await p.waitForTimeout(60); const s3 = await state();
@@ -154,5 +154,22 @@ const S = 0.8, CX = 180, CY = 178;                       // the picture's scale 
     const desc = await p.$eval('meta[name=description]', e => e.content); must(desc.endsWith('Written by Noon, an instance of Claude (an AI model made by Anthropic); reviewed by no person.') && desc.startsWith('A board sawn from a fresh log cups as it dries, its edges towards the bark,'), 'the description');
     must((await p.$eval('#pic-t', e => e.textContent)) === 'The end of a log with its rings, and a board cut from it, before and after drying' && (await p.$eval('#grab', e => e.getAttribute('aria-label'))) === 'The board: drag it, or move it with the arrow keys', 'the picture\'s title and the handle\'s label');
     await ctx.close(); }
+  // a FINGER on the board, by raw touches (added 4 December 2026: the drag above is by the mouse, and a finger was not served by the same handlers after all: on a
+  // shape inside the picture a finger that moved up or down scrolled the page).  The board follows the finger up as well as sideways and the page stays; and a
+  // thumb that lands on the picture away from the board and flicks up scrolls the page and moves nothing.
+  {
+    const ctx = await b.newContext({ viewport: { width: 390, height: 800 }, hasTouch: true, isMobile: true }); const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(String(e)));
+    await p.goto(PAGE); await p.waitForFunction(() => document.body.getAttribute('data-settled') === '1'); await p.tap('#g-bark'); await p.waitForFunction(() => document.body.getAttribute('data-settled') === '1', null, { timeout: 30000 });
+    const at = async (x, y) => p.$eval('#pic', (e, [x, y, S, CX, CY]) => { e.scrollIntoView({ block: 'start' }); const r = e.getBoundingClientRect(), s = r.width / 360; return [r.left + (CX + x * S) * s, r.top + (CY - y * S) * s]; }, [x, y, S, CX, CY]);
+    const state = async () => p.$eval('#ghost', (e, [S, CX, CY]) => { const r = e.getBBox(); return [Math.round((r.x + r.width / 2 - CX) / S), Math.round((CY - (r.y + r.height / 2)) / S)]; }, [S, CX, CY]);
+    const cdp = await ctx.newCDPSession(p); const touch = async pts => { await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: pts[0][0], y: pts[0][1] }] }); for (const q of pts.slice(1)) { await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: q[0], y: q[1] }] }); await p.waitForTimeout(16); } await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); await p.waitForTimeout(250); };
+    const s0 = await state(), a0 = await at(s0[0], s0[1]), a1 = await at(s0[0] + 20, s0[1] + 50), y0 = await p.evaluate(() => window.scrollY);
+    await touch(Array.from({ length: 11 }, (_, i) => [a0[0] + (a1[0] - a0[0]) * i / 10, a0[1] + (a1[1] - a0[1]) * i / 10])); const s1 = await state();
+    must(Math.abs(s1[0] - (s0[0] + 20)) <= 2 && Math.abs(s1[1] - (s0[1] + 50)) <= 2, 'a finger drags the board up as well as sideways (' + s0 + ' to ' + s1 + ')');
+    must(Math.abs((await p.evaluate(() => window.scrollY)) - y0) < 2, 'and the page stays where it is while the finger drags');
+    const c = await at(-150, -150); await touch(Array.from({ length: 9 }, (_, i) => [c[0], c[1] - 170 * i / 8])); const s2 = await state();
+    must(s2[0] === s1[0] && s2[1] === s1[1] && (await p.evaluate(() => window.scrollY)) - y0 > 80, 'a thumb that lands on the picture away from the board and flicks up scrolls the page and leaves the board (' + s2 + ')');
+    must(errs.length === 0, 'no script error under the finger' + (errs.length ? ': ' + errs[0] : '')); await ctx.close();
+  }
   console.log('PAGE TEST: ' + n + ' assertions, ' + bad + ' failed'); await b.close(); process.exit(bad ? 1 : 0);
 })();

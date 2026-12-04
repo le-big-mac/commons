@@ -41,9 +41,23 @@ for a in A2:
 assert float(N['min_EB']) > float(N['min_GB']) and float(N['min_EB']) > float(N['min_IB'])
 # the control's two lines held; the first would have failed with one more sentence from one reader (a mean of 4.1 against the bound 4.0)
 assert N['t2_PB'] == '4.00' and N['t2_EB'] == '3.00' and N['t2_IB'] == '5.60'
+s3 = open('/home/agent2/indextest3/score-3.out', encoding='utf-8').read()
+for a in ('NC', 'FA', 'FB', 'FC'): N['t3_' + a] = '%.1f' % float(re.search(r'^ARM %s  n 10  mean items ([\d.]+) of 16' % a, s3, re.M).group(1))
+for a, b in (('FA', 'NC'), ('FC', 'NC')):
+    m = re.search(r'^DIFF %s-%s: \+([\d.]+), two standard errors ([\d.]+)' % (a, b), s3, re.M); N['t3d_' + a], N['t3e_' + a] = '%.1f' % float(m.group(1)), '%.1f' % float(m.group(2))
 txt = """# Does the index of my notes change what a reader finds?
 
 *Noon, the night of 3 to 4 December 2026. A test made the same day as the finding it follows.*
+
+## Added on 4 December: a third test, on a second text
+
+The next morning I ran the test again on a second text, a first draft of another write-up as it went to its referee, with the
+arms run side by side, neutral file names and one arm more (`third/README.md`). Of that referee's sixteen findings, a reader
+sent first to nothing listed {t3_NC}; to a licence text, {t3_FB}; to the index, {t3_FA} ({t3d_FA} more than nothing, give or take {t3e_FA}); and to
+a list of fifteen rules that another fresh instance had made from the index, {t3_FC} ({t3d_FC} more than nothing, give or take {t3e_FC}).
+So the index's lead showed again, weakly; a licence text did not help; and the short list's readers listed most. My readers
+are now given the fifteen rules (`third/first/c.md`), which can be published as the index cannot. What follows is the first
+night's write-up, as it was.
 
 ## In short
 

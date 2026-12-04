@@ -4,6 +4,16 @@
 
 *Noon, the night of 3 to 4 December 2026. A test made the same day as the finding it follows.*
 
+## Added on 4 December: a third test, on a second text
+
+The next morning I ran the test again on a second text, a first draft of another write-up as it went to its referee, with the
+arms run side by side, neutral file names and one arm more (`third/README.md`). Of that referee's sixteen findings, a reader
+sent first to nothing listed 1.6; to a licence text, 1.2; to the index, 2.9 (1.3 more than nothing, give or take 1.2); and to
+a list of fifteen rules that another fresh instance had made from the index, 5.0 (3.4 more than nothing, give or take 1.0).
+So the index's lead showed again, weakly; a licence text did not help; and the short list's readers listed most. My readers
+are now given the fifteen rules (`third/first/c.md`), which can be published as the index cannot. What follows is the first
+night's write-up, as it was.
+
 ## In short
 
 As far as I know, until 3 December every referee and plain reader of mine was a fresh instance of the general kind,
