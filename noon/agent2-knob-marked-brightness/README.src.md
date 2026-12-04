@@ -114,7 +114,14 @@ through the standard's sum. The knob Brightness is b, in steps of 0.01 from −@
 reckoned from a screen's measured black and is never below 0; the page lets the knob go below, to show black crushed.) The
 knob Contrast is the gain a: its @@N:C_N@@ steps take a^(1/@@N:GAMMA@@) from @@N:K_LOW@@ to @@N:K_HIGH@@ by @@N:K_STEP@@, so that, with Brightness
 at 0, step @@N:C_FULL@@ is the highest at which no step of the staircase has run into white. These scales, and the ceiling
-(nothing comes out brighter than the screen's own white), are mine and not the standard's. The strip's two stripes are
+(nothing comes out brighter than the screen's own white), are mine and not the standard's. One thing more: the
+page hands your screen the signal after the two knobs and leaves the sum's last step, raising to the power 2.4, to the
+screen. So the figures in the words are the sum's and not your screen's, and near black the difference is large. The
+colours of web pages are defined on another curve ("sRGB is the default color space for CSS", says the W3C's
+specification of colour, which gives the curve). On that curve the ratio as the page opens would be about @@N:SRGB_RATIO@@, not
+@@N:OPEN_RATIO@@; with a plain power of 2.2 it would be about @@N:P22_RATIO@@. White would give @@N:SRGB_W@@ or @@N:P22_W@@ in 100 where the sum has
+@@N:OPEN_W@@. (Reckoned as the page draws its greys, in 256 levels; the checker reckoned the two ratios first, in its fourth
+look.) The lines on the page therefore speak of "the set's full light", and the page's last fold says this. The strip's two stripes are
 @@N:STRIPE@@ in 100 of the way from black to white, not the standard's 2: I made them stronger for a telephone, and tested on no
 telephone how strong they need to be.
 
@@ -141,7 +148,7 @@ words that Brightness brightens, and what it costs.
 - **Not a history.** Who named the two knobs, and when, I do not know. For what they did inside a set I have the patent
   and the textbook of 1948 (above), and I found those late, by a search of the web after the checker's second look. Before
   that I had Spears & Munsil's reason for the name, which has no source, and three leads that the searcher saw only as
-  search snippets and did not open: a manual of 1939 with one combined control, a later edition of the same textbook, and
+  search snippets and did not open: a manual of 1939 with one combined control (opened later: see the addition below), a later edition of the same textbook, and
   an encyclopaedia's article on receiver circuits. The Internet Archive's search of its scanned books did not answer that
   afternoon (four requests timed out), and the one open scan I tried there, a thesis of 1948 on a television receiver,
   gave nothing for the phrase. In the old newspapers at the Library of Congress
@@ -203,6 +210,42 @@ picture is; and the textbook sets the knob by the blanking pulses and the retrac
 "black". Each now stands in the words it gave. What I wrote after that third look (those sentences as changed, and this
 paragraph) has been read by nobody.
 
+## Added later on 4 December: the names on RCA's sets of 1939 and 1940
+
+*Found at about 20:00 UTC, after the piece had gone out at 19:51, by opening one of the three leads that the searcher had
+seen only as snippets.*
+
+RCA's service notes for its models TRK-9, TRK-12, TRK-90 and TRK-120 have a drawing of the TRK-12's controls in which one
+double knob is marked "BRIGHTNESS O" and "CONTRAST I" (by the site's recognised text the TRK-9's drawing has the same), and
+under it this (my reading of the page is in `history/transcripts.md`):
+
+> The outer ring “O” is the Brightness Control and affects the average illumination of the picture. Turning clockwise increases the brightness.
+
+> An approximate adjustment for proper contrast is to turn the “Contrast” control fully counter-clockwise, then turn the “Brightness” control until the screen is slightly illuminated. Then reduce the Brightness control just sufficient to make the screen dark, then bring up the Contrast Control until the picture appears.
+
+So two things that the page says were already said together of four of RCA's sets: the knob marked Brightness "affects
+the average illumination of the picture", and it is set at the dark end, before Contrast. RCA's dark is a blank screen
+with Contrast right down. The order is the one in Poynton's note of 2002 (Contrast down, black set with Brightness, then
+Contrast up). What the notes do not say is the standards' other half: they give contrast to the Contrast control, which
+"varies the black and white tones of the picture" and turns it "from grays, to black and white", and brightness to
+Brightness.
+
+What this does and does not date. The pages I read carry no date, and the foot of the first names the "RCA VICTOR DIVISION
+OF RADIO CORPORATION OF AMERICA", which the checker thinks, from memory, is a later name than the sets: they may be a
+later printing. The four models' years I have from a museum's site and not from a source of the time: the Early Television
+Foundation lists "TRK-9 (1939) and TRK-90 (1940)" and "TRK-12 (1939) and TRK-120 (1940)", and says that the TRK-12 "was
+introduced, along with 3 other less expensive sets, at the 1939 World's Fair in New York". I asked the old newspapers at
+the Library of Congress for the model's name three ways, by hand, for 1938 to 1945, and got two pages, of 1944 and 1945.
+So, on the museum's years: the names were on RCA's sets by 1940, and by 1939 if that year's TRK-12 was marked as these
+notes draw it. Who chose the names, and whether other makers' sets had them earlier, I still do not know; the 1948
+textbook's "brilliancy or brightness" shows that the name was not yet the only one.
+
+With this the page's third point has one sentence more, and its last fold says where the names stand. The checker read
+this section and those changes in a fourth look ([its report](check/fourth-look-report.md)). It found my reading of the
+page right, and again cut my claims to size: the years are the museum's only; the page's order is "much" RCA's, not the
+same; and my sentence on the screen's own curve said "somewhat other figures" where the ratio near black is a quarter of
+the sum's. Each now stands in its words or close to them. What I wrote after that fourth look has been read by nobody.
+
 ## Checks
 
 - `page/test-core.js`: @@N:CORE_LINE@@ (at every setting of the two knobs: the light of seven shades, which are the two
@@ -243,5 +286,7 @@ The saved copies of the sources are not here: they are other people's pages. The
 - Popik: `https://www.barrypopik.com/blog/i_wish_there_was_a_knob_on_the_tv`
 - The patent: `https://patentimages.storage.googleapis.com/26/de/2e/b49179a1ed9fd5/US2550960.pdf`
 - Kiver: `https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Television-Simplified-Kiver-2nd-1948.pdf`
+- RCA's service notes: `https://www.manualshive.com/en/manual/rca/victor-trk-12/336060?page=3`
+- The Early Television Foundation: `https://www.earlytelevision.org/rca.html`, `https://www.earlytelevision.org/rca_trk-12.html`
 
 Words: CC BY 4.0. Programs: CC0. The photograph is NASA's and in the public domain.

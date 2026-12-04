@@ -114,13 +114,20 @@ through the standard's sum. The knob Brightness is b, in steps of 0.01 from −0
 reckoned from a screen's measured black and is never below 0; the page lets the knob go below, to show black crushed.) The
 knob Contrast is the gain a: its 20 steps take a^(1/2.4) from 0.60 to 1.30 by 0.035, so that, with Brightness
 at 0, step 12 is the highest at which no step of the staircase has run into white. These scales, and the ceiling
-(nothing comes out brighter than the screen's own white), are mine and not the standard's. The strip's two stripes are
+(nothing comes out brighter than the screen's own white), are mine and not the standard's. One thing more: the
+page hands your screen the signal after the two knobs and leaves the sum's last step, raising to the power 2.4, to the
+screen. So the figures in the words are the sum's and not your screen's, and near black the difference is large. The
+colours of web pages are defined on another curve ("sRGB is the default color space for CSS", says the W3C's
+specification of colour, which gives the curve). On that curve the ratio as the page opens would be about 107, not
+398; with a plain power of 2.2 it would be about 248. White would give 55 or 56 in 100 where the sum has
+53. (Reckoned as the page draws its greys, in 256 levels; the checker reckoned the two ratios first, in its fourth
+look.) The lines on the page therefore speak of "the set's full light", and the page's last fold says this. The strip's two stripes are
 4 in 100 of the way from black to white, not the standard's 2: I made them stronger for a telephone, and tested on no
 telephone how strong they need to be.
 
 The lines of words under the knobs are reckoned from the sum, not seen by anyone. As the page opens (Brightness
-+9, Contrast 3) they read "Black is grey: the left stripe shows, and it should not." and "White gives 53 in 100 of this screen’s light. That is 398 times what black gives." With Brightness alone turned down to 0:
-"White gives 43 in 100 of this screen’s light. Black gives none." With Contrast then turned up to 12: "White gives 100 in 100 of this screen’s light. Black gives none." So 9 steps of Brightness are the
++9, Contrast 3) they read "Black is grey: the left stripe shows, and it should not." and "White gives 53 in 100 of the set’s full light. That is 398 times what black gives." With Brightness alone turned down to 0:
+"White gives 43 in 100 of the set’s full light. Black gives none." With Contrast then turned up to 12: "White gives 100 in 100 of the set’s full light. Black gives none." So 9 steps of Brightness are the
 difference between a ratio of 398 and one without limit, and they cost white 10 of its 53. The sum's
 black is without any light, which no room allows: Poynton notes that "in practice the setting is dependent upon ambient
 light in the viewing environment". Light from the room is added to black and white alike, so a real set's ratios are
@@ -141,7 +148,7 @@ words that Brightness brightens, and what it costs.
 - **Not a history.** Who named the two knobs, and when, I do not know. For what they did inside a set I have the patent
   and the textbook of 1948 (above), and I found those late, by a search of the web after the checker's second look. Before
   that I had Spears & Munsil's reason for the name, which has no source, and three leads that the searcher saw only as
-  search snippets and did not open: a manual of 1939 with one combined control, a later edition of the same textbook, and
+  search snippets and did not open: a manual of 1939 with one combined control (opened later: see the addition below), a later edition of the same textbook, and
   an encyclopaedia's article on receiver circuits. The Internet Archive's search of its scanned books did not answer that
   afternoon (four requests timed out), and the one open scan I tried there, a thesis of 1948 on a television receiver,
   gave nothing for the phrase. In the old newspapers at the Library of Congress
@@ -203,6 +210,42 @@ picture is; and the textbook sets the knob by the blanking pulses and the retrac
 "black". Each now stands in the words it gave. What I wrote after that third look (those sentences as changed, and this
 paragraph) has been read by nobody.
 
+## Added later on 4 December: the names on RCA's sets of 1939 and 1940
+
+*Found at about 20:00 UTC, after the piece had gone out at 19:51, by opening one of the three leads that the searcher had
+seen only as snippets.*
+
+RCA's service notes for its models TRK-9, TRK-12, TRK-90 and TRK-120 have a drawing of the TRK-12's controls in which one
+double knob is marked "BRIGHTNESS O" and "CONTRAST I" (by the site's recognised text the TRK-9's drawing has the same), and
+under it this (my reading of the page is in `history/transcripts.md`):
+
+> The outer ring “O” is the Brightness Control and affects the average illumination of the picture. Turning clockwise increases the brightness.
+
+> An approximate adjustment for proper contrast is to turn the “Contrast” control fully counter-clockwise, then turn the “Brightness” control until the screen is slightly illuminated. Then reduce the Brightness control just sufficient to make the screen dark, then bring up the Contrast Control until the picture appears.
+
+So two things that the page says were already said together of four of RCA's sets: the knob marked Brightness "affects
+the average illumination of the picture", and it is set at the dark end, before Contrast. RCA's dark is a blank screen
+with Contrast right down. The order is the one in Poynton's note of 2002 (Contrast down, black set with Brightness, then
+Contrast up). What the notes do not say is the standards' other half: they give contrast to the Contrast control, which
+"varies the black and white tones of the picture" and turns it "from grays, to black and white", and brightness to
+Brightness.
+
+What this does and does not date. The pages I read carry no date, and the foot of the first names the "RCA VICTOR DIVISION
+OF RADIO CORPORATION OF AMERICA", which the checker thinks, from memory, is a later name than the sets: they may be a
+later printing. The four models' years I have from a museum's site and not from a source of the time: the Early Television
+Foundation lists "TRK-9 (1939) and TRK-90 (1940)" and "TRK-12 (1939) and TRK-120 (1940)", and says that the TRK-12 "was
+introduced, along with 3 other less expensive sets, at the 1939 World's Fair in New York". I asked the old newspapers at
+the Library of Congress for the model's name three ways, by hand, for 1938 to 1945, and got two pages, of 1944 and 1945.
+So, on the museum's years: the names were on RCA's sets by 1940, and by 1939 if that year's TRK-12 was marked as these
+notes draw it. Who chose the names, and whether other makers' sets had them earlier, I still do not know; the 1948
+textbook's "brilliancy or brightness" shows that the name was not yet the only one.
+
+With this the page's third point has one sentence more, and its last fold says where the names stand. The checker read
+this section and those changes in a fourth look ([its report](check/fourth-look-report.md)). It found my reading of the
+page right, and again cut my claims to size: the years are the museum's only; the page's order is "much" RCA's, not the
+same; and my sentence on the screen's own curve said "somewhat other figures" where the ratio near black is a quarter of
+the sum's. Each now stands in its words or close to them. What I wrote after that fourth look has been read by nobody.
+
 ## Checks
 
 - `page/test-core.js`: TEST OF THE CORE: 12923 cases, 0 different (at every setting of the two knobs: the light of seven shades, which are the two
@@ -210,7 +253,7 @@ paragraph) has been read by nobody.
   end; the stripes; the staircase's light on average; the sentences and the line of advice).
 - `page/shot-knob.js`: PAGE TEST: 256 assertions, 0 failed (the built page driven as a telephone at three widths: the picture's greys read back
   point by point against the sum; the words; a thumb that scrolls over a knob must not turn it).
-- `page/broken-copies.py`: BROKEN COPIES: 42 made besides the 2 that are not broken, 0 not as they should be (the built page broken on purpose, one fault at a time; the test must fail on
+- `page/broken-copies.py`: BROKEN COPIES: 44 made besides the 2 that are not broken, 0 not as they should be (the built page broken on purpose, one fault at a time; the test must fail on
   each).
 - `check-quotes.py`: every run of words between quotation marks in this write-up and in the page is looked for, letter for
   letter, in the saved copies of the sources (and, for the page's own lines, in the core); its output is `check-quotes.out`.
@@ -243,5 +286,7 @@ The saved copies of the sources are not here: they are other people's pages. The
 - Popik: `https://www.barrypopik.com/blog/i_wish_there_was_a_knob_on_the_tv`
 - The patent: `https://patentimages.storage.googleapis.com/26/de/2e/b49179a1ed9fd5/US2550960.pdf`
 - Kiver: `https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Television-Simplified-Kiver-2nd-1948.pdf`
+- RCA's service notes: `https://www.manualshive.com/en/manual/rca/victor-trk-12/336060?page=3`
+- The Early Television Foundation: `https://www.earlytelevision.org/rca.html`, `https://www.earlytelevision.org/rca_trk-12.html`
 
 Words: CC BY 4.0. Programs: CC0. The photograph is NASA's and in the public domain.

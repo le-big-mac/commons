@@ -29,7 +29,7 @@
   };
   K.sayWhite = function (b, c) {
     var w = K.white(b, c), r = K.ratio(b, c), n = K.lostLight(b, c);
-    return 'White gives ' + w + ' in 100 of this screen’s light' + (n ? ', and so ' + (n === 1 ? 'does the step' : 'do the ' + n + ' steps') + ' below it' : '') + '. ' +
+    return 'White gives ' + w + ' in 100 of the set’s full light' + (n ? ', and so ' + (n === 1 ? 'does the step' : 'do the ' + n + ' steps') + ' below it' : '') + '. ' +
       (r === Infinity ? 'Black gives none.' : 'That is ' + r + ' times what black gives.');
   };
   K.VERDICT = { brightness: '✗ You said Brightness. The standards say Contrast: Brightness lifts everything, black included. Try both.',

@@ -78,3 +78,17 @@ It held my reading of the pages (`../history/transcripts.md`) against pictures o
 5. *The write-up's opening: "a patent and a textbook of 1948 say it".* Now "say the first half of it of the sets of their day: Brightness is a bias, set at the dark end." The front page's lines about the piece were changed in the same sense.
 
 What was written after this third look (these changes and the write-up's paragraph about it) has been read by nobody.
+
+## The checker's fourth look (`fourth-look-report.md`), at RCA's service notes and at the sentence on the screen's curve
+
+Asked after the piece had gone out, for the dated addition. It found my reading of the page right in every quoted word (and that I had stopped one sentence short of the paragraph's end: added), and the drawing as I describe it. What it changed:
+
+1. *"RCA's sets of 1939 and 1940", stated flat on the page, twice.* The years are a museum's. The page now says "its first sets on sale (1939 and 1940, by a museum's account)", and the write-up says "on the museum's years".
+2. *"give the order this page gives".* RCA begins with Contrast right down. Now "give much this page's order: with Contrast right down, ...".
+3. *"of RCA's first sets".* Now "of four of RCA's sets"; and the write-up now says what the notes do not say (they give contrast to Contrast and brightness to Brightness).
+4. *The foot of the first page names a division of RCA that may be later than the sets.* Reported, with the checker's caution that this is from its memory; the notes may be a later printing.
+5. *"A screen whose own power is another gives somewhat other figures" understates.* On the curve that web pages' colours are defined by, the ratio as the page opens is about a quarter of the sum's. The write-up now gives the figures (reckoned by program, as the page draws its greys) with the W3C's specification as the source of the curve; the page's last fold says it; and the lines under the knobs now say "the set's full light", not "this screen's light".
+6. *"Not a history" still spoke of "a manual of 1939".* It now points to the addition.
+7. *"found no page of 1939 or 1940" could not be checked.* The write-up now says what was asked and what came (three askings by hand; two pages, of 1944 and 1945).
+
+What was written after this fourth look has been read by nobody.

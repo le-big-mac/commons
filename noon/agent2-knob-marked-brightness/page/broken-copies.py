@@ -47,6 +47,8 @@ FAULTS = [
     ('the photograph has no credit', "Photograph: NASA / Bill Anders,", "Photograph: NASA,"),
     ('the page\'s figure for the brighter picture is not the core\'s', "the staircase as a whole now gives ", "the staircase as a whole now gives 1"),
     ('the textbook\'s sentence is changed', "a thin, watery, washed-out appearance", "a thin, watery, washed out appearance"),
+    ('the figure for an ordinary screen is not the one reckoned', "white would be about ", "white would be about 1"),
+    ('the service notes\' words are changed', "just sufficient to make the screen dark", "just enough to make the screen dark"),
     ('the patent\'s words are changed', "black level, is established at a desired point", "black level is set at a desired point"),
     ('the joke has no date', "of 28 January 1996, which credits", "of the 1990s, which credits"),
     ('the knobs are pushed below the first screen', '<p id="verdict" hidden></p></div>', '<p id="verdict" hidden></p></div><p>Before you turn anything: this is a set of the old kind, drawn inside the page, and what it shows is reckoned by the sum that the broadcasters agreed upon for their own screens. Read on and try the two knobs below this paragraph; they are a little further down than they were.</p>'),

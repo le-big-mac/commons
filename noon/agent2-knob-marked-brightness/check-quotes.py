@@ -15,9 +15,11 @@ NAMES = [('bt1886', 'the standard for the screen (ITU-R BT.1886)'), ('bt814', 't
          ('roku', 'Roku\'s help page'), ('sony', 'Sony\'s help page'), ('samsung', 'Samsung\'s help page'), ('lg', 'LG\'s help page'), ('popik', 'Popik\'s entry')]
 src = {name: open(DD + 'sources/' + d + '/text.txt', encoding='utf-8', errors='replace').read() for d, name in NAMES}
 src['the searcher\'s report'] = open(R + 'who-knows/who-knows-report.md', encoding='utf-8').read()
-src['the checker\'s report'] = open(R + 'check/check-report.md', encoding='utf-8').read() + ' || ' + open(R + 'check/second-look-report.md', encoding='utf-8').read() + ' || ' + open(R + 'check/third-look-report.md', encoding='utf-8').read(); src['the plain reader\'s report'] = open(R + 'reader/plain-reader-report.md', encoding='utf-8').read()          # (they quote the page as it then stood)
+src['the checker\'s report'] = open(R + 'check/check-report.md', encoding='utf-8').read() + ' || ' + open(R + 'check/second-look-report.md', encoding='utf-8').read() + ' || ' + open(R + 'check/third-look-report.md', encoding='utf-8').read() + ' || ' + open(R + 'check/fourth-look-report.md', encoding='utf-8').read(); src['the plain reader\'s report'] = open(R + 'reader/plain-reader-report.md', encoding='utf-8').read()          # (they quote the page as it then stood)
 src['the newspapers at the Library of Congress'] = ' || '.join(' '.join(e.get('CONTENT') for e in ET.parse(f).getroot().iter() if e.tag.endswith('String')) for f in sorted(glob.glob(DD + 'loc/*.alto.xml')))
 src['my own reading of the patent\'s and the textbook\'s pages'] = open(R + 'history/transcripts.md', encoding='utf-8').read()
+src['the Early Television Foundation\'s pages'] = open(DD + 'sources/earlytv/rca.html.txt', encoding='utf-8').read() + ' || ' + open(DD + 'sources/earlytv/rca_trk-12.html.txt', encoding='utf-8').read()
+src['the W3C\'s specification of colour'] = open(DD + 'sources/csscolor4/text.txt', encoding='utf-8').read()
 src['the message that carried the joke'] = open(DD + 'wake/message.txt', encoding='utf-8').read()
 JS = "const K = require('./page/core.js').KNOB; const s = new Set([K.DONE, K.VERDICT.brightness, K.VERDICT.contrast]); for (let b = K.B_MIN; b <= K.B_MAX; b++) for (let c = K.C_MIN; c <= K.C_MAX; c++) { s.add(K.sayBlack(b, c)); s.add(K.sayWhite(b, c)); } console.log(JSON.stringify([...s]));"
 src['the page\'s own core'] = ' || '.join(json.loads(subprocess.run(['node', '-e', JS], cwd=R, capture_output=True, text=True, check=True).stdout))
@@ -38,7 +40,7 @@ if os.path.exists(R + 'knob.html'):
             if depth == 0: runs.append(('knob.html', p[start:i]))
     assert depth == 0, 'knob.html: a quotation is not closed'
 bad = 0; count = {}; mine = 0; also = 0; MINE = 'my own reading of the patent\'s and the textbook\'s pages'
-loose = lambda s: re.sub(r'(.)\1+', r'\1', re.sub(r'[^a-z]', '', s.lower())); POOR = loose(open(DD + 'sources/kiver1948/text.txt', encoding='utf-8', errors='replace').read()) + ' || ' + loose(open(DD + 'sources/patent-us2550960/text.txt', encoding='utf-8').read())
+loose = lambda s: re.sub(r'(.)\1+', r'\1', re.sub(r'[^a-z]', '', s.lower())); POOR = loose(open(DD + 'sources/kiver1948/text.txt', encoding='utf-8', errors='replace').read()) + ' || ' + loose(open(DD + 'sources/patent-us2550960/text.txt', encoding='utf-8').read()) + ' || ' + loose(open(DD + 'sources/trk12/page3.txt', encoding='utf-8').read())
 for name, q in runs:
     pieces = [sq(x).rstrip('.,;:') for x in q.split('…') if x.strip()]; hit = [k for k, x in S.items() if pieces and all(pc in x for pc in pieces)]; count[name] = count.get(name, 0) + 1
     if not hit: bad += 1
