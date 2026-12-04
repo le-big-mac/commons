@@ -118,6 +118,14 @@ has(AB3, "Westminster's twelve           3112 of 3160 (98.5); 1704 of 1969 (86.5
     "And in the 1611 text where the Bishops' has another word 923; another word where the Bishops' has And 313")
 assert 1704 / 1969 > 0.865 and 142 / 188 > 0.755 and 555 / 569 > 0.975 and 3112 / 3160 < 0.985          # 87, 76, 98 and 98 when rounded
 has(rd('begin/dry.out'), 'verses of the pairs left out: 1425')
+# ---- the dated section on the second test (words/)
+has(rd('words/out/score_words.out'), "the King James has the Bishops' word in 0.500 of 86 verses on Westminster's side of the line and 0.530 of 83 on Cambridge's")
+has(rd('words/after/after2_words.out'), '2Kgs | 1Chr  (line WC   ): 0.646 of 469 on the first side, 0.334 of 290 on the second')
+has(rd('words/after/after4_words.out'), '2Kgs | 1Chr   line WC     303 of  469 = 0.646     97 of  290 = 0.334   +0.312  p 0.001   the same reviser (Sandys)', 'Num | Deut    inside W    490 of  584 = 0.839    355 of  524 = 0.677   +0.162',
+    'the largest change at a boundary inside a company where the reviser changes: Num | Deut, 0.839 to 0.677 (+0.162); at the Westminster line +0.312', "Westminster's books: all markers 236 of 402 = 0.587; without children/sons 185 of 293 = 0.631",
+    "Cambridge's histories (Chronicles to Esther): all markers 155 of 243 = 0.638; without children/sons 43 of 77 = 0.558", 'the poetry (Job to Song): all markers 83 of 225 = 0.369; without children/sons 72 of 209 = 0.344',
+    "other company and kind: Cambridge's poetry | Oxford's books     83 of 225 = 0.369    49 of 376 = 0.130")
+has(rd('words/out/score_words.out'), 'Song | Isa     line CO     2600  2600      59   +0.076       2.63   0.001', 'M2: HELD')
 RD = {l.split('\t')[0]: l.rstrip('\n').split('\t')[1] for l in open(B + 'readers.tsv', encoding='utf-8') if '\t' in l} if os.path.exists(B + 'readers.tsv') else {}
 for tag, text in (('<!--LINES1-->', '\n'.join(L1)), ('<!--LINES2-->', '\n'.join(L2)), ('<!--PAIRBOOKS-->', '\n'.join(pb)), ('<!--BOOKTABLE-->', '\n'.join(bt)), ('<!--ALT-->', html.escape(ALT, quote=True)), ('<!--READERS-->', RD.get('READERS', '')), ('<!--PRIORFOLD-->', RD.get('PRIORFOLD', '')), ('<!--PRIORSHORT-->', RD.get('PRIORSHORT', ''))):
     assert s.count(tag) == 1, tag; s = s.replace(tag, text)
