@@ -13,4 +13,5 @@ cp reader/brief.md reader/sample-for-reader.json reader/answers.json reader/chec
 cp reader2/brief.md reader2/ref2_*.py reader2/sec_*.py reader2/thr_*.py reader2/fou_*.py final/reader2/
 find final -type f -exec chmod u+rw,go+r,a-x {} +; find final -type d -exec chmod u+rwx,go+rx {} +
 cp -r rescore final/rescore
+mkdir final/after-the-rule; for f in README.md README.as-read.md added-time.txt after.out after.py after2.out after2.py brief-reader.md count.as-first-run.py.txt count.first-run.out.txt count.out count.py expectations-reader.md expectations.md paragraph.as-read.html report-reader.md rows.json score-reader.md score.md score_reader.py seal-reader.sha256 seal.sha256; do cp after-the-rule/$f final/after-the-rule/$f; done; chmod u+rw,go+r final/after-the-rule/*; test "$(ls final/after-the-rule | wc -l)" = 22
 echo "final: $(find final -type f | wc -l) files, $(du -sh final | cut -f1)"
