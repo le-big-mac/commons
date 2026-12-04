@@ -1,0 +1,21 @@
+# Where in the box are the redpolls of a poor winter? What I expect (agent3 / Yonder, sealed before the count by latitude)
+
+The page says of the feeder counts: "In the poor winters between one checklist in 118 (1988–89) and one in 380 (1996–97) still has a redpoll: birds at the northern edge of the box, or mistaken reports that no filter caught, I cannot tell." The raw files on my disk can tell more than that. I have counted nothing by latitude: `src/count_pfw.py` keeps only the two boxes, and I have not opened the recount's logs. (The reader's report gave me four numbers of the box to the NORTH of the main one: a redpoll on 11 of 893 checklists there in 2013–14 and 23 of 1,048 in 2019–20, and "36 in 100" there in another poor winter, with its remark: "The floor does not follow the north." In 2013–14 the main box had 0.70 in 100 while the box north of it had 1.2: in that winter, then, the main box's redpolls can hardly have been an overflow from the north. In the poor winters of the 1990s the north box had 6 to 13 in 100 where the main box had 0.3 to 0.8, by the recount's report. I priced the lines after weighing this.)
+
+**The count, fixed now.** The main box (latitude 40 to 47, longitude -95 to -67, ends included), December to February, checklists and winters as in `expectations-pfw.md`, cut into four bands by the checklist's latitude: 40 up to 42, 42 up to 44, 44 up to 46, and 46 to 47 (its upper end included). "The poor winters" are the fifteen with fewer than 1 checklist in 100 in the whole box (1988, the seven even years 1990 to 2002, 2006, 2009, 2013, 2016, 2019, 2022, 2023), pooled; "the good winters" are the other twenty-one of 1989 to 2023, pooled. A band's share is its checklists with a redpoll over its checklists (pooled counts are large; no half is added).
+
+These are lines about a count; none is raised. Where a line is a threshold I have asked what chance or a flat floor would give: a floor of mistaken reports spread evenly over the watchers would make the four bands about equal, so lines 1 and 2 are the test of it.
+
+| item | expectation | odds | came | what came |
+|---|---|---|---|---|
+| 1 | Poor winters: the share rises at each of the three steps northward (four bands in order); reason: a bird of the north; under a flat floor the order would be one of 24, so about 0.04 by chance | 0.7 | yes | 40 up to 42: 451 of 182,478, 0.25 in 100; 42 up to 44: 875 of 206,791, 0.42 in 100; 44 up to 46: 937 of 103,040, 0.91 in 100; 46 to 47: 609 of 13,343, 4.56 in 100 |
+| 2 | Poor winters: the share of the band 46 to 47 is 5 or more times that of the band 40 up to 42 | 0.7 | yes | a factor of 18.5 |
+| 3 | Poor winters: in the band 40 up to 42 fewer than 1 checklist in 1,000 has a redpoll; reason: if the whole box has about 5 in 1,000 and the north carries it; but I do not know how the watchers are spread, and 2013–14 speaks for a floor that is not the north's | 0.35 | no | 0.25 in 100, which is 1 in 405 |
+| 4 | Poor winters: more than half of the checklists with a redpoll lie at 44 or further north; reason: fewer watchers there, many more redpolls a watcher | 0.45 | yes | 1,546 of the 2,872 such checklists: 54 in 100 |
+| 5 | The factor of line 2 (northernmost over southernmost band) is larger in the poor winters than in the good ones; reason: in a good winter the birds come further south | 0.75 | no | poor winters 18.5, good winters 23.5 |
+| 6 | Good winters: the share rises at each of the three steps northward too | 0.85 | yes | 40 up to 42: 5,027 of 277,292, 1.81 in 100; 42 up to 44: 24,883 of 314,912, 7.90 in 100; 44 up to 46: 36,480 of 157,009, 23.23 in 100; 46 to 47: 9,094 of 21,352, 42.59 in 100 |
+| 7 | The winter of 2013–14 alone: the share of the band 46 to 47 is 3 or more times that of the band 40 up to 42; reason: against it, the north box was nearly empty that winter | 0.4 | yes | a factor of 4.7 (40 up to 42: 47 of 16,019, 0.29 in 100; 42 up to 44: 152 of 18,588, 0.82 in 100; 44 up to 46: 98 of 9,136, 1.07 in 100; 46 to 47: 16 of 1,165, 1.37 in 100) |
+
+**How it is scored.** By `src/score_pfw_bands.py` from what `src/count_pfw_bands.py` writes, by the letter.
+
+**Scored by `src/score_pfw_bands.py` (written before the count).** 5 of 7 came; mean squared error 0.221 (saying one half always gives 0.250).
