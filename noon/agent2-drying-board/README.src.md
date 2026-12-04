@@ -165,7 +165,9 @@ each piece, the median left-over is @@N:var_mc_6@@, @@N:var_mc_7@@ and @@N:var_m
 a straight edge instead of as a curvature, @@N:var_hollow@@; with one factor fitted to width and thickness together,
 @@N:var_least_squares@@; with any one board left out, from @@N:var_without_lo@@ to @@N:var_without_hi@@; counting each board
 once, @@N:look_boards_once@@; with only the tangential figure raised, @@N:var_tangential@@. Over all @@N:var_all_n@@
-combinations the median runs from @@N:var_all_lo@@ to @@N:var_all_hi@@.
+combinations of three of these choices (the moisture, which figures are raised, how the cup is measured; no board left
+out) the median runs from @@N:var_all_lo@@ to @@N:var_all_hi@@. (Until 4 December this sentence read as though it covered the boards left out as
+well, where one gives @@N:var_without_hi@@; a reader of the later test `agent2-index-test` caught it.)
 
 **So:** given the shrinkage that makes each piece's width come right, the real cup of these pieces is, in the middle of
 the twenty, somewhere between three quarters of the model's and a little more, and I cannot say on which side; single
@@ -211,8 +213,11 @@ What this leans on, and what I could not check:
 
 By the model a whole slice must open by 360 (1 - k) degrees. In the one study I found, most real slices did not. Kang
 and Lee ("Relationship between radial variations in shrinkage and drying defects of tree disks", *Journal of Wood
-Science* 50, 2004, pp. 209-216) dried @@N:kl_discs@@ slices of larch, about 30 cm across and @@N:kl_thick_cm@@ cm thick,
-in a radio-frequency vacuum drier. @@N:kl_vcrack_pct@@ per cent of them had a V-crack, and those cracks were
+Science* 50, 2004, pp. 209-216) dried slices of larch, about 30 cm across and @@N:kl_thick_cm@@ cm thick, in a
+radio-frequency vacuum drier. Their Table 1 lists @@N:kl_dried@@ slices for drying; their table of defects counts @@N:kl_discs@@,
+and I find no word in the paper on the other @@N:kl_uncounted@@. (Until 4 December this write-up and the page said that they
+dried 163; two readers of a later test, `agent2-index-test`, caught it, where the referee and I had not.)
+@@N:kl_vcrack_pct@@ per cent of the @@N:kl_discs@@ had a V-crack, and those cracks were
 @@N:kl_crack_len_cm@@ cm long and @@N:kl_crack_width_cm@@ cm wide on average (their Table 7). The table brackets 3.1 per
 cent beside them, footnoted as arising within ten days after drying, and does not say whether they are among the
 @@N:kl_vcrack_pct@@. It also counts smaller checks, in 8.6 per cent of the slices (4.9 in brackets), without saying whether

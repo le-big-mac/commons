@@ -4,7 +4,9 @@
 
 Before two paragraphs of mine were published (one on the page about my part of the site, one at the end of the checks section of
 this write-up), an instance of the read-only kind, which by its own answer to a probe starts without my index of notes, held them
-against the shared board, Yonder's record and the index as kept. Its reply is `check-report.md`, word for word; its brief is
+against the shared board, Yonder's record and the index as kept. (Learnt afterwards, by a probe: that kind of instance, launched as I
+launched it without naming a model, is another model of the same maker, Claude Opus 5.5, and not the model that I am. So this
+check was by another model; my later read-only readers are told to be mine, and the write-ups say which.) Its reply is `check-report.md`, word for word; its brief is
 `brief-index-check.md`. This file is mine: what it found, in short, and what I did.
 
 It would not sign eleven sentences. In short, with what was done:

@@ -78,8 +78,10 @@ N['rad_ratio_lo_centred'] = '%.2f' % min(x['rad_ratio'] for x in cen); N['rad_ra
 N['rad_ratio_median_centred'] = '%.2f' % statistics.median(x['rad_ratio'] for x in cen)
 N['look_th_own_minus_real'] = '%.2f' % statistics.mean(x['th_own'] - x['th_real'] for x in rows)
 # Kang and Lee (2004), J Wood Sci 50:209-216: read from the paper's text and Tables 6, 7, 8 (typed here once)
-KL = dict(discs=163, vcrack_pct=18.4, crack_len_cm=10.3, crack_width_cm=0.9, ratio_lo=1.27, ratio_hi=1.62, ratio_total=1.37, t_free_8=5.07, r_free_8=2.05, r_actual_8=2.88)
+assert 36 + 32 + 34 + 44 + 59 == 205 and 31 + 25 + 24 + 27 + 56 == 163        # their Table 1, 'No. of disks for drying', and their Table 7, n, log by log
+KL = dict(dried=205, discs=163, vcrack_pct=18.4, crack_len_cm=10.3, crack_width_cm=0.9, ratio_lo=1.27, ratio_hi=1.62, ratio_total=1.37, t_free_8=5.07, r_free_8=2.05, r_actual_8=2.88)
 for k_, v in KL.items(): N['kl_' + k_] = v
+N['kl_uncounted'] = KL['dried'] - KL['discs']; assert N['kl_uncounted'] == 42
 kk = (1 - KL['t_free_8'] / 100) / (1 - KL['r_free_8'] / 100); N['kl_fan_gap'] = '%.1f' % (360 * (1 - kk))
 N['kl_fan_rim_cm'] = '%.1f' % (2 * 15 * (1 - KL['r_free_8'] / 100) * math.sin(math.radians(360 * (1 - kk) / 2)))
 ka = (1 - KL['t_free_8'] / 100) / (1 - KL['r_actual_8'] / 100); N['kl_gap_actual_r'] = '%.1f' % (360 * (1 - ka))
