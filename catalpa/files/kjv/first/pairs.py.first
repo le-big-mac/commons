@@ -1,0 +1,62 @@
+# Pairs of verses of the Hebrew Bible that say the same thing in nearly the same words, found from the lemmas alone (no English is read).
+# usage: python3 -I pairs.py DATA_DIR OUT_DIR [MINSIM, default 0.75] [MINW, default 6]   -> OUT_DIR/pairs.tsv, OUT_DIR/pairs.out
+# Two verses are a pair when both have MINW words or more, they stand in different chapters, and the longest common subsequence of their lemmas is MINSIM or more of the longer verse.
+# Candidates are verses that share two or more runs of four lemmas (or one run, for short verses). A verse with more than MAXP partners is a formula and is left out with all its pairs.
+import sys, os, re, collections, xml.etree.ElementTree as ET
+DATA, OUT = sys.argv[1], sys.argv[2]; MINSIM = float(sys.argv[3]) if len(sys.argv) > 3 else 0.75; MINW = int(sys.argv[4]) if len(sys.argv) > 4 else 6; MAXP = 6
+NS = '{http://www.bibletechnologies.net/2003/OSIS/namespace}'
+BOOKS = 'Gen Exod Lev Num Deut Josh Judg Ruth 1Sam 2Sam 1Kgs 2Kgs 1Chr 2Chr Ezra Neh Esth Job Ps Prov Eccl Song Isa Jer Lam Ezek Dan Hos Joel Amos Obad Jonah Mic Nah Hab Zeph Hag Zech Mal'.split()
+vm = {}; partial = set()
+for v in ET.parse(f'{DATA}/VerseMap.xml').getroot().iter('{http://www.APTBibleTools.com/namespace}verse'):
+    if v.get('type') == 'full': vm[v.get('wlc')] = v.get('kjv')
+    else: partial.add(v.get('wlc'))
+V = []          # (book, chapter, verse) in the King James numbering, lemmas, parsings
+for b in BOOKS:
+    for v in ET.parse(f'{DATA}/{b}.xml').getroot().iter(NS + 'verse'):
+        ref = v.get('osisID')
+        if ref in partial: continue
+        kb, kc, kv = vm.get(ref, ref).split('.'); ws = [(re.sub(r'\s+', '', w.get('lemma') or ''), w.get('morph') or '') for w in v if w.tag == NS + 'w']
+        if len(ws) >= MINW: V.append(((kb, int(kc), int(kv)), [l for l, m in ws], [m for l, m in ws]))
+idx = collections.defaultdict(list)
+for i, (ref, lem, mor) in enumerate(V):
+    for g in set(tuple(lem[k:k + 4]) for k in range(len(lem) - 3)): idx[g].append(i)
+cand = collections.Counter()
+for g, lst in idx.items():
+    if len(lst) > 60: continue                                  # a run of four lemmas found in more than sixty verses is a commonplace, not a parallel
+    for a in range(len(lst)):
+        for b in range(a + 1, len(lst)): cand[(lst[a], lst[b])] += 1
+def lcs(x, y):
+    prev = [0] * (len(y) + 1)
+    for a in x:
+        cur = [0]
+        for j, b in enumerate(y): cur.append(prev[j] + 1 if a == b else max(prev[j + 1], cur[j]))
+        prev = cur
+    return prev[-1]
+pairs = []
+for (i, j), n in cand.items():
+    (r1, l1, m1), (r2, l2, m2) = V[i], V[j]
+    if (r1[0], r1[1]) == (r2[0], r2[1]): continue
+    if n < 2 and max(len(l1), len(l2)) > 7: continue
+    s = lcs(l1, l2) / max(len(l1), len(l2))
+    if s >= MINSIM: pairs.append((i, j, s, l1 == l2, l1 == l2 and m1 == m2))
+deg = collections.Counter()
+for i, j, *_ in pairs: deg[i] += 1; deg[j] += 1
+formula = {i for i, d in deg.items() if d > MAXP}; kept = [p for p in pairs if p[0] not in formula and p[1] not in formula]
+W = set(BOOKS[:12]); C = set(BOOKS[12:22]); co = lambda b: 'W' if b in W else 'C' if b in C else 'O'
+BISH = {}
+for name, bs in (('Parker', 'Gen Exod'), ('Pierson', 'Lev Num Job Prov'), ('Alley', 'Deut'), ('Davies', 'Josh Judg Ruth 1Sam 2Sam'), ('Sandys', '1Kgs 2Kgs 1Chr 2Chr'), ('unnamed (Ezra, Nehemiah, Esther)', 'Ezra Neh Esth'),
+                 ('T.B. (Psalms)', 'Ps'), ('Perne', 'Eccl Song'), ('Horne', 'Isa Jer Lam'), ('Bentham', 'Ezek Dan'), ('Grindal', 'Hos Joel Amos Obad Jonah Mic Nah Hab Zeph Hag Zech Mal')):
+    for b in bs.split(): BISH[b] = name
+with open(f'{OUT}/pairs.tsv', 'w') as f:
+    f.write('book1\tch1\tv1\tbook2\tch2\tv2\twords1\twords2\tsim\tsame_lemmas\tsame_forms\tkjv1\tkjv2\tbish1\tbish2\n')
+    for i, j, s, e1, e2 in sorted(kept, key=lambda p: (BOOKS.index(V[p[0]][0][0]), V[p[0]][0][1], V[p[0]][0][2])):
+        (r1, l1, m1), (r2, l2, m2) = V[i], V[j]; f.write('\t'.join(str(x) for x in (*r1, *r2, len(l1), len(l2), f'{s:.3f}', int(e1), int(e2), co(r1[0]), co(r2[0]), BISH[r1[0]], BISH[r2[0]])) + '\n')
+out = [f'verses with {MINW} words or more: {len(V)}; pairs at {MINSIM} or more: {len(pairs)}; verses with more than {MAXP} partners, left out as formulas: {len(formula)}; pairs kept: {len(kept)}']
+cl = collections.Counter(); cells = collections.Counter(); bk = collections.Counter(); ident = collections.Counter(); clusters = collections.defaultdict(set)
+for i, j, s, e1, e2 in kept:
+    r1, r2 = V[i][0], V[j][0]; k = 'same company' if co(r1[0]) == co(r2[0]) else 'different companies'; b = 'same reviser' if BISH[r1[0]] == BISH[r2[0]] else 'different revisers'
+    cells[(k, b)] += 1; bk[tuple(sorted((r1[0], r2[0]), key=BOOKS.index))] += 1; ident[k] += e1; clusters[(k, b)].add((r1[0], r1[1], r2[0], r2[1]))
+for (k, b), n in sorted(cells.items()): out.append(f'   King James {k}; Bishops\' {b}: {n} pairs in {len(clusters[(k, b)])} pairs of chapters')
+out.append('   with the very same lemmas: ' + '; '.join(f'{k} {n}' for k, n in ident.items()))
+out.append('   by pair of books (ten pairs or more): ' + '; '.join(f'{a}-{b} {n}' for (a, b), n in bk.most_common() if n >= 10))
+open(f'{OUT}/pairs.out', 'w').write('\n'.join(out) + '\n'); print('\n'.join(out))
