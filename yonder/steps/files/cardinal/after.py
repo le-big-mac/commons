@@ -157,3 +157,34 @@ for k in S:
 jm2 = {b: [S['Jan']['birds'][b]['M2'][B]['step'], S['Jan']['birds'][b]['M2'][B]['on_even_foot']] for b in out['odd_by_january']}; out3['odd_by_january_M2'] = jm2
 print('   the four that stand on the odd foot by January, with the snow held (step, winters on the even foot of 11): ' + '; '.join('%s %+.2f, %d' % (b, v[0], v[1]) for b, v in jm2.items()))
 out.update(out3); json.dump(out, open(sys.argv[1], 'w'), indent=1)
+
+# ---- after the third reading (4 Dec, evening): the woodpecker's January, January's company, the worth at which 2.4 and 2.4 meet, the halves with the snow alone
+out4 = {}; RBWn = 'red-bellied woodpecker'
+print('23. January alone: the red-bellied woodpecker, and who stands on the even foot (winters of 11; snow and watching held).')
+out4['woodpecker_january'] = {'M2': {s: [S['Jan']['birds'][RBWn]['M2'][s]['step'], S['Jan']['birds'][RBWn]['M2'][s]['on_even_foot']] for s in (C, B)}, 'M3': {s: [SM1['birds'][RBWn]['M3'][s]['step'], SM1['birds'][RBWn]['M3'][s]['on_even_foot']] for s in (C, B)}}
+print('   the woodpecker: snow and watching held %+.2f (%d of 11) from 1997 to 2007, %+.2f (%d of 11) from 2012 to 2022; the temperature held too (eighteen states) %+.2f (%d), %+.2f (%d)' % tuple(x for f in ('M2', 'M3') for s in (C, B) for x in out4['woodpecker_january'][f][s]))
+out4['january_company'] = {b: [S['Jan']['birds'][b]['M2'][C]['on_even_foot'], S['Jan']['birds'][b]['M2'][B]['on_even_foot']] for b in names}
+print('   ' + '; '.join('%s %d then %d' % (b, v[0], v[1]) for b, v in out4['january_company'].items()))
+print('   nine or more of 11 since 2012: ' + ', '.join(b for b, v in out4['january_company'].items() if v[1] >= 9) + ' | before 2008: ' + ', '.join(b for b, v in out4['january_company'].items() if v[0] >= 9))
+print('24. January, the eighteen states: at what worth of a degree the two spans meet; other spans; without the winters of 2021 and 2022.')
+T0, T2 = SM1['birds'][car]['M0']['standing'], SM1['birds'][car]['M2']['standing']; w_in = abs(SM1['birds'][car]['coefficients_M3']['temperature']); cs_c, cs_b = out3['month_temp']['January']['cold'][C][2], out3['month_temp']['January']['cold'][B][2]
+m2c_, m2b_ = out3['month_temp']['January']['M2'][C][0], out3['month_temp']['January']['M2'][B][0]; meet = (m2c_ - m2b_) / (cs_c - cs_b)
+out4['january_worth'] = {'inside': w_in, 'M2': [m2c_, m2b_], 'cold_step': [cs_c, cs_b], 'by_identity': [m2c_ - w_in * cs_c, m2b_ - w_in * cs_b], 'meet_at': meet, 'per_tenth': [0.1 * cs_c, -0.1 * cs_b]}
+print('   a degree inside a winter is worth %.3f; snow held: %.2f and %.2f; the cold\'s step %+.2f and %+.2f degrees; the snow-held step less the worth times the cold\'s step: %.2f and %.2f (the fit gives %.2f and %.2f); the two meet at a worth of %.2f; each tenth of worth takes %.2f from the earlier and adds %.2f to the later' % (w_in, m2c_, m2b_, cs_c, cs_b, m2c_ - w_in * cs_c, m2b_ - w_in * cs_b, out3['month_temp']['January']['M3'][C][0], out3['month_temp']['January']['M3'][B][0], meet, 0.1 * cs_c, -0.1 * cs_b))
+sp = lambda T, a, b: list(stepof(T, a, b))
+out4['january_spans'] = {'M3 1997-2011': sp(T3, 1997, 2011), 'M3 2008-2011': sp(T3, 2008, 2011), 'M2 1997-2014': sp(T2, 1997, 2014), 'M2 2015-2022': sp(T2, 2015, 2022), 'M2 2015-2020': sp(T2, 2015, 2020), 'M3 2015-2020': sp(T3, 2015, 2020),
+                         'M0 2012-2020': sp(T0, 2012, 2020), 'M2 2012-2020': sp(T2, 2012, 2020), 'M3 2012-2020': sp(T3, 2012, 2020), 'M2 2021-2022': sp(T2, 2021, 2022)}
+print('   ' + '; '.join('%s: %+.2f (%d of %d)' % (k, v[0], v[1], v[2]) for k, v in out4['january_spans'].items()))
+v2j = out3['valuations2']['January']; left_over = v2j['step_M0'] - v2j['made']; out4['january_test'] = {'cold_alone': v2j['foretold_since_2012'], 'left_over': left_over, 'with_left_over': v2j['foretold_since_2012'] + left_over, 'came': v2j['came_since_2012']}
+print('   the test since 2012 at the worth to 2011: the cold alone %+.2f; with what that worth leaves of the earlier step (%.2f) %+.2f; came %+.2f' % (v2j['foretold_since_2012'], left_over, v2j['foretold_since_2012'] + left_over, v2j['came_since_2012']))
+print('   a worth not read off the step: the cardinal\'s signed standings (snow held) against the temperature\'s signed standings inside a span:'); out4['inside_span'] = {}
+for a_, b_ in ((1997, 2007), (2012, 2022)):
+    ws = range(a_, b_ + 1); y = [(1 if w % 2 == 0 else -1) * T2[str(w)] for w in ws]; x = [(1 if w % 2 == 0 else -1) * Tt1[str(w)] for w in ws]; bb = slope(x, y); aa = sum(y) / len(y) - bb * sum(x) / len(x); out4['inside_span']['%d-%d' % (a_, b_)] = [-bb, aa]
+    print('      %d to %d: a degree colder worth %.2f; the step at no step of the cold %.2f' % (a_, b_, -bb, aa))
+print('25. The two halves, January, with the snow alone held (M1): winters on the even foot of the 26.'); out4['halves_M1_january'] = []
+for hh in ('A', 'B'):
+    HJ1 = L('half%s-m1' % hh)['birds'][car]['M1']['standing']; out4['halves_M1_january'].append(sum(((HJ1[str(w)] > 0) if w % 2 == 0 else (HJ1[str(w)] < 0)) for w in range(1997, 2023)))
+print('   %d and %d' % tuple(out4['halves_M1_january']))
+print('26. December from 2001 to 2007, the cardinal: sites held %+.2f (%d of 7 on the even foot); snow and watching held %+.2f (%d of 7).' % tuple(x for f in ('M0', 'M2') for x in list(stepof(S['Dec']['birds'][car][f]['standing'], 2001, 2007))[:2]))
+out4['december_2001_2007'] = {f: list(stepof(S['Dec']['birds'][car][f]['standing'], 2001, 2007)) for f in ('M0', 'M2')}
+out.update(out4); json.dump(out, open(sys.argv[1], 'w'), indent=1)
