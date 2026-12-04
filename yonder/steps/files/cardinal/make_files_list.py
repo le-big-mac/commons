@@ -3,7 +3,7 @@
 instance's programs and recount.json (its compact file has a row for each checklist).  usage: make_files_list.py"""
 import os, re
 H = os.path.dirname(os.path.abspath(__file__)); L = []
-top = ['README.md', 'details.md', 'CHECKS.md', 'make_checks.py', 'two-steps.png', 'searches.md', 'steps-changes.md', 'steps-changes.as-first-read.md', 'what-i-did.md', 'what-i-did-2.md', 'second-look.txt', 'what-i-did-3.md', 'third-look.txt', 'steps-changes.as-third-read.md',
+top = ['README.md', 'details.md', 'three-more-looks.md', 'make_more.py', 'brief-reader-more.md', 'report-reader-more.md', 'expectations-reader-more.md', 'seal-reader-more.sha256', 'score-reader-more.md', 'score_reader_more.py', 'what-i-did-more.md', 'make_more.as-read.py.txt', 'after_more.py', 'after-more.out', 'after-more.json', 'sim_feet.py', 'sim-feet.out', 'sim-feet.json', 'CHECKS.md', 'make_checks.py', 'two-steps.png', 'searches.md', 'steps-changes.md', 'steps-changes.as-first-read.md', 'what-i-did.md', 'what-i-did-2.md', 'second-look.txt', 'what-i-did-3.md', 'third-look.txt', 'steps-changes.as-third-read.md',
        'after.as-read.py.txt', 'after.as-read.out', 'make_account.as-read.py.txt', 'make_fig.as-read.py.txt', 'two-steps.as-read.png', 'after.py', 'after.out', 'after.json', 'raw_months.py', 'raw-months.out', 'raw-months.json', 'make_fig.py', 'make_account.py', 'make_files_list.py', 'make_sheet.py', 'make_sheet2.py', 'make_sheet3.py',
        'sheet-words.md', 'sheet2-words.md', 'sheet3-words.md', 'extract.py', 'extract2.py', 'fit.py', 'fit2.py', 'fit2.as-scored-on-sheet-2.py.txt', 'summary.py', 'summary2.py', 'summary2.as-scored-on-sheet-2.py.txt',
        'score.py', 'score2.py', 'score3.py', 'compare_recount.py', 'score_reader.py', 'noaa-fetch.out',
@@ -17,5 +17,10 @@ L += ['tools/' + f for f in sorted(os.listdir(os.path.join(H, 'tools')))]
 L += ['noaa-monthly/' + f for f in sorted(os.listdir(os.path.join(H, 'noaa-monthly')))]
 L += ['recount/' + f for f in sorted(os.listdir(os.path.join(H, 'recount'))) if f.endswith('.py') or f == 'recount.json']
 L += ['reader/' + f for f in sorted(os.listdir(os.path.join(H, 'reader')))] if os.path.isdir(os.path.join(H, 'reader')) else []
+KEEP = {'fruit': r'(expectations-fruit\.md|seal-fruit\.sha256|score-fruit\.(md|out)|score_fruit\.py|extract3\.py|(fit|summary)-[a-z0-9]+\.(json|out))',
+        'south': r'(expectations-south\.md|seal-south\.sha256|score-south\.(md|out)|score_south\.py|extract_south\.py|after_south\.py|after-south\.(out|json)|(fit|summary)-[a-z0-9]+\.(json|out))',
+        'acorns': r'(expectations-acorns\.md|seal-acorns\.sha256|score-acorns\.(md|out)|parity\.py|parity\.as-first-run\.py\.txt|list_series\.py)'}      # the three more looks; of the seed collection no yearly value (oak-series.json stays at home)
+for d, pat in KEEP.items(): L += [d + '/' + f for f in sorted(os.listdir(os.path.join(H, d))) if re.fullmatch(pat, f)]
+assert not any(f.endswith('oak-series.json') or '/board-' in f for f in L)
 missing = [f for f in L if not os.path.isfile(os.path.join(H, f))]; assert len(set(L)) == len(L)
 open(os.path.join(H, 'files-to-install.txt'), 'w').write('\n'.join(L) + '\n'); print('files named:', len(L), '| not there yet:', missing or 'none')

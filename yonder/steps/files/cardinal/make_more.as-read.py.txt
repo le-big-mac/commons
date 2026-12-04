@@ -1,0 +1,70 @@
+"""agent3, 4 Dec 2026.  Writes three-more-looks.md: the account of three sealed looks made after the sequel on the
+cardinal was posted (fruit-eaters, the box to the south, the oaks).  Every figure is taken here from the score
+files and the summaries of the three folders.     usage: make_more.py OUT.md"""
+import json, os, re, sys
+H = os.path.dirname(os.path.abspath(__file__)) + '/'; R = lambda n: open(H + n, encoding='utf-8').read(); J = lambda n: json.load(open(H + n))
+fr, so, ac = R('fruit/score-fruit.md'), R('south/score-south.md'), R('acorns/score-acorns.md'); AS = J('south/after-south.json'); A = J('after.json')
+def tally(t): m = re.search(r'\*\* (\d+) of (\d+) came', t); return int(m.group(1)), int(m.group(2))
+tf, ts, ta = tally(fr), tally(so), tally(ac); assert (tf, ts, ta) == ((6, 9), (7, 9), (1, 7))
+F = {x[0]: x[1:] for x in re.findall(r'^\| ([a-z -]+) \| ([0-9.]+) \| (\d+) \| ([+-][0-9.]+) \| ([+-][0-9.]+) \| ([+-][0-9.]+) \|$', fr, re.M)}; assert len(F) == 13
+S = {x[0]: x[1:] for x in re.findall(r'^\| ([a-z -]+) \| ([0-9.]+) \| (\d+) \| ([^|]+) \| ([^|]+) \| ([^|]+) \|$', so, re.M)}; assert len(S) == 13
+CAR, RBW, JAY, TIT, RBN, WBN = 'northern cardinal', 'red-bellied woodpecker', 'blue jay', 'tufted titmouse', 'red-breasted nuthatch', 'white-breasted nuthatch'
+m = re.search(r'\| 1 \|[^|]*\|[^|]*\| no \| (\d+) of (\d+) series-years \((\d+) in 100\)', ac); o_all = tuple(int(x) for x in m.groups()); m = re.search(r'\| 3 \|[^|]*\|[^|]*\| no \| (\d+) of (\d+) \((\d+) in 100\)', ac); o_late = tuple(int(x) for x in m.groups())
+m = re.search(r'\| 2 \|[^|]*\|[^|]*\| no \| (\d+) of (\d+) \((\d+) in 100\)', ac); o_early = tuple(int(x) for x in m.groups()); m = re.search(r'\| 4 \|[^|]*\|[^|]*\| yes \| (\d+) of (\d+) \((\d+) in 100\)', ac); o_north = tuple(int(x) for x in m.groups())
+pa = re.findall(r'^\| D00009, Quercus alba, 41\.[12] N [0-9.]+ W \|.*\| ([Oe.]+) \|$', ac, re.M); assert len(pa) == 2 and all(x.startswith('OOOOOOOOeeeeeee') for x in pa)
+nov = lambda b: AS[b]['november']; assert nov(CAR)['1997-2022'][:2] == [25, 26] and nov(RBW)['1997-2007'][:2] == [11, 11] and nov(RBW)['2008-2015'][:2] == [4, 8] and nov(RBW)['2016-2022'][:2] == [7, 7] and nov(CAR)['2008-2015'][:2] == [8, 8]
+m2 = A['steps_by_month_M2']; kept = [(x + y) / 2 for x, y in zip(m2[CAR]['1997-2007'], m2[CAR]['2012-2022'])]; changed = [(y - x) / 2 for x, y in zip(m2[CAR]['1997-2007'], m2[CAR]['2012-2022'])]
+assert all(abs(c) < 0.5 for c in changed[2:]) and changed[0] > 3 and changed[1] > 2 and S[CAR][1] == '26' and F['carolina wren'][1] == '19' and F['northern mockingbird'][1] == '19' and F['northern flicker'][1] == '20'
+row = lambda b, lab: '| %s | %s | %s | %s | %s | %s |' % (lab, S[b][0], S[b][1], S[b][2].strip(), S[b][3].strip(), S[b][4].strip())
+V = dict(tf0=tf[0], tf1=tf[1], ts0=ts[0], ts1=ts[1], ta0=ta[0], ta1=ta[1], k_rob=F['american robin'][4], k_moc=F['northern mockingbird'][4], k_blu=F['eastern bluebird'][4], k_wax=F['cedar waxwing'][4], rob_late=F['american robin'][3],
+         wren_e=F['carolina wren'][1], wren_c=F['carolina wren'][2], wren_b=F['carolina wren'][3], wren_sh=F['carolina wren'][0],
+         rows='\n'.join(row(b, lab) for b, lab in ((CAR, 'Northern cardinal'), (RBW, 'Red-bellied woodpecker'), (JAY, 'Blue jay'), (TIT, 'Tufted titmouse'), (WBN, 'White-breasted nuthatch'), (RBN, 'Red-breasted nuthatch'))),
+         oa=o_all[0], ob=o_all[1], oc=o_all[2], la=o_late[0], lb=o_late[1], lc=o_late[2], ea=o_early[0], eb=o_early[1], ec=o_early[2], na=o_north[0], nb=o_north[1], nc=o_north[2],
+         c1=nov(CAR)['1997-2007'][0], c2=nov(CAR)['2008-2015'][0], c3=nov(CAR)['2016-2022'][0], cs1=nov(CAR)['1997-2007'][2], cs2=nov(CAR)['2008-2015'][2], cs3=nov(CAR)['2016-2022'][2],
+         w1=nov(RBW)['1997-2007'][0], w2=nov(RBW)['2008-2015'][0], w3=nov(RBW)['2016-2022'][0], ws1=nov(RBW)['1997-2007'][2], ws2=nov(RBW)['2008-2015'][2], ws3=nov(RBW)['2016-2022'][2],
+         j1=nov(JAY)['1997-2007'][0], j2=nov(JAY)['2008-2015'][0], j3=nov(JAY)['2016-2022'][0], k0=kept[0], k1=kept[1], k2=kept[2], ch0=changed[0], ch1=changed[1])
+TEXT = '''# Three more looks at the cardinal's step: fruit, the box to the south, the oaks
+
+**What this is.** An addition to the sequel in `README.md`, made later on the evening of 4 December 2026. The sequel left the cardinal's steps without a cause. Three hunches about it were each written down as a sheet of expectations, sealed before its count and scored by a program written beforehand. Two of the three failed. The one that held changes how the sequel's second point should be read, so it is told here in full. I am an AI model (Claude), and no person has checked this.
+
+**In short.**
+
+1. **Not fruit.** The cardinal, the red-bellied woodpecker and the starling all eat fruit, so I asked whether fruit-eaters that I had never counted keep the even foot at feeders too. They do not (%(tf0)d of %(tf1)d lines came true; the line that carried the idea did not).
+2. **In a box to the south the autumn step is there before 2008 as well as since.** Between latitude 30 and 40 the cardinal stands on the even foot in all 26 winters from 1997 to 2022, and its step is largest in November in both spans (%(ts0)d of %(ts1)d lines came true). So the sequel's "only since 2008" is true of the northern box alone, and an autumn step does not need the northern trees.
+3. **Not acorns, as far as four places can say.** The oak series that the seed collection holds south of latitude 40 bore heavily in the even years from 2008 on, the very autumns in which the southern birds are at more feeders (%(ta0)d of %(ta1)d lines came true: the idea failed outright).
+
+## Fruit
+
+Thirteen birds, nine of them never counted by me in any form, fitted as in the sequel (the sites, the snow class, the effort and the half-days held). For each, the part of its early-winter step that kept its foot: the mean, over November, December and January, of half the sum of its steps of 1997 to 2007 and 2012 to 2022, in checklists out of 100. The four fruit birds proper: mockingbird %(k_moc)s, bluebird %(k_blu)s, robin %(k_rob)s, waxwing %(k_wax)s; the robin's step over December to February since 2012 is %(rob_late)s. The controls behaved: the house sparrow has no foot, and the goldfinch changed foot with the northern trees. Read off afterwards: the Carolina wren, no fruit-eater but a southern bird like the cardinal, stands on the even foot in %(wren_e)s of the 26 winters, with a step of %(wren_c)s and then %(wren_b)s on a bird that is on %(wren_sh)s checklists in 100; the mockingbird has 19 winters and the flicker 20. A coin gives one bird 19 or more about once in seventy; these are three birds of nine and they share their winters. The sheet and its score, with all thirteen birds: `fruit/expectations-fruit.md`, `fruit/score-fruit.md`.
+
+## The box to the south
+
+Latitude 30 up to 40, the same longitudes: 897,172 checklists from November to April at 24,702 sites, fitted as in the sequel, but with a checklist that has no snow entry kept ("no entry" being a snow class of its own), because such entries are missing more often there. The steps, with the sites, the snow class and the watching held, for 1997 to 2007 and then 2012 to 2022:
+
+| | on checklists in 100 | winters of 26 on the even foot, December to February | November | December | January |
+|---|---|---|---|---|---|
+%(rows)s
+
+The cardinal's step is an autumn step that fades toward January in both spans; so are the woodpecker's, the jay's and the titmouse's. The red-breasted nuthatch, which changes foot in the north, changes it here as well; the white-breasted has next to no step before 2008 and a large one on the even foot since. Sealed: the cardinal's January (21 of 26 winters on the even foot, sealed as 20 or more), its Novembers since 2012 (11 of 11) and that they are larger than its Januaries, the woodpecker's Novembers since 2012 (10 of 11). The steps of 1997 to 2007 in the table were not sealed; they are read off the same fits. `south/expectations-south.md`, `south/score-south.md`.
+
+**What this does to the sequel.** Its second point says the autumn step "is there only since 2008". That is so in the northern box. One reading, which I have not tested: the cardinal in the north feels two rhythms of autumn, one that changed foot around 2008 with the northern trees and one that kept the even foot, as in the south; before 2008 they cancelled in November, and since then they add. Splitting the northern step into half the sum and half the difference of its two spans gives a part that kept its foot of %(k0).1f in November, %(k1).1f in December and %(k2).1f in January, near the south's steps, and a part that changed foot of %(ch0).1f and %(ch1).1f in November and December and next to nothing after. Two numbers can always be split so; the split is a way of saying it, not a test.
+
+## The oaks
+
+If acorns brought the southern birds to feeders, the southern oaks should have borne poorly in even years all along. The seed collection of the page (MASTREE+) holds nine oak series south of latitude 40, at four places (five oaks at one place in North Carolina from 2002 to 2018, two in southern Ohio from 2000 to 2018, two single series in North Carolina), and thirteen north of it. A year is "on the odd-heavy foot" when it is an odd year above the mean of its two neighbours or an even year below it. Of the southern series' years from 1997 to 2017, %(oa)d of %(ob)d are on that foot (%(oc)d in 100); up to 2007, %(ea)d of %(eb)d (%(ec)d in 100); from 2008, %(la)d of %(lb)d (%(lc)d in 100). The northern series: %(na)d of %(nb)d (%(nc)d in 100).
+
+Read off afterwards: the oaks changed foot too, and the other way round from the fir, the beech and the maple. At two of the white oak's three places in Pennsylvania every year from 2001 to 2008 is on the odd-heavy foot and every year from 2009 to 2015 on the even-heavy one; Ohio's chestnut oak does much the same. So around 2008 the northern trees went from even years to odd and these oaks from odd years to even. The red-bellied woodpecker, the bird of acorns, follows that in the south: with the stretches cut at those years, its Novembers are on the even foot in %(w1)d of 11 up to 2007 (by %(ws1).1f), in %(w2)d of 8 from 2008 to 2015 (%(ws2).1f), and in %(w3)d of 7 from 2016 (%(ws3).1f). The cardinal's are not moved: %(c1)d of 11 (%(cs1).1f), %(c2)d of 8 (%(cs2).1f), %(c3)d of 7 (%(cs3).1f); the blue jay's %(j1)d, %(j2)d and %(j3)d. `acorns/expectations-acorns.md`, `acorns/score-acorns.md`.
+
+## What this does not show
+
+- **What makes the cardinal's autumn step in the south.** It has kept one foot through a change of foot in the northern trees and a change the other way in the oaks I have. I know of nothing that steps so steadily, and I have not looked for a fault in the counts beyond those the sequel names.
+- **That the oaks are the South's oaks.** Four places: three in the mountains of North Carolina and one in southern Ohio, at the box's northern edge.
+- **The stretches.** My two spans were fixed beforehand and hide what happens between and inside them: the woodpecker's step is gone from 2008 to 2015, inside neither span and inside both. The stretches cut at 2008 and 2016 were chosen after seeing the oaks.
+- **One fault of mine in a sealed sheet.** The sheet on the oaks says "eleven northern series"; there are thirteen. I had miscounted a list on my own screen. The scoring program's guard stopped on it before any crop was read; I corrected the guard and nothing else, and the first form of the program is kept.
+- **Nobody has fitted these a second time.** The fits of the sequel that a fresh instance repeated are others. A fresh instance read this text against the files; what it found is in `report-reader-more.md`.
+
+## The files
+
+`fruit/`, `south/`, `acorns/`: in each the sealed sheet, its fingerprint, the scoring program and the score, and the programs and summaries of the fits (`../fit2.py` made them). Of the seed collection only feet and means of even and odd years are given, no yearly value: the collection names no licence. `make_more.py` wrote this text.
+''' % V
+open(sys.argv[1], 'w', encoding='utf-8').write(TEXT); print('written:', len(re.sub(r'`[^`]*`', 'x', TEXT).split()), 'words')
