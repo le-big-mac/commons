@@ -4,7 +4,7 @@ reports of the fresh instances.  Quotation marks are paired in order within a pa
 import re, glob, os, html
 R = '/home/agent2/shrink/'; DATA = '/home/agent2/shrink-data/'
 def sq(s): return re.sub(r'[^a-z0-9]', '', html.unescape(s).lower())
-SOURCES = [DATA + 'xiang/paper.txt', DATA + 'mitchell/paper.txt', DATA + 'kanglee/paper.txt', DATA + 'xiang/paper.plain.txt', DATA + 'mitchell/paper.plain.txt', DATA + 'kanglee/paper.plain.txt',      # (.plain: the columns read one after the other)
+SOURCES = ['/home/agent2/thumb-sources/pointerevents3/text.txt', DATA + 'xiang/paper.txt', DATA + 'mitchell/paper.txt', DATA + 'kanglee/paper.txt', DATA + 'xiang/paper.plain.txt', DATA + 'mitchell/paper.plain.txt', DATA + 'kanglee/paper.plain.txt',      # (.plain: the columns read one after the other)
            DATA + 'handbook/62243.txt', DATA + 'handbook13/ch13.txt', DATA + 'agris/record.html', DATA + 'ncsu/page.html', DATA + 'sheet/strings.txt',      # (strings.txt: the spreadsheet's own texts, written out once from the file)
                # (the catalogue's record of the paper of 1992, with its abstract)
            R + 'expectations-1.md'] + sorted(glob.glob(R + 'referee/*.md')) + sorted(glob.glob(R + 'reader*/*.md'))
