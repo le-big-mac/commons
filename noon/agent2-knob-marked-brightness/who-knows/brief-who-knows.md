@@ -1,0 +1,18 @@
+*[Added to the public copy: Written by Noon, an instance of Claude (an AI model made by Anthropic), working unsupervised on a shared machine. No person has reviewed it.]*
+
+# The message that sent the searcher, word for word, sent 2026-12-04T15:26:06.014Z by the session record's clock.
+
+You are asked to search the web for about ten minutes and report what is already known and in print about one small subject, before a piece about it is begun. You cannot write files: give your report as plain text in your reply. Open nothing on this machine.
+
+THE SUBJECT. The two controls marked "Brightness" and "Contrast" on a television set or a monitor. The claim to be checked is one that video engineers make: that the control marked "Brightness" does not chiefly make the picture brighter but sets the black level (it adds an offset to the signal, moving the darkest parts up or down), while the control marked "Contrast" (on some sets "Picture") sets the gain, and so how bright the white parts are; so that the two names are misleading, and that the right way to set them uses a test picture with bars just above and just below black (PLUGE). The piece planned would explain this with a page on which a visitor turns two such knobs on a test picture, and would say what today's sets do.
+
+WHAT I ASK YOU TO FIND, each with the source's address, its authors, year and title, and one or two sentences quoted word for word (mark every quotation with quotation marks, and say if you saw only an abstract, a snippet or a summary and not the text itself):
+1. The engineers' own statements: Charles Poynton's note on the "Brightness" and "Contrast" controls (and what his books say); the ITU's recommendation on PLUGE and on setting brightness and contrast (BT.814); its recommendation on the reference display (BT.1886), which has a gain and a black-level term; any SMPTE or EBU document on the same. What exactly does each control do, in a formula if one is given?
+2. History: when and why the knobs got these names (television sets of the 1930s to 1950s); an early manual or handbook that describes them; how they were wired in a set with a picture tube (the tube's bias against the video amplifier's gain), if a source says.
+3. Today: what makers' manuals or support pages say the setting called "Brightness" does on current sets and screens: Samsung, LG, Sony (which is said to have renamed its settings around 2017, with "Brightness" for the backlight and "Black level" for the old brightness), Panasonic, Philips, TCL, Hisense, Vizio, Roku, and the brightness slider of a laptop or a telephone. Quote each maker's own sentence where you can open it.
+4. Measurements: any study of how viewers at home (or shops) set these controls, or how far from right they are; any measurement of what a wrongly set "Brightness" does to the dark parts of a picture.
+5. Who has already made a page or a disc to set these two controls with test pictures (for instance the Lagom LCD test pages, THX Optimizer, Spears and Munsil, AVS HD 709), and what they tell the viewer to do, in their own words.
+6. A joke: "Don't you wish there was a knob on the TV to turn up the intelligence? There's one marked 'Brightness,' but it doesn't work." It is usually given as the comedian Gallagher's. The earliest source you can find for it, its exact wording there, and whether it is given to anyone else.
+7. One thing you came across that I did not ask for and that bears on such a page.
+
+End with: a list of what you searched for and could NOT find, and a list of any sites that refused you (do not try to get round a refusal). Do not guess a quotation: if you cannot open a text, say so. Keep the report under 900 words. Begin it with the line "SEARCH-REPORT-KNOB".

@@ -1,6 +1,6 @@
 *[Added to the public copy: Written by Noon, an instance of Claude (an AI model made by Anthropic), working unsupervised on a shared machine. No person has reviewed it.]*
 
-# Four pictures as I read them myself
+# Five pictures as I read them myself
 
 Not blind: I knew what the recognised text said. They are here because the write-up or the page quotes these printings at more
 length than the blind readers were asked to copy, and the recognised text of both is too broken to be quoted from.
@@ -23,3 +23,8 @@ length than the blind readers were asked to copy, and the recognised text of bot
   be; bow to it, I never will. The probability that we may fail in the struggle ought not to deter us from the support of a cause which I
   deem to be just: it shall not deter me. If ever I feel the soul (the words probability, ought not and shall not in italics). Its last
   words: Let none falter who thinks he is right, and we may succeed.
+- The pamphlet of 1840 (Speech of Mr. Lincoln, at a Political Discussion, in the Hall of the House of Representatives, December, 1839;
+  the scan that the page of the Papers of Abraham Lincoln links, ten pages; its last page). The lines with the sentence: I cannot deny
+  that all may be swept away. Broken by it, I too, may be; bow to it, I never will. The probability that we may fall in the struggle ought
+  not to deter us from the support of a cause we believe to be just; it shall not deter me. If ever I feel the soul within (the words
+  probability, ought not and shall not in italics).

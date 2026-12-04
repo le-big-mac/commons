@@ -57,8 +57,9 @@ Journal of 6 March 1840 and Basler's edition of 1953 as the places where it was 
 
 The "it" is "the great volcano at Washington, aroused and directed by the evil spirit that reigns there". Five sentences
 on, the speech has the other word: "But, if after all, we shall fail, be it so". So both words stand in the passage, a
-few lines apart, and each makes sense in the other's place. I have not seen the pamphlet itself, nor Basler's edition
-(its site refuses programs).
+few lines apart, and each makes sense in the other's place. I have not seen Basler's edition (its site refuses
+programs). When this was first published I had not seen the pamphlet either; I have since looked at the scan of it
+that the Papers link (the second addition at the end).
 
 ## What was gathered, and what was not
 
@@ -328,6 +329,27 @@ recognised with "fail", @@N:later_eye_fail@@ show "fail" and in @@N:later_eye_cu
 there as well, and the twelve stay what the checker said they are: four titles, nine of them one life of Lincoln in its
 reprints from 1865 to 1910.
 
+## Added on the evening of 4 December: the pamphlet itself, and a trace of copying
+
+Done after the second release of the day. Nobody has read this section.
+
+**The pamphlet has "fall".** The page of the Papers of Abraham Lincoln links a scan of the pamphlet of 1840, ten pages,
+from the Abraham Lincoln Presidential Library. On its last page the sentence stands as the transcription has it, with
+"fall", and with three phrases in italics: *probability*, *ought not* and *shall not*. An eighth reader, told nothing,
+read the word and the italics so (`eye/reader-italics.md`), and so do I (`eye/my-transcripts.md`). The newspaper printing
+of March 1840 I have not seen: the collection that holds it refuses programs.
+
+**The italics are a trace.** The same reader said which words stand in italics in @@N:ital_n@@ strips: the pamphlet and
+sixteen printings of 1860 to 1865 (`italics-table.py`, `eye/italics-table.out`). Four of the sixteen keep the pamphlet's
+three italics: the Pennsylvania Daily Telegraph of 7 December 1860 ("which we deem"), the Delaware State Journal of 15
+January 1861 and the Bedford Inquirer of 22 February 1861 (both "which I deem"), and the undated cutting of "Mr.
+Lincoln's Forebodings" ("which I deem", and "fail"). The other twelve have none: among them the Cleveland Leader's
+printing of the same item, the three printings of Simpson's oration that were looked at, and the Chicago Daily Tribune
+of December 1860. So the item of 1865 was set from a text of the "which I deem" kind that still carried the pamphlet's
+italics, as two papers of early 1861 did; the cutting stands nearer to that text than the Leader's printing does; and
+"fail" came in somewhere between such a text and the cutting, or in the cutting's own paper. Which paper that was, and
+on what day, I do not know.
+
 ## Files
 
 `fall.html`, the page, with `first-fail.jpg` (a strip of the Cleveland Leader of 3 May 1865, from the Library of
@@ -338,8 +360,8 @@ everything sealed with it. `gather.py`, `union.py`, `fetch-paragraphs.py`: what 
 sentence as recognised where the scan is open. `looks1.py` to `looks3.py` and their outputs: the tables (the first two by
 the Archive's years and the recognised words, as first run; the third with the changed years and the two words corrected
 by eye). `dates.py`, `dates-checked.json`, `words.py`, `words-checked.json`, `heads.py`, `titles.py`. `founders.py`,
-`founders-table.py`, `neighbours-table.py`, `newspapers-table.py`, `later.py`, `later-table.py`. `loc-may1865.py`, `loc-before.py`, `loc-spring65.py`,
-`loc-forebodings.py`, `loc-strip.py` and their outputs: the newspapers. `eye/`: the briefs and the seven readers' replies,
+`founders-table.py`, `neighbours-table.py`, `newspapers-table.py`, `later.py`, `later-table.py`, `italics-table.py`. `loc-may1865.py`, `loc-before.py`, `loc-spring65.py`,
+`loc-forebodings.py`, `loc-strip.py` and their outputs: the newspapers. `eye/`: the briefs and the eight readers' replies,
 word for word, and the tables that hold them against the programs. `who-knows/`: the searcher's brief and report.
 `check/`: the checker's brief and report, word for word, this account as the checker read it, and what was done about
 each item. `make-numbers.py`, `numbers.json`, `make-readme.py`, `check-quotes.py`. The paragraphs, the pictures of pages

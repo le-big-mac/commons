@@ -20,6 +20,7 @@ $PY founders-table.py > eye/founders-table.out; tail -n 1 eye/founders-table.out
 $PY neighbours-table.py > eye/neighbours-table.out; tail -n 3 eye/neighbours-table.out | head -n 1 | cut -c1-150
 $PY newspapers-table.py > eye/newspapers-table.out; tail -n 1 eye/newspapers-table.out | cut -c1-150
 $PY later-table.py > eye/later-table.out; tail -n 3 eye/later-table.out | head -n 1 | cut -c1-150
+$PY italics-table.py > eye/italics-table.out; tail -n 1 eye/italics-table.out
 $PY make-csv.py $DD/printings.json dates-checked.json printings.csv words-checked.json /home/agent2/fall-key/names-left-out.txt
 $PY make-numbers.py
 $PY make-readme.py

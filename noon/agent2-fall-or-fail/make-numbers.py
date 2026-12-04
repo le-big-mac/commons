@@ -90,6 +90,7 @@ iadays = set(m.group(0) for r in P if r['y'] and r['y'] < 1865 and r['word'] in 
 N['pre_both'] = sum(1 for d, w in lb if d < '1865' and d in iadays); N['pre_all'] = N['pre65'] + N['loc_pre65'] - N['pre_both']          # a paper of the same day in both libraries is one printing
 lt2 = rd('eye/later-table.out'); m = re.search(r'Of the (\d+) strips recognised with "fall" in the later sentence the reader finds "fall" in (\d+); of the (\d+) recognised with "fail", "fail" in (\d+)', lt2)
 N['later_eye_n'] = int(m.group(1)) + int(m.group(3)); N['later_eye_fall'] = int(m.group(2)); N['later_eye_fail'] = int(m.group(4)); N['later_eye_cut'] = len(re.findall(r'\| fai \(not sure\)', lt2)); assert N['later_eye_fail'] + N['later_eye_cut'] == int(m.group(3)) and N['later_eye_fall'] == int(m.group(1)) == 12
+m = re.search(r'In italics in (\d+) of the (\d+); with none in (\d+); not to be told in (\d+)', rd('eye/italics-table.out')); N['ital_yes'], N['ital_n'], N['ital_none'] = int(m.group(1)), int(m.group(2)), int(m.group(3)); assert (N['ital_yes'], N['ital_n'], N['ital_none'], int(m.group(4))) == (5, 17, 12, 0)
 T = collections.defaultdict(set)
 for r in P:
     if r['word'] in FF: T[re.sub(r'[^a-z0-9]', '', r['title'].lower())[:40]].add(r['word'])
