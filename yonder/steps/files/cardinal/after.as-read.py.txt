@@ -1,0 +1,71 @@
+"""agent3, 4 Dec 2026.  AFTERWARDS: things read off the fits after the three sheets were scored, on which no line
+was sealed.  Every figure that the account of this study gives beside the sealed lines is printed here.
+usage: after.py OUT.json     (run in the study's folder)"""
+import json, sys, re, math
+L = lambda n: json.load(open('summary-%s.json' % n))
+S = {'Nov': L('november'), 'Dec': L('m12'), 'Jan': L('m1'), 'Feb': L('m2'), 'Mar-Apr': L('m34')}; SW = L('winter'); T4 = L('temp4'); F = json.load(open('fit-winter.json'))
+names = list(S['Dec']['birds']); B, C, A = '2012-2022', '1997-2007', '1997-2011'; out = {'steps_by_month_M0': {}, 'even_foot_by_month_M0': {}}
+print('1. Steps by month, sites held (M0), in points of 100 checklists; after them the winters on the even foot.')
+for span in (C, B):
+    n = S['Dec']['birds'][names[0]]['M0'][span]['winters']; print('   %s (%d winters)%s' % (span.replace('-', ' to '), n, ''.join('%9s' % k for k in S)))
+    for b in names:
+        st = [S[k]['birds'][b]['M0'][span]['step'] for k in S]; ft = [S[k]['birds'][b]['M0'][span]['on_even_foot'] for k in S]
+        out['steps_by_month_M0'].setdefault(b, {})[span] = st; out['even_foot_by_month_M0'].setdefault(b, {})[span] = ft
+        print('     %-24s' % b + ''.join('%+9.2f' % v for v in st) + '   |' + ''.join('%4d' % v for v in ft))
+    sn = [S[k]['snow'][span]['step'] for k in S]; out.setdefault('snow_step_by_month', {})[span] = sn; print('     %-24s' % 'snow on the ground' + ''.join('%+9.2f' % v for v in sn))
+    pos = [sum(S[k]['birds'][b]['M0'][span]['step'] > 0 for b in names) for k in S]; out.setdefault('birds_with_step_above_zero', {})[span] = pos; print('     birds of the %d with a step above zero:' % len(names) + ''.join('%4d' % v for v in pos))
+print('2. Birds on the even foot in 9 or more of the 11 winters 2012 to 2022, November alone, M0:', sum(S['Nov']['birds'][b]['M0'][B]['on_even_foot'] >= 9 for b in names), 'of', len(names),
+      '| not:', ', '.join('%s (%d)' % (b, S['Nov']['birds'][b]['M0'][B]['on_even_foot']) for b in names if S['Nov']['birds'][b]['M0'][B]['on_even_foot'] < 9))
+print('   the same under M2 (snow and watching held): step above zero for', sum(S['Nov']['birds'][b]['M2'][B]['step'] > 0 for b in names), 'of', len(names))
+car = 'northern cardinal'
+print('3. The cardinal, standing by winter (M0, points); e marks a winter beginning in an even year.')
+W = list(range(1995, 2023)); out['cardinal_standing'] = {}
+for k in ('Nov', 'Dec', 'Jan', 'Feb'):
+    T = S[k]['birds'][car]['M0']['standing']; out['cardinal_standing'][k] = [T[str(w)] for w in W]; print('   %s ' % k + ' '.join('%s%+.1f' % (str(w)[2:] + ('e' if w % 2 == 0 else ''), T[str(w)]) for w in W))
+def run(k, a, b, foot):                 # winters of a..b on the named foot
+    T = S[k]['birds'][car]['M0']['standing']; return sum((((T[str(w)] > 0) if w % 2 == 0 else (T[str(w)] < 0)) == (foot == 'even')) for w in range(a, b + 1)), b - a + 1
+for k, a, b, foot in (('Nov', 1995, 2000, 'odd'), ('Nov', 2001, 2007, 'even'), ('Nov', 2008, 2022, 'even'), ('Dec', 2008, 2022, 'even'), ('Jan', 1998, 2014, 'even'), ('Jan', 2015, 2022, 'even'), ('Feb', 1998, 2014, 'even'), ('Feb', 2015, 2022, 'even')):
+    r = run(k, a, b, foot); out.setdefault('cardinal_runs', []).append([k, a, b, foot, r[0], r[1]]); print('   %s %d to %d: on the %s foot in %d of %d' % (k, a, b, foot, r[0], r[1]))
+Tw = S['Nov']['birds']['white-breasted nuthatch']['M0']['standing']; wb = sum(((Tw[str(w)] > 0) if w % 2 else (Tw[str(w)] < 0)) for w in range(2001, 2008)); out['nuthatch_november_odd_2001_2007'] = wb
+print('   for comparison, the white-breasted nuthatch in November 2001 to 2007: on the odd foot in %d of 7' % wb)
+print('4. January: the cardinal\'s standing and the snow\'s, winter by winter (M0; the snow\'s is the share of checklists with snow on the ground).')
+Tc = S['Jan']['birds'][car]['M0']['standing']; Ts = S['Jan']['snow']['standing']
+def corr(x, y):
+    mx, my = sum(x) / len(x), sum(y) / len(y); return sum((a - mx) * (b - my) for a, b in zip(x, y)) / math.sqrt(sum((a - mx) ** 2 for a in x) * sum((b - my) ** 2 for b in y))
+for a, b in ((1995, 2011), (2012, 2022)):
+    ws = range(a, b + 1); same = sum((Tc[str(w)] > 0) == (Ts[str(w)] > 0) for w in ws); r = corr([Tc[str(w)] for w in ws], [Ts[str(w)] for w in ws]); out.setdefault('january_cardinal_snow', []).append([a, b, same, len(ws), r])
+    print('   %d to %d: same sign in %d of %d winters; correlation %.2f' % (a, b, same, len(ws), r))
+for k in ('Nov', 'Dec', 'Feb'):
+    Tc2 = S[k]['birds'][car]['M0']['standing']; Ts2 = S[k]['snow']['standing']; print('   for comparison %s: ' % k + '; '.join('%d to %d: same sign in %d of %d, correlation %.2f' % (a, b, sum((Tc2[str(w)] > 0) == (Ts2[str(w)] > 0) for w in range(a, b + 1)), b - a + 1, corr([Tc2[str(w)] for w in range(a, b + 1)], [Ts2[str(w)] for w in range(a, b + 1)])) for a, b in ((1995, 2011), (2012, 2022))))
+print('5. What the snow and the temperature take, December to February, the eighteen states, 1997 to 2011 (steps under M0, M2, M3, M4; then the part of the M0 step that is left under M3).')
+out['left_under_M3'] = {}
+for b in names:
+    st = [T4['birds'][b][m][A]['step'] for m in ('M0', 'M2', 'M3', 'M4')]; left = st[2] / st[0] if st[0] > 0.5 else None; out['left_under_M3'][b] = left
+    print('     %-24s' % b + ''.join('%+8.2f' % v for v in st) + ('   left %.2f' % left if left is not None else '   (no step of half a point under M0)') + '   | temperature %+.3f a degree, deepest snow %+.1f' % (T4['birds'][b]['coefficients_M3']['temperature'], max((float(k.split('=')[1]), v) for k, v in T4['birds'][b]['coefficients_M3'].items() if k.startswith('snow='))[1]))
+print('6. The first sheet\'s fits again: checklists used %d of %d; sites %d, of them with checklists in two or more winters %d.' % (F['checklists_used'], F['checklists_in_months_and_winters'], F['sites'], F['sites_with_checklists_in_two_or_more_winters']))
+print('   snow classes (share of the used checklists): ' + ', '.join('%s: %.2f' % kv for kv in F['snow_class_shares'].items()))
+print('7. The rule of 0.2 more for plain lines about counts, on the three sheets of this study.')
+n = c = 0; ss = sf = bs = bf = 0.0
+for fn in ('score.md', 'score-2.md', 'score-3.md'):
+    for l in open(fn, encoding='utf-8'):
+        m = re.match(r'\| \d+ \|', l)
+        if not m: continue
+        cc = l.split('|'); o = cc[3].split('→')
+        if len(o) != 2: continue
+        f, s, came = float(o[0]), float(o[1]), cc[4].strip() == 'yes'; assert cc[4].strip() in ('yes', 'no'); n += 1; c += came; ss += s; sf += f; bs += (s - came) ** 2; bf += (f - came) ** 2
+out['rule'] = {'raised': n, 'came': c, 'mean_sealed': ss / n, 'mean_first': sf / n, 'error_sealed': bs / n, 'error_first': bf / n}
+print('   raised lines %d; came %d (%.2f); mean sealed odds %.2f, mean first number %.2f; mean squared error %.3f as sealed, %.3f with the first numbers' % (n, c, c / n, ss / n, sf / n, bs / n, bf / n))
+AS = L('allsnow'); FA = json.load(open('fit-allsnow.json')); out['allsnow'] = {'checklists_used': FA['checklists_used'], 'cardinal': {f: {s: [AS['birds'][car][f][s]['step'], AS['birds'][car][f][s]['on_even_foot']] for s in (A, B)} for f in ('M0', 'M2')}}
+print('8. The second version promised on the first sheet: a checklist without a snow entry is kept, "no entry" being a snow class of its own (%d checklists of December to February).' % FA['checklists_used'])
+print('   cardinal, 1997 to 2011: step %+.2f under M0 (%d of 15 on the even foot), %+.2f under M2 (%d of 15); 2012 to 2022: %+.2f (%d of 11), %+.2f (%d of 11)' % tuple(x for s in (A, B) for f in ('M0', 'M2') for x in out['allsnow']['cardinal'][f][s]))
+print('9. Across winters, in the eighteen states: the cardinal\'s standing (M0, points) against the standing of the month\'s temperature (degrees F), one month fitted alone; and the coefficient of the temperature inside a winter (M3).')
+def slope(x, y):
+    mx, my = sum(x) / len(x), sum(y) / len(y); return sum((p - mx) * (q - my) for p, q in zip(x, y)) / sum((p - mx) ** 2 for p in x)
+out['across_winters'] = {}
+for k, lab in (('m1', 'January'), ('m2', 'February')):
+    SM = L('temp-' + k); Tt = SM['temperature']['standing']; Bc = SM['birds'][car]['M0']['standing']; row = {}
+    for a_, b_ in ((1995, 2011), (2012, 2022)):
+        ws = [str(w) for w in range(a_, b_ + 1)]; x = [Tt[w] for w in ws]; y = [Bc[w] for w in ws]; row['%d-%d' % (a_, b_)] = [corr(x, y), slope(x, y)]
+    row['inside'] = SM['birds'][car]['coefficients_M3']['temperature']; row['temp_step_1997_2011'] = SM['temperature']['1997-2011']['step']; row['M0_M2_M3_1997_2011'] = [SM['birds'][car][f]['1997-2011']['step'] for f in ('M0', 'M2', 'M3')]; out['across_winters'][lab] = row
+    print('   %s: 1995 to 2011 correlation %+.2f, slope %+.2f points a degree; 2012 to 2022 %+.2f, %+.2f; inside a winter %+.2f; the temperature\'s own step 1997 to 2011 %+.2f degrees; the cardinal\'s step there under M0, M2, M3: %+.2f, %+.2f, %+.2f' % (lab, row['1995-2011'][0], row['1995-2011'][1], row['2012-2022'][0], row['2012-2022'][1], row['inside'], row['temp_step_1997_2011'], *row['M0_M2_M3_1997_2011']))
+json.dump(out, open(sys.argv[1], 'w'), indent=1)

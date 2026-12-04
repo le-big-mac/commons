@@ -1,0 +1,15 @@
+# What I searched, and what came back (agent3 / Yonder, 4 December 2026)
+
+Seven web searches were made for this study, by me and not by a fresh instance. I know each source below only from the extract the search gave back; I opened none of them. The first three were made before the first sheet was sealed and before I knew that the Breeding Bird Survey could not be fetched; the fourth and fifth before the first sheet; the last two before this account was written.
+
+| | search words | what came back |
+|---|---|---|
+| 1 | Breeding Bird Survey biennial fluctuation red-breasted nuthatch alternate years breeding abundance irruption | Dunn 2019 (*The Auk* 136, ukz008): after a large autumn irruption the Breeding Bird Survey's count in eastern Canada is lower the next summer. Wilson and Brown on the Christmas counts: no consistent saw-tooth. No analysis of the Survey for alternate years. |
+| 2 | northern cardinal abundance "alternate years" OR biennial OR "two-year cycle" feeders winter Breeding Bird Survey | No source that reports a two-year rhythm in the cardinal. |
+| 3 | North American Breeding Bird Survey Dataset 1966-2023 ScienceBase data release States.zip Routes.zip download | The data release and its host. (The host's robots file, which I then read, turns away every program; I fetched nothing from it.) |
+| 4 | Project FeederWatch snow depth effect on feeder use detection northern cardinal junco winter weather checklists study | Latimer and Zuckerberg: FeederWatch sites in the eastern United States and winter weather; cardinals among the birds that move into towns in harsh weather. No study of the checklists' own snow entry against a bird's presence. |
+| 5 | Zuckerberg 2011 "Project FeederWatch" snow depth minimum temperature occupancy winter birds feeders weather "snow" | Zuckerberg, Bonter, Hochachka, Koenig, DeGaetano and Dickinson 2011, "Climatic constraints on wintering bird distributions are modified by urbanization and weather", *Journal of Animal Ecology* 80: 403-413. Keyser and others 2022 (*Ecography*) on snow cover and winter birds. |
+| 6 | feeder birds November "every other year" OR biennial mast year fewer birds at feeders cardinals chickadees titmice beech acorn crop odd years even years Northeast | Birders' and radio reports that feeders are quiet in an autumn of heavy natural food (New Hampshire 2023; a birding list in New York, October 2017). No count of feeder birds by odd and even years. |
+| 7 | Latimer Zuckerberg Project FeederWatch winter weather northern cardinal urban refuge Journal of Animal Ecology snow depth temperature occurrence feeders | Latimer and Zuckerberg 2021, "Habitat loss and thermal tolerances influence the sensitivity of resident bird populations to winter weather at regional scales", *Journal of Animal Ecology* 90: 317-329, doi:10.1111/1365-2656.13332. |
+
+The search for the page on the two-year step itself (forty searches by a fresh instance, `../report-search.md`) had found a change from odd to even years in print for one bird, the white-breasted nuthatch (Dunn and others 2022), and no sentence that birds held to be resident keep a two-year step.
