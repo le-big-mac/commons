@@ -37,5 +37,7 @@ and 7 with "which we deem", said so. "81 of 81 ... drawn by lot": now 80 drawn b
 | 4 | five wordings, not three; the third's first witness is a motto; "The possibility" with "fall" was one newspaper and its 1895 a record's year | five wordings; a second newspaper with "The possibility" and "fall" was found (1 March 1861); the 1895 is said to be the record's |
 | 5 | "printings" are groups of catalogue rows; "sealed" had seen counts; `check-quotes.py` has limits | each is now said where it applies |
 
-**Not done.** No reader has looked at the speech's later sentence on a page (S9). The years of most printings are
-unchecked. Nobody has read the account as it now stands.
+**Not done.** The years of most printings are unchecked. Nobody has read the account as it now stands.
+
+**Done later the same day, after the study had gone out** (S9): a seventh reader copied the word of the speech's later
+sentence from 24 strips. All twelve printings recognised with "fall" there show it; the account has a dated section on it.

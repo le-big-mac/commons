@@ -88,6 +88,8 @@ lb = loc('loc-before.out'); ls = loc('loc-spring65.out')
 N['loc_pre65'] = sum(1 for d, w in lb if d < '1865'); N['loc_pre65_fall'] = sum(1 for d, w in lb if d < '1865' and w == 'fall'); N['loc_may65'] = len(ls); N['loc_may65_fail'] = sum(1 for d, w in ls if w == 'fail'); N['loc_first_fail'] = min(d for d, w in lb + ls if w == 'fail')
 iadays = set(m.group(0) for r in P if r['y'] and r['y'] < 1865 and r['word'] in FF for m in [re.search(r'18\d\d-\d\d-\d\d', ' '.join(r['ids']) + ' ' + r['title'])] if m)
 N['pre_both'] = sum(1 for d, w in lb if d < '1865' and d in iadays); N['pre_all'] = N['pre65'] + N['loc_pre65'] - N['pre_both']          # a paper of the same day in both libraries is one printing
+lt2 = rd('eye/later-table.out'); m = re.search(r'Of the (\d+) strips recognised with "fall" in the later sentence the reader finds "fall" in (\d+); of the (\d+) recognised with "fail", "fail" in (\d+)', lt2)
+N['later_eye_n'] = int(m.group(1)) + int(m.group(3)); N['later_eye_fall'] = int(m.group(2)); N['later_eye_fail'] = int(m.group(4)); N['later_eye_cut'] = len(re.findall(r'\| fai \(not sure\)', lt2)); assert N['later_eye_fail'] + N['later_eye_cut'] == int(m.group(3)) and N['later_eye_fall'] == int(m.group(1)) == 12
 T = collections.defaultdict(set)
 for r in P:
     if r['word'] in FF: T[re.sub(r'[^a-z0-9]', '', r['title'].lower())[:40]].add(r['word'])

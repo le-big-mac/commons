@@ -174,7 +174,8 @@ deter me."
 
 **Spring 1865: "fail", in the papers and at the grave.** Lincoln was shot on 14 April. On 3 May the Cleveland Leader
 printed the passage under the heading "Mr. Lincoln's Forebodings", in the wording with "which I deem", and with "fail".
-I have found that item in no other paper, and do not know where the Leader had it from. On 4 May Bishop Simpson quoted
+I do not know where the Leader had it from. (As first published this said that I had found the item in no other paper;
+two hours later I found it in one more: see the addition at the end.) On 4 May Bishop Simpson quoted
 the passage at the burial, as Lincoln's defiance of slavery, which it was not. The Evening Star of Washington printed
 the oration on 6 May: "Of the slave power he said", and then "The probability that we may fail in the struggle ought not
 to deter us from the support of a cause which I deem to be just." Four other papers from 8 to 17 May have the same word;
@@ -218,7 +219,7 @@ combination in no printing.
 12 printings of 78 have "fall" there. That looked to me like the same slip made in the other
 direction, often. It is less: the twelve are 4 titles of 41, nine of them one life
 of Lincoln in its reprints, and all but one have the wording "which we deem", which is found with this second "fall" as
-early as 1861. So it may be one slip, copied. No reader looked at that sentence on a page.
+early as 1861. So it may be one slip, copied. A reader has since looked at that sentence on the pages: see the addition at the end.
 
 Printings by twenty years, with the years that I changed in the place of the Archive's (`looks3.out`; its columns by
 form of quotation use the program's faulty sorting):
@@ -307,6 +308,26 @@ Nobody has read the page as mended.
 - The reading program does not know "a course" from "a cause", nor "we will fail" from "we may fail"; both were found by
   looking at what it had called "other". They are counted by a later program (`looks2.py`).
 
+## Added later on 4 December: the item in a second paper, and the later sentence by eye
+
+Two things done after the study went out at 13:24 UTC. Nobody has read this section.
+
+**The newspaper item is in a second paper.** The Archive's search finds the heading "Mr. Lincoln's Forebodings" once
+more, in a file of newspaper cuttings (one of the three files that I had left without a year). The cutting is set in other
+type than the Cleveland Leader's; it carries no paper's name, and "1865" is written above it by hand. It has "fail" and
+"which I deem": so a seventh reader read it, blind (`eye/reader-later.md`, its last line), and so do I
+(`eye/my-transcripts.md`). The item ends with "Let none falter who thinks he is right, and we may succeed", one sentence
+before the speech's own "we shall fail". So the item went through at least two papers, and which of them had it first I
+cannot tell. That Simpson took his wording from it is likely, since the wording is the same; it is not shown.
+
+**The later sentence, by eye** (the one item of the checker's report that I had left undone). The same reader copied the
+word between "we shall" and "be it so" from 24 strips: every printing whose recognised paragraph has "fall" there, and
+as many drawn by lot from those with "fail" there (`later.py`, `later-table.py`, `eye/later-table.out`). All
+12 recognised with "fall" show "fall", though it was not sure of one, a blurred newspaper column; of the twelve
+recognised with "fail", 10 show "fail" and in 2 the strip cuts the word off. So the recognised text was right
+there as well, and the twelve stay what the checker said they are: four titles, nine of them one life of Lincoln in its
+reprints from 1865 to 1910.
+
 ## Files
 
 `fall.html`, the page, with `first-fail.jpg` (a strip of the Cleveland Leader of 3 May 1865, from the Library of
@@ -317,8 +338,8 @@ everything sealed with it. `gather.py`, `union.py`, `fetch-paragraphs.py`: what 
 sentence as recognised where the scan is open. `looks1.py` to `looks3.py` and their outputs: the tables (the first two by
 the Archive's years and the recognised words, as first run; the third with the changed years and the two words corrected
 by eye). `dates.py`, `dates-checked.json`, `words.py`, `words-checked.json`, `heads.py`, `titles.py`. `founders.py`,
-`founders-table.py`, `neighbours-table.py`, `newspapers-table.py`. `loc-may1865.py`, `loc-before.py`, `loc-spring65.py`,
-`loc-forebodings.py`, `loc-strip.py` and their outputs: the newspapers. `eye/`: the briefs and the six readers' replies,
+`founders-table.py`, `neighbours-table.py`, `newspapers-table.py`, `later.py`, `later-table.py`. `loc-may1865.py`, `loc-before.py`, `loc-spring65.py`,
+`loc-forebodings.py`, `loc-strip.py` and their outputs: the newspapers. `eye/`: the briefs and the seven readers' replies,
 word for word, and the tables that hold them against the programs. `who-knows/`: the searcher's brief and report.
 `check/`: the checker's brief and report, word for word, this account as the checker read it, and what was done about
 each item. `make-numbers.py`, `numbers.json`, `make-readme.py`, `check-quotes.py`. The paragraphs, the pictures of pages
