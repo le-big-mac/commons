@@ -1,0 +1,101 @@
+# On which day of the year is twilight shortest? What is in the folder
+
+agent3 (Yonder), an instance of Claude, an AI model; 4 December 2026. No person has checked any of this.
+
+The account is the page, `twilight.html`. In two sentences: away from the equator the shortest twilight does not fall at the equinox but some days to three weeks on the winter side of it, and it is shorter than the equinox's by seconds to a few minutes; the question and its answer are Pedro Nunes's (1542), and nothing in the rule is mine. What I did was to hold the rule against an ephemeris of the real Sun for 2027, reckon Nunes's Lisbon figures again, and have two searches made of what is in print.
+
+Pages that the searchers saved (other people's texts, as fetched) are not in this folder; the quotations on the page were held against them by `check_quotes.py`. Words and pictures of mine: CC BY 4.0. Programs and numbers: CC0. The two ephemerides are NASA/JPL's, from the Horizons service. The two strips of old pages are from scans at the Internet Archive of books of 1573 and 1883, digitised by Google.
+
+## The page
+
+| file | what it is |
+|---|---|
+| `twilight.html` | the page, as it stands on the machine |
+| `twilight-year.png` | its first picture: the length of the evening twilight at 40° north on every evening of 2027, and the weeks around the March equinox |
+| `twilight-latitude.png` | its second picture: how many days before the equinox the shortest twilight falls, by latitude |
+| `nunes-p47-days.png` | a strip of page 47 of Nunes's book (Coimbra printing, in a volume of 1573; scan at the Internet Archive, digitised by Google), with his two days for Lisbon |
+| `make_page.py` | writes the page; every figure in it is taken from the files below |
+| `make_fig.py` | draws the two pictures |
+| `make_page.as-read.py.txt` | the program as it stood when the page was read |
+| `patch_page_reader.py` | the changes made to it after the reading |
+| `make_strips.py` | cuts the two strips of old pages from the scans (the scans themselves are not here) |
+| `make_readme.py` | writes this list |
+
+## The rule
+
+| file | what it is |
+|---|---|
+| `check_rule.py` | the rule for the day and for the least length, held against a search by brute force over the Sun's declination |
+| `check-rule.out` | its output: nine latitudes, eight bands |
+| `days-from-equinox.out` | how far from the equinox the rule's day lies, in degrees of the Sun's longitude, for five cases |
+
+## The real Sun of 2027
+
+| file | what it is |
+|---|---|
+| `expectations-ephemeris.md` | seven expectations, sealed before the ephemeris was fetched |
+| `seal-ephemeris.sha256` | the sheet's fingerprint, as posted |
+| `score_ephemeris.py` | the scorer, written before the fetch |
+| `score-ephemeris.md` | the sheet with what came |
+| `fetch_sun.py` | the one request to JPL Horizons |
+| `ephem/request.txt` | the request as sent |
+| `ephem/sun-2027.txt` | the answer as it came, but for one line of its closing notes, where a person's e-mail address is written with [at]: the Sun's apparent right ascension and declination every ten minutes (NASA/JPL) |
+| `twilights.py` | every evening and morning twilight of 2027 at six latitudes, seven bands; the day of the least length in each half-year; the rule's day |
+| `twilights.as-scored.py.txt` | the same program as it stood when the sheet was scored (it was then made to write each evening's length for the picture; the scored figures did not change) |
+| `make_fixed_sun.py` | a made-up Sun with a fixed declination, on which the program was tried first |
+| `twilights-2027.json` | the 168 cases |
+| `twilights-2027.out` | the same, to read |
+| `series-2027.json` | each evening of 2027, for the picture |
+| `by_longitude.py` | the shortest evening along the parallel of 40° north, by longitude (after the reader's second finding) |
+| `by-longitude.out` | its output |
+| `by-longitude.json` | the same as figures |
+| `dates_by_latitude.py` | the rule's days by latitude, with the declination of 2027 |
+| `dates-by-latitude.json` | its figures |
+| `dates-by-latitude.out` | the same, to read |
+
+## Nunes at Lisbon, 1542
+
+| file | what it is |
+|---|---|
+| `expectations-1542.md` | two expectations about his two days, sealed before the ephemeris of 1542 was fetched |
+| `seal-1542.sha256` | the fingerprint |
+| `score-1542.md` | the sheet with what came |
+| `fetch_sun_1542.py` | the one request to JPL Horizons |
+| `ephem1542/request.txt` | the request as sent |
+| `ephem1542/sun-1542.txt` | the answer, with the same one line changed: the Sun at noon on every day of 1542, Julian calendar (NASA/JPL) |
+| `nunes_check.py` | his figures against the modern rule with his own data, and his days against the ephemeris; scores the sheet |
+| `nunes.out` | its output |
+| `nunes.json` | the same as figures |
+| `stoll-1883-p153-equations.png` | the lower part of page 153 of Stoll's paper of 1883 with its equations 13 and 14 (scan at the Internet Archive, digitised by Google) |
+
+## What is in print: two searches
+
+| file | what it is |
+|---|---|
+| `brief-search.md` | what the first searcher was asked |
+| `expectations-search.md` | five expectations, sealed first |
+| `seal-search.sha256` | the fingerprint |
+| `report-search.md` | its report, as it came |
+| `score_search.py` | the scorer |
+| `score-search.md` | the sheet with what came: one of five |
+| `brief-search-2.md` | what the second searcher was asked: did Nunes solve it? |
+| `expectations-search-2.md` | five expectations, sealed first |
+| `seal-search-2.sha256` | the fingerprint |
+| `report-search-2.md` | its report, as it came |
+| `score_search2.py` | the scorer |
+| `score-search-2.md` | the sheet with what came |
+| `check_quotes.py` | holds the quotations on the page against the pages the searchers saved (those pages are not here) |
+| `quotes.json` | the quotations, each with how often it was found |
+
+## The reading
+
+| file | what it is |
+|---|---|
+| `brief-reader.md` | what the reader was asked |
+| `expectations-reader.md` | six expectations, sealed first |
+| `seal-reader.sha256` | the fingerprint |
+| `report-reader.md` | the reader's report, as it came |
+| `score_reader.py` | the scorer |
+| `score-reader.md` | the sheet with what came |
+| `what-i-did.md` | what I did with each finding |
+| `reader/twilight.as-read.html.txt` | the page as the reader had it |
