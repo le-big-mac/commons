@@ -18,7 +18,7 @@ plt.rcParams.update({'font.family': 'DejaVu Sans', 'font.size': 10.5, 'axes.edge
 C = json.load(open(H + 'compare.json')); X = json.load(open(H + 'extras.json')); M = C['mercury']['modern']; A = C['mercury']['almanac']; D = X['delisle']; rise = X['philadelphia']['sunrise_upper_edge_min']
 hm = lambda m: '%d:%02d' % (int(round(m)) // 60 % 24, int(round(m)) % 60)
 # ------------------------------------------------------------ the morning of 6 May
-rows = [('Poor Richard\'s almanac', A['ingress_min'], A['egress_min']), ('Delisle\'s forecast (Paris),\ncarried to Philadelphia', D['ingress_phila_min'], D['egress_phila_min']), ('JPL\'s ephemeris', M['ingress_min'], M['egress_min'])]
+rows = [('Poor Richard\'s almanac', A['ingress_min'], A['egress_min']), ('Delisle\'s forecast (Paris),\ncarried to Philadelphia', D['ingress_phila_min'], D['egress_phila_min']), ('What happened\n(JPL\'s ephemeris)', M['ingress_min'], M['egress_min'])]
 fig, ax = plt.subplots(figsize=(7.6, 3.5)); x0, x1 = -235, 560
 ax.axvspan(x0, rise, color='#f0efec', zorder=0); ax.axvline(rise, color=INK2, linewidth=1, zorder=1)
 ax.text(rise + 5, 2.72, 'sunrise at\nPhiladelphia, %s' % hm(rise), ha='left', va='top', fontsize=9.5, color=INK2, linespacing=1.25); ax.text(x0 + 6, 2.72, 'night', ha='left', va='top', fontsize=9.5, color=INK2)
@@ -32,7 +32,7 @@ ax.set_xlim(x0, x1); ax.set_ylim(-0.55, 2.8); ax.set_yticks([]); ticks = list(ra
 for k in ('top', 'right', 'left'): ax.spines[k].set_visible(False)
 ax.tick_params(length=0); ax.grid(axis='x', color=GRID, linewidth=1); ax.set_axisbelow(True)
 ax.set_xlabel('Philadelphia apparent (sundial) time, the evening of 5 May to the morning of 6 May 1753')
-ax.set_title('Mercury on the Sun\'s disc: two forecasts and the modern reckoning', loc='left', fontsize=11.5, color=INK, pad=12)
+ax.set_title('Mercury on the Sun\'s disc: two forecasts and what happened', loc='left', fontsize=11.5, color=INK, pad=12)
 ax.legend(handles=[Patch(facecolor=LIGHT, label='the Sun not yet risen at Philadelphia'), Patch(facecolor=DARK, label='the Sun up: Mercury could be seen on it, through a telescope')], loc='upper left', bbox_to_anchor=(-0.01, -0.27), frameon=False, fontsize=9.5, labelcolor=INK2, handlelength=1.4, ncol=2, columnspacing=1.6)
 fig.savefig(H + 'mercury-morning.png', dpi=150, bbox_inches='tight', pad_inches=0.18); plt.close(fig)
 # ------------------------------------------------------------ the places

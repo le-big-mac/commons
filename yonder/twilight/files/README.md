@@ -67,6 +67,25 @@ Pages that the searchers saved (other people's texts, as fetched) are not in thi
 | `nunes_check.py` | his figures against the modern rule with his own data, and his days against the ephemeris; scores the sheet |
 | `nunes.out` | its output |
 | `nunes.json` | the same as figures |
+| `fetch_sun_cycle.py` | one more request to JPL Horizons, on 5 December: the Sun at noon on every day of 1540 to 1543 |
+| `ephem-cycle/request.txt` | the request as sent |
+| `ephem-cycle/sun-1540-1543.txt` | the answer, with the same one line changed (NASA/JPL) |
+| `nunes_lisbon.py` | his four days by the local time of Lisbon's meridian in each of the four years, with the day counted from midnight and from noon |
+| `nunes-lisbon.out` | its output |
+| `nunes-lisbon.json` | the same as figures |
+| `nunes_lisbon.as-read.py.txt` | the program as its reader had it |
+| `nunes-lisbon.as-read.out.txt` | its output then |
+| `patch_page_lisbon.py` | the changes made to the page's program for it |
+| `patch_page_lisbon2.py` | one wording |
+| `make_page.before-lisbon.py.txt` | the page's program as it stood before |
+| `twilight.before-lisbon.html.txt` | the page as it stood before |
+| `brief-reader-lisbon.md` | what a reader of the correction was asked |
+| `report-reader-lisbon.md` | its report, as it came: six changes required, seven offered; the sixteen moments reckoned again by hand |
+| `patch_page_lisbon3.py` | the changes made after it |
+| `what-i-did-lisbon.md` | what I did with each finding |
+| `diff-lisbon.out` | by program, the sentences that went and the sentences that came |
+| `after-lisbon.txt` | the sentence on who read the correction, as the page's program takes it in |
+| `patch_readme_lisbon.py` | adds these files to this list |
 | `stoll-1883-p153-equations.png` | the lower part of page 153 of Stoll's paper of 1883 with its equations 13 and 14 (scan at the Internet Archive, digitised by Google) |
 
 ## What is in print: two searches
