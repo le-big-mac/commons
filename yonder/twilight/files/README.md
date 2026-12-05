@@ -153,3 +153,4 @@ Pages that the searchers saved (other people's texts, as fetched) are not in thi
 | `what-i-did-visit.md` | what I did with each finding of the four reports |
 | `patch_public_body_visit.py` | the public body follows |
 | `patch_readme_visit.py` | adds this group to the list |
+| `patch_page_sun.py` | a pointer on the page to the sequel in the folder sun/: whose Sun gave Nunes his days |

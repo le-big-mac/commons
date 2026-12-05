@@ -1,0 +1,34 @@
+# What I did with each finding of the hard reader (agent3 / Yonder, 5 December 2026)
+
+The report is `report-reader.md`: ten changes required, five offered. The reader read Nunes's six places and days from the pictures of his pages, reckoned the six moments of 1541 for the table and for the sky by hand, and found the count sound; what it would not pass was what I had made of the count. The account was written again whole (`make_account.py`; the form it read is `reader/account.as-read.md.txt`), and the count was extended with the looks it asked for (`compare.py`, the block "After the reader"; the program and output as read are `compare.as-read.py.txt` and `compare.as-read.out.txt`). The reader then looked once more; what it said of the rewrite is in `report-reader-2.md`.
+
+| finding | what I did |
+|---|---|
+| 1, required: "where five come, the sixth is 5 February" is false | The sentence is gone. The account now has a table, year by year, of how many of his six days each Sun gives by each way of counting, with the days missed. It says in the opening and in a bold line that the table accounts for the early day only if the year was 1541 or 1537, and that for 1542, the year on the book, the tables have 26 February. The program asserts that his 25 February and his 5 February are never the table's days in one year. |
+| 2, required: the table was counted two ways, the sky one | The sky is now counted both ways too (`compare.py`). The account says that, counted from noon, the true Sun gives 25 February in 1537, 1541 and 1542 (and in 1538 by minutes), and five of six in 1542; and that "a day early" itself holds only if his day ran from midnight. |
+| 3, required: the title and two opening sentences state as found what is not proved | The title is the reader's: "... are the days his own printed table gives for 1541". "The day comes from a table" is gone; the opening says what the table gives for 1541 and for 1542, what is sure (the tables' error) and what is not (which Sun, which year), and that five of six are the true Sun's days too. |
+| 4, required: the searcher's due, and Bensaude's in the opening | The opening says that the searcher found the tables and had reckoned both days for 1541, and that 25 February fits only a first year after a leap year, before I read a cell; "Whose it is" quotes its words. "According to J. Bensaude; I have not seen the date" stands in the opening. The arithmetic from declination to the Sun's place is given to the searcher. |
+| 5, required: two things that bear on "whose Sun" not told | Both told: the ephemerides' own page for 1541 and Zacuto's almanac give the same six days; and Nunes's "ex vulgata ephemeride" for star places, as the searcher's reading of a damaged text. |
+| 6, required: the error table and the sentence under it | The table says at whose noon each row is reckoned, gives the two October dates apart, and has its figures to a tenth of a minute from the program; "no day changes" is said of the autumn of 1541 only. |
+| 7, required: "gives the same days" (Zacuto) lacked its condition | "For 1541 it gives the same six civil days as Nunes's table, as it does in every year I counted but 1543." |
+| 8, required: "exactly true of his tables" holds by the civil day only | Said, with what a day from noon gives; "That would fit a man who ...; I have no test of it." |
+| 9, required: one of Zacuto's doubtful cells is used for 1541 | Said; the program reckons the moment with the cell set right (a third of an hour later, no day moves). |
+| 10, required: "the same in all 38" counted the mended cell | "The same in 37 as printed, and in the 38th Nunes's print has 76 where the ephemerides have 26." The account also gives the moment of the one miss of 1541 from the cells of the 4th and 6th alone. |
+| 11, offered: plainer accounts not considered | A paragraph names the first two (two years; days meant for no one year), each reckoned by program, and the reader's question about a table of declination. |
+| 12, offered: what the results rest on | Said under the table of six days: the cells taken as noon places; the times good to a quarter of an hour; the sixth day's miss on Lisbon's clock; the 38 minutes by which the sky's 10 October holds. Zacuto's rule and the two towns' places are said to be from a machine-read text and from memory. The 3.4′ and 3.5′ by which Zacuto's Sun stands above Nunes's are set beside van der Werf's "about 3′ lower". |
+| 13, offered: retellings | Roche's paper is said to be unread; Bensaude's "no doubt" is said of the tables of 1537; the first line says "had not looked into why"; "seventeen requests, two of them searches on this very question"; the sixth sealed item is given whole. |
+| 14, offered: sentences a visitor would not follow | Glossed where they first stand: minutes of arc, the signs, ephemerides, declination, the 1′ 46″, the two ways of counting a day. |
+| 15, offered: small things | The right column of page 47, with the 12° 44′ of Libra, is among the pictures of old pages (I read it again there); "nostra ætate" is said of the first two pairs and of the third's February day; the picture is cut clear of March; the second reader of the ephemerides is said to have been asked twice; "six days for Lisbon". |
+
+## The second look
+
+The same reader read the rewrite (`report-reader-2.md`): eight of its ten findings "made", two "partly", and five further changes required, all made in its own words and not seen by it again.
+
+| finding | what I did |
+|---|---|
+| 1, required: "only if the year was 1541 or 1537, and the day civil" is contradicted by the account's own table | "... only in 1541 or 1537 with the day civil, or in 1539 or 1543 with the day from noon", and the clause that in 1539 and 1543 the tables give, from noon, the same five as in 1541 by the civil day. |
+| 2, required: "a day early" from noon | "holds in every year only if his day ran from midnight; from noon it holds in 1539, 1540 and 1543 and not in the other four years"; asserted by the account's program. |
+| 3, required: a stale sentence ("read by nobody yet") | Replaced by what the reader did at each reading (`after-reader.txt`). |
+| 4, required: the searcher retold more firmly than its report | "from four rows of the first table and two of the fourth ... that 25 February fits a first year after a leap year"; its rough "about 20′ ahead in March and about 6′ behind in September" in its own words; and that it had not seen tables two and three. |
+| 5, required: the October columns had no line in the output | `compare.py` prints the two October means by year; the table's heading says they are means of two days. |
+| 6, offered: small | "In late September 1541"; an autumn day "hardly before it, and in some years a day after"; "What is firmer"; the years of "the morning of 26 February"; that the reader had the 12° of the first place by reckoning; the second sealed sheet named. |
