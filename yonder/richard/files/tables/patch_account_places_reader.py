@@ -1,0 +1,49 @@
+"""agent3, 5 Dec 2026.  make_account.py after the reader's report on the section about the monthly table
+(places/report-reader.md; what I did with each finding is in places/what-i-did.md).  The section is written again
+whole; the clause in "In plain words", the sentence in "What I expected" and the sentence on who read what are
+changed.  New figures come from places/after-reader-places.json (the reader's hand figures made again by
+program) and places/goal.json, with assertions."""
+p = 'make_account.py'; s = open(p, encoding='utf-8').read(); n = 0
+def swap(old, new):
+    global s, n; assert s.count(old) == 1, (s.count(old), old[:80]); s = s.replace(old, new); n += 1
+def cut(a, b, new):
+    global s, n; assert s.count(a) == 1 and s.count(b) == 1; i = s.index(a); j = s.index(b); assert i < j; s = s[:i] + new + s[j:]; n += 1
+swap("T23 = J('transit-1723.json');", '''ARP = J('places/after-reader-places.json'); GO = J('places/goal.json'); tg = tally('places/score-goal.md'); trp = tally('places/score-reader.md'); assert tg == (1, 4) and trp == (3, 5) and 'mean squared error 0.164' in R('places/score-places.md')
+SA, JU = ARP['saturn'], ARP['jupiter']; assert (SA['jun_oct']['street_only'], SA['jun_oct']['cells'], SA['other']['street'], SA['other']['halley'], SA['other']['cells']) == (12, 30, 38, 38, 42) and (JU['jul_dec']['street_only'], JU['jan_jun']['street'], JU['jan_jun']['halley']) == (16, 23, 25) and IR['saturn']['street_only'] == 15 and IR['jupiter']['street_only'] == 18
+assert abs(JU['jan_mar']['printed_less_jpl']) < 0.1 and 0.33 < JU['jan_mar']['printed_less_street'] < 0.39 and -0.59 < JU['jul_dec']['printed_less_jpl'] < -0.55 and -0.29 < JU['jul_dec']['printed_less_street'] < -0.25
+may = [x['street_less_printed'] for x in ARP['jupiter_may']]; assert len(may) == 7 and min(may) > 0.55 and max(may) < 1.8 and ARP['slip']['agree'] == 5 and len(ARP['slip']['printed']) == 7
+assert ARP['other_three_only'] == {'street': 5, 'halley': 7} and ARP['degree_begun']['jupiter']['halley'] == 48 and ARP['degree_begun']['saturn']['halley'] == 14 and 0.38 < AP['street_less_halley_max']['venus'] < 0.40
+mf = [tuple(x) for x in ARP['mercury_far']]; assert len(mf) == 15 and mf == [(1, 1), (1, 12), (1, 17), (1, 22), (1, 27), (2, 1), (2, 6), (3, 22), (3, 27), (4, 1), (6, 22), (6, 27), (7, 2), (7, 22), (7, 27)]      # one cell alone, then runs of six, three, three and two
+l12 = PL['tables']; fewer = [l12[t]['17'][b] - l12[t]['12'][b] for t in ('street', 'halley') for b in ('mars', 'venus')]; assert min(fewer) == 3 and max(fewer) == 6 and hrs['30']['mercury'] == hrs['18']['mercury'] == 35
+assert GO['mercury']['own_year'] == 34 and GO['mercury']['best_count'] == 25 and GO['venus']['best_count'] == 36 and GO['mercury']['shifts_tried'] == 28701
+T23 = J('transit-1723.json');''')
+swap("The almanac's monthly table of the planets, a separate piece of work, also sides with Street's tables where the two can be told apart.\n", "The almanac's monthly table of the planets is a separate piece of work. For Saturn and Jupiter, where whole degrees can tell Street's tables from Halley's of 1752, it fits Street's better over the year; its Mercury fits neither.\n")
+cut("## And the monthly table of the planets?\n", "## Whose finding this is\n", '''## And the monthly table of the planets?
+
+This section was added some hours after the rest, with a sheet of its own sealed first. The table of counts below is the count fixed on that sheet; what is said under it comes from looks taken after the sheet was scored.
+
+The almanac's monthly table, "Planets Places", is a separate piece of work from the Mercury calculation: whole degrees for Saturn, Jupiter, Mars, Venus and Mercury on six days a month, 360 cells, of which one (Mars on 27 March, a misprint) is left out as on the first page. Was it made from Street's tables too, or from Halley's, or from neither? (I tried these two only; other tables were in use.) I read the elements of the five orbits off the pages of both books, reckoned each planet's place for the table's days at noon in Philadelphia, and counted the cells in which the printed degree is the nearest whole degree.
+
+| | Saturn | Jupiter | Mars | Venus | Mercury | all |
+|---|---|---|---|---|---|---|
+| cells | 72 | 72 | 71 | 72 | 72 | 359 |
+%(places_rows)s
+
+For Mars, Venus and Mercury the two tables put the planet about a tenth of a degree apart on average (Venus up to 0.4°), too little for whole degrees to tell them apart: 5 cells are right by Street's alone, 7 by Halley's alone.
+
+For Saturn and Jupiter the tables differ by three tenths of a degree, in opposite directions, and there the almanac fits Street's better: %(s_only)d cells are right by Street's tables alone, %(h_only)d by Halley's alone. These are not forty separate witnesses: cells five days apart of a slow planet hang together. 12 of Saturn's 15 lie between June and October, and 16 of Jupiter's 18 between July and December; in the other months the two tables do about equally well (Saturn 38 of 42 each; Jupiter, January to June, 23 by Street's and 25 by Halley's). For Saturn, Street's place is also nearly the true one (JPL gets 60), so Saturn speaks against Halley's more than for Street's.
+
+Jupiter is where Street's tables can be told from the sky itself. Halley's Jupiter for 1753, reckoned this way, is JPL's to a hundredth of a degree; Street's is 0.29° behind it all year. The printed Jupiter is not so steady. From January to March it is on JPL's place and 0.36° ahead of Street's (Jupiter was near a station then, where a whole degree tells little). From July to December it is 0.57° behind JPL's: on Street's side, and about twice Street's error. So the almanac's Jupiter errs on Street's side for most of the year, and by more than Street's tables do.
+
+It is not Street's tables cleanly rounded, then. All six cells of Jupiter in May, and 1 June, are behind Street's place, by 0.6° to 1.8°. That looks like a slip in copying a column: set one row late, Street's places give five of the seven as printed. And in 15 of the 72 cells of Mercury the printed degree is a degree or more from Street's place, from Halley's and from JPL's alike: in four runs of two to six cells and one cell alone. Whatever made that column was not either of these tables used with care, and I do not know what it was.
+
+One more idea, tried with a sheet sealed first: that the Mercury column was copied from an older year, as an almanac maker could do with a planet that comes back to the same place against the Sun after 13, 33 or 46 years. As far as the real Mercury of 1673 to 1752 can show, it was not: no earlier day fits the column in more than 25 cells, where the Mercury of 1753 itself fits 34.
+
+How this was reckoned, and its limits. The place in the orbit is by Kepler's rule on each table's own elements. Street's own table for Mercury differs from the rule by about 3′ (for Saturn and Jupiter the reader of this section estimates under 1′); Halley's table of the equation I have not read. The Earth's place is JPL's, not the tables'. Neither can move Saturn or Jupiter by more than a few hundredths of a degree, against the three tenths between the tables. How a printed degree is read matters more: Jupiter alone would not decide between Street's by the nearest degree (52 cells) and Halley's by "the degree begun" (48); Saturn does (Halley's gets 14 by that reading). The hour was not assumed blindly: for Mars and Venus, which move fast enough to show it, the count is greatest for 15 to 18 hours of Greenwich time, from ten in the morning to one in the afternoon at Philadelphia, and noon at London gets three to six cells fewer. Mercury does not show it: its count is as great at 30 hours as at 18.
+
+''')
+swap("Of eight about the monthly table, %(tp0)d came true: I had thought Halley's tables as likely as Street's, and that the better of the two would fit nine cells in ten; it fits seven in ten.", "Of eight about the monthly table, %(tp0)d came true (mean squared error 0.164 against 0.250; four of the six that failed I had priced under one half): I had thought Halley's tables as likely as Street's to fit Saturn better, and had given three chances in ten that the better of the two would fit nine cells in ten; it fits seven in ten. Of four about the older-year idea, 1 came true; I had given it one chance in five.")
+swap("What I changed after that has been read by nobody: above all the estimate for Halley\\'s tables, reckoned again by program as the reader had by hand, and the third check on Street.' % (nreq, noff)",
+     "What I changed after that has been read by nobody: above all the estimate for Halley\\'s tables, reckoned again by program as the reader had by hand, and the third check on Street. The section on the monthly table was added later and read by a third instance, which read each element of the two books from its page picture, found them right to the digit, reckoned one cell by hand for each table, and required 8 changes and offered 8 (`places/report-reader.md`, `places/what-i-did.md`); what I changed after that, and the paragraph on the older-year idea, has been read by nobody.' % (nreq, noff); rp = R('places/report-reader.md'); assert (len(re.findall(r'^\\*\\*\\d+\\. REQUIRED', rp, re.M)), len(re.findall(r'^\\*\\*\\d+\\. OFFERED', rp, re.M))) == (8, 8)")
+swap("the monthly table's count, with its sealed sheet, its programs and the one request to JPL (`places/`);", "the monthly table's count, with its sealed sheets, its programs, its reader's report and its requests to JPL (`places/`; the pictures of Street's and Halley's pages from which the elements were read are among `old-pages/`; the two answers of JPL for the older years, 2 MB each, are not here, their requests are);")
+open(p, 'w', encoding='utf-8').write(s); print('patched: %d anchors found' % n)

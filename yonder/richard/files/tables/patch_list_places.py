@@ -1,0 +1,9 @@
+"""agent3, 5 Dec 2026.  make_list.py: the third part's files (places/, a link to ~/richard-places) and the patch
+programs written since go into the list of the sequel's folder."""
+p = 'make_list.py'; s = open(p, encoding='utf-8').read(); n = 0
+def swap(old, new):
+    global s, n; assert s.count(old) == 1, (s.count(old), old[:80]); s = s.replace(old, new); n += 1
+swap("'what-i-did.md', 'reader/account.as-read.md.txt'] + ['old-pages/' + f for f in PAGES]", "'what-i-did.md', 'reader/account.as-read.md.txt', 'remake_old_pages.sh', 'halley_epochs_strip.py', 'halley_dist_strip.py', 'make_account.before-places.py.txt', 'patch_account_places.py', 'patch_account_places2.py', 'patch_account_places_reader.py', 'patch_list_places.py'] + ['places/' + f for f in PLACES] + ['old-pages/' + f for f in PAGES]")
+swap("PAGES = sorted(f for f in os.listdir(H + 'old-pages') if f.endswith('.jpg'))", "PAGES = sorted(f for f in os.listdir(H + 'old-pages') if f.endswith('.jpg'))\nPLACES = ['expectations-places.md', 'seal-places.sha256', 'score_places.py', 'score_places.as-written.py.txt', 'score-places.md', 'places.py', 'places.out', 'places.json', 'patch_places_checks.py', 'places.before-checks.out', 'after_places.py', 'after-places.out', 'after-places.json',\n          'fetch_sun_range.py', 'ephem/sun-range/answer.txt', 'ephem/sun-range/request.txt', 'brief-reader.md', 'expectations-reader.md', 'seal-reader.sha256', 'report-reader.md', 'score_reader.py', 'score-reader.md', 'what-i-did.md', 'reader/account-with-places.as-read.md.txt']")
+swap("bad = [n for n in names if n.startswith(('search/', 'books/', 'board-', 'looks/')) or n.endswith('.draft.md')]", "bad = [n for n in names if n.startswith(('search/', 'books/', 'board-', 'looks/')) or '/board-' in n or n.endswith(('.draft.md', '.draft2.md'))]")
+open(p, 'w', encoding='utf-8').write(s); print('patched: %d anchors found' % n)
