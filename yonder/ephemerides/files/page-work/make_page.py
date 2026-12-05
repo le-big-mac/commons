@@ -33,6 +33,41 @@ for w in (w98, w93): assert abs(w['yearly_at_the_clocks_noon'] - w['yearly_by_th
 V['twclock'] = '39.6'; V['yrclock'] = '10.7'; V['peri'] = '16'; V['left2'] = '11'
 V['tw98b'] = '%.1f' % w98['with_two_more']['twice_a_month']; V['tw93b'] = '%.1f' % w93['with_two_more']['twice_a_month']; V['yr98b'] = '%.1f' % w98['with_two_more']['yearly']; V['yr93b'] = '%.1f' % w93['with_two_more']['yearly']
 MM = {int(k): max(abs(v[0]), abs(v[1])) for k, v in AR['mercury_by_month'].items()}; assert all(MM[k] < 120 for k in (2, 7, 8)) and all(MM[k] > 120 for k in (1, 3, 4, 5, 6, 9, 10, 11, 12)) and round(MM[6] / 60, 1) == 4.5 and round(MM[11] / 60) == 6
+# ---- the Moon taken apart, wave by wave (../terms/waves.py)
+WV = J('terms/waves.json'); WR = {tuple(r['k']): r for r in WV['rows']}; assert WV['days'] == 727 and WV['waves_fitted'] == 48
+NAMES = [((0, 0, 1, 0), 'with the Moon’s distance from its perigee, M′: the first wave of any theory of the Moon'), ((2, 0, -1, 0), '2D − M′: the evection, which Ptolemy’s theory added'), ((2, 0, 0, 0), '2D, twice the phase: the variation'), ((0, 0, 2, 0), '2M′'), ((0, 1, 0, 0), 'M, with the year'),
+         ((0, 0, 0, 2), 'twice the Moon’s distance from its node, where its tilted path crosses the Sun’s'), ((2, 0, -2, 0), '2D − 2M′'), ((2, -1, -1, 0), '2D − M − M′'), ((2, 0, 1, 0), '2D + M′'), ((2, -1, 0, 0), '2D − M'), ((4, 0, -1, 0), '4D − M′'), ((4, 0, 1, 0), '4D + M′'), ((6, 0, -1, 0), '6D − M′')]
+for k, _ in NAMES:
+    r = WR[k]; assert max(abs(h - r['sky']) for h in r['sky_halves']) < 0.5 and max(abs(h - r['book']) for h in r['book_halves']) < 0.5, k
+REMEMBERED = {(0, 0, 1, 0): 377.3, (2, 0, -1, 0): 76.4, (2, 0, 0, 0): 39.5, (0, 0, 2, 0): 12.8, (0, 1, 0, 0): 11.1, (0, 0, 0, 2): 6.9, (2, 0, -2, 0): 3.5, (2, -1, -1, 0): 3.4, (2, 0, 1, 0): 3.2, (2, -1, 0, 0): 2.7}          # the modern series as I remember it, in minutes of arc
+for k, v in REMEMBERED.items(): assert abs(WR[k]['sky'] - v) < 1.0, (k, WR[k]['sky'], v)
+for k in ((4, 0, -1, 0), (4, 0, 1, 0), (6, 0, -1, 0)): assert WR[k]['sky'] < 1.0 and WR[k]['book'] > 3.5, k          # "three small waves of its own that the real Moon does not have"
+for k in ((2, 0, 0, 0), (0, 1, 0, 0), (0, 0, 0, 2), (2, -1, -1, 0), (2, -1, 0, 0)): assert WR[k]['book'] < 1.5 and WR[k]['sky'] > 2.5, k          # "it lacks three waves of the real Moon", and two smaller ones
+assert abs(WR[(0, 0, 1, 0)]['book'] / WR[(0, 0, 1, 0)]['sky'] - 1) < 0.05 and abs(WR[(2, 0, -1, 0)]['book'] / WR[(2, 0, -1, 0)]['sky'] - 1) < 0.05          # "the two great waves ... a little off in size"
+V['waverows'] = '\n'.join('<tr><td>%s</td><td class="n">%s</td><td class="n">%.1f</td><td class="n">%.1f</td></tr>' % (n, ('%.0f' % WR[k]['days']) if WR[k]['days'] > 100 else ('%.1f' % WR[k]['days']), WR[k]['sky'], WR[k]['book']) for k, n in NAMES)
+V['w4dm'] = '%.1f' % WR[(4, 0, -1, 0)]['book']; V['errmid'] = '%.1f' % WV['error']['middling']; V['wdays'] = '727'; V['wn'] = '48'; V['skyrms'] = '%.1f' % WV['sky']['rms']; V['bookrms'] = '%.1f' % WV['book']['rms']
+er = sorted(((r['error'], tuple(r['k'])) for r in WV['rows']), reverse=True); assert [k for _, k in er[:6]] == [(2, 0, 0, 0), (4, 0, -1, 0), (0, 0, 1, 0), (0, 1, 0, 0), (4, 0, 1, 0), (0, 0, 0, 2)], er[:6]
+V['e2d'], V['e4dm'], V['emp'], V['em'], V['e4dp'], V['e2f'] = ['%.1f' % e for e, _ in er[:6]]
+TA = J('terms/after-reader.json'); assert round(TA['left']['eight']) == 5 and round(TA['left']['thirteen']) == 3 and '%.1f' % TA['left']['all_48'] == V['errmid']; V['left8'] = '5'; V['w6dm'] = '%.1f' % WR[(6, 0, -1, 0)]['book']
+for k in ((4, 0, -2, 0), (0, 0, 3, 0)): assert WR[k]['book'] > 2.0 and WR[k]['sky'] < 1.0, k          # among the "at least four smaller" (the reader names four from more.out)
+MO = open(S + 'terms/more.out', encoding='utf-8').read(); assert all(x in MO for x in ('+4D -2M\'', '+6D +1M\'', '+2D -3M\'', '+4D +2M\''))
+PT, NP = TA['tables_with_the_patch'], TA['ptolemy_crank_alone']; ORDER = [('0D+1M', (0, 0, 1, 0)), ('2D-1M', (2, 0, -1, 0)), ('0D+2M', (0, 0, 2, 0)), ('2D-2M', (2, 0, -2, 0)), ('4D-1M', (4, 0, -1, 0)), ('4D+1M', (4, 0, 1, 0)), ('6D-1M', (6, 0, -1, 0))]
+for n, (key, k) in enumerate(ORDER, 1):
+    assert abs(abs(PT[key]) - WR[k]['book']) < 1.3 and abs(abs(PT[key]) - abs(WR[k]['book_sin'])) < 1.3, (key, PT[key], WR[k]['book']); V['pt%d' % n] = '%.1f' % abs(PT[key]); V['bk%d' % n] = '%.1f' % WR[k]['book']
+assert max(abs(NP[k]) for k in ('4D-1M', '4D+1M', '6D-1M')) < 2.5
+assert abs(abs(PT['4D-1M']) / abs(PT['4D+1M']) - 2) < 0.2 and abs(WR[(4, 0, -1, 0)]['book'] / WR[(4, 0, 1, 0)]['book'] - 2) < 0.2          # "the larger twice the smaller, as the book has them"
+RT = open(S + 'terms/search/report-search.md', encoding='utf-8').read()
+def qt(x): assert x in RT, x; return html.escape(x, quote=False)
+V['qtannery'] = qt("La troisième ligne enfin, dont le coefficient correspond environ à 18′, représente une inégalité qui n'est sensible ni aux syzygies ni aux quadratures")
+V['qbritton'] = qt('This residual inequality should not be considered a partial correction for the variation, as Tannery [1893, 214] implies, since its argument differs from the argument of the variation.')
+for x in ('Ptolemy −6°3′16.1″, Brown −6°17′55.9″', 'The variation ±39′29.9″', '±11′9.9″', '−6′51.6″ sin2F'): assert x in RT, x
+T2 = J('terms/after-reader-2.json'); h = abs(T2['halfway_ptolemy_circle']); assert abs(h - (6 * 60 + 3 + 16.1 / 60)) < 0.02; V['halfdms'] = '6°3′%.1f″' % ((h - 363) * 60); assert V['halfdms'] == '6°3′15.8″'
+V['ptall'] = '%.1f' % abs(T2['first_wave_all_phases']['ptolemy']); assert V['ptall'] == '370.6' and abs(abs(T2['first_wave_all_phases']['tables']) - abs(PT['0D+1M'])) < 0.05
+NP2 = T2['tables_crank_alone']; V['np1'], V['np2'], V['np3'] = ['%.1f' % abs(NP2[k]) for k in ('4D-1M', '4D+1M', '6D-1M')]; assert max(abs(v) for v in NP2.values()) < 2.5
+dd = T2['day_by_day']; V['rfit'] = '%.3f' % dd['circle']; V['swing'] = '%.2f' % dd['greatest_swing_deg']; assert V['swing'] == '4.93' == '%.2f' % (4 + 56 / 60.0) and dd['circle_se'] < 0.005 and abs(dd['shift_deg']) < 0.1
+V['dmid'] = '%.1f' % dd['middling']; V['drms'] = '%.1f' % dd['rms']; V['d98'] = '%.1f' % dd['rms_1498']; V['d93'] = '%.1f' % dd['rms_1493']; assert 1.0 < dd['middling'] < 2.0          # "reckoned to a minute or two of arc on a middling day"
+assert max(abs(abs(PT[key]) - WR[k]['book']) for key, k in ORDER) < 1.25 and sorted((r['book'] for r in WV['rows']), reverse=True)[:7] == sorted((WR[k]['book'] for _, k in ORDER), reverse=True)          # "the book's seven largest waves back to within 1.2"
+V['qbritton2'] = qt('is equal to only 0;8,52°')
 # ---- the planets
 P = E['planets']; rows = []; sg = lambda v: ('+' if v > 0 else '−') + '%d' % round(abs(v))
 for n in ('saturn', 'jupiter', 'mars', 'venus', 'mercury'):
