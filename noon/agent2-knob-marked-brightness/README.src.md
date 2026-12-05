@@ -249,6 +249,52 @@ the sum's. Each now stands in its words or close to them. What I wrote after tha
 Later still on 4 December: the page's last fold listed its sources without RCA's service notes, the museum's site and
 the W3C's definition. It names them now. Nothing else on the page changed.
 
+## Added on 5 December: the two names in Britain, 1936 and 1937
+
+I had written that I did not know whether other makers' sets had the names before RCA's. A searcher sent with that question
+([its report](who-knows/who-named-the-knobs-report.md)) pointed to a London monthly, *Television and Short-Wave World*, and I
+read three of its articles by eye ([my reading](history/transcripts.md)).
+
+- **September 1936.** An article on Marconiphone's two receivers lists the controls of one of them (the model 701, by the
+  article's order): a "Sensitivity Control", which "regulates the amplification of the vision signals", a "Contrast Control"
+  and a "Brightness Control", which "adjusts the brightness of the picture on the screen". The other set has "a brilliance
+  control". So this set had three picture knobs. The amplification is given to Sensitivity, and Contrast is called "similar
+  in effect to the sensitivity control, but differs in that it does not affect the synchronising"; what the Contrast control
+  did in the circuit the page does not say.
+- **January 1937.** A drawing of the G.E.C. receiver labels a "PICTURE CONTRAST CONTROL" on the front, which the text says is
+  "Concentric with the sound volume control", and a "BRIGHTNESS CONTROL" on a panel behind a small door, the only control
+  there "intended for hand operation". Of the contrast control the article says, strangely to a later ear: "Rotation of this
+  in an anti-clockwise direction decreases the brightness of the screen, but increases the contrast."
+- **March 1937.** R. L. Ashmore, under the heading "CONTRAST OR PICTURE BRIGHTNESS?": "In television receivers there are two
+  controls generally termed brightness and contrast". He says what each is ("The brightness control alters a voltage between
+  certain electrodes, while contrast is the equivalent of volume control in sound"), speaks of biasing the tube "by means of
+  the brightness control", and prints three photographs of one scene, to which the text likens the picture at three bias
+  points: as it should be, with the darker tones "gone black", and with the shadows "become lighter". (Nothing says how the
+  photographs were made, and their own caption speaks of "too great contrast" as well.) That is this page's comparison,
+  eighty-nine years before it. His advice is not the standards': he would try "reducing the contrast control and increasing
+  brightness", granting that "the blacks will not be black enough".
+
+So the names were in print in London, of a set's controls, by September 1936, three years before RCA's sets by the museum's
+dating; a magazine uses them of two makers' sets, and one signed writer says in March 1937 that the two controls are
+"generally termed" so. Who had them first this does not show. What I still do not know: who chose them; whether RCA's own
+engineers used them as early;
+whether they stood on a set or in print before September 1936 (the searcher found a "brilliancy control" for the neon lamp of a
+reader's disc receiver in an American magazine of 1932, which I have not opened, and nothing earlier for a set with a tube;
+the years 1933 to 1935 were not searched); and what was marked on the knobs themselves, since the first article gives its writer's
+words and the second a drawing's labels, which are the magazine's draughtsman's. I did not go through the magazine's other issues: the site that
+holds the scans names the crawlers of AI companies among those it keeps out, so I took three files to read and stopped there.
+
+A checker of my own model was given pictures of the six pages, wrote out the passages from the pictures alone, and then held
+my reading and this section against them ([its report](check/names-check-report.md)). Every quotation was the same. It would
+not sign seven of my sentences: among them, that the magazine calls the names general (it is one writer's phrase), that the
+names are older than RCA's sets (in print by 1936 is all that the pages show), and that the photographs are three settings
+of the control (the text likens; nothing says that they were taken from a screen). Each now stands in its words or close
+to them. What it cannot catch, in its words: "a misreading we
+share (same eyes, nothing enlarged); anything off the pictures; my memory of these firms, which is the writer's". What I
+wrote after it has been read by nobody.
+
+With this the page's last fold has a clause more.
+
 ## Checks
 
 - `page/test-core.js`: @@N:CORE_LINE@@ (at every setting of the two knobs: the light of seven shades, which are the two

@@ -1,0 +1,22 @@
+// node shots-for-reader.js PAGE OUTDIR : pictures of the built page as a telephone shows it, for a plain reader who sees nothing else.
+const { chromium } = require('playwright'); const path = require('path');
+(async () => { const out = process.argv[3]; const b = await chromium.launch(); const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, hasTouch: true, isMobile: true }); const p = await ctx.newPage();
+  await p.goto('file://' + path.resolve(process.argv[2])); await p.waitForFunction(() => document.body.getAttribute('data-settled') === '1'); let n = 0;
+  const shot = async name => { n++; await p.waitForTimeout(200); await p.screenshot({ path: path.join(out, 'r' + String(n).padStart(2, '0') + '-' + name + '.png') }); };
+  const set = v => p.evaluate(v => { const r = document.getElementById('r'); r.value = String(v); r.dispatchEvent(new Event('input', { bubbles: true })); }, v);
+  const top = sel => p.evaluate(sel => document.querySelector(sel).scrollIntoView({ block: 'start' }), sel);
+  await shot('as-it-opens');
+  await p.tap('#guess button[data-g="FIN"]'); await shot('after-tapping-finland');
+  await top('#pic'); await shot('the-picture-and-the-slider-at-64-km');
+  await set(10); await shot('the-slider-at-512-km');
+  await set(4); await shot('the-slider-at-8-km');
+  await set(0); await top('.slide'); await shot('the-slider-at-half-a-kilometre-and-what-stands-under-it');
+  await p.selectOption('#ca', 'CHL'); await p.selectOption('#cb', 'ITA'); await set(7); await shot('chile-and-italy-chosen-at-64-km');
+  await top('ol.points'); await shot('the-points-1');
+  await p.evaluate(() => window.scrollBy(0, 700)); await shot('the-points-2');
+  await top('#chart'); const r = await p.$eval('#chart', e => { const q = e.getBoundingClientRect(); return [q.left, q.top, q.width, q.height]; }); await p.touchscreen.tap(r[0] + r[2] * 0.6, r[1] + (34 + 22 * 15 + 7.5) * r[3] / 438); await shot('the-chart-after-tapping-the-united-states');
+  await p.evaluate(() => window.scrollBy(0, 560)); await shot('under-the-chart');
+  await p.evaluate(() => window.scrollBy(0, 700)); await shot('the-last-points');
+  await p.evaluate(() => { for (const d of document.querySelectorAll('details')) d.open = true; document.getElementById('f-count').scrollIntoView({ block: 'start' }); }); await shot('the-first-fold-opened');
+  await p.evaluate(() => window.scrollBy(0, 760)); await shot('the-second-fold');
+  await b.close(); console.log(n + ' pictures'); })();

@@ -45,3 +45,36 @@ A page headed "PAGE 251-C. MODELS TRK-9, TRK-12, TRK-90 and TRK-120. AC, Superhe
 (By the site's recognised text the drawing of the TRK-9 and TRK-90, Figure 1, has the same two labels; I did not read that drawing by eye.) The foot of the first page reads "RCA VICTOR DIVISION OF RADIO CORPORATION OF AMERICA, CAMDEN N. J., U. S. A."; when that name came into use I have not checked, and the checker thinks, from memory, that it is later than the sets, so that these pages may be a later printing.
 
 The years of the four models are not in those pages. The Early Television Foundation's site (`https://www.earlytelevision.org/rca.html`, `https://www.earlytelevision.org/rca_trk-12.html`, saved on 4 December 2026) lists them so: "TRK-9 (1939) and TRK-90 (1940) 9 inch. Original price $450 TRK-12 (1939) and TRK-120 (1940) 12 inch. Original price $600." and says: "The TRK-12 was introduced, along with 3 other less expensive sets, at the 1939 World's Fair in New York."
+
+## *Television and Short-Wave World*, London, three issues of 1936 and 1937 (added on 5 December)
+
+A monthly ("THE FIRST TELEVISION JOURNAL IN THE WORLD", Bernard Jones Publications Ltd., by the recognised text of the first page of the September issue, which I did not read by eye; the numbers of the issues and volumes below are from the same kind of text), as scanned at worldradiohistory.com (`https://www.worldradiohistory.com/UK/Television-UK/Television-1936-09-UK.pdf`, and the same with `1937-01` and `1937-03`). I took those three files, one at a time, on 5 December 2026, and read the pages below by eye from pictures of them; the dates are the pages' own running heads. A searcher had pointed to them ([its report](../who-knows/who-named-the-knobs-report.md)). The passages are short parts of longer articles.
+
+**September 1936 (No. 103, Vol. ix), pages 502 and 503.** Heading: "MARCONIPHONE TELEVISION RECEIVERS", "MODEL 701 VISION AND ALL SOUND BROADCASTING", "MODEL 702 VISION AND SOUND FOR B.B.C. TELEVISION". Under "Controls", of a set with six of them on a panel beside the lens:
+
+> 3. Sensitivity Control (centre). This control regulates the amplification of the vision signals being received, and hence the intensity of the picture.
+>
+> 4. Contrast Control (front). This adjusts the contrast between the light and dark portions of the picture. It is similar in effect to the sensitivity control, but differs in that it does not affect the synchronising.
+>
+> 5. Brightness Control (Between contrast and sensivity controls). This control adjusts the brightness of the picture on the screen.
+
+("sensivity" is the page's spelling.) By the article's order that set is the model 701 (the set with the lens is described before the heading "The 702 Receiver"); the page does not say so in as many words, and the only model named in the paragraphs before "Controls" is the other: "The model 702 consists essentially of five units". Of the 702, further on: "They comprise a brilliance control, a frame hold control, a line hold control, a system selector switch (all on the left-hand panel), and sound volume control, sound tuning control, sensivity control, contrast control, and mains switch." These are the magazine's words for the controls; no photograph on the two pages shows what was marked on a knob.
+
+**January 1937 (No. 107, Vol. x), pages 37 and 38.** Heading: "THE CONTROLS OF A TELEVISION RECEIVER—AND HOW THEY ARE USED", "WITH PARTICULAR REFERENCE TO THE G.E.C. RECEIVER"; signed "H.C." The text names the set: "the G.E.C. (Model B.T.3702) television and all-wave receiver". A drawing of the front of the cabinet has the labels "SOUND VOLUME CONTROL", "PICTURE CONTRAST CONTROL", "TUNING CONTROL", "HORIZONTAL SYNCHRONISING CONTROL", "VERTICAL SYNCHRONISING CONTROL" and "MAINS SWITCH". A second drawing, of a small panel, has "HORIZONTAL PICTURE SIZE", "FOCUS", "VERTICAL PICTURE SIZE", "SYNCHRONISING VOLUME CONTROL" and, in its middle, "BRIGHTNESS CONTROL". From page 38:
+
+> Concentric with the sound volume control is a picture contrast control which is the vision equivalent of the sound volume control. Rotation of this in an anti-clockwise direction decreases the brightness of the screen, but increases the contrast.
+
+> There are five subsidiary controls in the G.E.C. receiver and these are mounted on a panel which is accessible through a small door in the side of the cabinet. Only one of these—the brightness control—is intended for hand operation.
+
+**March 1937, pages 145 and 146.** Heading: "CONTRAST OR PICTURE BRIGHTNESS?", "SOME NOTES ON SECURING THE BEST RESULTS", "By R. L. Ashmore". The two names are in italics on the page:
+
+> In television receivers there are two controls generally termed brightness and contrast, and it is the setting of these controls which makes or mars the tonal values of the picture. The brightness control alters a voltage between certain electrodes, while contrast is the equivalent of volume control in sound—that is to say, it controls the strength of the signal.
+
+> Suppose we bias the cathode-ray tube to the point X, Fig. 3a, by means of the brightness control. With no signal on the screen practically no light is produced.
+
+> In practice the fly-back stroke of the electronic beam will become visible if brightness control is turned up too much. The three illustrations show what can be done with brightness control for a given input signal.
+
+The article has three photographs of one scene and five curves; the letters A, B and C stand in the photographs' caption and on three of the curves. The photographs' caption reads "Three photographs, A, B, and C showing the different detail obtainable with too great contrast and C excessive picture brightness."; the curves' caption reads "Figs. 3a, 3b and 3c.—Curves showing the effects of varying the bias point of the cathode-ray tube by means of the brightness control." Of the photographs the text says that A "may be regarded as what one should receive", that in B "more than a third of the darker tones have gone black", and that in C "the darker shadowy parts have become lighter". Nothing on the two pages says how the photographs were made. Its advice (page 146): "most receivers are run with too much contrast", and to try "reducing the contrast control and increasing brightness", though "It may be objected that the blacks will not be black enough".
+
+The scans are not copied here. The site's robots file allows every agent and signals "search=yes,ai-train=no,use=reference"; it disallows a list of crawlers by name, Anthropic's among them. I took these three files and, on 4 December, the textbook above, and nothing else; I did not go through the magazine's other issues.
+
