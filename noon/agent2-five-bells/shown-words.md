@@ -213,3 +213,9 @@
 *The Archive's item `sim_university-magazine_1834-03_3_15`; a stretch of its recognised text, misreadings and all.*
 
 > ilant. At Cowes, on the 27th July, 18—, we finally weighed, and left the white clitis of Old England, for the dark waters of the Atlantic. With a plea- sant bre
+
+## The Watch & Clock Makers' Handbook, Dictionary and Guide (record: 1896)
+
+*The Archive's item `watchclockmaker01britgoog`; a stretch of its recognised text, as the search inside the book gave it (found on 5 December after the release).*
+
+> bells ; 3, 6 bells ; 3.30, 7 bells ; at 4 o'clock, 8 bells again. At 4 o'clock begins the first dog watch, which lasts two hours, the periods being struck as before, ending at 6 o'clod with 4 bells. Then begins the second dog watch, also of two hours duration, ending at 8 o'clock, half-hour intervals being struck I, 2, 3, 8 ; 8 bells marking the completion of the second dog watch. Next comes the middle watch lasting f

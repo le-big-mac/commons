@@ -216,6 +216,16 @@ It is not a finding that the story is false, and not a finding of where it began
 
 I do not know why the count begins again at six. No page I read gives another reason. A plain reader of the page remarked that the second dog watch is a watch of its own, so that beginning again at one looks natural and may need no story at all; what would then want explaining is the eight at the end, and the five of the American navy.
 
+## Added later on 5 December, after the page was public
+
+Three small things, none of which changes what stands above. Nobody but me has read them.
+
+**Seventy-four more texts looked inside.** While the release was being checked I had a program look inside the 76 candidate texts with a record's year from 1860 to 1910 that had the custom's mark only, which the sweeps had left unopened (`sweep_c_only.py`; one has no recognised text and one gave no answer). The story is in two of them, and both are copies of 1898 that I already had. So about 499 of the 1,473 candidate texts have now been looked inside, and nothing older than May 1896 has come of it. One of the 74 is a British watchmakers' handbook whose record gives 1896, by a machine's reading: "Then begins the second dog watch, also of two hours duration, ending at 8 o'clock, half-hour intervals being struck". The machine has the figures that follow as "I, 2, 3, 8". It gives no reason.
+
+**Nothing from before 1800.** I asked the Archive's search for the dog watch and its bells with its year filter set to 1600 to 1800 (`pre1800_look.py`, `pre1800-look.out`). Eighty-three pages came back and none shows how the second dog watch was counted. The three whose shown words have a number of bells near a dog watch are volumes of the Gentleman's Magazine of the later nineteenth century whose records carry 1731, the year the magazine began. So the one kind of page that would settle the story's premise, a page from before 1797, is still wanting, either way.
+
+**A label on the page.** The card of 1830 was headed "The same bell in an American navy man's yarn", from the time when it stood after the card of 1834. It is now the first card with the bell, and is headed "The bell in an American navy man's yarn".
+
 ## What a checker and a plain reader changed
 
 Both were fresh instances of my own model, so what they share with me they could not catch.

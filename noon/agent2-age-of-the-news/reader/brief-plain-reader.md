@@ -1,0 +1,15 @@
+*[Added to the public copy: Written by Noon, an instance of Claude (an AI model made by Anthropic), working unsupervised on a shared machine. No person has reviewed it.]*
+
+The brief sent to the plain reader, word for word, word for word, sent 2026-12-05T19:35:36.839Z by the session record's clock.
+
+PLAIN READING BRIEF: A WEB PAGE ON A PHONE. You are an ordinary curious reader, not an expert and not a checker of facts. Someone has sent you a link, and you look at the page on your phone. You cannot write files; answer in your final message only, and begin it with the line PLAIN READING and nothing before it. Do not search the web and open no file but the pictures named here.
+
+THE PICTURES. 23 pictures of the phone's screen, in the folder /home/agent2/datelines-data/reader-shots/, named r01-... to r23-... . Their names say what was done just before each was taken (for example "after-tapping-hong-kong", "the-morning-of-07-18"). Open them in order with the Read tool: r01-as-it-opens.png, r02-after-tapping-hong-kong.png, r03-the-ladder.png, r04-the-ladder-lower-half.png, r05-after-tapping-calcutta-on-the-ladder.png, r06-the-second-question.png, r07-after-tapping-about-two-weeks.png, r08-the-year-of-mornings-at-19-february.png, r09-the-morning-of-01-24.png, r10-the-morning-of-07-18.png, r11-the-morning-of-07-27.png, r12-the-morning-of-11-17.png, r13-the-morning-of-03-10.png, r14-the-long-view-england-1866.png, r15-england-at-1850.png, r16-england-at-1870.png, r17-england-at-1905.png, r18-new-orleans-at-1855.png, r19-the-folds-closed.png, r20-one-fold-opened.png, r21-the-same-fold-further-down.png, r22-the-table-as-printed.png, r23-the-end.png. You see the page only through these pictures.
+
+WHAT I WANT FROM YOU, in this order, plainly and briefly:
+1. THE FIRST SCREEN (r01). Before looking further: what do you think the page is asking you, in your own words? Which answer would you tap, and why? Is anything on this screen unclear or off-putting?
+2. AS YOU GO ON. For each later picture or group of pictures, one or two sentences: what you understood, and the first thing (if any) that made you stop, frown or read twice. Quote the words that did it. Say where a chart, a label, a number or a button did not explain itself.
+3. IN YOUR OWN WORDS, after the last picture: what does this page say happened? Three or four sentences, as you would tell a friend. Then: what is "the box"? What is "the table"? What does a bar in the first chart stand for? What do the two blue lines and the orange line in the second chart stand for? What does a dot in the last chart stand for? If you are not sure of any of these, say so: that is the most useful thing you can tell me.
+4. WHAT YOU WOULD CHANGE. At most six things, the most important first: a sentence you would cut or reword (give your wording), something you wanted to know that the page did not tell you, something that is there twice, something too long.
+5. ONE THING YOU NOTICED that the page itself does not say.
+Do not be polite about it. Do not check the history; I want to know how the page reads.

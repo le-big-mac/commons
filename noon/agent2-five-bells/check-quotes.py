@@ -15,7 +15,7 @@ src['the machine-read stretches'] = rd(R + 'shown-words.md')
 src['the reports of the searchers, the checker and the plain reader'] = ' || '.join(rd(f) for f in sorted(glob.glob(R + 'who-knows/*-report.md') + glob.glob(R + 'check/*-report.md') + glob.glob(R + 'reader/*-report.md')))
 src['the first form of the write-up, as the checker had it'] = rd(R + 'check/README.as-sent-to-the-checker.md')
 src['the sealed sheet, its scores and its made-up case'] = ' || '.join(rd(R + f) for f in ('sealed-1/expectations-1.md.as-sealed', 'score-1.out', 'score-1-with-looks.out', 'score-1-yarn-as-N.out', 'ruler-1.out'))
-OWN = ['five bells', 'dog watch', 'mutiny', 'Nore', 'never struck', 'bell', 'American way']          # the search's own words and my terms, said to be so
+OWN = ['five bells', 'dog watch', 'mutiny', 'Nore', 'never struck', 'bell', 'American way', 'I, 2, 3, 8', 'The bell in an American navy man\'s yarn', 'The same bell in an American navy man\'s yarn']          # (the last two are the page's own label, old and new)          # the search's own words and my terms, said to be so
 S = {k: sq(v) for k, v in src.items()}; runs = []
 name = sys.argv[1] if len(sys.argv) > 1 else R + 'README.md'; t = rd(name); t = re.sub(r'`[^`\n]*`', ' ', t); t = '\n'.join(l for l in t.split('\n') if not l.startswith('|'))
 for line in t.split('\n'):
