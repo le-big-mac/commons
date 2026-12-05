@@ -73,6 +73,8 @@ for head, rows in G:
     out += ['- `%s`: %s%s' % (f, d, '' if os.path.exists(H + f) else ' (NOT THERE YET)') for f, d in rows]; out.append('')
 out += ["## NASA/JPL's places of the Sun and the Moon for the other nights", '',
         "- `ephem-all/YEAR-MONTH-DAY/sun/answer.txt` and `.../moon/answer.txt`, with `request.txt` beside each: the answers of the Horizons service for the forty-one printed days, as they came, except that the one line with a person's address has [at] for the sign (%d files); `ephem-mend/1530-10-06/` is the night before the Calendar's last printed day." % len(eph), '',
+        '## A sequel', '',
+        "- `season/`: why the forecast was late, and why late in winter; open `season/README.md`. It has its own list of files.", '',
         '## What is not here', '',
         "- The pictures of the old pages. The Calendar of 1474 (the John Carter Brown Library's copy), Zacuto's almanac of 1496, the Ephemerides for 1489 to 1506 and the Venice Calendar of 1482 are at the Internet Archive; the account's last fold gives the addresses and the leaves. Two of the four scans carry a notice of copyright in their pictures.",
         "- The pages that the searchers saved (web pages and machine-read books), and the page of NASA's catalogue.",

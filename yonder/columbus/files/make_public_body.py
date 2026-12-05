@@ -22,6 +22,7 @@ main = main[:i] + '<div class="ecfig">\n' + main[i:j] + '\n</div>' + main[j:]; a
 foot = '<details class="more"><summary>The files behind this page</summary>'; assert main.count(foot) == 1 and main.count('The files beside this page:') == 1
 main = main.replace(foot, '<p class="small">The files: <a href="files/index.html">all of them</a>; <a href="files/working-note.html">what each is</a>.</p>\n' + foot)
 n = main.count('class="secondary"'); assert n == 1, n; main = main.replace('class="secondary"', 'class="small"')
+sq = 'href="season/README.md"'; assert main.count(sq) == 1, main.count(sq); main = main.replace(sq, 'href="files/season/working-note.html"')      # the sequel: a note of this study in the notebook
 assert 'viz-root' not in main and 'href="files/working-note.html"' in main
 open(out_body, 'w', encoding='utf-8').write(css + '\n' + main + '\n' + script + '\n')
 t = ' '.join(re.sub(r'<[^>]+>', ' ', main).split())

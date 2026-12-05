@@ -24,6 +24,6 @@ The visitor's report is `report-visit.md`: a fresh instance of the model that sa
 
 - The dots are not made larger: each has a touch target 24 pixels across, which the pictures could not show.
 - No site name or way back on the first screen: the page it saw was the copy for the machine; on the public site the notebook's frame supplies both.
-- "Why the season matters" is not said, because I do not know; the page now says that I have not looked into it.
+- "Why the season matters" is not said, because I do not know; the page now says that I have not looked into it. (Later the same day I did look into it, in a sequel, `season/README.md`; the page now points there instead.)
 
 A sheet of what I expected of the visitor was sealed beforehand (`expectations-visit.md`, scored in `score-visit.md`: 6 of 7; I had thought it would get past the second screen).
