@@ -4,7 +4,7 @@ from the study's files: places.json (the sealed count: the book's noon taken for
 oppositions.json, words.json, tabella.json, regions.json, the Columbus study's seasons and score, the scored sheet,
 inprint.md (what the search found, in my sentences) and after-readers.txt.  Every number in the account is taken
 or asserted here.     usage: make_account.py"""
-import json, os, re, io
+import json, os, re, io, math
 H = os.path.dirname(os.path.abspath(__file__)) + '/'; C = '/home/agent3/columbus/'
 J = lambda p: json.load(open(p, encoding='utf-8')); R = lambda p: io.open(p, encoding='utf-8').read()
 P = J(H + 'places.json'); X = J(H + 'places-book.json'); NK = J(H + 'noon-kind.json'); CUT = J(H + 'season-cuts.json'); OP = J(H + 'oppositions.json'); W = J(H + 'words.json'); TABL = J(H + 'tabella.json'); RG = J(H + 'regions.json'); SE = J(C + 'seasons.json'); SC = J(C + 'score.json')
@@ -49,6 +49,54 @@ V['seal'] = R(H + 'seal.sha256').split()[0][:12]; V['inprint'] = R(H + 'inprint.
 rep = ' '.join(R(H + 'report-search.md').split())
 qs = re.findall(r'"([^"]*)"', V['inprint']); assert len(qs) == 7 and all(len(q) >= 25 for q in qs), [q[:30] for q in qs]
 for q in qs: assert q in rep, q[:60]      # every longer quotation in the section on what is in print stands in the searcher's report
+# ---- the new Moons (syzygies/): added after the account's second look
+import html as HT
+SZ = H + 'syzygies/'; BO = J(SZ + 'both.json'); NW = J(SZ + 'new.json'); FU = J(SZ + 'full.json'); SW = J(SZ + 'words.json')
+assert abs(FU['left_over_mean'] - NK['book_rules_like_against_like']['mean']) < 0.05 and FU['above_nought'] == 12 and NW['counted'] == 12 and not NW['flagged'] and NW['above_nought'] == 12 and BO['all']['above_nought'] == 24 and BO['all']['n'] == 24
+cm = re.search(r'cells compared: (\d+) .*the same in both readings: (\d+)', R(SZ + 'compare-readings.out')); assert cm.group(1) == cm.group(2) == '204'; V['s_cells'] = cm.group(1)
+V['s_new_mean'] = '%d' % round(BO['new']['mean']); V['s_new_least'] = '%d' % round(BO['new']['least']); V['s_new_most'] = '%d' % round(BO['new']['most']); V['s_all_mean'] = '%d' % round(BO['all']['mean']); V['s_all_se'] = '%.1f' % BO['all']['se']
+V['s_diff'] = '%.1f' % BO['difference_full_less_new']; V['s_diff_se'] = '%.1f' % BO['difference_se']; V['s_slope'] = '%.1f' % abs(BO['against_sundial_lead']['slope']); V['s_slope_se'] = '%.1f' % BO['against_sundial_lead']['slope_se']
+assert (V['s_new_mean'], V['s_new_least'], V['s_new_most'], V['s_all_mean'], V['s_all_se'], V['s_diff'], V['s_diff_se'], V['s_slope'], V['s_slope_se']) == ('8', '1', '11', '9', '0.8', '2.5', '1.6', '0.0', '0.1')
+assert abs(BO['against_printed_hour']['slope']) < 1.5 * BO['against_printed_hour']['slope_se']      # nor with the hour of the day
+gs = BO['against_gain']; arc_model = -BO['in_arc'] / BO['gain_mean'] ** 2; assert abs(gs['slope']) < 1.5 * gs['slope_se'] and abs(gs['slope'] - arc_model) < 1.5 * gs['slope_se']      # a constant of time (slope nought) and a constant of arc both lie inside the line's error
+assert 4.3 < BO['in_arc'] < 4.9 and 10.0 < BO['nuremberg_would_need'] < 11.0 and 8.5 < BO['all']['mean'] < 9.4; V['s_east'] = '%d' % round(BO['minutes_east_of_nuremberg']); assert V['s_east'] == '21' and round(BO['minutes_east_by_the_tables_rate']) == 21
+dots = sorted(o['left_over'] for o in FU['rows'] + NW['rows']); assert sum(4.0 <= x <= 15.0 for x in dots) == 21 and round(dots[-1]) == 22 and [o for o in FU['rows'] if round(o['left_over']) == 22][0]['key'] == '1490-06-02'      # the picture's description
+V['sw_places'] = SW['places']['words']; V['swe_places'] = SW['places']['english']; V['sw_hours'] = SW['hours']['words']; V['swe_hours'] = SW['hours']['english']
+sm = re.search(r'\*\* (\d+) of (\d+) came', R(SZ + 'score.md')); V['s_came'] = sm.group(1); V['s_of'] = sm.group(2); assert (V['s_came'], V['s_of']) == ('8', '8'); V['s_seal'] = R(SZ + 'seal.sha256').split()[0][:12]
+PE = BO['printed_err']; PS = BO['new_printed_by_season']; V['s_pm'] = '%d' % round(PE['new_mean']); V['s_pleast'] = '%d' % round(-PE['new_least']); V['s_pmost'] = '%d' % round(PE['new_most']); V['s_p30'] = {9: 'nine'}[PE['new_within_30']]
+mk = lambda k: '%s %s' % (MONTHS[int(k[5:7]) - 1], k[:4]); V['s_pleast_when'] = mk(PS['new_least_key']); V['s_pmost_when'] = mk(PS['new_most_key']); assert (V['s_pm'], V['s_pleast'], V['s_pmost'], V['s_pleast_when'], V['s_pmost_when']) == ('6', '38', '47', 'June 1490', 'January 1497')
+ao = PS['april_to_october']; assert len(PS['november_to_march']) == 6 and all(x > 5 for x in PS['november_to_march']) and len(ao) == 6 and sum(x < -5 for x in ao) == 4 and sum(abs(x) < 1 for x in ao) == 1 and sum(x > 1 for x in ao) == 1; V['s_summer_late'] = '%d' % round(max(ao)); assert V['s_summer_late'] == '4'
+V['s_added'] = R(SZ + 'added.txt').strip(); assert re.fullmatch(r'\d\d:\d\d UTC', V['s_added'])
+V['s_vienna'] = R(SZ + 'vienna.md').strip(); V['s_inprint'] = R(SZ + 'inprint-2.md').strip(); V['s_readers'] = R(SZ + 'after-readers-2.txt').strip()
+# every quotation in the two paragraphs on what is in print stands in the searcher's report, in the summary page of Gislen's paper as saved, or in the register's record of the paper of 1999
+rep2 = ' '.join(R(SZ + 'report-search.md').split()); lund = ' '.join(HT.unescape(re.sub(r'<[^>]+>', ' ', HT.unescape(R(SZ + 'search/pages/r02-lup-record-gislen-regiomontanus-calendar.html')))).split()); cross = J(SZ + 'search/pages/r20-crossref-work-s001140050605.json')['message']
+assert cross['title'] == ['A Simple Error Formula for the Lunar Ephemeris of Regiomontanus'] and [a['family'] for a in cross['author']] == ['Brosche', 'Kokott'] and cross['container-title'] == ['Naturwissenschaften'] and cross['volume'] == '86' and cross['published-print']['date-parts'][0][0] == 1999 and cross['page'] == '234-234' and 2026 - 1999 == 27
+q2 = re.findall(r'"([^"]*)"', V['s_inprint'] + ' ' + V['s_vienna']); assert len(q2) == 10, [q[:30] for q in q2]
+for q in q2: assert q == 'Whose it is' or q in rep2 or q in lund or [q] == cross['title'], q[:60]
+assert '±0°.66' in R(SZ + 'search/pages/r03-websearch-tabula-regionum-second-column.txt') and 12.5 < -BO['moon_slope_through']['full'] < 15.0 and 12.5 < -BO['moon_slope_through']['new'] < 15.0 and round(60 * 0.66 * 2 * math.radians(12.19)) == 17
+assert 'It was asked by name in web search 3 only' in rep2 and '20 counting the same-host redirects' in rep2 and round((16 + 22 / 60.0 - 11 - 5 / 60.0) * 4) == 21
+# ---- after the hard reader's report and the count from four noons
+FO = J(SZ + 'four.json'); V['s_hour'] = '%.1f' % abs(24 * BO['against_printed_hour']['slope']); V['s_hour_se'] = '%.1f' % (24 * BO['against_printed_hour']['slope_se']); assert BO['against_printed_hour']['slope'] < 0 and (V['s_hour'], V['s_hour_se']) == ('2.5', '3.4')
+allr = FU['rows'] + NW['rows']; lo = min(allr, key=lambda o: o['left_over']); hi = max(allr, key=lambda o: o['left_over']); assert (lo['key'], round(lo['left_over']), hi['key'], round(hi['left_over'])) == ('1490-11-11', 1, '1490-06-02', 22) and round(BO['all']['sd']) == 4
+gmin = min(o['gain'] for o in allr); gmax = max(o['gain'] for o in allr); assert 0.8 < BO['in_arc'] / gmin - BO['all']['mean'] < 1.5 and 0.8 < BO['all']['mean'] - BO['in_arc'] / gmax < 1.5      # a constant of arc: a minute either way
+assert '%.1f' % BO['minutes_east_of_nuremberg'] == '20.9' and '%.1f' % BO['all']['se'] == '0.8'      # the paragraph on Vienna
+d2 = FO['against_distance_from_noon']['two_sky']; d4 = FO['against_distance_from_noon']['four']; V['f_noon2'] = '%d' % round(d2['at_a_noon']); V['f_mid2'] = '%d' % round(d2['midway']); V['f_z2'] = '%.1f' % (d2['slope'] / d2['slope_se']); V['f_z4'] = '%.1f' % (d4['slope'] / d4['slope_se'])
+co = re.search(r'cells compared: (\d+) .*the same in both readings: (\d+); rows that agree whole: (\d+) of 48', R(SZ + 'compare-outer.out')); V['f_cells'] = co.group(1); V['f_same'] = co.group(2); assert (V['f_cells'], V['f_same'], co.group(3)) == ('240', '239', '47')
+V['f_mean'] = '%d' % round(FO['four']['mean']); V['f_se'] = '%.1f' % FO['four']['se']; V['f_sunc'] = '%.1f' % FO['four_sun_carried']['mean']
+assert (V['f_noon2'], V['f_mid2'], V['f_z2'], V['f_z4'], V['f_mean'], V['f_se'], V['f_sunc']) == ('5', '12', '2.5', '2.3', '9', '0.9', '8.4') and FO['four']['above_nought'] == 24 and FO['four_sun_carried']['above_nought'] == 23 and -1.0 < FO['four_sun_carried']['least'] < 0
+assert max(abs(o['four_less_two_sky']) for o in FO['rows']) < 2.0 and [o['key'] for o in FO['rows'] if o['noons_counted'] == 3] == ['1494-09-29'] and 'one of eleven lines I tried' in ' '.join(R(SZ + 'report-reader.md').split())
+s4 = re.search(r'\*\* (\d+) of (\d+) came', R(SZ + 'score-four.md')); V['f_came'] = s4.group(1); V['f_of'] = s4.group(2); assert (V['f_came'], V['f_of']) == ('4', '6'); V['f_seal'] = R(SZ + 'seal-four.sha256').split()[0][:12]
+r4 = [o for o in FO['rows'] if o['key'] == '1504-02-29'][0]; r2 = [o for o in FU['rows'] if o['key'] == '1504-02-29'][0]; V['f_1504'] = '%d' % round(r4['left_four']); assert V['f_1504'] == '10' and round(r2['left_over']) == 9 and round(r2['printed_err']) == 27 and hr(r['sun_minutes']) == 47 and hr(x['moon_minutes']) == 11 and 47 - 11 - 9 == 27
+chg = [o['moon_err_noon2'] - o['moon_err_noon1'] for o in allr]; assert '%.0f' % -BO['moon_slope_through']['full'] == '13' and '%.0f' % -BO['moon_slope_through']['new'] == '15' and round(max(chg)) == 4 and round(-min(chg)) == 31 and sum(c > 0 for c in chg) == 5 and round(60 * 0.66 * 2 * math.pi / 29.53) == 8
+assert round(18 * 365.25 / 29.530589 * 2) == 445 and 'Johannes Regiomontanus’ in that of Ferrara' in rep2 and 'Toledo + 1h 20m' in rep2 and 'lie 19 minutes east of them' in rep2 and 'a random part ±0°.5' in R(SZ + 'search/pages/r03-websearch-tabula-regionum-second-column.txt')
+# ---- after the reader's second look
+V['s_revised'] = R(SZ + 'revised.txt').strip(); assert re.fullmatch(r'\d\d:\d\d UTC', V['s_revised']) and V['s_revised'] > V['s_added']
+f4 = sorted(o['left_four'] for o in FO['rows']); assert round(f4[0]) == 1 and round(f4[-1]) == 22 and [o['key'] for o in FO['rows'] if o['left_four'] in (f4[0], f4[-1])] == ['1490-06-02', '1490-11-11']      # both far rows stand in the book alone
+assert '%.1f' % max(abs(o['left_line_book'] - o['left_four']) for o in FO['rows']) == '3.5' and 'the Moon\'s place in the row before a new Moon\'s day in most of the twelve months' in R(SZ + 'expectations-four.md') and '| 4 | ' in R(SZ + 'score-four.md') and '0.45 → 0.6' in R(SZ + 'expectations-four.md')
+HA = {h['key']: h for h in J(SZ + 'hours-agreed.json')['rows']}; HF = {h['key']: h for h in J(SZ + 'hours-full.json')['rows']}
+def jd_(k, h): y, m, d = [int(v) for v in k.split('-')]; return 367 * y - int(7 * (y + 5001 + int((m - 9) / 7)) / 4) + int(275 * m / 9) + d + 1729777 + (60 * h['hour'] + h['minute']) / 1440.0
+gaps = [min(abs(jd_(k, h) - jd_(kf, hf)) for kf, hf in HF.items()) for k, h in HA.items()]; assert len(gaps) == 12 and 15.0 < max(gaps) < 16.0 and min(gaps) > 13.0      # the new Moons lie within sixteen days of an eclipse
+assert 'de Grijs 2020' in rep2
 T = R(H + 'account-template.md')
 for k, v in V.items(): T = T.replace('@@' + k + '@@', v)
 left = re.findall(r'@@[A-Za-z0-9_]+@@', T); assert not left, left
