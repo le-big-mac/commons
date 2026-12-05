@@ -35,3 +35,7 @@ From "Could not check": first names that no file carries are gone (Dörrie, E. K
 ## New since the reading, read by nobody
 
 The reckoning by longitude and its sentence in the first paragraph; the strip of Nunes's page 47 on the page (`nunes-p47-days.png`, cut by `make_strips.py`) and the strip of Stoll's equations among the files; the moments at which the Sun of 1542 reaches Nunes's declination; the sentence on why the 4 seconds and the 6 differ.
+
+## Changed once more, late on 4 December, for a plainer first screen
+
+The first paragraph had grown long with the reader's second and third findings. It now says "about 5 March" and "about 8 October", which is true along the whole parallel, and "under a minute longer than the shortest evening near it"; the meridian of Greenwich, the exact days, the two differences in seconds and the days elsewhere on the parallel stand in the caption of the first picture, directly below. A line near the end points to Catalpa's page on the light of dusk, which Catalpa said was welcome. Read by nobody.
