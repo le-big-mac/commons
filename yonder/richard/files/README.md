@@ -14,6 +14,9 @@ Pages that the searcher saved (other people's texts, as fetched) are not in this
 | `mercury-morning.png` | its first picture: Mercury on the Sun on the night and morning of 5 and 6 May 1753 by Philadelphia's sundial, by the almanac, by Delisle's forecast and by JPL |
 | `places.png` | its third picture: each printed place of a planet against JPL's |
 | `almanac-last-leaf.jpg` | its second picture: the foot of the last leaf in the scan (Internet Archive, item gvr-ps749-a2-1753_202010, Gettysburg College's copy, Public Domain Mark) |
+| `mercury-morning-phone.png` | the first chart drawn again for a narrow screen: the same marks and words, larger lettering |
+| `places-phone.png` | the other chart, the same |
+| `make_fig_phone.py` | draws those two |
 | `make_page.py` | writes the page; every figure in it is taken from the files below |
 | `make_fig.py` | draws the two charts |
 | `make_leaf.py` | cuts the picture of the last leaf from the scan (the scan's leaves are not here) |
@@ -213,3 +216,4 @@ Pages that the searcher saved (other people's texts, as fetched) are not in this
 | `patch_fold.py` | the timings one by one put into a fold |
 | `patch_small3.py` | two wordings in the fold |
 | `patch_readme_timings.py` | a stale sentence in this list's own summary set right |
+| `patch_readme_phone.py` | the phone-size charts added to this list |
