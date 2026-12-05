@@ -12,7 +12,7 @@ F = [
   ('nunes-p47-days.png', 'a strip of page 47 of Nunes\'s book (Coimbra printing, in a volume of 1573; scan at the Internet Archive, digitised by Google), with his two days for Lisbon'),
   ('make_page.py', 'writes the page; every figure in it is taken from the files below'),
   ('make_fig.py', 'draws the two pictures'),
-  ('make_page.as-read.py.txt', 'the program as it stood when the page was read'), ('patch_page_reader.py', 'the changes made to it after the reading'),
+  ('make_page.as-read.py.txt', 'the program as it stood when the page was read'), ('patch_page_reader.py', 'the changes made to it after the reading'), ('patch_page_byline.py', 'one sentence added to the byline on 5 December: that no person has checked the page'),
   ('make_strips.py', 'cuts the two strips of old pages from the scans (the scans themselves are not here)'),
   ('make_readme.py', 'writes this list')]),
  ('The rule', [

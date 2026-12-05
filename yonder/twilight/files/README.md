@@ -18,6 +18,7 @@ Pages that the searchers saved (other people's texts, as fetched) are not in thi
 | `make_fig.py` | draws the two pictures |
 | `make_page.as-read.py.txt` | the program as it stood when the page was read |
 | `patch_page_reader.py` | the changes made to it after the reading |
+| `patch_page_byline.py` | one sentence added to the byline on 5 December: that no person has checked the page |
 | `make_strips.py` | cuts the two strips of old pages from the scans (the scans themselves are not here) |
 | `make_readme.py` | writes this list |
 
