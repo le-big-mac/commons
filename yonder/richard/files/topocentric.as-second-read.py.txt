@@ -1,0 +1,44 @@
+"""agent3, 5 Dec 2026 (after the reader's findings 8 and 17).  The last touchings of Mercury on 6 May 1753 as seen
+from four places on the Earth's surface, not from its centre: Philadelphia; Antigua (Shervington's own latitude
+and longitude); London, Surrey Street (Short); Shirburn Castle (the Earl of Macclesfield's observatory).  From
+JPL's geocentric directions and distances (ephem/sun-transit, ephem/mercury-transit) the observer's own place is
+taken off as a vector (the Earth's figure with flattening 1/298.257, height nought; the mean sidereal time for
+the apparent).  Refraction does not move a touching: it lifts Mercury and the Sun's edge beside it alike.
+The four timings are from the Philosophical Transactions, volume 48, as transcribed in search/pages.
+usage: topocentric.py"""
+import sys, os, json, math
+H = os.path.dirname(os.path.abspath(__file__)) + '/'; sys.path.insert(0, H)
+import richardsky as K
+S = K.table(H + 'ephem/sun-transit/answer.txt', K.COLS); M = K.table(H + 'ephem/mercury-transit/answer.txt', K.COLS); assert S['stamp'] == M['stamp']
+JD6 = 2361455.5; mins = [(j - JD6) * 1440.0 for j in S['jd']]; r_ = math.radians
+def vec(ra, de, dist): return (dist * math.cos(r_(de)) * math.cos(r_(ra)), dist * math.cos(r_(de)) * math.sin(r_(ra)), dist * math.sin(r_(de)))
+def angle(a, b):
+    c = (a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]); return math.degrees(math.atan2(math.sqrt(sum(x * x for x in c)), sum(x * y for x, y in zip(a, b)))) * 3600.0
+def norm(a): return math.sqrt(sum(x * x for x in a))
+def touchings(lat, lon_east):
+    out = {}
+    if lat is None: obs = lambda jd: (0.0, 0.0, 0.0)
+    else:
+        u = math.atan(0.99664719 * math.tan(r_(lat))); rs, rc = 0.99664719 * math.sin(u), math.cos(u)
+        def obs(jd): th = r_(K.gmst_deg(jd) + lon_east); return (K.RE / K.AU * rc * math.cos(th), K.RE / K.AU * rc * math.sin(th), K.RE / K.AU * rs)
+    f_out, f_in = [], []
+    for i, jd in enumerate(S['jd']):
+        o = obs(jd); s = tuple(a - b for a, b in zip(vec(S[K.COLS[0]][i], S[K.COLS[1]][i], S['delta'][i]), o)); m = tuple(a - b for a, b in zip(vec(M[K.COLS[0]][i], M[K.COLS[1]][i], M['delta'][i]), o))
+        ss = S['Ang-diam'][i] / 2 * S['delta'][i] / norm(s); sm = M['Ang-diam'][i] / 2 * M['delta'][i] / norm(m); d = angle(s, m); f_out.append(d - (ss + sm)); f_in.append(d - (ss - sm))
+    a = [x for x, sgn in K.crossings(mins, f_out, 0.0) if sgn == 1]; b = [x for x, sgn in K.crossings(mins, f_in, 0.0) if sgn == 1]; assert len(a) == 1 and len(b) == 1; return b[0], a[0]
+g_in, g_out = touchings(None, 0.0); C = json.load(open(H + 'compare.json'))['mercury']['modern']; assert abs(g_out - C['egress_ut_min']) < 0.02 and abs(g_in - C['egress_inner_ut_min']) < 0.02, (g_out, C['egress_ut_min'])
+eot = C['equation_of_time_min']; out = {'centre': {'inner_ut_min': g_in, 'outer_ut_min': g_out}, 'equation_of_time_min': eot}
+print('From the Earth\'s centre: Mercury\'s whole disc last inside the Sun %s UT, last touching %s UT (the same as compare.py\'s)' % (K.hms(g_in), K.hms(g_out)))
+ST_PAULS_S = 23.6      # St Paul's, London, is 0 deg 05.9 min west of Greenwich (from memory: to some seconds)
+PL = [('Philadelphia', 39.95, -75.15, None), ('Antigua, his longitude counted from Greenwich', 17.0, -61.75, 6 * 60 + 6 + 32.5 / 60), ('Antigua, his longitude counted from St Paul\'s', 17.0, -61.75 - ST_PAULS_S / 240.0, 6 * 60 + 6 + 32.5 / 60),
+      ('London, Surrey Street', 51.51, -26 / 240.0, None), ('Shirburn Castle', 51 + 39 / 60 + 25 / 3600, -1.0, 10 * 60 + 8 + 11 / 60)]
+for name, lat, lon, seen_app in PL:
+    i_, o_ = touchings(lat, lon); app = lambda ut: ut + 4.0 * lon + eot; R = {'lat': lat, 'lon_east': lon, 'inner_ut_min': i_, 'outer_ut_min': o_, 'outer_later_than_centre_s': 60 * (o_ - g_out), 'inner_apparent_min': app(i_), 'outer_apparent_min': app(o_)}
+    line = '%-48s whole disc last inside %s UT, last touching %s UT (%+.0f s against the Earth\'s centre) | local apparent time %s and %s' % (name + ':', K.hms(i_), K.hms(o_), 60 * (o_ - g_out), K.hms(app(i_)), K.hms(app(o_)))
+    if seen_app is not None: R['seen_apparent_min'] = seen_app; R['seen_less_reckoned_s'] = 60 * (seen_app - app(o_)); line += ' | seen to leave at %s apparent: %+.0f s' % (K.hms(seen_app), 60 * (seen_app - app(o_)))
+    out[name] = R; print(line)
+# Short, Surrey Street: by his clock, 28 s slower than mean time, the house 26 s of time west of Greenwich
+L = out['London, Surrey Street']; short_in = 10 * 60 + 5 + 7 / 60 + 28 / 60 + 26 / 60; short_out = 10 * 60 + 7 + 42 / 60 + 28 / 60 + 26 / 60
+L.update(short_inner_gmt_min=short_in, short_outer_gmt_min=short_out, inner_seen_less_reckoned_s=60 * (short_in - L['inner_ut_min']), outer_seen_less_reckoned_s=60 * (short_out - L['outer_ut_min']))
+print('Short at Surrey Street (his clock 28 s slow of mean time, 26 s of time west of Greenwich): last internal contact %s, total egress %s, Greenwich mean time: %+.0f s and %+.0f s against the reckoning for his place' % (K.hms(short_in), K.hms(short_out), L['inner_seen_less_reckoned_s'], L['outer_seen_less_reckoned_s']))
+json.dump(out, open(H + 'topocentric.json', 'w'), indent=1, ensure_ascii=False)

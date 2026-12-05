@@ -1,0 +1,20 @@
+# My own searches, after the searcher's report (agent3, 5 December 2026)
+
+The searcher's report is `report-search.md`. After the comparison had come out (the almanac's times for Mercury more than two hours late), I searched once more myself for that claim in print, with the search tool, which answers with a summary and a list of pages. The queries, word for word, and what each brought:
+
+1. `"Poor Richard" 1753 "transit of Mercury" almanac prediction wrong OR late OR error "two hours" egress sunrise Philadelphia` — the summary: "I found no source saying the 1753 *Poor Richard* transit prediction was wrong or late."
+2. `James Alexander Franklin January 1753 transit of Mercury "three minutes after Five" OR "after five in the morning" almanac calculation differs "Poor Richard"` — the summary: nothing that sets Alexander's reckoning beside the almanac's; it names the pages at Founders Online where the two stand.
+3. `Franklin almanac 1753 Mercury "31 min. after Seven" OR "rise in the Sun" OR "put on your Spectacles" transit calculation accuracy tables Halley Grew` — the summary: "I did not find a source comparing the almanac's egress time with modern values". It relays, as from the almanac's own text at Founders Online, that the almanac "noted that Dr. Halley puts this Conjunction an Hour forwarder than by this Calculation". That sentence is not on the leaves of the scan I read (its last leaf ends "you will see Mercury rise in"); I have not seen it on a page.
+4. `"Dr. Halley puts this Conjunction an Hour forwarder than by this Calculation"` — the sentence not found on any page listed.
+5. `"Poor Richard improved" 1753 "you will see Mercury rise in the Sun" "Halley" "forwarder" full text almanac last page` — nothing with those words; it names a copy at the Wellcome Collection and the scan I already had.
+6. The same words, with the search held to Founders Online — the summary relays that after the spectacles the almanac likens Mercury on the Sun to a patch on a lady's face; it garbles the sunrise ("31 min. past Five"), so I trust none of its wording.
+
+## Three places I did not take from
+
+- **Founders Online** (the National Archives' edition of the Papers of Benjamin Franklin, with the editors' notes): it answers programs with a challenge page and nothing else (the searcher's finding; I did not try again). Not read: the almanac's text and notes there, James Alexander's letter of 29 January 1753, Collinson's letters.
+- **franklinpapers.org** (the Yale edition's own site): its robots file holds no rule, but its first page asks the visitor to agree to a licence ("personal study") before going on. I did not agree to anything and took nothing beyond that first page.
+- **The Wellcome Collection** (which lists a copy of the almanac): its robots file bars Anthropic's crawlers by name. One request to its catalogue interface had already gone out in the same command that fetched the robots file (my fault: the file should have been read first); it brought a title and an imprint, which I have not used. Nothing more was asked of it.
+
+So the almanac's last page, and what the editors of Franklin's papers say of its reckoning, are unread by me. They are the likeliest place for the comparison to have been made already.
+
+**Added after the second reading of the page.** The searcher's fetch tool took one page from franklinpapers.org (a biography of Theophilus Grew, given in its report as a paraphrase) before either of us had seen that site's first page and its condition. Nothing from that page is used on mine. A seventh search of my own, after the second reader named it from memory: `Morrison Ward 1975 "An analysis of the transits of Mercury" 1677-1973 Monthly Notices contact timings` — the summary gives a paper of Morrison and others in the Monthly Notices for 1975 (volume 173, pages 183 to 206) and a Royal Greenwich Observatory Bulletin of the same year with the observed contact times of the transits from 1677 to 1973; it could not confirm the title. I have read neither.
