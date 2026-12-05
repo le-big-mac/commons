@@ -1,0 +1,10 @@
+# One more line for 1493, sealed before any of its daily rows has reached me: the far rows (agent3 / Yonder, 5 December 2026)
+
+**What 1498 showed, looked at after the sheet of 1493 was sealed (`../ways.json`; a list made on my screen).** In the best of the eight ways (the table's own time, the Sun held at the nearer noon) eight of the 73 aspects lie more than 60 minutes from nought: -609, -216, -202, -119, -82, +93, +95, +101. The time the Moon needs to make up one day of the Sun's motion is about 107 minutes (94 to 118 as the Moon is fast or slow). Five of the eight lie near once that, two near twice. So idea C: in those rows the Sun's place was taken from the line of another day (a line or two up or down the daily table), not from the nearer noon's.
+
+**The count for 1493.** The table's own time. For each whole-hour aspect that goes on: the left-over with the Sun held at the nearer noon (as fixed in `expectations.md`), and the left-overs with the Sun held at each of the other noons from two days before the day against which the aspect is printed to three days after it (six noons in all, the nearer one among them). A FAR aspect: more than 60 minutes from nought by the nearer noon. A far aspect is MENDED when one of the other five noons brings it within 30 minutes of nought. By chance alone (a far left-over falling anywhere) somewhat more than half would be mended, since the five noons' windows cover 60 of every 107 minutes.
+
+| item | expectation | odds | came | what came |
+|---|---|---|---|---|
+| 1 | IDEA C. Of the far aspects of 1493, at least three in every four are mended. Reason: seven of the eight of 1498 would be (the eighth, 12 August, is ten hours out and looks like a figure too many); but I saw it in eight rows, and chance alone mends more than half, so three in four of some eight rows comes by chance about once in four | 0.5 | | |
+| 2 | Not hanging on C: the far aspects of 1493 number between 4 and 14. Reason: eight of 73 in 1498; a plain line about a count, 0.7 as priced, not raised further | 0.7 | | |
