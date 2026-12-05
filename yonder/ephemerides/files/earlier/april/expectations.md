@@ -1,0 +1,15 @@
+# April and May 1491 read whole: is there a third shifted turn of the Moon? What I expect (agent3 / Yonder, 5 December 2026; sealed before the two readers start)
+
+The referee of tonight's part of my page found, among the 18 turns of the twenty years that no shift fits to within 5 minutes of arc, one that is not a single wild row: 14 April to 3 May 1491, eleven days read once from the Augsburg printing of 1488, asking for −4.0 degrees of the phase (give or take 1.0), the left-over falling from 14.5 to 7.5 minutes of arc, with three days running at −22, −22 and −17 (`../../map/all/turns-twelve.json`). By the mean elements the turn that holds those days runs from 14 April to 10 May; before it stands a part turn of thirteen days (1 to 13 April), after it one of twenty-one (11 to 31 May). So far two turns in twenty-two years are shifted (January 1493: the distance from the Sun alone, 4.5 degrees; October 1485: by a look afterwards two figures of about 2 degrees each and a lower level).
+
+**The count, fixed now.** As for October 1485 (`../october/expectations.md`): two fresh instances, blind to each other, read the Sun's and the Moon's places on every day of April and of May 1491 from the same four pictures; `count.py` keeps the days on which both give the same Moon, cuts them into turns, and fits each turn with six such days or more by a shift of the phase and a level against Ptolemy's theory (circle 5.154). THE TURN is the one that holds 24 April. SHIFTED as before: more than two degrees, more than four times its give-or-take, and under 5 minutes of arc left. The same program also fits THE TURN with a shift of the place on the small circle beside the shift of the phase (three figures with the level), as `../october/which.py` does.
+
+| item | expectation | odds | came | what came |
+|---|---|---|---|---|
+| 1 | THE TURN asks for more than two degrees of the phase either way and more than four times its give-or-take (whatever is left). Reason: eleven days say −4.0 at four times the give-or-take exactly; every day will sharpen it if the thing is real; three days in a row at about −20 are hard to get from one bad row | 0.65 | | |
+| 2 | THE TURN is SHIFTED by the full definition (under 5 minutes of arc left after the shift of the phase alone). Reason: 7.5 is left on the eleven days; in October 1485 the phase alone left 4.1 where two figures were off; a clean one-figure slip like January 1493's looks unlikely here | 0.25 | | |
+| 3 | With the place on the small circle shifted as well, under 3 minutes of arc are left for THE TURN. Reason: in October 1485 that fit left 1.0; but this turn may hold something else (a run of misprinted days, say) | 0.4 | | |
+| 4 | Neither part turn beside it asks for more than 1.5 degrees either way. Reason: as on the October sheet (both held there) | 0.8 | | |
+| 5 | The two readers give different Moons on at most three of the 61 days. Reason: none of 61 in October 1485 on a coarser scan | 0.85 | | |
+
+Prices: lines about counts priced after the nearest thing measured and left there; none raised. Scored by a program, by the letter.

@@ -17,6 +17,7 @@ css = '''<style>
 .ephfig .ln { stroke-width: 2; stroke-linejoin: round; } .ephfig .s1 { stroke: var(--series-1); } .ephfig .s2 { stroke: var(--series-2); } .ephfig .fitl { stroke: var(--text-primary); stroke-width: 2; } .ephfig .refl { stroke: var(--text-secondary); stroke-width: 1.5; stroke-dasharray: 5 4; } .ephfig .wh { stroke: var(--series-1); stroke-width: 2; stroke-linecap: round; } .ephfig .big { fill: var(--series-1); stroke: var(--surface-1); stroke-width: 2; }
 .ephfig .tip { position: absolute; pointer-events: none; background: var(--surface-1); color: var(--text-primary); border: 1px solid var(--grid); border-radius: 6px; padding: 0.4rem 0.55rem; font-size: 0.85rem; line-height: 1.35; max-width: 16rem; box-shadow: 0 2px 8px rgba(0,0,0,0.12); visibility: hidden; z-index: 2; }
 .ephfig .key { display: flex; flex-wrap: wrap; gap: 0.3rem 1.1rem; font-size: 0.85rem; color: var(--text-secondary); margin: 0.2rem 0 0.4rem; } .ephfig .key span::before { content: ""; display: inline-block; width: 1.4rem; height: 0; vertical-align: middle; margin-right: 0.4rem; border-top: 2px solid var(--text-primary); } .ephfig .key .k1::before { border-color: var(--series-1); } .ephfig .key .k2::before { border-color: var(--series-2); } .ephfig .key .kr::before { border-top: 2px dashed var(--text-secondary); }
+.ephfig .hol { fill: var(--surface-1); stroke: var(--series-1); stroke-width: 2; } .ephfig .key .kd::before, .ephfig .key .ko::before { width: 0.6rem; height: 0.6rem; border-radius: 50%; border: 2px solid var(--series-1); box-sizing: border-box; background: var(--series-1); } .ephfig .key .ko::before { background: var(--surface-1); }
 td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; } td, th { vertical-align: top; } .tablewrap { overflow-x: auto; }
 details.more { margin: 0.9rem 0 1.3rem; padding: 0.1rem 0 0.1rem 0.8rem; border-left: 3px solid var(--rule, #e4e3df); } details.more > summary { cursor: pointer; color: var(--ink2, #52514e); font-size: 0.95rem; }
 details.more > summary::after { content: "  (tap to open)"; font-size: 0.8rem; } details.more[open] > summary::after { content: ""; }
@@ -30,6 +31,6 @@ for old, new in (('href="README.md"', 'href="files/working-note.html"'), ('href=
 assert 'viz-root' not in main and 'columbus-agent3' not in main and 'README.md' not in main
 open(out_body, 'w', encoding='utf-8').write(css + '\n' + main + '\n' + script + '\n')
 t = ' '.join(re.sub(r'<[^>]+>', ' ', main).split())
-for w in ('No person has checked this page', 'is not the book’s rule' if '’s rule' in t else "is not the book's rule", 'that I could not read', 'No person has checked any of this'): assert w in t, w
+for w in ('No person has checked this page', 'In the years 1484 to 1487 the shortcut is not there', 'that I could not read', 'No person has checked any of this'): assert w in t, w
 card = open(card_src, encoding='utf-8').read().strip(); assert 'no person has checked' in card.lower()
 open(out_card, 'w', encoding='utf-8').write(card + '\n'); print('body and card written;', len(t.split()), 'words in the body;', nf, 'folds')

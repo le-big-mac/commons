@@ -68,6 +68,35 @@ dd = T2['day_by_day']; V['rfit'] = '%.3f' % dd['circle']; V['swing'] = '%.2f' % 
 V['dmid'] = '%.1f' % dd['middling']; V['drms'] = '%.1f' % dd['rms']; V['d98'] = '%.1f' % dd['rms_1498']; V['d93'] = '%.1f' % dd['rms_1493']; assert 1.0 < dd['middling'] < 2.0          # "reckoned to a minute or two of arc on a middling day"
 assert max(abs(abs(PT[key]) - WR[k]['book']) for key, k in ORDER) < 1.25 and sorted((r['book'] for r in WV['rows']), reverse=True)[:7] == sorted((WR[k]['book'] for _, k in ORDER), reverse=True)          # "the book's seven largest waves back to within 1.2"
 V['qbritton2'] = qt('is equal to only 0;8,52°')
+TU = J('terms/turns.json'); jj, nx = TU['the_turn'], TU['next']; assert (jj['year'], jj['first'], jj['last'], jj['days']) == (1493, '01-06', '02-02', 28) and abs(nx['shift']) < 1.0 and jj['shift'] > 20 * jj['se']
+others = [x for x in TU['turns'] if x is not jj and x['days'] >= 8 and not (x['first'] == jj['first'] and x['year'] == jj['year'])]; assert len(others) == 26 and max(abs(x['shift']) for x in others) == abs(nx['shift']) and [(x['first'], x['days']) for x in TU['short_part_turns']] == [('01-01', 5)]
+V['jshift'] = '%.1f' % jj['shift']; V['jse'] = '%.1f' % jj['se']; V['jbefore'] = '%.1f' % jj['before']; V['jafter'] = '%.1f' % jj['after']; V['jn'] = '26'; V['jnext'] = '%.1f' % abs(nx['shift']); V['jnextse'] = '%.1f' % nx['se']; V['jprinted'] = '%.1f' % jj['shift_as_printed']
+V['jp0'] = '%.0f' % jj['place_first']; V['jp1'] = '%.0f' % (360 - jj['place_last']); assert (V['jshift'], V['jse'], V['jp0'], V['jp1'], V['jnext'], V['jprinted']) == ('4.4', '0.1', '1', '6', '0.9', '4.6')
+DC = J('terms/december/december.json'); db = DC['the_turn_before']; assert (db['first'], db['last'], db['days']) == ('1492-12-10', '1493-01-05', 27) and DC['cells'] == DC['same'] == 124 and -1.0 < db['shift'] < 0 and db['se'] < 0.3
+V['dshift'] = '%.1f' % abs(db['shift']); V['dse'] = '%.1f' % db['se']; assert 'SCORE: 2 of 2 came' in R('terms/december/count.out')
+aft = [x for x in TU['turns'] if x['year'] == 1493 and x['first'] == '02-03']; assert len(aft) == 1 and abs(aft[0]['shift']) < 1.0          # "with the turns before and after it right"
+AFT = J('reader-22/after-reader.json'); APR = J('earlier/april/april.json')
+TM = J('terms/turns-more.json'); T12t = J('map/all/turns-twelve.json'); T4t = J('earlier/turns-four.json'); OC = J('earlier/october/october.json'); WH = J('earlier/october/which.json')
+twenty = [x for y in ('1489', '1497', '1499', '1506') for x in TM[y]] + [x for y in sorted(T12t) if y.isdigit() for x in T12t[y]] + [x for y in sorted(T4t) if y.isdigit() for x in T4t[y]]
+isS = lambda x: abs(x['shift']) > 2.0 and abs(x['shift']) > 4 * x['se'] and x['after'] < 5.0; shf = [x for x in twenty if isS(x)]; fitted = [x for x in twenty if x['after'] < 5.0 and not isS(x)]
+assert len(twenty) == 267 and len(shf) == 1 and (shf[0]['first'], shf[0]['last']) == ('10-13', '11-02') and len(fitted) == 248 and 10 < sum(x['days'] for x in twenty) / len(twenty) < 12
+V['tmn'] = '%d' % len(twenty); V['tmfit'] = '%d' % len(fitted); V['tmrest'] = '%d' % (len(twenty) - len(fitted) - 1); V['tmmax'] = '%.1f' % max(abs(x['shift']) for x in fitted); assert (V['tmrest'], V['tmmax']) == ('18', '1.8')
+ot = OC['the_turn']; assert (ot['first'], ot['last'], ot['days']) == ('10-10', '11-06', 28) and OC['cells'] == OC['same'] == 244 and ot['place_first'] < 6 and ot['place_last'] > 354 and ot['shifted'] and 'SCORE: 4 of 4 came' in R('earlier/october/count.out')
+wb, wl, w93 = WH['1485, 10 October to 6 November']['both'], WH['1485, 10 October to 6 November']['level only'], WH['1493, 6 January to 2 February']
+assert wb['values'][0] < 0 and wb['values'][1] < 0 and abs(w93['both']['values'][1]) < 0.5 and w93['the phase']['left'] < 2          # in 1493 the distance from the Sun alone; in 1485 two figures, both too small
+V['o85d'], V['o85dse'], V['o85a'], V['o85ase'], V['o85after'] = '%.1f' % abs(wb['values'][0]), '%.1f' % wb['give_or_take'][0], '%.1f' % abs(wb['values'][1]), '%.1f' % wb['give_or_take'][1], '%.1f' % wb['left']
+V['o85p'], V['o85pse'], V['o85pleft'] = '%.1f' % abs(ot['shift']), '%.1f' % ot['se'], '%.1f' % ot['after']; oc = AFT['october']; V['o85lvl'] = '%.0f' % (oc['neighbours_level'] - wb['values'][2]); assert 11 < oc['neighbours_level'] - wb['values'][2] < 15 and oc['two_shifts_level_held']['left'] > 9          # without a level of its own the two shifts leave as much as before
+un = AFT['unfitted']; assert un['n'] == len(twenty) - len(fitted) - 1 == 18 and un['left_16_or_more'] == 7 and len(un['the_rest']) == 11 and [r[:3] for r in un['the_rest'] if abs(r[4]) > 2.5] == [['1491', '04-14', '05-03']]; V['tmwild'] = 'seven'; V['tmmild'] = 'eleven'
+AC = R('earlier/april/count.out'); at = APR['the_turn']; assert APR['cells'] == APR['same'] == 244 and (at['first'], at['last'], at['days']) == ('04-14', '05-10', 27) and not at['shifted'] and 'SCORE: 3 of 5 came' in AC
+lo = re.search(r'04-14 to 05-10, 27 days .*?left-overs: (.*)', AC).group(1).split(); run = [int(v) for v in lo[2:6]]; assert run == [-22, -22, -14, -17] and all(abs(int(v)) <= 14 for v in lo[:2] + lo[6:])
+A2L = J('reader-22/after-second-look.json')['without_16_to_19_april']; assert A2L['days'] == 23 and A2L['left'] < 5 and abs(A2L['shift']) < 2
+V['APRIL'] = 'I had April and May 1491 read whole as well (two readers, alike in every cell). By the test fixed beforehand it is no shifted turn: the best shift of the whole turn (%.1f degrees, give or take %.1f) still leaves %.1f minutes of arc, and %.1f with a second figure. What is there is a run of four days, 16 to 19 April, on which the book stands %d to %d minutes of arc behind the theory, like the run of July 1493 named below; without those four days the turn asks for %.1f degrees and %.1f minutes of arc are left.' % (abs(at['shift']), at['se'], at['after'], APR['both']['left'], -max(run), -min(run), abs(A2L['shift']), A2L['left'])
+V['SECONDLOOK'] = '; at a short second look it found them met, asked for one change more and offered five, and those six are made in its words where it gave them and have not been read again'
+t93 = [x for x in TM['1493'] if x['first'] == '01-06']; assert len(t93) == 1 and 4.2 < t93[0]['shift'] < 4.8 and all(abs(x['shift']) < 1 for x in TM['1498'])          # the lighter count finds the turn of 1493 again, and none in 1498
+SL = J('terms/slips.json')['rows']; st = [x[2] for x in SL if x[0] == 1493 and '01-06' <= x[1] <= '02-02']; assert len(st) == 28 and ''.join('+' if x > 0 else '-' for x in st) == '---' + '+' * 15 + '-' * 10          # "behind, then ahead, then behind"
+V['jmost'] = '%.0f' % max(abs(x) for x in st); far = [x for x in SL if abs(x[2]) > 8]; inside = [x for x in far if x[0] == 1493 and '01-06' <= x[1] <= '02-02']; V['nfar'] = '%d' % len(far); V['noutside'] = '%d' % (len(far) - len(inside)); assert (V['jmost'], V['nfar'], V['noutside']) == ('15', '31', '14')
+assert [x[1] for x in far if x[0] == 1493 and x[1][:2] == '07'] == ['07-21', '07-22', '07-23'] and max(abs(x[2]) for x in far if x not in inside) < 15.5
+sv = [o['sun_err'] for o in J('second-year/errors.json')['rows'] if o['whole'] and '01-05' <= o['key'] <= '02-03']; assert max(abs(q - p) for p, q in zip(sv, sv[1:])) < 1.2          # "the book's Sun runs smoothly through those weeks"
 # ---- the planets
 P = E['planets']; rows = []; sg = lambda v: ('+' if v > 0 else '−') + '%d' % round(abs(v))
 for n in ('saturn', 'jupiter', 'mars', 'venus', 'mercury'):
@@ -86,33 +115,49 @@ ex = [o for o in E['rows'] if o['key'] == '03-05'][0]; assert E['moon']['largest
 V['exbooksun'] = place(ex['book_sun']) + ' (24 degrees and 17 minutes of arc within the sign)'; V['exbookmoon'] = place(ex['book_moon']); V['exskysun'] = place(ex['sky_sun']); V['exskymoon'] = place(ex['sky_moon'])
 assert (place(ex['book_sun']), V['exbookmoon'], V['exskysun'], V['exskymoon']) == ('24°17′ of Pisces', '16°35′ of Leo', '23°53′ of Pisces', '15°09′ of Leo')
 for y in (a, b): assert 8.5 < y['sun_fit']['constant'] < 9.5          # "the wave rides some nine minutes of arc high"
-# ---- the aspect hours (written out again after the reader's second look: the share is counted without the hours near midnight)
-YEARS = ['1489', '1493', '1497', '1498', '1499', '1506']; C = {y: J('map/%s/count.json' % y) for y in YEARS}; TS = J('map/share-ts.json'); A2 = J('after-reader-2.json'); CO = J('map/complement-six.json')
-nasp = sum(C[y]['n'] for y in YEARS); assert nasp == 439; V['nasp'] = '439'; pc = lambda v: '%d' % round(100 * v)
-na, wona = AR['share_six_without_either_noon'], AR['share_five_without_either_noon']; assert AR['either_noon'] == nasp - na['n'] == 36 and na['n'] == sum(A2[y]['n_without'] for y in YEARS) and AR['switched'] == 17
-V['either'] = '36'; V['switched'] = '17'
-V['share'], V['sharelo'], V['sharehi'] = pc(na['share']), pc(na['from']), pc(na['to']); assert (V['share'], V['sharelo'], V['sharehi']) == ('53', '38', '67')
-V['sharewo'], V['sharewolo'], V['sharewohi'] = pc(wona['share']), pc(wona['from']), pc(wona['to']); by = A2['without_by_years']; V['ylo'], V['yhi'] = pc(by['from']), pc(by['to'])
-SH = {y: {'share': A2[y]['without_either_noon'], 'from': A2[y]['without_from'], 'to': A2[y]['without_to'], 'n': A2[y]['n_without']} for y in YEARS}
-assert min(YEARS, key=lambda y: SH[y]['share']) == '1493' and max(YEARS, key=lambda y: SH[y]['share']) == '1498'
-assert abs(SH['1493']['share']) < 0.1 and SH['1493']['from'] < 0 < SH['1493']['to'] and 0.2 < SH['1493']['to'] < 0.27          # "from none in 1493"; "up to a quarter of it is not ruled out"
-assert SH['1498']['share'] > 0.9 and SH['1498']['from'] > 0.5 and SH['1498']['to'] > 1.0          # "nearly all in 1498"; "for most hours or for all"
-sp = lambda v: ('−' if round(100 * v) < 0 else '') + '%d' % abs(round(100 * v))
-V['hi93'] = 'a quarter'; V['p98'] = sp(A2['1498']['plain_rule']); V['p93'] = sp(A2['1493']['plain_rule']); assert (V['p98'], V['p93']) == ('92', '−21') and 0.93 < SH['1489']['to'] < 1.0 and 0.9 < SH['1499']['to'] < 1.0
-for y in ('1489', '1497', '1499', '1506'): assert SH['1493']['share'] < SH[y]['share'] < SH['1498']['share'] and C['1493']['slope'] < C[y]['slope'] < C['1498']['slope'], y          # "they fall in between"
-pl, pl5, al = A2['plain_six'], A2['plain_five'], TS['all the years']; assert al['n'] == nasp == pl['n']
-V['plain'], V['plainlo'], V['plainhi'] = pc(pl['share']), pc(pl['from']), pc(pl['to']); V['plain5'] = pc(pl5['share']); V['better'], V['betterlo'], V['betterhi'] = pc(al['share']), pc(al['from']), pc(al['to']); V['lsall'] = pc(al['least_squares'])
-for y in YEARS: assert abs(A2[y]['plain_rule'] - C[y]['slope'] / 4.5) < 0.03 and abs(A2[y]['as_the_page_had_it'] - TS[y]['share']) < 0.005, y          # the plain rule's share is the rise as a part of the full rise
-from scipy.stats import chi2
-def odd(ys):
-    se = {y: (SH[y]['to'] - SH[y]['from']) / 3.92 for y in ys}; wt = {y: 1 / se[y] ** 2 for y in ys}; mu = sum(wt[y] * SH[y]['share'] for y in ys) / sum(wt.values()); x = sum(((SH[y]['share'] - mu) / se[y]) ** 2 for y in ys); return 1 / chi2.sf(x, len(ys) - 1)
-o6, o5 = odd(YEARS), odd([y for y in YEARS if y != '1498']); assert 500 < o6 < 1500 and 40 < o5 < 90, (o6, o5); V['chi6'] = 'a thousand'; V['chi5'] = 'sixty'
-assert [tuple(x[:2]) for x in AR['twelve_less_as_well']] == [('1489', '08-05'), ('1493', '09-20')] and all(x[2] == 6.0 and round(x[3]) == 18 for x in AR['twelve_less_as_well'])
-c2 = J('map/complement.json'); assert (c2['far'], c2['fits']) == (6, 2) and CO['far'] - c2['far'] == 8 and CO['fits'] - c2['fits'] == 5 and any(r['key'] == '08-05' and r['fits'] for r in c2['years']['1489'])
-V['far'] = '%d' % CO['far']; V['fits'] = '%d' % CO['fits']; assert sorted(CO['years']) == YEARS and (CO['far'], CO['fits']) == (14, 7)
-fx = [r for y in YEARS for r in CO['years'][y] if r['fits']]; assert any(round(r['printed']) == 3 and round(r['table']) == 21 for r in fx) and any(round(r['printed']) == 14 and round(r['table']) == 10 for r in fx)
-V['yearrows'] = '\n'.join('<tr><td>%s</td><td class="n">%d of %d</td><td class="n">%s (%s to %s)</td><td class="n">%s</td><td class="n">%s</td></tr>' % (y, SH[y]['n'], C[y]['n'], sp(SH[y]['share']), sp(SH[y]['from']), sp(SH[y]['to']), sp(A2[y]['plain_rule']), sp(A2[y]['as_the_page_had_it'])) for y in YEARS)
-V['yearrows'] += '\n<tr><td>all six</td><td class="n">%d of %d</td><td class="n">%s (%s to %s)</td><td class="n">%s</td><td class="n">%s</td></tr>' % (na['n'], nasp, sp(na['share']), sp(na['from']), sp(na['to']), sp(pl['share']), sp(al['share']))
+# ---- the aspect hours.  First the six years as the page first had them: their figures stay in the fold as the history of the measure
+YEARS = ['1489', '1493', '1497', '1498', '1499', '1506']; C = {y: J('map/%s/count.json' % y) for y in YEARS}; TS = J('map/share-ts.json'); A2 = J('after-reader-2.json')
+nasp6 = sum(C[y]['n'] for y in YEARS); assert nasp6 == 439; pc = lambda v: '%d' % round(100 * v); sp = lambda v: ('−' if round(100 * v) < 0 else '') + '%d' % abs(round(100 * v))
+na = AR['share_six_without_either_noon']; al = TS['all the years']; assert AR['either_noon'] == nasp6 - na['n'] == 36 and AR['switched'] == 17 and al['n'] == nasp6; V['either6'] = '36'; V['switched'] = '17'
+V['share6'], V['better6'], V['ls6'] = pc(na['share']), pc(al['share']), pc(al['least_squares']); assert (V['share6'], V['better6']) == ('53', '54')
+# ---- then all twenty-two years: the eighteen of the Augsburg printing of 1488 and four earlier ones from the Venice printing of 1484 (written on 5 December, after they were read)
+E18 = J('earlier/eighteen-set-right.json'); E18raw = J('map/all/eighteen.json'); T12 = J('map/all/twelve.json'); A22 = J('earlier/twenty-two-set-right.json'); A22raw = J('earlier/twenty-two.json'); F4 = J('earlier/four.json'); LE = J('earlier/lot-1490-1496.json'); LL = J('earlier/lot-1497-1505.json'); O22 = J('earlier/order22-set-right.json'); CMP = J('earlier/compare.json'); S89 = J('earlier/same-1489.json')
+Y22 = A22['years']; Y4 = ['1484', '1485', '1486', '1487']; YE = [str(y) for y in range(1490, 1497)]; YL = [str(y) for y in range(1497, 1506)]; Y18 = [str(y) for y in range(1489, 1507)]; ALL22 = Y4 + Y18
+assert sorted(Y22) == ALL22 and sorted(E18['years']) == Y18 and sorted(F4['years']) == Y4 and [str(y) for y in LE['all given']['years']] == YE and [str(y) for y in LL['all given']['years']] == YL and len(T12['years']) == 12
+for y in Y18: assert abs(E18['years'][y]['without'] - Y22[y]['without']) < 1e-9, y          # the same count in both files
+for y in Y4: assert abs(F4['years'][y]['without'] - Y22[y]['without']) < 1e-9, y
+for y in YEARS: assert abs(A2[y]['without_either_noon'] - Y22[y]['without']) < (0.03 if y == '1489' else 0.005) and abs(Y22[y]['plain'] - C[y]['slope'] / 4.5) < 0.03, y          # and the six years as the page first had them (1489 since set right)
+for y in ALL22: assert y == '1489' or abs(A22raw['years'][y]['without'] - Y22[y]['without']) < 1e-9, y          # setting 1489 right changes no other year
+assert abs(S89['years']['1489']['without'] - Y22['1489']['without']) < 1e-9 and Y22['1489']['n'] == 69 and A22raw['years']['1489']['n'] == 71; V['s89raw'] = pc(A22raw['years']['1489']['without'])
+wsh = lambda y: Y22[y]['without']; g4, gE, gL, g18, g22 = F4['all given'], LE['all given'], LL['all given'], E18['all given'], A22['all given']
+assert (g22['n'], g22['n_without']) == (1598, 1466); V['nasp'] = '1,598'; V['either'] = '%d' % (g22['n'] - g22['n_without'])
+V['s4'], V['s4lo'], V['s4hi'] = sp(g4['without']), sp(g4['without_from']), sp(g4['without_to']); assert (V['s4'], V['s4lo'], V['s4hi']) == ('−3', '−16', '9')
+assert all(abs(wsh(y)) < 0.25 and Y22[y]['without_from'] < 0 < Y22[y]['without_to'] for y in Y4) and max(wsh(y) for y in Y4) < 0.1          # "none of the Sun's motion is missing"; "They are low, all four"
+V['sE'], V['sL'] = pc(gE['without']), pc(gL['without']); assert 0.2 < gE['without'] < 0.3 and 0.62 < gL['without'] < 0.72          # "about a quarter"; "about two thirds"
+assert max(wsh(y) for y in YE) < min(wsh(y) for y in YL) and wsh('1489') > max(wsh(y) for y in YE) and wsh('1506') < min(wsh(y) for y in YL) and max(wsh(y) for y in Y4) < wsh('1489')          # "Two years break the run"
+V['s89'], V['s06'] = pc(wsh('1489')), pc(wsh('1506'))
+assert max(ALL22, key=wsh) == '1498' and wsh('1498') > 0.9 and sorted(wsh(y) for y in ALL22)[-2] < 0.85 and sorted(y for y in ALL22 if Y22[y]['without_to'] >= 1.0) == ['1498', '1502', '1504', '1505']; V['s98'] = pc(wsh('1498'))          # "Only 1498 ... comes out at the whole shortcut; ... 1502, 1504 and 1505 could just pass for it"
+o18, o22 = O22['eighteen, without'], O22['twenty-two, without']; V['odds18'] = '%d' % round(1 / o18['as_large_by_chance']); assert V['odds18'] == '45' and 3500 < 1 / o22['as_large_by_chance'] < 5500; V['odds22'] = 'four thousand'
+V['rho'], V['rhoplain'], V['rhobetter'] = ['%.2f' % O22['twenty-two, %s' % k]['rho'] for k in ('without', 'plain', 'better')]
+rk = lambda ys: float(__import__('numpy').corrcoef(__import__('scipy.stats').stats.rankdata([int(v) for v in ys]), __import__('scipy.stats').stats.rankdata([wsh(v) for v in ys]))[0, 1]); V['rhoE'], V['rhoL'] = '%.2f' % rk(YE), '%.2f' % rk(YL); assert 0.4 < rk(YE) < 0.75 and abs(rk(YL)) < 0.3          # seven years at 0.61: chance gives as much about one time in seven
+fa = AFT['four_alone']; assert fa['placings'] == 175560 and 900 < fa['placings'] / fa['as_steady'] < 1300; V['odds4'] = 'a thousand'
+V['p4'], V['pE'], V['pElo'], V['pEhi'], V['pL'] = sp(g4['plain']), sp(gE['plain']), sp(gE['plain_from']), sp(gE['plain_to']), sp(gL['plain']); V['p4lo'], V['p4hi'] = sp(g4['plain_from']), sp(g4['plain_to']); assert gE['plain_from'] < g4['plain_to']; assert g4['plain'] < gE['plain'] < gL['plain'] and g4['plain_to'] < gE['plain'] and gE['plain_to'] < gL['plain_from']
+es = R('earlier/score.out'); assert 'item 1 (odds 0.55): did not come' in es and 'item 2 (odds 0.20): CAME' in es          # "most likely ... like 1489"; "one chance in five"
+V['cmpcells'], V['cmpsame'] = '%d' % CMP['together']['cells_1488'], '%d' % CMP['together']['same']; assert all(CMP[y]['same'] == CMP[y]['cells_1488'] for y in ('1493', '1498')) and (V['cmpcells'], V['cmpsame']) == ('297', '294')
+assert CMP['1489']['kinds'] == {'other hour': 0, 'other sign': 1, 'other minutes': 0, 'other day': 0, 'not there': 2} and [c[:3] for c in CMP['1489']['only_in_1484']] == [['02', '10', 'triangle'], ['03', '26', 'star']] and sorted(r['cell_1488'][0] for r in CMP['1489']['not_same']) == ['02', '07', '07']          # a triangle set as a square; two cells of July; a star dropped
+sr = AFT['single_reading_1485']; assert sr['days_shared'] == sr['alike']; V['single85'] = '%d' % sr['alike']
+V['share'], V['sharelo'], V['sharehi'], V['ylo'], V['yhi'] = pc(g18['without']), pc(g18['without_from']), pc(g18['without_to']), pc(g18['by_years_from']), pc(g18['by_years_to'])
+V['plain'], V['plainlo'], V['plainhi'], V['better'] = pc(g18['plain']), pc(g18['plain_from']), pc(g18['plain_to']), pc(g18['better'])
+V['sharewo'] = pc(E18['all but 1498']['without']); V['s12'] = pc(T12['all given']['without']); assert 0.30 < T12['all given']['without'] < 0.70 and not any(T12['years'][y]['without'] < 0.15 or T12['years'][y]['without'] > 0.85 for y in T12['years'])
+V['p98'], V['p93'] = sp(Y22['1498']['plain']), sp(Y22['1493']['plain']); assert (V['p98'], V['p93']) == ('92', '−21')
+farh = [(y, f) for y in ALL22 for f in Y22[y]['far']]; fitsh = [(y, f) for y in ALL22 for f in Y22[y]['far_fits']]; first2 = ('1493', '1498')
+assert sum(1 for y, f in farh if y in first2) == 8 and sum(1 for y, f in fitsh if y in first2) == 5 and len(A22raw['years']['1489']['far']) - len(Y22['1489']['far']) == 2 and sum(1 for f in Y22['1484']['far']) == 2 == sum(1 for f in Y22['1484']['far_fits']) and (len(Y22['1493']['far']), len(Y22['1493']['far_fits'])) == (5, 4) and abs(wsh('1493')) < 0.1 and not any(abs(abs(f[3] - f[2]) - 12) <= 0.75 for f in Y22['1484']['far_fits']); V['far'], V['fits'] = '%d' % len(farh), '%d' % len(fitsh); V['farafter'], V['fitsafter'] = '%d' % (len(farh) - 8), '%d' % (len(fitsh) - 5)
+assert any(round(f[2]) == 3 and round(f[3]) == 21 for y, f in fitsh if y in first2) and any(round(f[2]) == 14 and round(f[3]) == 10 for y, f in fitsh if y in first2)
+tw = [(y, f) for y, f in fitsh if abs(abs(f[3] - f[2]) - 12) <= 0.75]; assert any(round(f[2]) == 6 and round(f[3]) == 18 for y, f in tw); V['twelve'] = ['none', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight'][len(tw)]
+row = lambda lab, n1, n, s, lo, hi, p, b: '<tr><td>%s</td><td class="n">%d of %d</td><td class="n">%s (%s to %s)</td><td class="n">%s</td><td class="n">%s</td></tr>' % (lab, n1, n, sp(s), sp(lo), sp(hi), sp(p), sp(b))
+yr = lambda y: row(y, Y22[y]['n_without'], Y22[y]['n'], wsh(y), Y22[y]['without_from'], Y22[y]['without_to'], Y22[y]['plain'], Y22[y]['better'])
+lot = lambda lab, g: row('<b>%s</b>' % lab, g['n_without'], g['n'], g['without'], g['without_from'], g['without_to'], g['plain'], g['better'])
+V['yearrows'] = '\n'.join([yr(y) for y in Y4] + [lot('1484 to 1487', g4), yr('1489')] + [yr(y) for y in YE] + [lot('1490 to 1496', gE)] + [yr(y) for y in YL] + [lot('1497 to 1505', gL), yr('1506'), lot('1489 to 1506', g18), lot('all twenty-two', g22)])
 M98, M93 = A2['moon_1498'], A2['moon_1493']
 for w in (M98, M93): assert round(w['perigee_only']['perigee']) == 16 and w['perigee_only']['sinM'] < -15 and round(w['with_node_and_twice_perigee']['node']) in (6, 7) and round(w['with_node_and_twice_perigee']['twice_perigee']) in (5, 6)
 assert (round(M98['perigee_only']['median_left']), round(M93['perigee_only']['median_left'])) == (11, 12); V['left2'] = '11 to 12'; V['peri'] = '16'; V['node'] = '6'; V['twoperi'] = '5'
@@ -128,12 +173,18 @@ SHEETS = [('The year 1498 against the sky', 'score.out', '10 of 15', 'Four lines
           ('The far hours of 1493 as hours made with a neighbouring day’s Sun', 'second-year/score-far.out', '0 of 2', 'Both. I have dropped that idea.'),
           ('Four more years: left standing, or carried along?', 'map/score.out', '4 of 8', 'I had asked for one or the other; three of the four years are neither plainly.'),
           ('Hours that are 24 less the right hour, tried on the four years', 'map/score-complement.out', '1 of 2', 'There were six far hours where I expected eight or more; two of the six fit, which is the one in three I had asked for and no more.'),
-          ('The search for what is in print', 'search/score-search.out', '1 of 5', 'What I hoped was in print was not found: how the hours were made, a figure for Mercury, and one sentence giving the old Moon’s error between the quarters with its size.')]
+          ('The other twelve years of the later printing', 'map/all/score.out', '5 of 8', 'I had expected some of the twelve to be as far out as 1493 and 1498, and none is; and a second shifted turn of the Moon among them, and there is none.'),
+          ('Four earlier years: like 1489, or does the rise go on backwards?', 'earlier/score.out', '7 of 11', 'The line I had priced highest, that they would be like 1489, and two lines that hung on it. They have none of the shortcut, which I had given one chance in five. And a line that no turn of the Moon in them would be shifted: one is.'),
+          ('October and November 1485 read whole: does the second shifted turn stand?', 'earlier/october/count.out', '4 of 4', 'None.'),
+          ('April and May 1491 read whole: a third shifted turn?', 'earlier/april/count.out', '3 of 5', 'The two lines that asked for a clean fit. It is no shifted turn: four days running stand behind.'),
+          ('The search for what is in print', 'search/score-search.out', '1 of 5', 'What I hoped was in print was not found: how the hours were made, a figure for Mercury, and one sentence giving the old Moon’s error between the quarters with its size.'),
+          ('A second search, on the aspect hours, the reckoner and the printings', 'earlier/search/score-search.out', '3 of 4', 'No sentence was found on who reckoned the book or over what time, beyond that it was Regiomontanus.')]
 for name, fn, want, _ in SHEETS: assert tally(fn) == want, (fn, tally(fn), want)
 V['sheetrows'] = '\n'.join('<tr><td>%s</td><td class="n">%s</td><td>%s</td></tr>' % (html.escape(n, quote=False), w, html.escape(t, quote=False)) for n, _, w, t in SHEETS)
 # ---- what is in print: every quoted sentence is found in the searcher's report first
-RS = R('search/report-search.md')
+RS = R('search/report-search.md'); RS2 = R('earlier/search/report-search.md')
 def q(s): assert s in RS, s; return html.escape(s, quote=False)
+def q2(s): assert s in RS2, s; return html.escape(s, quote=False)
 V['inprint'] = '<ul>\n' + '\n'.join('<li>%s</li>' % x for x in [
  'The book’s own instructions, by a machine reading of the scan that I have not held against the leaf: “%s” (the hours at which the aspects are completed take their beginning from noon).' % q('horis autem quibus aspectus ipsi perficiuntur a meridie inicium sumentibus'),
  'J. L. E. Dreyer, <i>Tycho Brahe</i> (1890), p. 338, read on the page: the variation “%s”.' % q("reaches its maximum of 39'.5 (Tycho found 40'.5) in the octants"),
@@ -142,6 +193,8 @@ V['inprint'] = '<ul>\n' + '\n'.join('<li>%s</li>' % x for x in [
  'Gingerich (1975 and 1993); search extracts, cut short: “%s”.' % q('In the Regiomontanus and Stoeffler ephemerides, the error in longitude for Mars is sometimes as large'),
  'R. Kremer (2003), a search extract, on new and full Moons and not on aspects: Regiomontanus’s manuscript ephemerides list “%s”.' % q('the times of true syzygy in both mean and true (i.e., with equation of time added) solar time'),
  'Not found in nineteen requests: a figure of ten degrees or more for Mercury in places reckoned from the old tables; anyone who has held the aspect hours against the daily places; the Moon’s twice-monthly wave shown for any other almanac of the kind. On the aspect hours the searcher calls its own search weak: two questions to a search engine, and “%s”.' % q("Stöffler's canons of 1531 and Leovitius were not looked for"),
+ 'The catalogue of fifteenth-century printing (Gesamtkatalog der Wiegendrucke), read on the page by a second searcher. The later printing: “%s”. The older: “%s”. And of Regiomontanus’s own printing of 1474: “%s” (in many copies the misprints in the tables were mended by hand while still in the shop).' % (q2('Almanach ad annos XVIII calculatum (1489–1506). Augsburg: Erhard Ratdolt, 11.IX.1488'), q2('Ephemerides 1484–1506. Venedig: Erhard Ratdolt, 4.IV.1484'), q2('In zahlreichen Exemplare wurden die Druckfehler in den Tabellen noch in der Offizin händisch korrigiert')),
+ 'Not found in the second search (twelve requests, two of them on the aspect hours): how the aspect hours of any printed almanac were reckoned; a test of them against the daily places; who helped reckon the book, or over what time. Found and unread: C. P. E. Nothaft, “Ephemerides in high medieval Europe: The textual evidence”, <i>Journal for the History of Astronomy</i> (2021), whose abstract speaks of “%s”, from the twelfth century to just after 1300.' % q2('texts describing different approaches to constructing ephemerides and computing their various entries'),
  'Not reached: Gingerich’s papers themselves, one on the theory of Mercury among them; Brosche and Kokott; Kremer’s papers on Regiomontanus’s ephemerides.']) + '\n</ul>'
 assert '19 numbered requests' in RS
 # ---- the pictures' numbers
@@ -150,7 +203,7 @@ def asp(y, kind):
     lvl = st.median(r['carried'] - c['slope'] * r['hours_from_nearer_noon'] for r in c['rows']); return {'kind': kind, 'slope': round(c['slope'], 2), 'level': round(lvl, 1), 'rows': [[round(r['hours_from_nearer_noon'], 2), round(r['carried'], 1), r['key'], int(r['printed'] // 60)] for r in c['rows']]}
 FIG = {'1498': {'days': a['days'], 'moon_fit': a['moon_fit'], 'planets': {'mercury': a['planets']['mercury']}}, '1493': {'days': b['days'], 'moon_fit': b['moon_fit']},
        'aspects': {'1498': asp('1498', 'where I first saw it'), '1493': asp('1493', 'drawn by lot')},
-       'share': [{'label': y, 'share': 100 * SH[y]['share'], 'from': 100 * SH[y]['from'], 'to': 100 * SH[y]['to'], 'n': SH[y]['n']} for y in YEARS] + [{'label': 'all six', 'share': 100 * na['share'], 'from': 100 * na['from'], 'to': 100 * na['to'], 'n': na['n'], 'all': True}]}
+       'share': {'years': [{'year': int(y), 'share': round(100 * wsh(y), 1), 'from': round(100 * Y22[y]['without_from'], 1), 'to': round(100 * Y22[y]['without_to'], 1), 'n': Y22[y]['n_without'], 'old': y in Y4} for y in ALL22], 'lots': [{'from': 1484, 'to': 1487, 'share': round(100 * g4['without'], 1)}, {'from': 1490, 'to': 1496, 'share': round(100 * gE['without'], 1)}, {'from': 1497, 'to': 1505, 'share': round(100 * gL['without'], 1)}]}}
 V['FIG'] = json.dumps(FIG, separators=(',', ':'), ensure_ascii=False); V['CHARTS'] = open(H + 'charts.js', encoding='utf-8').read()
 t = open(H + 'page-template.html', encoding='utf-8').read()
 for k in sorted(V, key=len, reverse=True):
@@ -158,4 +211,4 @@ for k in sorted(V, key=len, reverse=True):
 left = re.findall(r'@@[A-Za-z0-9]+@@', t); assert not left, left
 assert t.count('No person has checked this page') == 1 and 'reviewed by no person.">' in t
 open(sys.argv[1], 'w', encoding='utf-8').write(t); words = len(' '.join(re.sub(r'<script>.*?</script>', ' ', re.sub(r'<style>.*?</style>', ' ', t, flags=re.S), flags=re.S).split()).split())
-print('%s: %d bytes; about %d words with the folds; aspects read %d; share %s (%s to %s), without 1498 %s' % (sys.argv[1], len(t.encode('utf-8')), len(re.sub(r'<[^>]+>', ' ', re.sub(r'<script>.*?</script>|<style>.*?</style>', ' ', t, flags=re.S)).split()), nasp, V['share'], V['sharelo'], V['sharehi'], V['sharewo']))
+print('%s: %d bytes; about %d words with the folds; aspect hours counted %s; the eighteen years %s (%s to %s), without 1498 %s; the four earlier years %s' % (sys.argv[1], len(t.encode('utf-8')), len(re.sub(r'<[^>]+>', ' ', re.sub(r'<script>.*?</script>|<style>.*?</style>', ' ', t, flags=re.S)).split()), V['nasp'], V['share'], V['sharelo'], V['sharehi'], V['sharewo'], V['s4']))

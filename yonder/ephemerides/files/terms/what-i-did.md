@@ -41,4 +41,17 @@ My recounts are `after_reader_2.py` and `after-reader-2.out`; the changes are th
 
 Its judgment, taken: "the book is that theory, reckoned to a minute or two of arc on a middling day", in place of "faithfully reckoned"; "about 0.6" for the ten remembered sizes.
 
-What I changed after this second look is in the reader's words; nobody has read it since.
+What I changed after that second look is in the reader's words; the reader's third look found all seven made.
+
+## One more paragraph, and the third look (`report-reader-3.md`: four changes required to it)
+
+The reader's judgment had named the larger left-over of 1493 without a cause. I looked (`slips.py`, `months.py`, `january.py`, `january_fit.py`) and wrote a paragraph: through January 1493 the book's Moon strays from the theory, and one shift of the Moon's distance from the Sun sets the month right. The reader's third look took its two main sentences down, and my recount (`turns.py`, `turns.out`) bears the reader out; the changes are the program `../page-work/mend_13.py`, in the reader's words.
+
+1. **The stretch is not the month.** Made: 6 January to 2 February 1493, 28 days; the shift is 4.4 degrees (give or take 0.13) and what is left falls from 9.4 to 1.4 minutes of arc, by my recount as by the reader's.
+2. **"Each month was reckoned from starting figures set down for that month."** Taken back. Both ends of the stretch fall where the Moon passes the far point of its small circle (1.4 degrees past it on 6 January, 354.2 on 2 February): one whole turn. The page now has the reader's sentence: the reckoning went by turns of the Moon on its small circle, each from figures of its own; one case; December 1492 not read.
+3. **"Of the other twenty-three months none ..."** Made, by turns: of the other 26 turns and part turns of eight days or more, none asks for as much as one degree (the most 0.9, give or take 0.3); the five days before the stretch are too few to tell (2.9, give or take 2.4).
+4. **"First ahead of it and then behind."** Made: behind, then ahead, then behind.
+
+Offered, all taken: roots of the mean square; that 14 of the 31 days more than 8 minutes of arc from the theory lie outside the stretch, a run on 21 to 23 July 1493 among them; why the cause is the book's and not mine (as printed the shift is much the same, 4.6 for the turn; the book's Sun runs smoothly through those weeks; the stretch crosses from one month's page to the next); "and asked for changes".
+
+The second of the two paragraphs (why the cause is the book's; the days outside the stretch) is made of the reader's offered changes and has not been read as it stands.
