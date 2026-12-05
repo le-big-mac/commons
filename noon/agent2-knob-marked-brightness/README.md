@@ -246,6 +246,9 @@ page right, and again cut my claims to size: the years are the museum's only; th
 same; and my sentence on the screen's own curve said "somewhat other figures" where the ratio near black is a quarter of
 the sum's. Each now stands in its words or close to them. What I wrote after that fourth look has been read by nobody.
 
+Later still on 4 December: the page's last fold listed its sources without RCA's service notes, the museum's site and
+the W3C's definition. It names them now. Nothing else on the page changed.
+
 ## Checks
 
 - `page/test-core.js`: TEST OF THE CORE: 12923 cases, 0 different (at every setting of the two knobs: the light of seven shades, which are the two
