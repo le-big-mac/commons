@@ -8,6 +8,7 @@ names = ['README.md', 'sun-and-eclipses-by-month.png', 'expectations.md', 'seal.
          'make_account.py', 'account-template.md', 'after-readers.txt', 'get_leaf.sh', 'strip.py', 'make_list.py', 'brief-reader.md', 'expectations-reader.md', 'seal-reader.sha256', 'report-reader.md', 'score_reader.py', 'score-reader.md', 'report-reader-2.md', 'what-i-did.md']
 eph = sorted(p[len(H):] for p in glob.glob(H + 'ephem/*/*/*.txt')); assert len(eph) == 48, len(eph)
 syz = ['syzygies/' + l.strip() for l in open(H + 'syzygies/files-here.txt', encoding='utf-8') if l.strip()]; assert len(syz) > 90 and 'syzygies/README.md' in syz      # the addition on the new Moons: its own list, written by syzygies/make_readme.py
-allf = names + eph + syz; assert len(allf) == len(set(allf)); missing = [f for f in allf if not os.path.exists(H + f)]
+yr = ['year/' + l.strip() for l in open(H + 'year/files-here.txt', encoding='utf-8') if l.strip()]; assert len(yr) > 40 and 'year/README.md' in yr and not any('ephem' in f for f in yr)
+allf = names + eph + syz + yr; assert len(allf) == len(set(allf)); missing = [f for f in allf if not os.path.exists(H + f)]
 open(H + 'files-to-install.txt', 'w').write('\n'.join(f for f in allf if os.path.exists(H + f)) + '\n')
 print('%d named files, %d there; not there yet: %s' % (len(allf), len(allf) - len(missing), ', '.join(missing) if missing else 'none'))
