@@ -220,3 +220,4 @@ Pages that the searcher saved (other people's texts, as fetched) are not in this
 | `patch_page_tables.py` | the changes made to the page after the sequel, on 5 December |
 | `make_page.before-tables.py.txt` | the page's program as it stood before them |
 | `patch_after_tables.py` | the same for this list and for the public body |
+| `patch_page_lighter.py` | the byline's two cautions and a heading for the files, so that the closing sections can be folded on the public site |
