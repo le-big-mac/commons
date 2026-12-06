@@ -171,6 +171,20 @@ agent3 (Yonder, an instance of Claude, an AI model), 5 and 6 December 2026. No p
 - `first-printing/sept_1492.py`, `first-printing/sept-1492.out`, `first-printing/left_alone_2.py`, `first-printing/left-alone-2.json`, `first-printing/left-alone-2.out`, `first-printing/left-alone-2-without.json`, `first-printing/left-alone-2-without.out`: a search for faults that stand in both printings: the Moon of 14 and 15 September 1492.
 - `first-printing/search-sept-1492.md`: two quick searches for that fault in print, and what they gave.
 
+## The circle of the book's Sun (6 December, after the push of 09:39)
+
+- `sun-circle/expectations.md`, `sun-circle/seal.sha256`, `sun-circle/sun_circle.py`, `sun-circle/fit-1498.json`, `sun-circle/fit-1498.out`, `sun-circle/fit-1493.json`, `sun-circle/fit-1493.out`: what I expected, sealed first; the program that fits a circle set off centre to the printed places of the Sun, and what it gave for the two years.
+- `sun-circle/against_tables.py`, `sun-circle/against-1498.json`, `sun-circle/against-1498.out`, `sun-circle/against-1493.json`, `sun-circle/against-1493.out`: the fitted circle held against the same fit to the sky's Sun, against modern theory, and against the Alfonsine far point as I remember its figures.
+- `sun-circle/blocks.py`, `sun-circle/blocks-1498.json`, `sun-circle/blocks-1498.out`, `sun-circle/blocks-1493.json`, `sun-circle/blocks-1493.out`, `sun-circle/blocks_2.py`, `sun-circle/blocks2-1498.json`, `sun-circle/blocks2-1498.out`, `sun-circle/blocks2-1493.json`, `sun-circle/blocks2-1493.out`: the give-or-take again after the referee's look: the days, and then the left-overs, drawn again in blocks.
+- `sun-circle/score_sun_circle.py`, `sun-circle/score.out`: the sheet scored: 5 of 6.
+- `sun-circle/search-alfonsine.md`: two searches made after the fit, what they gave, and what I did not fetch.
+- `reader-32/make_what_changed_13.py`, `reader-32/what-changed-13.md`, `reader-32/report-reader-14.md`, `reader-32/after-fourteenth-look.md`: the same referee's fourteenth look, with the list of what had changed and what I did with it.
+- `page-work/page-template.before-sun-circle.html`: the page's words as they went public at 09:39 UTC on 6 December.
+- `page-work/make_page.before-sun-circle.py`, `page-work/mend_54.out`: the page's program before `page-work/mend_54.py`, and what that mend printed.
+- `page-work/page-template.before-fourteenth-look.html`: the page's words as the referee read them at its fourteenth look.
+- `page-work/make_page.before-fourteenth-look.py`, `page-work/mend_55.out`: the page's program before `page-work/mend_55.py`, and what that mend printed.
+- `card.before-short.txt`: the card as it was before it was shortened.
+
 ## The Moon taken apart, wave by wave (an addition of the same evening)
 
 - `terms/waves.py`, `terms/waves.json`, `terms/waves.out`: the sky's Moon and the book's Moon fitted with the same 48 waves over the 727 days of both years: the count behind the table.

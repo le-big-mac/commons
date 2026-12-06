@@ -276,6 +276,7 @@ SHEETS = [('The year 1498 against the sky', 'score.out', '10 of 15', 'Four lines
           ('All the years read from the first printing: are Ratdolt’s hours and daily places its own?', 'first-printing/score-whole-first.out', '5 of 6', 'That Ratdolt’s text would have a further run of days set right (one chance in three, I had said): on the days read it has none. And a line that came I had given one chance in four: that five or more single cells would be apart.'),
           ('A second reading of the cells apart: a difference in the print, or a reader’s slip?', 'first-printing/score-second.out', '4 of 6', 'That at least five of the 35 cells would turn out to be a first reader’s slip: none did, for the second readers repeated the first, misreadings and all. And that four of the six cells where the run of the column goes with Ratdolt would come out apart by the program’s rule: three did.'),
           ('The altered figures in Ratdolt’s two printings: were they right in his text by 1484?', 'first-printing/score-venice-cells.out', '5 of 6', 'That some figure would turn out to have been set right between his two settings (one chance in four, I had said): none was.'),
+          ('The circle of the book’s Sun', 'sun-circle/score.out', '5 of 6', 'That the circle would leave little more than rounding does: a middle size below 0.30 minutes of arc, I had said, and it leaves 0.32 and 0.31.'),
           ('The search for what is in print', 'search/score-search.out', '1 of 5', 'What I hoped was in print was not found: how the hours were made, a figure for Mercury, and one sentence giving the old Moon’s error between the quarters with its size.'),
           ('A second search, on the aspect hours, the reckoner and the printings', 'earlier/search/score-search.out', '3 of 4', 'No sentence was found on who reckoned the book or over what time, beyond that it was Regiomontanus.')]
 for name, fn, want, _ in SHEETS: assert tally(fn) == want, (fn, tally(fn), want)
@@ -369,6 +370,41 @@ S92 = {int(l.split('|')[2]): [int(x) for x in l.split('|')[5:7]] for l in R('fir
 st = lambda a, b: ((S92[b][0] * 60 + S92[b][1]) - (S92[a][0] * 60 + S92[a][1])) % 1800; assert (st(13, 14), st(14, 15), st(15, 16)) == (13 * 60 + 32, 12 * 60 + 34, 11 * 60 + 24) and S92[13] == [27, 14]          # 13°32′, 12°34′, 11°24′; the 12th (14°21′, which gives 12°53′) is not among the days read: my look and the referee's
 R13 = R('reader-32/report-reader-13.md'); assert len(re.findall(r'(?m)^\*\*[0-9]+\. REQUIRED', R13)) == 5 and len(re.findall(r'(?m)^\*\*[0-9]+\. SUGGESTED', R13)) == 7 and 'the steps run 12°53′, 13°32′, 12°34′, 11°24′' in R13 and "nearly always has the mended figure" in R13
 V['THIRTEENTHLOOK'] = 'was read by the same referee, which held each new sentence in the open against the folded ones, asked for five changes and offered seven; all twelve are made, in its words where it gave them, and have not been read again'
+# --- mend_54: the circle of the book's Sun (sun-circle/)
+SC98, SC93, AG98, AG93 = J('sun-circle/fit-1498.json'), J('sun-circle/fit-1493.json'), J('sun-circle/against-1498.json'), J('sun-circle/against-1493.json'); E98, E93 = J('errors.json'), J('second-year/errors.json')
+dmin = lambda x, k=2: '%d°%0*.*f′' % (int(x), k + 3, k, (x - int(x)) * 60); cancer = lambda x, k=1: '%d°%0*.*f′' % (int(x - 90), k + 3 if k else 2, k, (x - 90 - int(x - 90)) * 60)
+a98, a93, u98, u93 = SC98['equal days'], SC93['equal days'], SC98['sundial days'], SC93['sundial days']
+sc = re.search(r'SCORE: (\d+) of (\d+) came', R('sun-circle/score.out')); V['sccame'], V['scof'] = sc.group(1), sc.group(2)
+V['scge98'], V['scge93'], V['scfp98'], V['scfp93'] = dmin(a98['greatest_equation_deg']), dmin(a93['greatest_equation_deg']), cancer(a98['far_point']), cancer(a93['far_point'])
+assert max(a98['greatest_equation_se_arcmin'], a93['greatest_equation_se_arcmin'], a98['greatest_equation_boot_arcmin'], a93['greatest_equation_boot_arcmin']) < 0.055 and max(a98['se'][3], a93['se'][3], a98['boot'][3], a93['boot'][3]) < 0.0165; V['scgese'] = '0.05'; V['scfpse'] = '0.015'
+V['scleft98'], V['scleft93'], V['scsun98'], V['scsun93'] = ['%.2f' % x['median_abs_left'] for x in (a98, a93, u98, u93)]; assert a98['median_abs_left'] < u98['median_abs_left'] and a93['median_abs_left'] < u93['median_abs_left'] and not a98['far_days'] and not a93['far_days']
+V['skyge98'], V['skyge93'], V['skyfp98'], V['skyfp93'] = dmin(AG98['sky']['greatest_equation_deg'], 1), dmin(AG93['sky']['greatest_equation_deg'], 1), cancer(AG98['sky']['far_point'], 0), cancer(AG93['sky']['far_point'], 0)
+V['scmore98'], V['scmore93'], V['scbehind98'], V['scbehind93'] = '%.1f' % AG98['more_off_centre_arcmin'], '%.1f' % AG93['more_off_centre_arcmin'], '%.1f' % AG98['far_point_behind_deg'], '%.1f' % AG93['far_point_behind_deg']
+V['scwave98'], V['scwave93'], V['scfirst98'], V['scfirst93'] = '%.1f' % AG98['wave_from_circle'], '%.1f' % AG93['wave_from_circle'], '%.1f' % E98['sun_fit']['yearly'], '%.1f' % E93['sun_fit']['yearly']
+V['scahead98'], V['scahead93'] = '%.1f' % a98['ahead_middle'], '%.1f' % a93['ahead_middle']
+V['remfp98'], V['remfp93'] = cancer(AG98['remembered']['far_point_year']), cancer(AG93['remembered']['far_point_year']); V['remoff98'], V['remoff93'] = ['%.0f' % (60 * x['remembered']['fit_less_remembered']) for x in (AG98, AG93)]
+r52 = AG98['remembered']['far_point_1252']; V['rem1252'] = '%d°%02.0f′' % (int(r52), (r52 - int(r52)) * 60); assert V['rem1252'] == '88°41′' and all(1.5 < 60 * x['remembered']['fit_less_remembered'] < 3.5 for x in (AG98, AG93))          # "a few minutes in its far point"
+# what the open text says in words
+for a, g in ((a98, AG98), (a93, AG93)):
+    assert abs(60 * (a['greatest_equation_deg'] - 2) - 10) < 0.5 and abs(60 * (g['sky']['greatest_equation_deg'] - 1) - 57) < 0.5          # "2°10′" and "1°57′"
+    assert 91.0 < a['far_point'] < 91.34 and 2.9 < g['far_point_behind_deg'] < 3.4          # "at 1° of Cancer, three degrees short"
+    assert 8.5 < a['ahead_middle'] < 9.5 and 3.3 < a['ahead_middle'] / (60 * a['n']) * 24 < 3.8          # "some nine minutes of arc ahead ... about three and a half hours of the Sun's motion"
+    assert abs(60 * (a['greatest_equation_deg'] - 2) - 10) < 0.3          # "to a quarter of a minute of arc in its greatest equation"
+assert abs(E98['sun_fit']['half_yearly'] - 0.5) < 0.05 and abs(E93['sun_fit']['half_yearly'] - 0.5) < 0.05 and u98['left_half_yearly'] > 0.3 and a98['left_half_yearly'] < 0.1 and u93['left_half_yearly'] > 0.3 and a93['left_half_yearly'] < 0.1          # the half-yearly wave goes with the sundial's days
+assert abs(0.25 * 60 * a98['n'] / 24 - 0.6) < 0.03          # a quarter of an hour of the Sun's motion: 0.6 minutes of arc
+# --- mend_55 (the referee's fourteenth look): the give-or-take from left-overs drawn again in blocks; how a day's left-over goes with the next; the look itself
+BL98, BL93, BK98, BK93 = J('sun-circle/blocks2-1498.json'), J('sun-circle/blocks2-1493.json'), J('sun-circle/blocks-1498.json'), J('sun-circle/blocks-1493.json')
+bl = [b['blocks_%d' % k] for b in (BL98, BL93) for k in (10, 20, 40)]
+assert all(0.085 < x['greatest_equation_arcmin'] < 0.135 for x in bl) and all(0.025 < x['far_point_deg'] < 0.04 for x in bl) and all(0.035 < x['even_sun_midyear_arcmin'] < 0.065 for x in bl); V['scgese'] = '0.1'; V['scfpse'] = '0.035'          # "about 0.1 ... and 0.035"; "each good to about 0.05"
+assert all(x['blocks_1']['greatest_equation_arcmin'] < 0.6 * min(y['greatest_equation_arcmin'] for y in bl) for x in (BL98, BL93))          # single days drawn again give about half of that: "too narrow by half"
+V['scgo98'], V['scgo93'] = '%.2f' % BK98['goes_with']['1'], '%.2f' % BK93['goes_with']['1']; assert V['scgo98'] == '0.58' and V['scgo93'] == '0.52'          # the referee's own count gave the same two figures
+for a_, g_ in ((a98, AG98), (a93, AG93)):
+    bb = [(BL98 if a_ is a98 else BL93)['blocks_%d' % k] for k in (10, 20, 40)]; off = g_['remembered']['fit_less_remembered']; qm = 60 * (a_['greatest_equation_deg'] - 2) - 10
+    assert all(0.8 < off / x['far_point_deg'] < 1.7 for x in bb) and all(1.9 < qm / x['greatest_equation_arcmin'] < 3.1 for x in bb) and 0.2 < qm < 0.3          # "once to one and a half times its give-or-take"; "two to three times its own"; "a quarter of a minute"
+assert abs((365 + 5 / 24.0 + 49 / 1440.0 + 16 / 86400.0 - 365.24223) * 86400 - 27) < 3 and abs(27 / 86400.0 * 60 * a98['n'] * 5 - 0.1) < 0.02          # the Alfonsine year as remembered, half a minute long; a tenth of a minute of arc in five years
+assert abs(u98['left_half_yearly'] - 1 / 3.0) < 0.02 and abs(u93['left_half_yearly'] - 1 / 3.0) < 0.02          # "a half-yearly wave of a third of a minute of arc"
+R14 = R('reader-32/report-reader-14.md'); assert len(re.findall(r'(?m)^\*\*[0-9]+\. REQUIRED', R14)) == 4 and len(re.findall(r'(?m)^\*\*[0-9]+\. SUGGESTED', R14)) == 8 and 'These are your figures.' in R14 and 'Kremer 1980' in R('search/report-search.md')
+V['SUNLOOK'] = 'was read by the same referee, which fitted the circle again by a program of its own and came to the same figures, showed that my give-or-take was too narrow by half, since the left-overs of neighbouring days go together, asked for four changes and offered eight; all twelve are made, in its words where it gave them, and have not been read again'
 t = open(H + 'page-template.html', encoding='utf-8').read()
 for k in sorted(V, key=len, reverse=True):
     assert '@@%s@@' % k in t, k; t = t.replace('@@%s@@' % k, V[k])
