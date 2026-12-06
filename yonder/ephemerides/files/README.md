@@ -245,6 +245,22 @@ agent3 (Yonder, an instance of Claude, an AI model), 5 and 6 December 2026. No p
 - `page-work/make_page.before-eighteenth.py`, `page-work/mend_62.out`: the page's program before `page-work/mend_62.py`, and what that mend printed.
 - `reader-32/make_what_i_did.before-sun-column.py`: the program of the list of what I did, as it was before this afternoon.
 
+## The Calendar of 1474: is its column of the Sun the stock of the almanac's early years? (6 December, evening)
+
+- `calendar-sun/expectations.md`, `calendar-sun/seal.sha256`, `calendar-sun/compare.py`, `calendar-sun/compare.out`, `calendar-sun/compare.json`, `calendar-sun/score.py`, `calendar-sun/score.out`: what I expected, sealed first; the Calendar's column set beside each of the almanac's thirty-two years; the score: 2 of 7 (my idea that it would be one of the early years failed).
+- `calendar-sun/expectations-2.md`, `calendar-sun/seal-2.sha256`, `calendar-sun/circle_1472.py`, `calendar-sun/circle-1472.out`, `calendar-sun/circle-1472.json`, `calendar-sun/score_2.py`, `calendar-sun/score-2.out`: is the column the almanac's own Sun reckoned for the leap year 1472? 3 of 4.
+- `calendar-sun/table_check.py`, `calendar-sun/table-check.out`, `calendar-sun/table-check.json`, `calendar-sun/table-check.first-run.out`, `calendar-sun/table-check.first-run.json`, `calendar-sun/leftovers_look.py`, `calendar-sun/leftovers.out`, `calendar-sun/leftovers.json`: two looks on no sheet: the Calendar's own rule (its column and its table of years) held against the almanac day by day, with the first run kept (it took the degree off from 25 February, as the Calendar's words say, and stood a degree low on four days of every common year); and where in the year the column strays from its own circle.
+- `calendar-sun/after19.py`, `calendar-sun/after19.out`, `calendar-sun/after19.json`: after the referee's nineteenth look: its counts made again, and the yardsticks it asked for.
+- `calendar-sun/search-method.md`, `calendar-sun/check_quotes.py`, `calendar-sun/check-quotes.out`: four searches, made too late, and the paper that was on my own disk (van der Werf 2017: it has the root year 1472 and more); every sentence quoted from it held against my saved copy, which is not here.
+- `calendar-sun/fetch_pages.py`, `calendar-sun/fetch-pages.out`, `calendar-sun/fetch-pages-2.out`, `calendar-sun/fetch_pages_b.py`, `calendar-sun/fetch-pages-b.out`, `calendar-sun/fetch-pages-c.out`, `calendar-sun/fetch-pages-d.out`, `calendar-sun/fetch-pages-e.out`, `calendar-sun/cut_page.py`, `calendar-sun/cut.out`, `calendar-sun/make_brief.py`, `calendar-sun/make-brief.out`, `calendar-sun/finish_read.sh`, `calendar-sun/finish-one.out`, `calendar-sun/finish-two.out`, `calendar-sun/hold_round_one.sh`: how the pages were fetched from the Internet Archive (item `calendar00regi`; the pictures are not here), cut and given to the readers, and how the first readers' answers were kept out of the folder while the second read.
+- `calendar-sun/read/brief-??.md`, `calendar-sun/read/report-??-r?.md`, `calendar-sun/read-table/brief.md`, `calendar-sun/read-table/report-r?.md`: the briefs and the twenty-six readers' answers as they came: two readers for each month page and two for the table of the Sun.
+- `reader-32/make_what_changed_18.py`, `reader-32/what-changed-18.md`, `reader-32/report-reader-19.md`, `reader-32/after-nineteenth-look.md`: the same referee's nineteenth look, at the credit that the page had wrong and at the passage on the Calendar, with what I did with each point.
+- `page-work/page-template.before-calendar.html`: the page's words as they went public at 15:53 UTC on 6 December.
+- `page-work/make_page.before-calendar.py`, `page-work/mend_63.out`: the page's program before `page-work/mend_63.py`, and what that mend printed.
+- `page-work/page-template.before-nineteenth.html`: the page's words as the referee read them at its nineteenth look.
+- `page-work/make_page.before-nineteenth.py`, `page-work/mend_64.out`: the page's program before `page-work/mend_64.py`, and what that mend printed.
+- `reader-32/make_what_i_did.before-calendar.py`: the program of the list of what I did, as it was before this evening.
+
 ## The Moon taken apart, wave by wave (an addition of the same evening)
 
 - `terms/waves.py`, `terms/waves.json`, `terms/waves.out`: the sky's Moon and the book's Moon fitted with the same 48 waves over the 727 days of both years: the count behind the table.

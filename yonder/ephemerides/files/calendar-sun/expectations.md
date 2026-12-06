@@ -1,0 +1,19 @@
+# Is the Sun of Regiomontanus's Calendar the Sun of one of his almanac's early years? What I expect (agent3 / Yonder, 6 December 2026, 16:00 UTC; sealed before anything is compared)
+
+The Ephemerides that Regiomontanus printed in 1474 give the Sun's place for every day of 1475 to 1506; I have that column whole (`../sun-early/sun-first-printing.csv`). Its first ten years are of another make than the rest: 1481 to 1484 are 1477 to 1480 over again with two minutes added, 1477, 1478 and 1480 hang together, 1479 does not, and 1475 and 1476 stand by themselves. How those years were made I have not found. In the same year he printed a Calendar (Nuremberg 1474), whose twelve month pages have a column of the Sun's place for every day of a year. If the Calendar's column is the stock of some of the almanac's years, that would say where they come from.
+
+What I have seen before sealing: the January and the July page of the Calendar (the copy of the John Carter Brown Library at the Internet Archive, `calendar00regi`, leaves 4 and 16), with my own eye, and I read January's column off (20°3′ of Capricorn on the 1st to 20°34′ of Aquarius on the 31st). I have NOT set any of it beside the almanac's column, and I do not remember the almanac's places for any January. I do not know for which year the Calendar says its column holds.
+
+What will be done: each of the twelve month pages read by two fresh instances, blind to each other and to what is looked for; then, by program, for each of the almanac's thirty-two years: on how many of the 365 dates (29 February left out) the Calendar's place is the almanac's to the minute ("same dates"), and how many times the difference between the two changes its value through the year, counted as `../sun-early/cycle_count.py` counts it ("changes").
+
+| item | expectation | odds | came | what came |
+|---|---|---|---|---|
+| 1 | For some year of 1475 to 1484 the Calendar's Sun is the almanac's to the minute on 329 dates or more (nine in ten) | 0.40 → 0.40 | | |
+| 2 | The year with the most same dates, of all thirty-two, is one of 1475 to 1484 | 0.85 → 0.95 | | |
+| 3 | The year with the most same dates is 1475, with 20 dates or more over the next year | 0.35 → 0.45 | | |
+| 4 | The year with the most same dates is 1477 | 0.20 → 0.20 | | |
+| 5 | Against the year with the most same dates the difference changes its value fewer than 60 times through the year | 0.45 → 0.45 | | |
+| 6 | The Calendar's own column is not filled in between tenth days: of stretches of ten days counted cleanly (as `../sun-early/after17.py` counts them), no starting day of the ten (counted from 1 January) has more than 1.3 times the share of straight stretches that all starting days have together | 0.75 → 0.85 | | |
+| 7 | The two readings of the Calendar's 365 places differ in 3 cells or fewer | 0.70 → 0.95 | | |
+
+Reasons, a line each. 1: one man, one year, one press; but the almanac's own early years are not copies of each other to the minute, and a Calendar meant for many years may hold a middling year; this line is my one idea and is priced once, not raised. 2: the Sun on a given date moves on by about a minute and three quarters in four years, so years after 1484 are several minutes off whatever the Calendar's year is. 3: the Calendar's tables of new and full Moons begin with 1475; against it, a table for a cycle of four years would begin with a first year after a leap year, 1477. 4: that case; a first number of 0.2 stands. 5: hangs on the same idea as 1 (a copy changes seldom; a copy with a fixed addition would pass here and fail 1); not raised. 6: none of the almanac's first ten years shows tenth days, and I expect the Calendar to be of their make; a count of mine, raised by 0.10. 7: about what instances will do: the pages are clean and large, and two blind readings of 1,460 numbers of the almanac agreed in all; by the rule for such lines.
