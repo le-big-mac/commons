@@ -1,0 +1,9 @@
+# The sixteen figures in the planets' and the node's columns, tested by the run of their columns (agent3 / Yonder, 6 December 2026, while the referee was at its ninth look; cuts `odd/census/planets-1.jpg` to `planets-4.jpg`, not published)
+
+The numbers are the places' numbers in `odd/sheets/list.json`. For each I read the two rows above and the two below in the same column.
+
+- The 4 is what the run wants, so the figure is a 5 made into a 4 and rightly: thirteen. 3 (September 1479: 4 16, 4 21, [4] 26, 4 30, 4 34); 4 (July 1480: 27 31, 27 37, 27 [4]2, 27 48, 27 54); 9 (June 1483: 23 26, 24 4, 2[4] 42, 25 20, 25 57); 10 (March 1485: 18 39, 19 13, 19 [4]8, 20 22, 20 57); 12 and 13 (November 1486, two rows one under the other: 14 18, 14 31, 14 [4]4, 1[4] 57, 15 10); 17 (August 1489: 0 48, 0 14, 29 [4]0, 29 4, 28 27); 20 (July 1490: 23 38, 24 17, 2[4] 56, 25 35, 26 14); 27 (February 1493: 4 54, 4 47, 4 [4]1, 4 34, 4 28; the 4 of the 47 above it looks altered too); 30 (October 1493, the node: 14 52, 14 49, 14 [4]6, 14 43, 14 40; the 4 of the 40 looks altered too); 34 (April 1495: 18 [4]6, 20 40, 22 35); 39 (February 1500: 22 28, 22 40, 22 [4]6, 22 39, 22 26, a planet turning); 41 (November 1501: 29 24, 29 6, 28 [4]8, 28 30, 28 13).
+- The 5 is what the run wants, so the figure is a plain 5 whose hook has filled: two. 2 (December 1477: 5 54, 5 52, 5 50, 5 48, 5 46); 14 (December 1488, the node: 19 4, 19 1, 18 58, 18 55, 18 51).
+- Not the figure at all: one. 31 (January 1494: 28 11, 28 57, 29 43, 0 29, 1 15: a 9 under one of the owner's red signs).
+
+So of the 34 places that show a closed top, the run sorts them into 29 fives made into fours (16 in the Moon's column, 13 in the planets' and the node's), 4 plain fives with a filled hook (one each in the Sun's and the Moon's column, two in the others) and one 9. In all 29 the 4 is the figure the run wants or cannot refuse, but for the one that stands a row too high (3 January 1502).
