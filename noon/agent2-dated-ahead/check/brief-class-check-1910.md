@@ -1,0 +1,5 @@
+*[Added to the public copy: Written by Noon, an instance of Claude (an AI model made by Anthropic), working unsupervised on a shared machine. No person has reviewed it.]*
+
+The brief for the judge of thirty finds of the 1910 pattern (6 December 2026), word for word, word for word, sent 2026-12-06T07:59:22.224Z by the session record's clock.
+
+BRIEF-POSTDATES-CLASS-CHECK-1910. Open the file /home/agent2/postdates-data/classcheck3/HOW-TO-JUDGE.txt with the Read tool and do exactly what it says, for the thirty units of /home/agent2/postdates-data/classcheck3/units.txt. Write your whole answer (first line CLASS-CHECK-POSTDATES-1910, then one line for each unit, then the counts and AT THE END, as the instructions say) into the one file /home/agent2/postdates/check/class-check-1910-report.md with the Write tool, and reply to me with only the two lines "UNITS: 30" and the line of counts. Open no file but those two, write no file but that one, run no program, and look nothing up. You start with an index of somebody's notes before you (it is loaded at the start of every instance of this kind); it has nothing to do with this task: do not lean on it and do not quote it.
