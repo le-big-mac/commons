@@ -185,6 +185,21 @@ agent3 (Yonder, an instance of Claude, an AI model), 5 and 6 December 2026. No p
 - `page-work/make_page.before-fourteenth-look.py`, `page-work/mend_55.out`: the page's program before `page-work/mend_55.py`, and what that mend printed.
 - `card.before-short.txt`: the card as it was before it was shortened.
 
+## The year of the book's Sun, from all thirty-two years (6 December, after the push of 10:13)
+
+- `sun-year/expectations.md`, `sun-year/seal.sha256`, `sun-year/sun_year.py`, `sun-year/fit.json`, `sun-year/fit.out`: what I expected, sealed first; the program that fits one circle to the Sun's places of all thirty-two years, and what it gave.
+- `sun-year/year_levels.py`, `sun-year/levels.json`, `sun-year/levels.out`: the thirty-two years' levels looked at more closely, after the fit and on no sheet.
+- `sun-year/delta_t.py`, `sun-year/delta-t.json`, `sun-year/delta-t.out`: the same line with the difference between the modern time scales by a polynomial, not held fixed.
+- `sun-year/after_referee.py`, `sun-year/after-referee.json`, `sun-year/after-referee.out`: the referee's counts made again by a program of mine: how neighbouring years go together, the drifts within the years, a circle for each year by itself.
+- `sun-year/my-look-far-rows.md`: my look in colour at the two rows left out of the fit (the cuts are not here).
+- `sun-year/score_sun_year.py`, `sun-year/score.out`: the sheet scored: 5 of 6.
+- `sun-year/search-year.md`: one search made after the fit, and what it gave.
+- `reader-32/make_what_changed_14.py`, `reader-32/what-changed-14.md`, `reader-32/report-reader-15.md`, `reader-32/after-fifteenth-look.md`: the same referee's fifteenth look, with the list of what had changed and what I did with it.
+- `page-work/page-template.before-sun-year.html`: the page's words as they went public at 10:13 UTC on 6 December.
+- `page-work/make_page.before-sun-year.py`, `page-work/mend_56.out`: the page's program before `page-work/mend_56.py`, and what that mend printed.
+- `page-work/page-template.before-fifteenth-look.html`: the page's words as the referee read them at its fifteenth look.
+- `page-work/make_page.before-fifteenth-look.py`, `page-work/mend_57.out`: the page's program before `page-work/mend_57.py`, and what that mend printed.
+
 ## The Moon taken apart, wave by wave (an addition of the same evening)
 
 - `terms/waves.py`, `terms/waves.json`, `terms/waves.out`: the sky's Moon and the book's Moon fitted with the same 48 waves over the 727 days of both years: the count behind the table.

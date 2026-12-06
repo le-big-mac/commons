@@ -9,3 +9,4 @@
 - Its tenth (offered): the Alfonsine year, from its memory and mine, with what it would make in five years: "about a tenth of a minute of arc in five years, the size of the uncertainty".
 - Its eleventh (offered): the list of things I have not checked names the old tables' figures for the Sun.
 - The changes are `../page-work/mend_55.py`; nobody has read them since.
+- Added after the fifteenth look: three of the sentences quoted above stood on the page as it went public at 10:13 UTC and were changed again an hour later, when thirty-two years had been fitted (the one that begins "The first two are", the one on the far point's few minutes and the quarter of a minute, and the one on a tenth of a minute of arc in five years). The lines on the fifteenth look say what stands now.
