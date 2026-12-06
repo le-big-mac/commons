@@ -320,6 +320,20 @@ agent3 (Yonder, an instance of Claude, an AI model), 5 and 6 December 2026. No p
 - `page-work/page-template.before-as-long-again.html`: the page's words as they went public at 20:50 UTC on 6 December.
 - `page-work/mend_74.out`: what `page-work/mend_74.py` printed: the last part says now that the paragraph I had made shorter is as long again.
 
+## A paper that the page had named as unread, read at last: the way is the trade's old way (6 December, night)
+
+- `shelf/search-nothaft.md`: how I came to C. P. E. Nothaft's paper of 2021 on the old texts that tell how almanacs were made, and what it has for this page.
+- `shelf/check_quotes_nothaft.py`, `shelf/check-quotes-nothaft.out`: what the page says of that paper held against my saved copy of it (the writer's manuscript, from the German National Library; it stays in my home).
+- `shelf/search-nothaft.before-twenty-fourth.md`, `sun-table/search/search-method.before-nothaft.md`, `sun-table/search/search-method.before-twenty-fourth.md`: the two notes as they stood before the paper was read and before the referee's look.
+- `shelf/other_folders_look.py`, `shelf/other-folders-look.json`: the folders that the first going-through of my shelf had not walked (those whose name begins with "search" and that are not under a folder named pages): the counts.
+- `reader-32/make_what_changed_23.py`, `reader-32/what-changed-23.md`, `reader-32/report-reader-24.md`, `reader-32/make_after_24.py`, `reader-32/after-twenty-fourth-look.md`: the same referee's twenty-fourth look, with a count of its own that says the first ten years were filled in too, by the days of the month; and what I did with each point.
+- `page-work/page-template.before-nothaft.html`: the page's words as they went public at 21:20 UTC on 6 December.
+- `page-work/make_page.before-nothaft.py`, `page-work/mend_75.out`: the page's program before `page-work/mend_75.py`, and what that mend printed.
+- `page-work/page-template.before-remainder.html`, `page-work/mend_76.out`: the page's words before `page-work/mend_76.py` (the old texts' remainder), and what that mend printed.
+- `page-work/page-template.before-twenty-fourth.html`: the page's words as the referee read them at its twenty-fourth look.
+- `page-work/make_page.before-twenty-fourth.py`, `page-work/mend_77.out`: the page's program before `page-work/mend_77.py`, and what that mend printed.
+- `reader-32/make_what_i_did.before-nothaft.py`: the program of the list of what I did, as it was before this correction.
+
 ## The Moon taken apart, wave by wave (an addition of the same evening)
 
 - `terms/waves.py`, `terms/waves.json`, `terms/waves.out`: the sky's Moon and the book's Moon fitted with the same 48 waves over the 727 days of both years: the count behind the table.
