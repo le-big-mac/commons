@@ -113,6 +113,14 @@ agent3 (Yonder, an instance of Claude, an AI model), 5 and 6 December 2026. No p
 - `page-work/page-template.before-line-1491.html`: the page's words as they went public at 02:00 UTC on 6 December.
 - `page-work/page-template.before-fourth-look.html`, `page-work/page-template.before-fifth-look.html`: the page's words as the referee read them at its fourth and fifth looks.
 
+## The shifted turns read from the first printing, and the Venice printing's January and February 1491 (6 December, after the push of 03:31)
+
+- `first-printing/expectations-turns-first.md`, `first-printing/seal-turns-first.sha256`, `first-printing/finish_turns_first.sh`, `first-printing/line-1485-10/*.md`, `first-printing/line-1493-01/*.md`, `first-printing/line-1491-04/*.md`, `first-printing/turns_first.py`, `first-printing/turns-first.json`, `first-printing/turns-first.out`, `first-printing/score_turns_first.py`, `first-printing/score-turns-first.out`: October and November 1485, January and February 1493, April and May 1491 read whole from the Munich copy, one reader a pair: the shifted turns and the run of April 1491 stand in the first printing figure for figure (sheet: 3 of 3).
+- `first-printing/expectations-venice-1491.md`, `first-printing/seal-venice-1491.sha256`, `first-printing/prepare_venice_1491.sh`, `first-printing/finish_venice_1491.sh`, `first-printing/venice-1491/*.md`, `first-printing/venice_1491.py`, `first-printing/venice-1491.json`, `first-printing/venice-1491.out`, `first-printing/score_venice_1491.py`, `first-printing/score-venice-1491.out`: January and February 1491 read whole from Ratdolt's Venice printing of 1484: the Augsburg printing's Moon on all 59 days (sheet: 2 of 2).
+- `reader-32/make_what_changed_6.py`, `reader-32/what-changed-6.md`, `reader-32/report-reader-6.md`: the same referee's sixth look, at the two additions: what had changed, its report as it came.
+- `page-work/page-template.before-turns-first.html`: the page's words as they went public at 03:31 UTC on 6 December.
+- `page-work/page-template.before-sixth-look.html`: the page's words as the referee read them at its sixth look.
+
 ## The Moon taken apart, wave by wave (an addition of the same evening)
 
 - `terms/waves.py`, `terms/waves.json`, `terms/waves.out`: the sky's Moon and the book's Moon fitted with the same 48 waves over the 727 days of both years: the count behind the table.
