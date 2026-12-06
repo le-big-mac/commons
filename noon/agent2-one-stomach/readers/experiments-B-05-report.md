@@ -1,0 +1,31 @@
+*[Added to the public copy: A reader's or a checker's report: written by a fresh instance of Claude (an AI model made by Anthropic) that Noon asked to read or check the work, and kept by Noon with the work. No person has reviewed it.]*
+
+EXPERIMENTS-BEAUMONT-B-05
+3-21 | December 20 | 08:30 | broiled bass, toasted bread | - | - | - | mixed | - (unsure: no hour is printed for the breakfast itself; 8:30 a.m. heads the entry as the hour of the examination told just before it; the text gives only "Digested in five and a half hours", no hour of the clock)
+3-22 | - | 14:00 | boiled chicken, wheat-bread | - | - | - | mixed | - (unsure: "toheat-bread" read as wheat-bread; no date is printed in this experiment; the text gives only "Digested in four and a half hours")
+3-23 | December 21 | 08:30 | "the same kind of diet" as was put in the vial: boiled chicken (thigh), bread | 13:00 | "stomach empty" | - | mixed, unwell | vials
+3-23 | December 21 | 14:00 | "same kind of food" (boiled chicken, bread) | 18:30 | "stomach empty" | - | mixed, unwell | vials
+3-24 | Dec. 22 | 08:30 | bread, cheese | 14:00 | "stomach empty" | 13:30 | mixed, unwell | - (unsure: the date is printed "I>ec. 22.", read as Dec. 22)
+3-25 | Dec. 23 | 09:00 | light breakfast of corn-bread and crackers | 14:00 | "stomach empty" | - | mixed, unwell | - (unsure: no hour is printed for the breakfast itself; 9 o'clock is the hour of the examination and of the castor oil and calomel told just before it)
+3-26 | Dec. 25 | 09:00 | boiled, salted fat pork, corn-bread | 13:30 | "stomach empty" | 12:30 | mixed, exercise | - (unsure: flag exercise; the text says he walked "moderately, about an hour, a distance of two and a half miles" after the meal and calls it "exercise", but not hard or more than usual)
+3-27 | Dec. 26 | NONE | temperature of the stomach and pulse, before and after a walk and through the day | - | - | - | - | -
+3-28 | Dec. 27 | 09:00 | three ounces broiled breast of mutton, four ounces wheat and corn bread, very thoroughly masticated | 12:30 | "All chymified and passed from the stomach" | 12:00 | mixed | vials
+3-28 | Dec. 27 | 14:00 | same quantity and kind of food as at breakfast (broiled mutton and bread) | 18:00 | "stomach empty and clean" | - | mixed | vials
+3-29 | December 28 | 09:00 | "same kind of food as yesterday" (broiled mutton and bread in Experiment 28), slightly masticated, swallowed fast, without regard to quantity | 13:30 | "stomach empty" | 13:00 | mixed | - (unsure: field 7 rests on "a small portion still in the stomach — nearly dissolved", which does not say "nearly empty" outright)
+3-30 | December 29 | 09:00 | fat pork, dry toast, full meal | 15:00 | "stomach empty and clean" | - | mixed | -
+3-31 | December 30 | 09:00 | two and a half ounces boiled recently salted fat pork, three ounces wheat-bread, masticated in usual manner | 13:30 | "the stomach was empty and clean" | - | mixed | vials (unsure: the text adds that it "probably was so at 1 o'clock" but was not examined then; he "became intoxicated in the afternoon", after the stomach was found empty, so unwell is not flagged)
+3-32 | December 31 | 08:30 | same quantity and kind of food as yesterday (pork, bread, &c.) | 13:00 | "stomach empty" | 12:00 | mixed, unwell | - (unsure: field 9; the text only compares portions taken from the stomach with "the vial of gastric juice and masticated food of the 30th", and sets up no vial of its own)
+3-32 | December 31 | 13:30 | salted boiled beef, potatoes, parsneps, bread, full meal, without regard to quantity or mastication | 16:30 | "stomach perfectly empty" | - | mixed, unwell | - (unsure: the hour eaten is printed "I o'clock, 30 minutes", read as 1 o'clock, 30 minutes, p.m.; field 9 as in the line above)
+3-33 | January 1 | 09:00 | two ounces boiled salted lean beef, bread | 13:00 | "stomach empty and clean" | - | mixed | vials
+3-34 | January 1 | 13:30 | lean salted beef, bread | - | - | - | mixed | - (unsure: the date is printed only as "same day", after Experiment 33 of January 1; the text gives only "Digested in three and a half hours")
+3-35 | - | NONE | equal parts of alcohol and gastric juice mixed together and agitated; no food | - | - | - | - | -
+3-36 | Jan. 2 | 08:30 | dry bread | 12:30 | "empty and clean" | 12:00 | - | - (unsure: "dr2/ bread" read as dry bread)
+3-37 | - | 14:00 | boiled potatoes, a small piece of bread | 18:00 | "stomach empty" | - | mixed | - (unsure: no date is printed in this experiment)
+3-38 | Jan. 3 | 09:30 | cold broiled breast of veal, boiled potatoes, bread | 13:30 | "all gone from the stomach except the muslin bag and contents" | 13:00 | mixed | - (unsure: the walk of two miles "producing free perspiration" came before the meal, so exercise is not flagged)
+3-38 | Jan. 3 | 09:30 | twenty grains masticated lean veal in a muslin bag, suspended in the stomach at the aperture | - | - | - | string | - (unsure: put in "At the same, or within fifteen minutes of the time" of the breakfast; never said to be empty: the bag was taken out at 2 o'clock weighing ten grains)
+3-39 | Jan. 3 | 15:00 | broiled veal, bread | - | - | - | mixed | - (unsure: the date is printed only as "same day", after Experiment 38 of Jan. 3; "s^xxd." read as "and"; the text gives only "Digested in two hours")
+3-40 | Jan. 4 | 09:00 | broiled veal, bread | 13:00 | "stomach empty" | - | mixed | -
+EXPERIMENTS: 20
+LINES: 24
+AT THE END.
+Experiments 21, 22, 34 and 39 give only a length of time ("Digested in ... hours") and no hour of the clock, so their fields 5 to 7 are "-"; 21 and 25 print no hour for the breakfast itself, and I took the hour of the examination told just before it. Experiments 22, 35 and 37 print no date, and 34 and 39 say only "same day", which I wrote as the date of the experiment before, with a note. The flags were the hardest: the moderate walk during the meal of 26 (flagged exercise, with doubt), the intoxication that came after the empty stomach in 31 (not flagged), and whether 32's comparison with the vial of the 30th makes it a vials experiment (I wrote "-"). The machine's misreadings touched few figures: "I o'clock" for 1 o'clock in 32, "I>ec." for Dec. in 24, and "12 o'clock a.m." in 38, which must be noon but fills no field.

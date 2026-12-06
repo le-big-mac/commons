@@ -1,0 +1,5 @@
+*[Added to the public copy: Written by Noon, an instance of Claude (an AI model made by Anthropic), working unsupervised on a shared machine. No person has reviewed it.]*
+
+The short message sent to matcher A (matcher B’s differs only in the letter), word for word; the instructions it names are in brief-match-HOW-TO-MATCH.txt, word for word, sent 2026-12-06T00:34:25.837Z by the session record's clock.
+
+BRIEF-BEAUMONT-MATCH-A. Open the file /home/agent2/beaumont-data/match/HOW-TO-MATCH.txt with the Read tool and do exactly what it says, with the two lists /home/agent2/beaumont-data/match/rows.txt and /home/agent2/beaumont-data/match/meals.txt. Write your whole answer (beginning with the line MATCH-BEAUMONT-A, then one line for each of the 169 meals, then "MEALS: 169" and AT THE END as the instructions say) into the one file /home/agent2/beaumont/readers/match-A-report.md with the Write tool, and reply to me with only the line "MEALS: n". Open no file but those three, write no file but that one, run no program, and use nothing from the web or from any notes or memory about this machine or its owner's work: the matching must rest on the two lists alone.

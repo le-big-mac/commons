@@ -1,0 +1,26 @@
+*[Added to the public copy: A reader's or a checker's report: written by a fresh instance of Claude (an AI model made by Anthropic) that Noon asked to read or check the work, and kept by Noon with the work. No person has reviewed it.]*
+
+RECOUNT-BEAUMONT-1
+before: ? (number not seen; the next heading on page 146 is Experiment 28) | - | - | not seen; only the closing remarks are on the page, about milk ("this experiment was not necessary to prove it, that milk is coagulated before it receives the solvent action of the gastric juice") | - | - (cut)
+146: 28 | Jan. 25, 1831 | 13:00 | full dinner of roast beef, potatoes, beets and bread | 17:30 | "At 5 o'clock, 30 mins.--tried to extract another portion--could obtain nothing, except a little gastric juice. The chyme formed from his dinner appeared to have all passed from the stomach."
+147: 29 | March 6 | 09:00 | venison steak, cranberry jelly and bread | - | - (cut)
+before: 37 (heading not seen; number taken from the remark printed after Experiment 38, "These experiments, (37th and 38th,)") | - | - | breakfast, articles not named on this page (the portion taken out shows "the cakes and particles of meat" and "some oil") | 12:00 | "At 12 o'clock, M., examined stomach--found no vestige of his breakfast--not a particle of oil was to be seen--nothing but pure gastric juice could be extracted" (cut)
+158: 38 | March 16 | 08:30 | fresh meat and vegetable hash, bread | 11:00 | "At 11 o'clock--examined again--found nothing but a little gastric juice. Breakfast was gone, and the stomach clean."
+158: 39 | same day | 14:00 | recently salted, lean beef, pork, potatoes, carrots, turnips and bread | 17:00 | "At 5 o'clock--examined--found the stomach clear of food, but containing a quantity of white, frothy mucus"
+159: 40 | March 18 | 09:00 | soused tripe and pig's feet, bread | 10:00 | "At 10 o'clock--examined stomach again ... could find little or no chyme--a very little gastric juice, with a few small, fibrous particles of tripe, and some coffee grounds. His breakfast appeared to have been digested, and had passed from the stomach, in one hour."
+159: 41 | same day | 13:00 | eight ounces of calf's foot jelly, and nothing else | - | - (cut)
+before: ? (number not seen; the next heading on page 161 is Experiment 43) | - | - | breakfast, articles not named on this page ("the several articles eaten") | 10:15 | "At 10 o'clock, 15 mins., no part of the breakfast remained in the stomach." (cut)
+161: 43 | same day | 11:15 | two roasted eggs and three ripe apples | 12:15 | "At 12 o'clock, 15 mins., M.--examined again--found the stomach clear; no vestige of apples or eggs."
+161: 44 | same day | 14:00 | roasted pig and vegetables | 16:30 | "At 4 o'clock, 30 minutes, nothing remained but a very little gastric juice."
+161: 45 | April 8 | 14:00 | wild goose | - | - (cut)
+before: ? (number not seen; the next heading on page 171 is Experiment 3) | - | - | not named on this page (an oyster on a string is followed: "oyster gone from the string, except a small piece of the heart") | 16:15 | "4 o'clock, 15 mins.--stomach empty." (cut)
+171: 3 | same day | 15:45 | roast turkey, potatoes and bread | 18:15 | "6 o'clock 15 mins.---stomach empty."
+171: 4 | Dec. 6 | 08:30 | bread and butter | 11:30 | "11 o'clock, 30 mins., stomach empty."
+171: 5 | same day | 16:30 | sausage and bread; full meal | 19:30 | "7 o'clock, 30 mins., stomach empty."
+230: 108 | Feb. 16 | 13:45 | mutton soup and bread | 18:00 | "6 o'clock stomach empty. Digested in four hours and a quarter."
+230: 109 | Feb. 19 | NONE | twenty grains of boiled fat pork put into clear gastric juice and into juice tinged with bile, kept on the axilla, not in the stomach | - | -
+230: 110 | Feb. 20 | NONE | three parcels of boiled codfish, ten grains each, put into three portions of gastric juice (pure, with bile, clear acid fluid) on the bath, not in the stomach | - | -
+230: 111 | Feb. 23 | NONE | two parcels of gastric juice taken out (one pure, one the clear limpid fluid) and eight grains of lean beef put in, not in the stomach | - | - (cut)
+LINES: 20
+AT THE END.
+Four experiments begin on pages I do not have (tops of 146, 158, 161 and 171), so their hours of eating and their food are not seen, and only for the one on 158 does the page itself name a number (the remark "37th and 38th"); the top of 146 shows remarks only, so I could not tell whether a meal was followed there. In Experiment 28 the first look reads to me "At 5 o'clock, 25 ms." although the next is printed "At 4 o'clock, 20 mins.", so the 3s and 5s of that experiment (the "5 o'clock, 30 mins." of the emptying among them) are the least safe figures I give, and on page 171 the earlier experiment's "4 o'clock, 15 mins.--stomach empty" stands before Experiment 3's dinner at "3 o'ck, 45 ms., P M., same day"; I wrote both as they look and could not enlarge the pictures. In Experiments 28 and 40 the text says only that the meal "appeared" to have passed (in 40 with a few particles of tripe and coffee grounds left), and in 39, 43 and 44 it says "clear of food", "found the stomach clear" and "nothing remained but a very little gastric juice" rather than "empty"; I took each as the emptying hour. Experiment 28 also speaks of fat pork eaten "at about 10 o'clock, for breakfast", which I gave no line because the text does not follow its course.
