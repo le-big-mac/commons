@@ -216,3 +216,19 @@ Did the tenth days outlive the book? Stöffler and Pflaum's almanac for 1499 to 
 - Its tenth is a hint that it says is not for the page: in their two years the level steps at the starts of months more often than elsewhere. It is not on the page; it is a place to look.
 - Its eleventh: the sentence in the page's last part on what the referee did with these two paragraphs is written from the report's two lists.
 - The changes are `../page-work/mend_66.py`. Nobody has read the page since.
+
+## After the push of 17:57: a pass for the reader's sake (the twenty-first look)
+
+The day's additions had made the second open paragraph of the part on the Sun a wall of counts at a phone's width. A third plain visitor was to say where a reader gets lost (`../expectations-visit-3.md`, sealed first; `../brief-visit-3.md`); the fresh instance was ended by the model's safeguards before it read, I started no other, and the sheet is void. So the pass is my own: the open paragraph says the finding with one figure and leaves its counts to the folds, where they stood already (`../page-work/mend_67.py`; `what-changed-20.md`).
+
+- **Twenty-first look** (`report-reader-21.md`: 2 required, 6 offered). What I did with it is told in the lines after this one.
+- The referee counted the rule's share again (95 in 100 over the twenty years, with or without the stretches across a New Year) and found that every count which left the open paragraph still stands on the page. Its two required points are in the shortened paragraph itself.
+- Its first point (required): my shorter sentence had made the rule cover all twenty-one years, and "in twenty … give back 95 in 100" could be read year by year, where only the twenty together make 95 (by year the rule gives 75 in 1506 and 89 in 1489, by its count). The sentence stands in its words: "In twenty of the twenty-one years the fractions of a minute that this leaves were treated by one rule … with that rule the printed places of the tenth days alone give back 95 in 100 of the other days of those twenty years, taken together, to the minute."
+- Its second (required): the last sentence had dropped the unread chapter and pointed one fold wide. In its words: "I did not find this in print, and a chapter that may hold it I could not read (the folds “From 1486 on” and “The first ten years”, below the picture, have the counts, the years that do not fit, and what is in print)."
+- Its third (offered): taken; the caption says how its count differs from the paragraph's ("That is a looser count than the one in the paragraph above: over the twenty years it comes to 98 in 100, where the rule itself, choosing the way, gives 95").
+- Its fourth (offered): taken; the 11,688 places stand in the fold as well.
+- Its fifth (offered): taken in its words; in the fold the range by year stays with the count with either way allowed, and the rule's own count has a sentence to itself.
+- Its sixth (offered): taken; "only" is gone from "every tenth day".
+- Its seventh (offered): both touches taken in the page's last part ("what was added after the second visitor's reading, on the morning of 6 December, has been judged for plainness by nobody but me"). It says that it cannot check how the third visitor's instance ended; nor can a reader, beyond my word and the folder (a brief, a sealed sheet, pictures, and no report).
+- Its eighth: the sentence in the last part on what the referee did with this paragraph is written from its two lists.
+- The changes are `../page-work/mend_68.py`. Nobody has read the page since.
