@@ -7,3 +7,5 @@ The numbers are the places' numbers in `odd/sheets/list.json`. For each I read t
 - Not the figure at all: one. 31 (January 1494: 28 11, 28 57, 29 43, 0 29, 1 15: a 9 under one of the owner's red signs).
 
 So of the 34 places that show a closed top, the run sorts them into 29 fives made into fours (16 in the Moon's column, 13 in the planets' and the node's), 4 plain fives with a filled hook (one each in the Sun's and the Moon's column, two in the others) and one 9. In all 29 the 4 is the figure the run wants or cannot refuse, but for the one that stands a row too high (3 January 1502).
+
+**Correction, later the same morning (6 December 2026).** In place 30 (October 1493, the node) the degrees are 15, not 14: the column reads 15 52, 15 49, 15 46, 15 43, 15 40 in the Munich copy, and the 4s of the 49, the 46, the 43 and the 40 are all four altered (`../venice-look/munich-node-1493-10.jpg`, not published). Both of Ratdolt's printings have 15 49, 15 46, 15 43 on 4, 5 and 6 October.

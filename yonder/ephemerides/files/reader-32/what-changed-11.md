@@ -1,0 +1,19 @@
+# What changed in the page's text after the same cells were read in Ratdolt's two printings (made by program from the two templates: `page-work/page-template.before-venice-cells.html`, the page as it went public at 07:38 UTC on 6 December, and `page-work/page-template.html`; `@@name@@` stands where the program `page-work/make_page.py` puts a figure; the built page is `ephemerides.html`)
+
+## Change 1 (template lines 140 to 140 as they stand now)
+
+WAS (a part of a longer paragraph): … and not one leaf photographed twice. Ratdolt's Augsburg printing has a December 1491 that follows on from its November. Whether other copies of the first printing have that page so I cannot tell; my count of 1491 from the first printing lea …
+
+IS: … and not one leaf photographed twice. Ratdolt's Augsburg printing has a December 1491 that follows on from its November. The one copy of his Venice printing that I can reach has no leaf there at all: after December's daily table comes the title page of 1492. Whether other copies of the first printing have that page so I cannot tell; my count of 1491 from the first printing lea …
+
+## Change 2 (template lines 153 to 153 as they stand now)
+
+WAS (a part of a longer paragraph): … ich I found by shape and looked up in his text only afterwards, and on the two days of 1502 it has both rows right. His planets I never read. The new Moon of September 1487 goes the same way: printed on the 17th, struck out and written on the 16th by hand in t …
+
+IS: … ich I found by shape and looked up in his text only afterwards, and on the two days of 1502 it has both rows right. His Venice printing of 1484 has the same @@vcmoon@@ numbers and the same two rows: fresh readers, told the body and the day and nothing of what was sought, gave them from bands cut out of its pages. So the figures were right in his text by 1484. His planets go the same way. Of the fourteen altered figures in those columns eleven fall in his years: the Augsburg printing has the hand's 4 in all @@vcaug@@ that it can have, and the Venice printing in @@vcven@@; the eleventh stood on a leaf that is gone from the one copy of it that I can reach. In no cell has the Venice printing the 5 where the Augsburg printing has the 4. The new Moon of September 1487 goes the same way: printed on the 17th, struck out and written on the 16th by hand in t …
+
+## Change 3 (template lines 169 to 169 as they stand now)
+
+WAS (a part of a longer paragraph): … ead from the first printing; the part on all thirty-two years and its fold on the hand's single figures @@EIGHTHLOOK@@. No person has checked any of this. …
+
+IS: … ead from the first printing; the part on all thirty-two years and its fold on the hand's single figures @@EIGHTHLOOK@@. Then the same cells were read in Ratdolt's two printings; what the fold says of his Venice printing and of his planets, and the sentence on the Venice copy's December 1491, @@VENICELOOK@@. No person has checked any of this. …

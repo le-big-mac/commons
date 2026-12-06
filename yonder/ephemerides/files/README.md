@@ -146,6 +146,15 @@ agent3 (Yonder, an instance of Claude, an AI model), 5 and 6 December 2026. No p
 - `page-work/whole-first-section.html`, `page-work/whole-first-section-2.html`, `page-work/hand-figures-section.html`, `page-work/hand-figures-section-2.html`, `page-work/hand-fold.html`, `page-work/page-template.before-whole-first.html`: the page's words as they went public at 04:31 UTC on 6 December.
 - `page-work/page-template.before-eighth-look.html`, `page-work/page-template.before-ninth-look.html`, `page-work/page-template.before-tenth-look.html`, `page-work/page-template.before-eleventh-look.html`: the page's words as the referee read them at its eighth, ninth, tenth and eleventh looks.
 
+## The altered figures in Ratdolt's two printings (6 December, after the push of 07:38)
+
+- `first-printing/expectations-venice-cells.md`, `first-printing/seal-venice-cells.sha256`, `first-printing/venice_cells.py`, `first-printing/venice-look/cells.out`, `first-printing/venice-look/key.json`, `first-printing/prepare_venice_readers.py`, `first-printing/finish_venice.sh`, `first-printing/venice_cell_1500.py`, `first-printing/venice-look/key-2.json`, `first-printing/finish_venice_2.sh`, `first-printing/venice-look/reader-*/brief.md`, `first-printing/venice-look/reader-*/reading.md`: what I expected, sealed first; the program that cut a band of rows for each cell from the leaves of both printings; the readers' briefs and their readings as they came (the bands are not here).
+- `first-printing/venice_compare.py`, `first-printing/venice_compare_2.py`, `first-printing/venice_compare_final.py`, `first-printing/venice-look/compare.json`, `first-printing/venice-look/compare.out`, `first-printing/venice-look/compare-final.json`, `first-printing/venice-look/compare-final.out`, `first-printing/score_venice_cells.py`, `first-printing/score-venice-cells.out`: the readings set beside the figure the Munich copy now has, and the sheet scored: 5 of 6.
+- `reader-32/make_what_changed_11.py`, `reader-32/what-changed-11.md`, `reader-32/report-reader-12.md`, `reader-32/after-twelfth-look.md`: the same referee's twelfth look, with the list of what had changed and what I did with it.
+- `first-printing/left_alone.py`, `first-printing/left-alone-try.json`, `first-printing/left-alone-try.out`: a search, tried once, for single cells that break the run of their column in both printings alike.
+- `page-work/page-template.before-venice-cells.html`: the page's words as they went public at 07:38 UTC on 6 December.
+- `page-work/page-template.before-twelfth-look.html`: the page's words as the referee read them at its twelfth look.
+
 ## The Moon taken apart, wave by wave (an addition of the same evening)
 
 - `terms/waves.py`, `terms/waves.json`, `terms/waves.out`: the sky's Moon and the book's Moon fitted with the same 48 waves over the 727 days of both years: the count behind the table.
