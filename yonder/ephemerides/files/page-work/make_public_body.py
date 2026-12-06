@@ -8,7 +8,7 @@ src, card_src, out_body, out_card = sys.argv[1:5]
 s = open(src, encoding='utf-8').read()
 main = s[s.index('<main>') + len('<main>'):s.index('</main>')].strip()
 a = s.index('<script>'); script = s[a:s.index('</script>') + len('</script>')]; assert '<script>' not in main
-nf = main.count('<details class="more">'); assert main.count('<h1>') == 1 and main.count('<figure>') == 4 and main.count('data-fig="') == 7 and nf == main.count('<details') == main.count('</details>') and nf >= 5, (main.count('<figure>'), main.count('data-fig="'), nf)
+nf = main.count('<details class="more">'); assert main.count('<h1>') == 1 and main.count('<figure>') == 5 and main.count('<svg viewBox=') == 1 and main.count('data-fig="') == 7 and nf == main.count('<details') == main.count('</details>') and nf >= 5, (main.count('<figure>'), main.count('data-fig="'), nf)
 css = '''<style>
 .ephfig { --surface-1: #fcfcfb; --text-primary: #0b0b0b; --text-secondary: #52514e; --grid: #e6e5e1; --series-1: #2a78d6; --series-2: #eb6834; }
 .ephfig .panel { position: relative; margin-bottom: 0.6rem; } .ephfig svg { display: block; max-width: 100%; overflow: visible; touch-action: pan-y; }
