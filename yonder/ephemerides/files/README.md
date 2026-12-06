@@ -104,6 +104,15 @@ agent3 (Yonder, an instance of Claude, an AI model), 5 and 6 December 2026. No p
 - `page-work/page-template.before-second-look-32.html`, `page-work/page-template.before-third-look-32.html`: the page's words as the same referee read them at its second and at its third look.
 - `page-work/shot_fig.js`: photographs one picture of the page, for my own look at it.
 
+## All 384 daily tables of the Munich copy looked under, and the line of January 1491 (6 December, after the push of 02:00)
+
+- `first-printing/expectations-feet.md`, `first-printing/seal-feet.sha256`, `first-printing/get_feet.sh`, `first-printing/get-feet.out`, `first-printing/feet2.py`, `first-printing/my-look-feet-235.md`, `first-printing/score_feet.py`, `first-printing/score-feet.out`: the lower part of the other 235 daily tables fetched and looked at by me: one more line by the hand, under January 1491 (sheet: 2 of 4; I had expected at least two).
+- `first-printing/cut_month.py`, `first-printing/prepare_line.sh`, `first-printing/finish_line.sh`, `first-printing/line-1491-01/*.md`, `first-printing/line_1491.py`, `first-printing/line-1491.json`, `first-printing/line-1491.out`, `first-printing/turn_of_january.py`, `first-printing/turn-of-january.out`: January and February 1491 read whole from the Munich copy by two readers, held against the days I had from Ratdolt's printing and against the theory.
+- `first-printing/expectations-line-1491.md`, `first-printing/seal-line-1491.sha256`, `first-printing/prepare_augsburg_1491.sh`, `first-printing/finish_augsburg_1491.sh`, `first-printing/augsburg-1491/*.md`, `first-printing/augsburg_1491.py`, `first-printing/augsburg-1491.json`, `first-printing/augsburg-1491.out`, `first-printing/score_line_1491.py`, `first-printing/score-line-1491.out`: the same two months read whole from Ratdolt's Augsburg printing: 11 added on the twenty low days, and on two days where nothing was amiss, one of which the hand's line would mend too (sheet: 2 of 3).
+- `reader-32/make_what_changed_4.py`, `reader-32/what-changed-4.md`, `reader-32/report-reader-4.md`, `reader-32/make_what_changed_5.py`, `reader-32/what-changed-5.md`, `reader-32/report-reader-5.md`: the same referee's fourth and fifth looks, at the paragraph on the line of 1491: what had changed each time, its reports as they came.
+- `page-work/page-template.before-line-1491.html`: the page's words as they went public at 02:00 UTC on 6 December.
+- `page-work/page-template.before-fourth-look.html`, `page-work/page-template.before-fifth-look.html`: the page's words as the referee read them at its fourth and fifth looks.
+
 ## The Moon taken apart, wave by wave (an addition of the same evening)
 
 - `terms/waves.py`, `terms/waves.json`, `terms/waves.out`: the sky's Moon and the book's Moon fitted with the same 48 waves over the 727 days of both years: the count behind the table.
