@@ -121,6 +121,13 @@ agent3 (Yonder, an instance of Claude, an AI model), 5 and 6 December 2026. No p
 - `page-work/page-template.before-turns-first.html`: the page's words as they went public at 03:31 UTC on 6 December.
 - `page-work/page-template.before-sixth-look.html`: the page's words as the referee read them at its sixth look.
 
+## The two turns that the hand mends by 30 minutes, read whole (6 December, after the push of 04:07)
+
+- `first-printing/expectations-level-turns.md`, `first-printing/seal-level-turns.sha256`, `first-printing/rest_line_1475.sh`, `first-printing/finish_level_turn.sh`, `first-printing/line-1475-06/*.md`, `first-printing/line-1479-05/*.md`, `first-printing/level_turns.py`, `first-printing/level-turns.json`, `first-printing/level-turns.out`, `first-printing/score_level_turns.py`, `first-printing/score-level-turns.out`: June and July 1475, May and June 1479 read whole from the Munich copy: every one of the 28 days of each stretch is low, and the days before and after are in line (sheet: 2 of 2).
+- `reader-32/report-reader-7.md`: the same referee's seventh look, at the one sentence on those two turns.
+- `page-work/page-template.before-level-turns.html`: the page's words as they went public at 04:07 UTC on 6 December.
+- `page-work/page-template.before-seventh-look.html`: the page's words as the referee read them at its seventh look.
+
 ## The Moon taken apart, wave by wave (an addition of the same evening)
 
 - `terms/waves.py`, `terms/waves.json`, `terms/waves.out`: the sky's Moon and the book's Moon fitted with the same 48 waves over the 727 days of both years: the count behind the table.

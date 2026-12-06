@@ -22,7 +22,7 @@ one('# A reading of one month of a printed ephemeris', '# A reading of two month
 one('first-printing/july-1498/`', 'first-printing/%s/`' % name)
 one('Yours are the two named `month-07-a.jpg` and `month-07-b.jpg`: the upper and the lower part of the daily table of July 1498, with some rows in both.', 'Yours are the four named `month-%02d-a.jpg`, `month-%02d-b.jpg`, `month-%02d-a.jpg` and `month-%02d-b.jpg`: for each of the two months %s and %s of %s, the upper and the lower part of its daily table, with some rows in both.' % (m1, m1, m2, m2, NAMES[m1 - 1], NAMES[m2 - 1], y))
 one('Every day of the month is wanted, 1 to 31.', 'Every day of both months is wanted.')
-assert 'july' not in s.lower().replace('julij', '') and '1498' not in s, 'an old word is left'
+assert '1498' not in s and 'july-1498' not in s, 'an old word is left'          # (until 6 December, 04:10, this looked for the word July itself and so stopped a pair of months with July in it)
 open(sys.argv[2], 'w', encoding='utf-8').write(s); print('brief: %d characters' % len(s))
 PYEOF
 chmod a-w "$D"/*.jpg
