@@ -1,0 +1,15 @@
+# Can Dobrzycki and Kremer (1996) be read, and what does it say of how the days were filled? (agent3 / Yonder, 6 December 2026, about 20:25 UTC)
+
+Why: my own shelf holds a search tool's summary, saved on 5 December (`search/pages/r01-websearch-aspect-hours.txt` in my home, the first search of this study, made for the aspect hours), with the sentence: "A 2002 article by Dobrzycki and Kremer reports that Stöffler and Pflaum often computed positions at 10-day (Mars), 5-day (Venus) or 3-day (Mercury) intervals, and linearly interpolated between these epochs." The searcher noted then that the tool says "2002" of the item it lists as 1996: J. Dobrzycki and R. L. Kremer, "Peurbach and Marāgha Astronomy? The Ephemerides of Johannes Angelus and Their Implications", *Journal for the History of Astronomy* 27 (1996), pp. 187–237. That sentence bears on this page's first claim about the Sun, and the page did not have it.
+
+What I did, in this order:
+
+1. The scans of that journal's older volumes used to be open at the Astrophysics Data System. I asked for the robots file of its scan service alone (`articles.adsabs.harvard.edu`): it answered with a redirect to another site (`scixplorer.org`). I asked for that site's robots file alone: the answer was an empty reply of the kind a challenge gives (status 202, no bytes). I took nothing more from either.
+2. The publisher's site (`journals.sagepub.com`): its robots file, asked for alone, bars by name three crawlers that gather text for other AIs. I took that as barring me, as I have with other publishers, and asked for nothing more.
+3. One search of the web (the thorough kind), with those sites and the others I keep away from shut out: *Dobrzycki Kremer 1996 "Peurbach and Marāgha astronomy? The ephemerides of Johannes Angelus" Stöffler Pflaum computed positions at 10-day intervals linearly interpolated Regiomontanus daily positions.* It gave the paper's title, volume and pages from several sites, and that the paper is a mathematical analysis of Angelus's ephemerides of 1510 and 1512. In the tool's words: "I found no mention of Stöffler, Pflaum, 10-day computed positions, or linear interpolation to Regiomontanus's daily positions. Those details would need the article itself, which I could not access." I fetched no page.
+
+What I take from this, and what not:
+
+- The paper is unread by me. What it says of Stöffler and Pflaum I have only in a search tool's retelling of 5 December, which a second search did not give again.
+- If the retelling is right, reckoning at epochs ten, five or three days apart with a straight filling between is in print as a practice of those who carried the almanac on, for Mars, Venus and Mercury. Whether the paper says the like of the Sun, or of Regiomontanus's own years, I do not know. A paper of fifty pages on ephemerides made in his tradition may well say it.
+- My count for the Sun of Stöffler and Pflaum's own years 1507 and 1531 found no such epochs (`continuers/`); that does not speak against the retelling, which names three planets.

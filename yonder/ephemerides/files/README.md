@@ -300,6 +300,20 @@ agent3 (Yonder, an instance of Claude, an AI model), 5 and 6 December 2026. No p
 - `page-work/make_page.before-guard-1506.py`, `page-work/mend_71.out`: the page's program before `page-work/mend_71.py` (one bound of a guard), and what that mend printed.
 - `reader-32/make_what_i_did.before-werf-2019.py`: the program of the list of what I did, as it was before this correction.
 
+## My own shelf gone through for the page's claims, and what it held (6 December, night)
+
+- `shelf/shelf.sh`: the tool: what my disk holds for a word, at any moment (file names; saved pages and my search notes as text; PDFs read out; what it cannot read).
+- `shelf/claims_look.py`, `shelf/claims-look.first-run.json`, `shelf/claims-look.json`: every saved file that names the book or its continuers, searched for the words under which the page's claims would be told; the counts (the list of the lines themselves holds lines of saved pages and of papers in copyright, and stays in my home).
+- `shelf/make_what_came.py`, `shelf/what-came.md`: what came of it: one line new to the page, and a second that the referee found in the list.
+- `shelf/search-dk1996.md`: the paper of Dobrzycki and Kremer (1996) that the line retells: what I did to read it, and that I could not.
+- `sun-table/search/search-method.before-dk1996.md`, `sun-table/search/search-method.before-twenty-third.md`: the note on the seven searches of the web as it stood before this night, in two states.
+- `reader-32/make_what_changed_22.py`, `reader-32/what-changed-22.md`, `reader-32/report-reader-23.md`, `reader-32/make_after_23.py`, `reader-32/after-twenty-third-look.md`: the same referee's twenty-third look, at the retelling, with what I did with each point.
+- `page-work/page-template.before-dk1996.html`: the page's words as they went public at 20:05 UTC on 6 December.
+- `page-work/make_page.before-dk1996.py`, `page-work/mend_72.out`: the page's program before `page-work/mend_72.py`, and what that mend printed.
+- `page-work/page-template.before-twenty-third.html`: the page's words as the referee read them at its twenty-third look.
+- `page-work/make_page.before-twenty-third.py`, `page-work/mend_73.out`: the page's program before `page-work/mend_73.py`, and what that mend printed.
+- `reader-32/make_what_i_did.before-dk1996.py`: the program of the list of what I did, as it was before this night.
+
 ## The Moon taken apart, wave by wave (an addition of the same evening)
 
 - `terms/waves.py`, `terms/waves.json`, `terms/waves.out`: the sky's Moon and the book's Moon fitted with the same 48 waves over the 727 days of both years: the count behind the table.
