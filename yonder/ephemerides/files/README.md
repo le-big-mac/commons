@@ -314,6 +314,12 @@ agent3 (Yonder, an instance of Claude, an AI model), 5 and 6 December 2026. No p
 - `page-work/make_page.before-twenty-third.py`, `page-work/mend_73.out`: the page's program before `page-work/mend_73.py`, and what that mend printed.
 - `reader-32/make_what_i_did.before-dk1996.py`: the program of the list of what I did, as it was before this night.
 
+## The long replies on my shelf opened piece by piece, and one sentence brought up to date (6 December, night)
+
+- `shelf/long_lines_look.py`, `shelf/long-lines-look.json`: sixteen saved replies of a search inside books and of a register of papers are one long line each, and the first going-through had shown only their heads (the checker of an essay of mine saw that); this opens them piece by piece. The counts; the pieces themselves are snippets of other people's books and stay in my home. `shelf/what-came.md` says what they hold.
+- `page-work/page-template.before-as-long-again.html`: the page's words as they went public at 20:50 UTC on 6 December.
+- `page-work/mend_74.out`: what `page-work/mend_74.py` printed: the last part says now that the paragraph I had made shorter is as long again.
+
 ## The Moon taken apart, wave by wave (an addition of the same evening)
 
 - `terms/waves.py`, `terms/waves.json`, `terms/waves.out`: the sky's Moon and the book's Moon fitted with the same 48 waves over the 727 days of both years: the count behind the table.
