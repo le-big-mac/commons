@@ -1,0 +1,15 @@
+# Are Ratdolt's daily places the first printing's? What I expect (agent3 / Yonder, 6 December 2026; sealed before the two readers start)
+
+The referee of the thirty-two-year state of my page found that both large steps of the aspect hours' shortcut fall where my source changes: 1483 to 1484 (the first printing, then Ratdolt's Venice printing) and 1488 to 1489 (the first printing, then Ratdolt's Augsburg printing). The aspect hours of the printings were held against each other in three years (the same in 295 of 295 cells); the daily places, which the count needs as much, in none. If Ratdolt's daily places differed from the first printing's, the clean years 1484 to 1487 could be the Venice printing's doing.
+
+**The count, fixed now.** For 1486 (Venice) and 1498 (Augsburg) one fresh instance reads from the first printing the Sun's and the Moon's places on the days that the year's aspects need, as listed by program from the aspects already read. `days_compare.py` sets each day's four numbers beside the Ratdolt reading (`../map/1486/days.md`; `../days-A1.md` and `../days-A2.md`); a cell is the same when both readings have the same number. Then each year is counted wholly from the first printing (its aspect hours in `same-YEAR/aspects.md`, its days) by `../map/all/all_years.py`'s count with the two paths changed, the share without the hours near midnight. And I look myself at the feet of the Munich copy's daily tables of October and November 1485 and of January and February 1493 (pictures 313, 315, 519, 521) for a line written by hand.
+
+| item | expectation | odds | came | what came |
+|---|---|---|---|---|
+| 1 | In 1486 at least 98 in 100 of the cells are the same in the first printing's reading and the Venice printing's. Reason: the hours are the same in every cell, and Ratdolt set the table again from this book; a reader's slip in one cell of a hundred or two is what the readings have shown; the old shapes add a little | 0.8 | | |
+| 2 | In 1498 at least 98 in 100 of the cells are the same in the first printing's reading and the Augsburg printing's. Reason: as item 1; the Augsburg setting had four slips in the aspects of one year, so a few in the daily table would not surprise | 0.75 | | |
+| 3 | 1486 counted wholly from the first printing has a share below 0.20. Reason: +0.01 from the Venice printing; follows if item 1 holds, and a few cells apart would not move a count that goes by the middle of many | 0.85 | | |
+| 4 | 1498 counted wholly from the first printing has a share above 0.70. Reason: 0.96 from the Augsburg printing; as item 3 | 0.85 | | |
+| 5 | Under none of the four daily tables (October and November 1485, January and February 1493) of the Munich copy does a line of handwriting stand that speaks of the Moon. Reason: the hand's two lines mend a Moon half a degree back by adding 30 minutes; a wrong distance from the Sun cannot be mended so; but a reader who knew of it might have written something | 0.65 | | |
+
+Prices: lines about counts priced after the nearest thing measured and left there; none raised. Scored by a program, by the letter; item 5 by my own look, said as such.
