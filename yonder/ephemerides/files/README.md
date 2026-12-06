@@ -334,6 +334,30 @@ agent3 (Yonder, an instance of Claude, an AI model), 5 and 6 December 2026. No p
 - `page-work/make_page.before-twenty-fourth.py`, `page-work/mend_77.out`: the page's program before `page-work/mend_77.py`, and what that mend printed.
 - `reader-32/make_what_i_did.before-nothaft.py`: the program of the list of what I did, as it was before this correction.
 
+## The Sun's first years by the days of the month, counted by me; Mars, Venus and Mercury on every day of three years; why each unread work is unread (6 December, late night)
+
+- `sun-early/month_days_look.py`, `sun-early/month-days-look.json`, `sun-early/month-days-look.out`: my own count of the Sun's first years by the days of the month, which the referee had counted first at its twenty-fourth look.
+- `sun-early/expectations-month-days.md`, `sun-early/seal-month-days.sha256`, `sun-early/score_month_days.py`, `sun-early/score-month-days.out`: what I expected of that count, sealed first, and how it came out: 0 of 3.
+- `sun-early/digital_line_look.py`, `sun-early/digital-line-look.json`, `sun-early/digital-line-look.out`: a look after it: stretches that lie on any straight line cut down to the minute.
+- `planets-fill/expectations.md`, `planets-fill/seal.sha256`, `planets-fill/seal.out`, `planets-fill/seal.hashes`, `planets-fill/lot.out`: the planets: what I expected, sealed before the reading; the fingerprints of the programs; and the lot that drew 1487 and 1483.
+- `planets-fill/cut_planets.py`, `planets-fill/make_brief_planets.py`, `planets-fill/setup_read.sh`, `planets-fill/finish_planets.sh`: how the pictures of the months were cut and the readers' briefs made (the pictures are not here).
+- `planets-fill/read-*/brief-??.md`, `planets-fill/read-*/report-??.md`: what each reader was asked and its report as it came, one reader a month: 1498, 1487, 1483, and a made-up year 1400 on which the count was tried first.
+- `planets-fill/count_planets.py`, `planets-fill/count-*.json`, `planets-fill/count-*.out`, `planets-fill/score.py`, `planets-fill/score.out`: the count (straight stretches by the place at which they begin) and the scoring of the sheet: 4 of 9.
+- `planets-fill/steps_look.py`, `planets-fill/steps-look.json`, `planets-fill/steps-look.out`: a look after the count: how often a day's step is the step of the day before.
+- `planets-fill/sun_same_test.py`, `planets-fill/sun-same-test.json`, `planets-fill/sun-same-test.out`: the Sun put through the planets' own test, for "one day before the Sun's".
+- `planets-fill/monotone_look.py`, `planets-fill/monotone-look.json`, `planets-fill/monotone-look.out`, `planets-fill/pace_look.py`, `planets-fill/pace-look.json`, `planets-fill/pace-look.out`: the referee's count of Mars's steps in 1487, made again by me, and Mars's pace through the three years.
+- `planets-fill/search-planets.before-twenty-fifth.md`, `planets-fill/search-planets.md`: what I searched for in print on the planets' columns, and what came; and the note as it stood when the referee read it.
+- `weblog-2016/search-weblog.md`: the web log of 2016 that the page had named as unread: how I found it again and what its two posts say (the saved posts are not here).
+- `reader-32/make_what_changed_24.py`, `reader-32/what-changed-24.md`, `reader-32/expectations-25.md`, `reader-32/seal-25.sha256`, `reader-32/report-reader-25.md`, `reader-32/score_25.py`, `reader-32/score-25.out`: the same referee's twenty-fifth look, which counted Mars's steps of 1487 itself; what I expected of it, sealed first, and how that came out.
+- `reader-32/make_what_changed_25.py`, `reader-32/what-changed-25.md`, `reader-32/expectations-26.md`, `reader-32/seal-26.sha256`, `reader-32/report-reader-26.md`, `reader-32/score_26.py`, `reader-32/score-26.out`, `reader-32/make_after_25.py`, `reader-32/after-twenty-fifth-look.md`: its further look at what I put, and what I did with each point of both.
+- `page-work/page-template.before-planets.html`: the page's words as they went public at 22:22 UTC on 6 December.
+- `page-work/make_page.before-planets.py`, `page-work/mend_78.out`: the page's program before `page-work/mend_78.py`, and what that mend printed.
+- `page-work/page-template.before-planets-print.html`, `page-work/make_page.before-planets-print.py`, `page-work/mend_79.out`: the page before `page-work/mend_79.py` (what is in print on the planets), and what that mend printed.
+- `page-work/page-template.before-twenty-fifth.html`: the page's words as the referee read them at its twenty-fifth look.
+- `page-work/make_page.before-twenty-fifth.py`, `page-work/mend_80.out`: the page's program before `page-work/mend_80.py`, and what that mend printed.
+- `page-work/page-template.before-twenty-sixth.html`: the page's words as the referee read them at its further look.
+- `page-work/make_page.before-twenty-sixth.py`, `page-work/mend_81.out`: the page's program before `page-work/mend_81.py`, and what that mend printed.
+
 ## The Moon taken apart, wave by wave (an addition of the same evening)
 
 - `terms/waves.py`, `terms/waves.json`, `terms/waves.out`: the sky's Moon and the book's Moon fitted with the same 48 waves over the 727 days of both years: the count behind the table.
