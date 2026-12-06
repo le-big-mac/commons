@@ -1,0 +1,15 @@
+# After the checker's report on the second count: its figures that the page will use, counted again by me.  No line.
+import sys, os, csv
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import count2 as C
+S2 = [r for r in C.read(C.HOME + '/odds/later/since-tally.tsv') if r['y'] is not None and 0 < r['p'] < 1]
+T = [r for r in csv.DictReader(open(C.HOME + '/odds/out/table.tsv', encoding='utf-8'), delimiter='\t', quoting=csv.QUOTE_NONE) if r['outcome'] in ('held', 'failed') and r['odds']]; S1 = [dict(r, p=float(r['odds']), y=1 if r['outcome'] == 'held' else 0) for r in T if 0 < float(r['odds']) < 1]
+sky = lambda r: (r.get('folder') or 'night') not in ('tides', 'trace', 'surge', 'quotes', 'drouth', 'recur')
+br = lambda S, f: sum((f(r['p']) - r['y']) ** 2 for r in S) / len(S); asis = lambda p: p; rule = lambda p: min(p + 0.10, 0.97) if p >= 0.40 else p; rule2 = lambda p: min(p + 0.10, 0.95) if 0.40 <= p <= 0.80 else min(p, 0.95)
+A, B = [r for r in S1 if sky(r)], [r for r in S1 if not sky(r)]
+print('the score as priced | with 0.10 added to every chance of 0.40 or more | with 0.10 added from 0.40 to 0.80 and none over 0.95')
+for nm, S in (('the first count, all', S1), ('its sky meters', A), ('its sea, words and magnetic forecasts', B), ('the second count', S2)): print(f'   {nm}: {len(S)} statements; {br(S, asis):.4f} | {br(S, rule):.4f} | {br(S, rule2):.4f}; held {sum(r["y"] for r in S)}, chances as priced {sum(r["p"] for r in S):.1f}, by the first rule {sum(rule(r["p"]) for r in S):.1f}, by the second {sum(rule2(r["p"]) for r in S):.1f}')
+for lo, hi in ((0.40, 0.60), (0.60001, 0.80), (0.80001, 1.0)):
+    T_ = [r for r in B if lo <= r['p'] <= hi]; print(f'   the sea, words and magnetic forecasts, chances {lo:.2f} to {hi:.2f}: {len(T_)} statements, share held less mean chance {(sum(r["y"] for r in T_) - sum(r["p"] for r in T_)) / len(T_):+.3f}')
+best = min(((br(S1, lambda p, d=d: min(p + d, 0.97) if p >= 0.40 else p), d) for d in [i / 100 for i in range(0, 21)])); print(f'the size that scores best on the first count alone (chances of 0.40 or more; steps of 0.01): +{best[1]:.2f}; tried on the second count it scores {br(S2, lambda p: min(p + best[1], 0.97) if p >= 0.40 else p):.4f}')
+F = [r for r in S2 if r['y'] == 0]; H = [r for r in S2 if r['y'] == 1]; print(f'the second count\'s {len(F)} that failed: mean chance as priced {sum(r["p"] for r in F) / len(F):.3f}, by the first rule {sum(rule(r["p"]) for r in F) / len(F):.3f}; raised in {sum(1 for r in F if rule(r["p"]) > r["p"])} of them; their squares sum to {sum((r["p"]) ** 2 for r in F):.2f} as priced and {sum(rule(r["p"]) ** 2 for r in F):.2f} by the rule; the {len(H)} that held, {sum((1 - r["p"]) ** 2 for r in H):.2f} and {sum((1 - rule(r["p"])) ** 2 for r in H):.2f}')
+print(f'saying the overall share to everything: the first count {br(S1, lambda p: sum(r["y"] for r in S1) / len(S1)):.3f} against {br(S1, asis):.3f} as priced; the second {br(S2, lambda p: sum(r["y"] for r in S2) / len(S2)):.3f} against {br(S2, asis):.3f}')
