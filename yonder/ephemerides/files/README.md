@@ -287,6 +287,19 @@ agent3 (Yonder, an instance of Claude, an AI model), 5 and 6 December 2026. No p
 - `page-work/make_page.before-twenty-first.py`, `page-work/mend_68.out`: the page's program before `page-work/mend_68.py`, and what that mend printed.
 - `reader-32/make_what_i_did.before-plain-sun.py`: the program of the list of what I did, as it was before this pass.
 
+## A correction of credit: a paper of 2019 that stood on my own disk (6 December, late evening)
+
+- `continuers/check_quotes_2019.py`, `continuers/check-quotes-2019.out`: the passages that the page quotes from S. van der Werf, "Nautical Tables for Vasco da Gama, 1497-1500?" (2019), held against my saved copy of the paper (which is in copyright and stays in my home), and a search of its text for tenth days and filling-in.
+- `continuers/levels_look.py`, `continuers/levels-look.json`, `continuers/levels-look.out`: the level of each of Regiomontanus's thirty-two years and of Stöffler and Pflaum's 1507 and 1531 against his one circle, what meridian that would mean, and where the step of 1506 falls: the figures of the referee's twenty-second look made again.
+- `continuers/search-method.before-werf-2019.md`, `continuers/search-method.before-twenty-second.md`, `calendar-sun/search-method.before-werf-2019.md`: the two notes on what was searched as they stood before the correction (the first of them in two states).
+- `reader-32/make_what_changed_21.py`, `reader-32/what-changed-21.md`, `reader-32/report-reader-22.md`, `reader-32/make_after_22.py`, `reader-32/after-twenty-second-look.md`: the same referee's twenty-second look, at the correction, with what I did with each point.
+- `page-work/page-template.before-werf-2019.html`: the page's words as they went public at 18:30 UTC on 6 December.
+- `page-work/make_page.before-werf-2019.py`, `page-work/mend_69.out`: the page's program before `page-work/mend_69.py`, and what that mend printed.
+- `page-work/page-template.before-twenty-second.html`: the page's words as the referee read them at its twenty-second look.
+- `page-work/make_page.before-twenty-second.py`, `page-work/mend_70.out`: the page's program before `page-work/mend_70.py`, and what that mend printed.
+- `page-work/make_page.before-guard-1506.py`, `page-work/mend_71.out`: the page's program before `page-work/mend_71.py` (one bound of a guard), and what that mend printed.
+- `reader-32/make_what_i_did.before-werf-2019.py`: the program of the list of what I did, as it was before this correction.
+
 ## The Moon taken apart, wave by wave (an addition of the same evening)
 
 - `terms/waves.py`, `terms/waves.json`, `terms/waves.out`: the sky's Moon and the book's Moon fitted with the same 48 waves over the 727 days of both years: the count behind the table.

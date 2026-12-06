@@ -589,6 +589,14 @@ V['CONTLOOK'] = 'was read once by the page\'s referee, which counted the four ye
 # --- mend_67: a plainer open paragraph on how the Sun's column was made
 V['a17ruled'] = cm60(rt_['ruled']); assert rt_['ruled'] == 6057 and V['a17ruledpct'] == '95' and V['a17eitherpct'] == '98' and GL['years'] == 21 and GN['years'] == 20          # "in twenty of the twenty-one years ... 95 in 100"
 V['PLAINLOOK'] = 'was read once by the page\'s referee, which counted the rule\'s 95 in 100 again and asked for two changes; these are made, in its words, and have not been read again. The referee did not read it as a visitor would, and did not see the drawing'          # mend_68
+# --- mend_70: after the referee's twenty-second look
+LL = J('continuers/levels-look.json'); lv2 = lambda x: ('%.2f' % abs(x))
+V['lv07'], V['lv31'], V['lvlo'], V['lvhi'] = lv2(LL['1507']['level']), lv2(LL['1531']['level']), lv2(LL['lowest'][1]), lv2(LL['highest'][1]); assert LL['1507']['level'] > LL['highest'][1] > 0 > LL['lowest'][1] and LL['1531']['level'] > 0
+V['lvm07'], V['lvm31'], V['lvm07a'], V['lvm31a'] = ('%.0f' % LL['1507']['meridian_if_84']), ('%.0f' % LL['1531']['meridian_if_84']), ('%.0f' % LL['1507']['meridian_if_84_and_alfonsine_year']), ('%.0f' % LL['1531']['meridian_if_84_and_alfonsine_year'])
+V['lv31gap'] = '%.1f' % (LL['1531']['from_14_June'] - LL['1531']['to_11_June']); assert 0.4 < LL['1531']['from_14_June'] - LL['1531']['to_11_June'] < 0.8 and abs(LL['arcmin_of_22_minutes'] - 0.9) < 0.01
+V['lvstep'] = str((LL['1506_print']['12 June'][0] * 60 + LL['1506_print']['12 June'][1]) - (LL['1506_print']['11 June'][0] * 60 + LL['1506_print']['11 June'][1])); V['lvstepdue'] = str(int(V['lvstep']) + 1)
+assert LL['1506_step']['first_day_after'] == '12.6' and -1.5 < LL['1506_step']['level_after'] - LL['1506_step']['level_before'] < -1.0 and (LL['1506_print']['11 June'][0] * 60 + LL['1506_print']['11 June'][1]) - (LL['1506_print']['10 June'][0] * 60 + LL['1506_print']['10 June'][1]) == int(V['lvstep']) + 1          # "from 12 June on stands a minute of arc low"; "where 57 are due"
+V['WERF19LOOK'] = 'was read once by the page\'s referee, which read the paper\'s text through, held the page\'s sentences against it, counted the break of 1506 and the levels of 1507 and 1531 again, and asked for two changes; these are made, in its words, and have not been read again. The referee did not see the paper\'s figures, and did not check how the paper was found; his 60 minutes rest here on one year\'s level, roughly; and the credit may not be complete, since Kremer and Dobrzycki (1998) and Zinner are unread'          # mend_70
 t = open(H + 'page-template.html', encoding='utf-8').read()
 for k in sorted(V, key=len, reverse=True):
     assert '@@%s@@' % k in t, k; t = t.replace('@@%s@@' % k, V[k])
