@@ -349,6 +349,26 @@ V['vcmoon'] = 'sixteen'; V['vcaug'] = 'eight'; V['vcven'] = 'ten'; assert o3['al
 V['VENICELOOK'] = 'were read by the same referee, which looked at six of the bands itself, found the counts borne out and offered three changes of wording, made in its words'
 R12 = R('reader-32/report-reader-12.md'); assert 'I checked bands 03, 15, 17, 19, 24 and 34' in R12 and len(re.findall(r'(?m)^\*\*[0-9]+\. REQUIRED', R12)) == 0 and 'So the figures stood in his text by 1484.' in R12 and 'Two witnesses now fail at this same page' in R12 and 'three altered cells with a plain stroke' in R12          # "six of the bands"; nothing required; the three wordings are its own
 LOOK2 = R('first-printing/my-look-cells.md'); assert 'picture 351 is the daily table of December 1497, and picture 352 the title page of 1498' in LOOK2 and 'September 1479' in R('first-printing/odd/planets-look.md') and 'July 1480' in R('first-printing/odd/planets-look.md')          # "the like leaf at the end of 1497"; the two planets' cells of 1479 and 1480
+# --- mend_52 (after the second visitor): the example day's gaps; what the open text now says in words; the search for faults left alone
+mins = lambda x: int(round((x % 360.0) * 60)); V['exgapsun'] = str(mins(ex['book_sun']) - mins(ex['sky_sun'])); V['exgapmoon'] = str(mins(ex['book_moon']) - mins(ex['sky_moon']))
+assert (V['exgapsun'], V['exgapmoon']) == ('24', '86') and 2.7 < 86 / 30.0 < 3.0          # "nearly three widths of the Moon", at thirty minutes of arc a width
+assert gE['without'] < wsh('1489') < gL['without'] and gE['without'] < wsh('1506') < gL['without']          # "1489 and 1506 ... lie between those two"
+assert 0.28 < gA['without'] < 0.40 and abs(gB['without']) < 0.1 and 0.2 < gE['without'] < 0.3 and 0.6 < gL['without'] < 0.72          # a third, none, a quarter, two thirds
+assert 98.5 < WF['hours_in_100'] < 99.75 and 98.5 < WF['days_in_100'] < 99.75          # "About 99 cells in 100"
+assert abs(WF['B']['without']) < 0.1 and 0.2 < WF['E']['without'] < 0.3 and 0.6 < WF['L']['without'] < 0.72          # "the stretches keep their levels"
+assert wsh('1489') > 0.55 and V['wf89'] < V['s89'] and len(V['wf89']) == len(V['s89']) == 2          # "one year, 1489, comes out lower"
+LA = J('first-printing/left-alone-2.json'); LAW = J('first-printing/left-alone-2-without.json'); V['latested'] = '{:,}'.format(LA['tested'])
+big = sorted((r['year'], r['month'], r['day'], r['off']) for r in LA['rows'] if abs(r['off']) >= 25)
+assert [b[:3] for b in big] == [(1492, 9, 11), (1492, 9, 14), (1492, 9, 15), (1492, 9, 16)] and [b[:3] for b in big if b[3] > 40] == [(1492, 9, 14), (1492, 9, 15)]          # the 11th and the 16th are named only because the two high days are among their neighbours:
+assert not [r for r in LAW['rows'] if abs(r['off']) >= 25] and LAW['tested'] == LA['tested'] - 3          # with the two set aside no day of the rest stands 25 or more away
+# --- mend_53 (the referee's thirteenth look): the 24 days at 15 or more and where they belong; the steps of the column; the look itself
+r15 = sorted((r['year'], r['month'], r['day']) for r in LA['rows'] if abs(r['off']) >= 15); week = [d for d in r15 if d[:2] == (1492, 9)]; april = [d for d in r15 if d[:2] == (1491, 4)]; january = [d for d in r15 if d[:2] == (1493, 1)]
+assert len(r15) == 24 and week == [(1492, 9, 11), (1492, 9, 14), (1492, 9, 15), (1492, 9, 16)] and len(april) == 5 and len(january) == 2 and len(week) + len(april) + len(january) == 11 and len(r15) - 11 == 13          # "24 days: eleven belong ...; thirteen I have not looked into"
+assert all(14 <= d[2] or d[2] == 13 for d in april) and all(6 <= d[2] for d in january)          # the run of 14 April to 3 May 1491 (and the day before it); the turn of 6 January to 2 February 1493
+S92 = {int(l.split('|')[2]): [int(x) for x in l.split('|')[5:7]] for l in R('first-printing/days-1492/days.md').splitlines() if l.startswith('day | 09 |')}
+st = lambda a, b: ((S92[b][0] * 60 + S92[b][1]) - (S92[a][0] * 60 + S92[a][1])) % 1800; assert (st(13, 14), st(14, 15), st(15, 16)) == (13 * 60 + 32, 12 * 60 + 34, 11 * 60 + 24) and S92[13] == [27, 14]          # 13°32′, 12°34′, 11°24′; the 12th (14°21′, which gives 12°53′) is not among the days read: my look and the referee's
+R13 = R('reader-32/report-reader-13.md'); assert len(re.findall(r'(?m)^\*\*[0-9]+\. REQUIRED', R13)) == 5 and len(re.findall(r'(?m)^\*\*[0-9]+\. SUGGESTED', R13)) == 7 and 'the steps run 12°53′, 13°32′, 12°34′, 11°24′' in R13 and "nearly always has the mended figure" in R13
+V['THIRTEENTHLOOK'] = 'was read by the same referee, which held each new sentence in the open against the folded ones, asked for five changes and offered seven; all twelve are made, in its words where it gave them, and have not been read again'
 t = open(H + 'page-template.html', encoding='utf-8').read()
 for k in sorted(V, key=len, reverse=True):
     assert '@@%s@@' % k in t, k; t = t.replace('@@%s@@' % k, V[k])

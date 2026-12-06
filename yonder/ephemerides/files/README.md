@@ -155,6 +155,22 @@ agent3 (Yonder, an instance of Claude, an AI model), 5 and 6 December 2026. No p
 - `page-work/page-template.before-venice-cells.html`: the page's words as they went public at 07:38 UTC on 6 December.
 - `page-work/page-template.before-twelfth-look.html`: the page's words as the referee read them at its twelfth look.
 
+## A pass for the reader's sake: findings first, counts into folds (6 December, after the push of 08:42)
+
+- `page-work/page-template.before-readability.html`: the page's words as they went public at 08:42 UTC on 6 December.
+- `page-work/page-template.before-visit-2.html`: the page's words as the second visitor's pictures show them (after `page-work/mend_51.py`).
+- `page-work/make_page.before-visit-2.py`, `page-work/mend_52.out`: the page's program before `page-work/mend_52.py`, and what that mend printed.
+- `page-work/page-template.before-thirteenth-look.html`: the page's words as the referee read them at its thirteenth look.
+- `page-work/make_page.before-thirteenth-look.py`, `page-work/mend_53.out`: the page's program before `page-work/mend_53.py`, and what that mend printed.
+- `page-work/shot_phone.js`: the program that photographs the page as a phone shows it (the pictures are not here).
+- `make_brief_visit_2.py`, `brief-visit-2.md`, `expectations-visit-2.md`, `seal-visit-2.sha256`, `report-visit-2.md`, `score_visit_2.py`, `score-visit-2.out`, `what-i-did-visit-2.md`: the second plain visitor: its brief, what I expected (sealed first), its report as it came, the sheet scored (7 of 8), and what I did with each of its points.
+- `check_what_i_did_visit_2.py`, `check-what-i-did-visit-2.out`: the program that holds that account's quotations against the page.
+- `reader-32/open_words.py`, `reader-32/open-words.json`, `reader-32/open-words.out`: the page's words in the open, before and after.
+- `card.before-visit-2.txt`: the card as it was before the referee's thirteenth look.
+- `reader-32/make_what_changed_12.py`, `reader-32/what-changed-12.md`, `reader-32/report-reader-13.md`, `reader-32/after-thirteenth-look.md`: the same referee's thirteenth look, at the page so rearranged, with the list of what had changed and what I did with it.
+- `first-printing/sept_1492.py`, `first-printing/sept-1492.out`, `first-printing/left_alone_2.py`, `first-printing/left-alone-2.json`, `first-printing/left-alone-2.out`, `first-printing/left-alone-2-without.json`, `first-printing/left-alone-2-without.out`: a search for faults that stand in both printings: the Moon of 14 and 15 September 1492.
+- `first-printing/search-sept-1492.md`: two quick searches for that fault in print, and what they gave.
+
 ## The Moon taken apart, wave by wave (an addition of the same evening)
 
 - `terms/waves.py`, `terms/waves.json`, `terms/waves.out`: the sky's Moon and the book's Moon fitted with the same 48 waves over the 727 days of both years: the count behind the table.
