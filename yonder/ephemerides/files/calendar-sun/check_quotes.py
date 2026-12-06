@@ -16,7 +16,7 @@ if len(sys.argv) > 2:
     print('the page quotes %d passages of the paper, each word for word: %s' % (len(mine), ' | '.join(q[:60] for q in mine)))
     # after the referee's nineteenth look the page quotes and cites more of the paper: each passage must stand on the page AND in the paper
     PAGEQ = ['not independent calculations, but just shifted versions of 1473, subtracting 14′ 21′′ for 1474 and 28′ 41′′ for the first half of 1475', 'about 91º.6', 'usually taken as January 1, following the birth of Christ and at mid-day in the time of Toledo', 'illustrates',
-             'did not produce these ephemerides by his Kalendarium procedure, but by proper calculations for each year separately', 'are given for four years, 1473 – 1476, but with a recipe for how to re-use them for later years', 'by proper calculations for each year separately']
+             'did not produce these ephemerides by his Kalendarium procedure, but by proper calculations for each year separately', 'are given for four years, 1473 – 1476, but with a recipe for how to re-use them for later years', 'by proper calculations for each year separately', 'for the meridian of Ulm']
     for q in PAGEQ: assert q in page, 'not on the page: ' + q; assert q in flat, 'not in the paper: ' + q
     print('after the nineteenth look: %d passages stand both on the page and in the paper' % len(PAGEQ))
     FACTS = [('Δ = 0.03780', 'eccentricity as 0.03780'), ('period 7000 years', '7,000 and 49,000 years'), ('period 49000 years', '7,000 and 49,000 years'), ('84 minutes in solar mean time East of Toledo', '84 minutes of time east of Toledo'), ('translates in a time difference of only 1h 7m', 'where it lies 67'),

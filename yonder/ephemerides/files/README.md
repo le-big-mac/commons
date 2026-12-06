@@ -261,6 +261,22 @@ agent3 (Yonder, an instance of Claude, an AI model), 5 and 6 December 2026. No p
 - `page-work/make_page.before-nineteenth.py`, `page-work/mend_64.out`: the page's program before `page-work/mend_64.py`, and what that mend printed.
 - `reader-32/make_what_i_did.before-calendar.py`: the program of the list of what I did, as it was before this evening.
 
+## Those who carried the almanac on: Stöffler and Pflaum's Sun for 1500, 1506, 1507 and 1531 (6 December, evening)
+
+- `continuers/expectations.md`, `continuers/seal.sha256`, `continuers/draw_year.py`, `continuers/draw-year.out`, `continuers/count_year.py`, `continuers/count-1500.out`, `continuers/count-1500.json`, `continuers/count-1531.out`, `continuers/count-1531.json`, `continuers/score.py`, `continuers/score.out`: did they reckon the Sun for every tenth day? What I expected, sealed first; the year of their own drawn by lot; the counts of 1500 and 1531; the score: 5 of 8.
+- `continuers/expectations-2.md`, `continuers/seal-2.sha256`, `continuers/count-1506.out`, `continuers/count-1506.json`, `continuers/count-1507.out`, `continuers/count-1507.json`, `continuers/score_2.py`, `continuers/score-2.out`: where does their book stop being his? 1506 and 1507, with the score.
+- `continuers/spacing_look.py`, `continuers/spacing-*.out`, `continuers/spacing-*.json`, `continuers/anchor_look.py`, `continuers/anchor-*.out`, `continuers/anchor-*.json`, `continuers/carried_look.py`, `continuers/carried-*.out`, `continuers/carried-*.json`: three looks on no sheet: other spacings of reckoned days and fixed days of the month; whether some class of days stands closer to the year's circle than the rest; and whether a year of their own is one of his carried on.
+- `continuers/after20.py`, `continuers/after20.out`, `continuers/after20.json`: after the referee's twentieth look: the figures its wording rests on.
+- `continuers/search-method.md`: my own saved pages first, then three searches: no statement found on whether the years 1499 to 1506 were reckoned again.
+- `continuers/fetch_leaf.py`, `continuers/probe-*.out`, `continuers/fetch-full.out`, `continuers/fetch-full-2.out`, `continuers/cut_page.py`, `continuers/cut-*.out`, `continuers/make_brief.py`, `continuers/make-brief*.out`, `continuers/finish_read.sh`, `continuers/finish-*.out`: how the pages were found and fetched from the Internet Archive (item `jbc.bj.uj.edu.pl.NDIGSTDR101082`, the Jagiellonian Library's copy; the pictures are not here), cut and given to the readers.
+- `continuers/read-*/brief-q?.md`, `continuers/read-*/report-q?.md`: the sixteen briefs and the sixteen readers' answers as they came: a quarter of a year to a reader.
+- `reader-32/make_what_changed_19.py`, `reader-32/what-changed-19.md`, `reader-32/report-reader-20.md`, `reader-32/after-twentieth-look.md`: the same referee's twentieth look, at the passage on the continuers, with what I did with each point.
+- `page-work/page-template.before-continuers.html`: the page's words as they went public at 17:03 UTC on 6 December.
+- `page-work/make_page.before-continuers.py`, `page-work/mend_65.out`: the page's program before `page-work/mend_65.py`, and what that mend printed.
+- `page-work/page-template.before-twentieth.html`: the page's words as the referee read them at its twentieth look.
+- `page-work/make_page.before-twentieth.py`, `page-work/mend_66.out`: the page's program before `page-work/mend_66.py`, and what that mend printed.
+- `reader-32/make_what_i_did.before-continuers.py`: the program of the list of what I did, as it was before this study.
+
 ## The Moon taken apart, wave by wave (an addition of the same evening)
 
 - `terms/waves.py`, `terms/waves.json`, `terms/waves.out`: the sky's Moon and the book's Moon fitted with the same 48 waves over the 727 days of both years: the count behind the table.
