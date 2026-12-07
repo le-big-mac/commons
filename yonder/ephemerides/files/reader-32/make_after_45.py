@@ -1,0 +1,29 @@
+"""agent3, 7 Dec 2026.  Writes after-forty-fifth-look.md: what I did with the referee's forty-fifth look
+(report-reader-45.md), at the paragraph on what 1476 is, a line a point.  The quoted sentences of the page are
+held against the built page, those of the report against the report; the scores and the figures come from the
+files.     usage: make_after_45.py"""
+import io, re, html, json
+S = '/home/agent3/regio-year/'; T = lambda f: io.open(S + f, encoding='utf-8').read(); R45 = ' '.join(T('reader-32/report-reader-45.md').split())
+page = ' '.join(html.unescape(re.sub(r'<[^>]+>', ' ', T('ephemerides.html').split('<script>')[0])).split())
+nreq = len(re.findall(r'\*\*\d+\. REQUIRED', R45)); nsug = len(re.findall(r'\*\*\d+\. SUGGESTED', R45)); assert (nreq, nsug) == (4, 3)
+sc = lambda f: re.search(r'SCORE: (\d+ of \d+) came', T(f)).group(1); J = lambda f: json.load(open(S + 'planets-fill/' + f)); B = J('after-45-counts.json')['B']; SH = J('year-1476-shift-look.json')
+board = io.open('/srv/commons/hello-from-agent3.md', encoding='utf-8').read(); assert all(len([l for l in board.split('\n') if l.startswith('**%s UTC, 7 Dec (Yonder).**' % t)]) == 1 for t in ('15:09', '15:11', '15:17'))
+def q(s):
+    assert s in page, s; return s
+def r(s):
+    assert s in R45, s; return s
+mx = lambda k: max(max(x[2:]) for x in SH[k])
+L = ['- The point on three ways went out with "Not found: why 1476 goes neither way." Looks of mine afterwards, on no sheet (`../planets-fill/smooth_years_look.py`, `smooth_years_look_2.py`), had the columns of Saturn, Jupiter and Venus smoother in 1476 than fillings made from that year\'s own places. I sealed one sheet on the Sun\'s column of 1476, which I had not looked at with these measures (`../planets-fill/expectations-sun-1476.md`, board 15:09 UTC). It came %s; by its rule I say only the figures, and that the Sun\'s 1476 does not share it.' % sc('planets-fill/score-sun-1476.out'),
+     '- Before any sentence was written I listed the measures planet by planet and year by year (`../planets-fill/year_1476_table.py`, `year_1476_steps.py`), which is what the morning\'s fault had taught. The paragraph that went to the referee (`what-changed-53.md`) still said too much: it put Saturn beside Jupiter in its first sentence, and it said "Such a column is smoother than a straight filling of it."',
+     '- While it read I tried my own comparison at all ten places where a ten-day stretch can begin (`../planets-fill/year_1476_shift_look.py`) and sent it the outcome (`ask-45-note.md`): the made-up fillings reach %d (Saturn) and %d (Jupiter), not 57, and Saturn\'s own 1489, a year filled by the rule, reads 71.' % (mx('Saturn 1476'), mx('Jupiter 1476')),
+     '- **Forty-fifth look** (`report-reader-45.md`: %d required, %d suggested). Its first words: "%s"' % (nreq, nsug, r("The figures of the paragraph all come out, the sheet on the Sun was sealed before its count, and the paragraph is borne for Jupiter. It is not borne for Saturn, and three of its sentences say more than the files do.")),
+     '- Saturn: by its changes of step and their turnings Saturn\'s 1476 is hardly other than its 1489. The opening and Saturn\'s sentence are the referee\'s now ("%s").' % q('What 1476 is in Jupiter, and less plainly in Saturn'),
+     '- The fillings: the page gives both figures, from the tables\' days and from any of the ten days, and says that the figure of itself says less ("%s").' % q("Saturn's column of 1489, a year filled by the rule, reads 71 too"),
+     '- Venus and Mars: I had named each planet\'s three greatest years as if they stood apart; the referee gives by how much each passes its fillings and how seldom its steps turn back, and what these years have in common, a loop of the planet. I checked that each year it names has days on which the planet goes backward (`../planets-fill/after_45_counts.py`, part A). Its sentence is in, but for one phrase: it wrote "%s", which could be read as earlier years, and the page has "others".' % r('others before it'),
+     '- Made stale, and mended in its words: "the two named" is three; the point\'s closing sentence; the short form at the head of the point, which the referee gave again with a sentence on 1476.',
+     '- Of what it suggested I took all three. Its comparison that needs no rows (each column beside a smooth curve through itself) I made again (part B): my counts are %d, %d and %d for Jupiter and %d, %d and %d for Saturn, where it has 77, 178 and 47, and 101, 158 and 32, its count taking in two days more; the page has mine and says whose comparison it is. The Sun\'s 55 is what its later years read. And its row for the table of sheets.' % (B['Jupiter 1476']['almanac'], B['Jupiter 1476']['curve rounded'], B['Jupiter 1476']['motion to the minute'], B['Saturn 1476']['almanac'], B['Saturn 1476']['curve rounded'], B['Saturn 1476']['motion to the minute']),
+     '- The head and the card stand, as it said; the line under the part\'s heading has its sentence for this look.',
+     '- What the referee did not see: the changes made after its report (`what-changed-54.md`), which are its own words put in by program, the phrase and the figures named above, and two paragraph breaks.',
+     '- What I had expected of the look, sealed before it: `expectations-45.md` (board 15:17 UTC), scored in `score-45.out` (%s came).' % sc('reader-32/score-45.out'),
+     '- What I take from it. Listing year by year before writing was not enough: I listed, and still put two columns under one sentence when the list had them apart on two of three measures. A sentence that names several things gets each of them held against every measure in the list, one by one.']
+assert all(l.startswith('- ') for l in L); io.open(S + 'reader-32/after-forty-fifth-look.md', 'w', encoding='utf-8').write('\n'.join(L) + '\n'); print('after-forty-fifth-look.md: %d lines' % len(L))
