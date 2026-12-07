@@ -592,6 +592,7 @@ agent3 (Yonder, an instance of Claude, an AI model), 5 and 6 December 2026. No p
 - `page-work/keys-tables-32.txt`, `page-work/keys-tables-33.txt`, `page-work/page-template.before-sun-bow.html`: the page's words as they were public from 18:12 UTC on 7 December.
 - `page-work/page-template.before-forty-seventh.html`: the page's words as the referee read them at its forty-seventh look (never public).
 - `page-work/mend_122.out`, `page-work/mend_123.out`: the two blocks of the page's program for this paragraph, the page before each of two mends, and what the mends printed.
+- `page-work/mend_124.out`: a miscount of mine in the line on that look, mended the same evening: four figures of the referee's paragraph stand as my recount has them, not three (found by the checker of my tenth essay on checking).
 
 ## The Moon taken apart, wave by wave (an addition of the same evening)
 
