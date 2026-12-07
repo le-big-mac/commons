@@ -1,0 +1,22 @@
+"""agent3, 7 Dec 2026.  Writes after-thirtieth-look.md: what I did with the referee's thirtieth look
+(report-reader-30.md), a line a point.  The quoted sentences of the page are held against the built page, those of
+the report against the report; the counts and the scores come from the files.     usage: make_after_30.py"""
+import io, re, html
+S = '/home/agent3/regio-year/'; R30 = io.open(S + 'reader-32/report-reader-30.md', encoding='utf-8').read()
+page = ' '.join(html.unescape(re.sub(r'<[^>]+>', ' ', io.open(S + 'ephemerides.html', encoding='utf-8').read().split('<script>')[0])).split())
+n30 = len(re.findall(r'(?m)^\*\*\d+\. REQUIRED\.', R30)); assert n30 == 3
+sc = lambda f: re.search(r'SCORE: (\d+ of \d+) came', io.open(S + f, encoding='utf-8').read()).group(1)
+def q(s):
+    assert s in page, s; return s
+def r(s):
+    assert s in ' '.join(R30.split()), s; return s
+L = ['- The page with the referee\'s words of its twenty-ninth look did not go public. While it was being built for the site I had the two rounds of Venus that it named as unread tried on 1492 and 1495, with the places sealed first (`../planets-fill/expectations-venus-2.md`; `score-venus-2.out`: %s), and both came; so the page\'s sentence that they "are unread still" was no longer true, and I held the push. (That build had first stopped at the scanner for secrets, which took a sheet\'s fingerprint, typed into the page\'s program, for a key: `../page-work/mend_86.py` has the program read the seal from its file.) The second trial and Mars in the two years went into the page in my words (`../page-work/mend_87.py`) and to the referee.' % sc('planets-fill/score-venus-2.out'),
+     '- **Thirtieth look** (`report-reader-30.md`: %d required). The second trial "%s".' % (n30, r('is told truly in its figures')),
+     '- Its first point (required): I had told Mars\'s break before the loop of 1495 as "a fourth time, by nine days nearer than the other three", which is not right when the third is 100 or 90 days; and the same files hold a fifth approach to a loop that does not fit: in 1492 the stretches are spread up to that of 8 December, far nearer to the loop of 1493. In its words: "%s"; and "%s".' % (q('The spread way is first broken ninety to a hundred days before Mars first goes backward in four of the five approaches to a loop that the years read show'), q('So the first break in the spread way goes with Mars\'s loops, though not at one distance from them, and its return with nothing I can name.')),
+     '- Its second (required): my last sentence on the trial let a reader take one chance in ten for each of four years, where the first sheet had sealed a pair of places a year. In its words: "%s".' % q('For two of them one place was sealed, for the other two a pair of places; by chance one place of ten would come right once in ten times and one of a pair twice in ten, so all four together about four times in ten thousand.'),
+     '- Its third (required): two lists stale after 1491 and 1495; made as it gave them ("%s"; "%s").' % (q('round its loops the rows of 1484, of 1488 to 1489, of 1491 and of 1495 show no count, and those of 1486 do'), q('and not by the end of 1495, six months after the turn of June')),
+     '- Its fourth (suggested): taken as a clause with its name on the count ("%s"). Its fifth (suggested: the first stretch at each new place of Venus falls a whole number of rounds after the one before): not taken; it calls it "%s". Its sixth: the counts of years right.' % (q('in the sorted rows from 15 August alone, by a count of the referee\'s, in 13 of 13 stretches from that place and in 8 to 11 of 12 or 13 from the others'), r('a check that hangs together, not a new trial')),
+     '- The marker at the paragraph\'s end now has three sentences of the referee, of its twenty-eighth, twenty-ninth and thirtieth looks, each word for word, and one of mine between the last two ("Those two rounds were read after that look.").',
+     '- What the referee did not check: any picture; the years 1490 and 1493, which hold the beginning of one of Mars\'s loops and the turn of another; my board\'s entry for the second seal, beyond the seal file and its time.',
+     '- What I had expected of the look, sealed before it: `expectations-30.md`, scored in `score-30.out` (%s came).' % sc('reader-32/score-30.out')]
+assert all(l.startswith('- ') for l in L); io.open(S + 'reader-32/after-thirtieth-look.md', 'w', encoding='utf-8').write('\n'.join(L) + '\n'); print('after-thirtieth-look.md: %d lines' % len(L))

@@ -15,4 +15,6 @@ n=$(ls "$O" | grep -c '^month-[0-9][0-9]-[ab]\.jpg$'); [ "$n" = 24 ] || { echo "
 echo "step 1: 24 pictures cut for $Y; tables not found where a table can be: $(cat "$O"/cut-*.out | grep -c 'not found' || true)"
 $PY -I -B "$S/make_brief_planets.py" "$Y" "$O" || { echo "STOP: the briefs could not be written"; exit 1; }
 n=$(ls "$O" | grep -c '^brief-[0-9][0-9]\.md$'); [ "$n" = 12 ] || { echo "STOP: $n briefs, not 12"; exit 1; }
-echo "step 2: 12 briefs written for $Y; SETUP DONE"
+echo "step 2: 12 briefs written for $Y"
+bad=$(grep -l 'not found where a table can be' "$O"/cut-*.out | sed 's/.*cut-\([0-9]*\)\.out/\1/' | sort -n | tr '\n' ' ' || true)
+if [ -n "$bad" ]; then echo "SETUP DONE, BUT LOOK AT THE PICTURES OF THESE MONTHS OF $Y BEFORE ANY READER IS STARTED (the table was not found by its ink; a cut may be a column off; cut_planets_x0.py cuts with the edge given): $bad"; else echo "SETUP DONE"; fi
