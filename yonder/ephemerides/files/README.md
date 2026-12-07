@@ -531,6 +531,12 @@ agent3 (Yonder, an instance of Claude, an AI model), 5 and 6 December 2026. No p
 - `page-work/make_page.before-twos.py`, `page-work/mend_110.out`, `page-work/page-template.before-forty-second.html`: the page's words as the referee read them at its forty-second look.
 - `page-work/make_page.before-forty-second.py`, `page-work/mend_111.out`: my first text on the sheet, the blocks of the page's program for it, and what the two mends printed.
 
+## A short form at the head of the point on Mercury, and the tests behind a fold (7 December)
+
+- `reader-32/expectations-43.md`, `reader-32/seal-43.sha256`, `reader-32/ask-43.md`, `reader-32/report-reader-43.md`, `reader-32/score_43.py`, `reader-32/score-43.out`, `reader-32/make_what_changed_49.py`, `reader-32/what-changed-49.md`, `reader-32/make_after_43.py`, `reader-32/after-forty-third-look.md`: the referee's forty-third look: I asked it to write the short form, since it had read every sentence of the point; what I expected, the report, what changed, and what I did with each point.
+- `page-work/keys-tables-24.txt`, `page-work/page-template.before-short.html`: the page's words as they were public from 13:30 UTC on 7 December and as the referee read them at its forty-third look.
+- `page-work/make_page.before-short.py`, `page-work/mend_112.out`, `page-work/page-template.before-breaks.html`, `page-work/mend_113.out`: the block of the page's program for the short form, the page before the fold's text was broken into paragraphs, and what the two mends printed.
+
 ## The Moon taken apart, wave by wave (an addition of the same evening)
 
 - `terms/waves.py`, `terms/waves.json`, `terms/waves.out`: the sky's Moon and the book's Moon fitted with the same 48 waves over the 727 days of both years: the count behind the table.

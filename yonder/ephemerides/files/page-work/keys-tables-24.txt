@@ -1,0 +1,13 @@
+# ---- the point on Mercury after the referee's forty-third look (mend_112): its short form at the head of the point, the tests behind a fold, and one sentence linked ----
+_rep43 = R('reader-32/report-reader-43.md').split('\n')
+def _one43(tag):
+    L = [l for l in _rep43 if l.startswith(tag)]; assert len(L) == 1, tag; return L[0][len(tag):].strip()
+_sh43, _fo43 = _one43('SHORT: '), _one43('FOLD: '); assert _one43('HEADING: ') == 'stands' and _one43('HEAD: ') == 'stands' and _one43('CARD: ') == 'stands' and len(_sh43.split()) <= 130 and len(_fo43.split()) <= 20
+_p43a = [l for l in _rep43 if l.startswith('- **Put:** "By this count the change falls between 1483 and 1484')]; _p43b = [l for l in _rep43 if l.startswith('- **Put, after it:** "(the referee\'s counts at the end of that look')]; assert len(_p43a) == len(_p43b) == 1
+_p43a = _p43a[0].rstrip().split(':** "')[1]; assert _p43a.endswith('."'); _p43a = _p43a[:-1]; _p43b = _p43b[0].rstrip().split(':** "')[1].rstrip('.'); assert _p43b.endswith(')"'); _p43b = _p43b[:-1]
+_REF43 = [_sh43, _fo43, _p43a, _p43b.strip('()')]
+V['tbmark'] = V['tbmark'] + ' ' + _one43('LINE: ') + ' That change is made in its words, and the pointer it suggested.'
+# what its short form says, against my files
+assert (V['x3w84'], V['x3a84'], V['x3b84']) == ('97', '84', '86') and [tally(f) for f in ('planets-fill/score-mercury-rows.out', 'planets-fill/score-mercury-kinks.out', 'planets-fill/score-mercury-smooth.out', 'planets-fill/score-mercury-third.out', 'planets-fill/score-mercury-twos.out')] == ['1 of 4', '0 of 3', '1 of 6', '2 of 5', '0 of 5']          # 97 against 84 and 86; of five sheets sealed on Mercury none came whole
+assert _f41['1481']['0'] == [74, 80] and _g41['1475_to_1484']['0'] == [762, 776] and [round(100.0 * A41['C'][y][0] / A41['C'][y][1]) for y in ('1482', '1483', '1484')] == [68, 69, 75]          # before 1485 the rows show as well, less strictly rounded; 1484 still reads as the two years before it
+_REF37 = _split_out(_REF37, "Two looks afterwards, on no sheet, and a count of the page's referee after them.", 'The change falls between 1483 and 1484, where the aspect hours change their make too.')          # that sentence is given again with its link to the later look

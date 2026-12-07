@@ -1171,12 +1171,25 @@ _a42 = lambda p, k: round(100.0 * A42['A'][p][k][0] / A42['A'][p][k][1]); assert
 assert max(_pc(M2F['b']['row_days']), _pc(M2F['b']['between_days']), key=int) in ('6', '7', '8', '9') and [round(100.0 * A42['C']['1485 to 1505'][k][0] / A42['C']['1485 to 1505'][k][1]) for k in ('row_days', 'between_days')] == [25, 26]          # halfway reads under 10 for both; the second of its three measures: 25 and 26
 assert (V['x2b'], V['x2r'], V['x2be'], V['x2re'], V['x2years']) == ('52', '50', '51', '51', 'eleven') and '| 5 | 1485 to 1505: S of the row days is greater than S of the days between by 0.10 or more' in R('planets-fill/expectations-mercury-twos.md') and '| 0.05 → 0.05 |' in [l for l in R('planets-fill/expectations-mercury-twos.md').split('\n') if l.startswith('| 5 |')][0]          # the row: 52 against 50; 51 against 51; eleven; priced at one in twenty
 _REF41 = _split_out(_REF41, 'Mercury I can place less surely than the others', 'I have not found.')          # the sentence under "What I have not done" has a clause more
+# ---- the point on Mercury after the referee's forty-third look (mend_112): its short form at the head of the point, the tests behind a fold, and one sentence linked ----
+_rep43 = R('reader-32/report-reader-43.md').split('\n')
+def _one43(tag):
+    L = [l for l in _rep43 if l.startswith(tag)]; assert len(L) == 1, tag; return L[0][len(tag):].strip()
+_sh43, _fo43 = _one43('SHORT: '), _one43('FOLD: '); assert _one43('HEADING: ') == 'stands' and _one43('HEAD: ') == 'stands' and _one43('CARD: ') == 'stands' and len(_sh43.split()) <= 130 and len(_fo43.split()) <= 20
+_p43a = [l for l in _rep43 if l.startswith('- **Put:** "By this count the change falls between 1483 and 1484')]; _p43b = [l for l in _rep43 if l.startswith('- **Put, after it:** "(the referee\'s counts at the end of that look')]; assert len(_p43a) == len(_p43b) == 1
+_p43a = _p43a[0].rstrip().split(':** "')[1]; assert _p43a.endswith('."'); _p43a = _p43a[:-1]; _p43b = _p43b[0].rstrip().split(':** "')[1].rstrip('.'); assert _p43b.endswith(')"'); _p43b = _p43b[:-1]
+_REF43 = [_sh43, _fo43, _p43a, _p43b.strip('()')]
+V['tbmark'] = V['tbmark'] + ' ' + _one43('LINE: ') + ' That change is made in its words, and the pointer it suggested.'
+# what its short form says, against my files
+assert (V['x3w84'], V['x3a84'], V['x3b84']) == ('97', '84', '86') and [tally(f) for f in ('planets-fill/score-mercury-rows.out', 'planets-fill/score-mercury-kinks.out', 'planets-fill/score-mercury-smooth.out', 'planets-fill/score-mercury-third.out', 'planets-fill/score-mercury-twos.out')] == ['1 of 4', '0 of 3', '1 of 6', '2 of 5', '0 of 5']          # 97 against 84 and 86; of five sheets sealed on Mercury none came whole
+assert _f41['1481']['0'] == [74, 80] and _g41['1475_to_1484']['0'] == [762, 776] and [round(100.0 * A41['C'][y][0] / A41['C'][y][1]) for y in ('1482', '1483', '1484')] == [68, 69, 75]          # before 1485 the rows show as well, less strictly rounded; 1484 still reads as the two years before it
+_REF37 = _split_out(_REF37, "Two looks afterwards, on no sheet, and a count of the page's referee after them.", 'The change falls between 1483 and 1484, where the aspect hours change their make too.')          # that sentence is given again with its link to the later look
 t = open(H + 'page-template.html', encoding='utf-8').read()
 for k in sorted(V, key=len, reverse=True):
     assert '@@%s@@' % k in t, k; t = t.replace('@@%s@@' % k, V[k])
 left = re.findall(r'@@[A-Za-z0-9]+@@', t); assert not left, left
 _plain31 = ' '.join(html.unescape(re.sub(r'<[^>]+>', '', t)).split())
-for _s in _REF31 + _REF32 + _REF33 + _REF34 + _REF35 + _REF36 + _REF37 + _REF38 + _REF39 + _REF40 + _REF41 + _REF42: assert ' '.join(_s.split()) in _plain31, _s[:70]          # the referee's sentences of its thirty-first look stand in the page word for word
+for _s in _REF31 + _REF32 + _REF33 + _REF34 + _REF35 + _REF36 + _REF37 + _REF38 + _REF39 + _REF40 + _REF41 + _REF42 + _REF43: assert ' '.join(_s.split()) in _plain31, _s[:70]          # the referee's sentences of its thirty-first look stand in the page word for word
 assert t.count('No person has checked this page') == 1 and 'reviewed by no person.">' in t
 open(sys.argv[1], 'w', encoding='utf-8').write(t); words = len(' '.join(re.sub(r'<script>.*?</script>', ' ', re.sub(r'<style>.*?</style>', ' ', t, flags=re.S), flags=re.S).split()).split())
 print('%s: %d bytes; about %d words with the folds; aspect hours counted %s; the four stretches %s, %s, %s, %s; all thirty-two years %s' % (sys.argv[1], len(t.encode('utf-8')), len(re.sub(r'<[^>]+>', ' ', re.sub(r'<script>.*?</script>|<style>.*?</style>', ' ', t, flags=re.S)).split()), V['nasp'], V['sA'], V['sB'], V['sE'], V['sL'], V['all32']))
