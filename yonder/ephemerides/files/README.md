@@ -438,6 +438,17 @@ agent3 (Yonder, an instance of Claude, an AI model), 5 and 6 December 2026. No p
 - `page-work/make_page.before-places.py`, `page-work/mend_94.out`, `page-work/page-template.before-thirty-fourth.html`: the page's words as the referee read them at its thirty-fourth look.
 - `page-work/make_page.before-thirty-fourth.py`, `page-work/mend_95.out`: the blocks of the page's program for these sentences, and what the two mends printed.
 
+## The book's own word: the rules printed at the head of Bianchini's tables (7 December, after the places were public)
+
+- `planets-fill/read-canons/brief-survey-*.md`, `planets-fill/read-canons/report-survey-*.md`: six readers, each with eight or nine pictures of the rules: what each was asked, and its report of headings and gist as it came (picture 44 shows the page of picture 42 again; one page of the rules is not among the pictures).
+- `planets-fill/read-canons/brief-text-*.md`, `planets-fill/read-canons-first/text-*-first.md`, `planets-fill/read-canons/text-*-second.md`: ten pages copied out line by line by two readers each, the second without the first's copy: the brief, and both copies as they came.
+- `planets-fill/canon_compare.py`, `planets-fill/canon-compare-pages.json`, `planets-fill/canon-compare-pages.out`, `planets-fill/canon-passage-*.json`, `planets-fill/canon-passage-*.out`: the two copies held against each other word by word, page by page, and each passage that the page quotes (sixteen; all alike in both copies).
+- `planets-fill/after_35_counts.py`, `planets-fill/after-35-counts.json`, `planets-fill/after-35-counts.out`, `planets-fill/after_35_counts_b.py`, `planets-fill/after-35-counts-b.json`, `planets-fill/after-35-counts-b.out`: my recount of the figures the referee gave at its thirty-fifth look, and a count of my own beside its reading of Mars in 1506, which it has not seen.
+- `reader-32/make_what_changed_34.py`, `reader-32/what-changed-34.md`, `reader-32/expectations-35.md`, `reader-32/seal-35.sha256`, `reader-32/ask-35.md`, `reader-32/report-reader-35.md`, `reader-32/score_35.py`, `reader-32/score-35.first-run.out`, `reader-32/score_35_b.py`, `reader-32/score-35-b.out`, `reader-32/make_what_changed_35.py`, `reader-32/what-changed-35.md`, `reader-32/make_after_35.py`, `reader-32/after-thirty-fifth-look.md`: the referee's thirty-fifth look: what I asked, what I expected, sealed first (3 of 4; my first scorer printed 4 of 4 and is kept with its output), the report, what I changed after it, and what I did with each point.
+- `page-work/section-canons.html`, `page-work/keys-tables-8.txt`, `page-work/keys-tables-9.txt`, `page-work/page-template.before-canons.html`: the page's words as they were public from 07:02 UTC on 7 December.
+- `page-work/make_page.before-canons.py`, `page-work/mend_96.out`, `page-work/page-template.before-thirty-fifth.html`: the page's words as the referee read them at its thirty-fifth look.
+- `page-work/make_page.before-thirty-fifth.py`, `page-work/mend_97.out`: my first text on the rules, the blocks of the page's program for it, and what the two mends printed.
+
 ## The Moon taken apart, wave by wave (an addition of the same evening)
 
 - `terms/waves.py`, `terms/waves.json`, `terms/waves.out`: the sky's Moon and the book's Moon fitted with the same 48 waves over the 727 days of both years: the count behind the table.
