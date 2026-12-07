@@ -1,0 +1,8 @@
+# ---- the point on Mercury: the middle of the round, where the table goes by twos (mend_110): a sheet sealed before the count (board 12:56 UTC on 7 December), 0 of 5; by its rule the measure does not tell ----
+M2 = J('planets-fill/mercury-twos.json'); M2F = J('planets-fill/twos-floor.json')
+assert open(S + 'planets-fill/seal-mercury-twos.sha256', encoding='utf-8').read().split()[0] in _board and 'BY IT: neither line 1 nor line 5 came: this measure does not tell which days were reckoned there' in R('planets-fill/score-mercury-twos.out')
+V['x2came'], V['x2of'] = _came('score-mercury-twos.out', 5); assert (V['x2came'], V['x2of']) == ('0', '5')
+_s2t = lambda nm, k: M2['stretches'][nm][k][0] / float(M2['stretches'][nm][k][1]); V['x2r'], V['x2b'], V['x2re'], V['x2be'] = _pc(_s2t('1485 to 1505', 'row_days')), _pc(_s2t('1485 to 1505', 'between_days')), _pc(_s2t('1475 to 1484', 'row_days')), _pc(_s2t('1475 to 1484', 'between_days'))
+assert (V['x2r'], V['x2b'], V['x2re'], V['x2be']) == ('50', '52', '51', '51')
+V['x2years'] = {11: 'eleven'}[sum(1 for y in range(1485, 1506) if M2['years'][str(y)]['between_days'][0] * M2['years'][str(y)]['row_days'][1] > M2['years'][str(y)]['row_days'][0] * M2['years'][str(y)]['between_days'][1])]
+assert (_pc(M2F['a']['row_days']), _pc(M2F['a']['between_days']), _pc(M2F['d']['row_days']), _pc(M2F['d']['between_days'])) == ('84', '84', '45', '45') and sorted(_pc(M2F[k]['row_days']) for k in ('c1', 'm')) == ['76', '78'] and sorted(_pc(M2F[k]['between_days']) for k in ('c1', 'm')) == ['100', '97']          # the made-up cases

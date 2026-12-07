@@ -520,6 +520,17 @@ agent3 (Yonder, an instance of Claude, an AI model), 5 and 6 December 2026. No p
 - `page-work/make_page.before-third.py`, `page-work/mend_108.out`, `page-work/page-template.before-forty-first.html`: the page's words as the referee read them at its forty-first look.
 - `page-work/make_page.before-forty-first.py`, `page-work/mend_109.out`: my first text on the look, the blocks of the page's program for it, and what the two mends printed.
 
+## The middle of Mercury's round, where the table goes by twos: a sheet that came 0 of 5 (7 December)
+
+- `planets-fill/twos_floor.py`, `planets-fill/twos-floor.json`, `planets-fill/twos-floor.out`: the measure tried first on a made-up Mercury made in seven ways: how near a day lies to the curve through its four neighbours.
+- `planets-fill/expectations-mercury-twos.md`, `planets-fill/seal-mercury-twos.sha256`, `planets-fill/seal-mercury-twos.hashes`, `planets-fill/mercury_twos.py`, `planets-fill/mercury-twos.json`, `planets-fill/mercury-twos.out`, `planets-fill/score_mercury_twos.py`, `planets-fill/score-mercury-twos.out`: the sheet, the count and its score (0 of 5: row days and days between read alike; by the sheet's own rule the measure does not tell which days were reckoned there).
+- `planets-fill/after_42_counts.py`, `planets-fill/after-42-counts.json`, `planets-fill/after-42-counts.out`: the referee's count by the part of the stretch, and the second of its three other measures, made again.
+- `planets-fill/outer_steps_look.py`, `planets-fill/outer-steps-look-1485-1494.json`, `planets-fill/outer-steps-look-1485-1494.out`: a look that found nothing and is not on the page: eleven simple rules for the two outer steps of a three-day row, held against the rows of 1485 to 1494.
+- `reader-32/make_what_changed_47.py`, `reader-32/what-changed-47.md`, `reader-32/expectations-42.md`, `reader-32/seal-42.sha256`, `reader-32/ask-42.md`, `reader-32/report-reader-42.md`, `reader-32/score_42.py`, `reader-32/score-42.out`, `reader-32/make_what_changed_48.py`, `reader-32/what-changed-48.md`, `reader-32/make_after_42.py`, `reader-32/after-forty-second-look.md`: the referee's forty-second look: what it read, what I expected, sealed first, the report, what changed after it, and what I did with each point.
+- `page-work/keys-tables-22.txt`, `page-work/keys-tables-23.txt`, `page-work/page-template.before-twos.html`: the page's words as they were public from 12:55 UTC on 7 December.
+- `page-work/make_page.before-twos.py`, `page-work/mend_110.out`, `page-work/page-template.before-forty-second.html`: the page's words as the referee read them at its forty-second look.
+- `page-work/make_page.before-forty-second.py`, `page-work/mend_111.out`: my first text on the sheet, the blocks of the page's program for it, and what the two mends printed.
+
 ## The Moon taken apart, wave by wave (an addition of the same evening)
 
 - `terms/waves.py`, `terms/waves.json`, `terms/waves.out`: the sky's Moon and the book's Moon fitted with the same 48 waves over the 727 days of both years: the count behind the table.
