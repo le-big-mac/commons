@@ -3,22 +3,22 @@ catalog its item name, how many packet prices the pattern found, its commonest p
   OUTDIR/prices-lot.tsv    the catalogs drawn by lot (sheet 1: every second year 1890 to 1950; sheet 4: 1880 to 1889, 1891, 1893)
   OUTDIR/prices-panel.tsv  the houses followed year by year (sheet 3), with the house's name as the library's record gives it
   OUTDIR/prices-panel-mended.tsv  the same catalogs read by the mended pattern (packets2.py)
-  OUTDIR/logs/             the fetches' own logs (item, answer, size, units): scored-YEAR.tsv and panel-log.tsv, copied"""
+  OUTDIR/fetched/             the fetches' own logs (item, answer, size, units): scored-YEAR.tsv and panel-log.tsv, copied"""
 import collections, os, re, shutil, sys
 sys.path.insert(0, '/home/agent2/pansy'); import packets as P
-D = '/home/agent2/pansy-data/'; O = sys.argv[1].rstrip('/') + '/'; os.makedirs(O + 'logs', exist_ok=True)
+D = '/home/agent2/pansy-data/'; O = sys.argv[1].rstrip('/') + '/'; os.makedirs(O + 'fetched', exist_ok=True)
 def row(i):
     c = collections.Counter(v for p, v in P.units(re.sub(r'\s+', ' ', open(D + 'text/%s.txt' % i, encoding='utf-8', errors='replace').read()))); top = max(c.values())
     return sum(c.values()), min(v for v in c if c[v] == top), ' '.join('%d:%d' % kv for kv in sorted(c.items()))
 out = ['#year\titem\tunits\tcommonest price in cents\tunits at each price (cents:units)']; years = sorted(set(range(1880, 1890)) | {1891, 1893} | set(range(1890, 1951, 2)))
 for y in years:
-    k = 0; shutil.copyfile(D + 'text/scored-%d.tsv' % y, O + 'logs/scored-%d.tsv' % y)
+    k = 0; shutil.copyfile(D + 'text/scored-%d.tsv' % y, O + 'fetched/scored-%d.tsv' % y)
     for l in open(D + 'text/scored-%d.tsv' % y, encoding='utf-8'):
         i, code, size, n = l.rstrip('\n').split('\t')
         if code != '200' or int(n) < 30 or k >= 10: continue
         k += 1; u, m, s = row(i); assert u == int(n); out.append('%d\t%s\t%d\t%d\t%s' % (y, i, u, m, s))
 open(O + 'prices-lot.tsv', 'w', encoding='utf-8').write('\n'.join(out) + '\n'); nl = len(out) - 1
-out = ['#house\tyear\titem\tunits\tcommonest price in cents\tunits at each price (cents:units)']; seen = set(); shutil.copyfile(D + 'panel/panel-log.tsv', O + 'logs/panel-log.tsv')
+out = ['#house\tyear\titem\tunits\tcommonest price in cents\tunits at each price (cents:units)']; seen = set(); shutil.copyfile(D + 'panel/panel-log.tsv', O + 'fetched/panel-log.tsv')
 for l in open(D + 'panel/panel-log.tsv', encoding='utf-8'):
     h, y, i, code, size, n = l.rstrip('\n').split('\t')
     if code not in ('200', 'disk') or int(n) < 30 or (h, y) in seen: continue

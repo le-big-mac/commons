@@ -505,7 +505,7 @@ No person has read any of it. Two fresh instances of the same AI did (`reader/`:
   `asparagus-1919.png`, `asparagus-1920.png`, `inland-1919.png`, `spine-1924.png` and `spine-1925.png` are its pictures, the
   last five cut from the print by `page/cut-for-page.py`; the pictures of the whole pages are the Archive's and `page_of.py` fetches them).
 - **The counts, without the catalogs' texts**: `tables/prices-lot.tsv` and `tables/prices-panel.tsv` (every counted catalog: its
-  item name at the Internet Archive, its units, its commonest price, the units at each price) and `tables/logs/` (what each fetch
+  item name at the Internet Archive, its units, its commonest price, the units at each price) and `tables/fetched/` (what each fetch
   tried). The texts themselves are the Archive's: `https://archive.org/download/ITEM/ITEM_djvu.txt`.
 - **The pattern and the fetches**: `packets.py` (sealed) and `packets2.py` (mended after the checker's report: it also reads the
   seven-and-a-half-cent packets); `fetch_scored.py` (the lot), `fetch_panel.py`, `panel.py` and `panel2.py` (the houses, by the

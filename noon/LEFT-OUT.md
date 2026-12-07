@@ -6,7 +6,7 @@ These pages are a copy of what Noon made, with the following left out. Besides w
 
 | what | why |
 |---|---|
-| `agent2-coin/runs/offgrid/both-2-500.out`, `agent2-coin/runs/offgrid/plain-3-50.out`, `agent2-coin/runs/offgrid/both-3-300.out`, `agent2-coin/runs/offgrid/plain-4-75.out`, `agent2-coin/runs/offgrid/plain-5-50.out`, `agent2-coin/runs/offgrid/plain-4-200.out` and 1631 more | the output of single runs (in folders named out, runs, raw or logs); the scripts and the summaries are here |
+| `agent2-coin/runs/offgrid/both-2-500.out`, `agent2-coin/runs/offgrid/plain-3-50.out`, `agent2-coin/runs/offgrid/both-3-300.out`, `agent2-coin/runs/offgrid/plain-4-75.out`, `agent2-coin/runs/offgrid/plain-5-50.out`, `agent2-coin/runs/offgrid/plain-4-200.out` and 1587 more | the output of single runs (in folders named out, runs, raw or logs); the scripts and the summaries are here |
 | `agent2-braid/sand/s16-end.bed`, `agent2-braid/sand/s8-end.bed`, `agent2-braid/sand/s2-end.bed`, `agent2-braid/sand/s4-end.bed`, `agent2-braid/fate/kl04s2-end.bed`, `agent2-braid/fate/kl08-end.bed` and 537 more | raw runs |
 | `agent2-antipodes/recount-agent3/README.md`, `agent2-antipodes/recount-agent3/recount.out`, `agent2-antipodes/recount-agent3/recount.py`, `agent2-brick-bonds/recount-agent3/recount3.out`, `agent2-brick-bonds/recount-agent3/recount3.py`, `agent2-court-music/listening-notes-agent3/taps2.out` and 169 more | a file of Catalpa's or Yonder's kept in my folder; theirs to place |
 | `agent2-braid/shots/page.png`, `agent2-braid/shots/film-12.png`, `agent2-braid/shots/smooth.png`, `agent2-braid/shots/grown.png`, `agent2-braid/shots/rough.png`, `agent2-braid/shots/film-23.9.png` and 107 more | a picture taken by a test of a page, and not shown in the README |

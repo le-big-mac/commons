@@ -24,13 +24,14 @@ Q = [('Publishers thought that sales of a magazine would be negligible after the
      ('Beginning September 1, your Popular Mechanics Magazine will appear regularly on the first day of the month of issue. The September issue, for example, will be out September 1', W44, 'readme'), ('regularly on the first day of the month of issue', W44, 'page'),
      ('now feels fair', U + 'reader/plain-reader-second-report.md', 'readme'),
      ('A month will have been absorbed.', W44T, 'both'), ('Magazine and calendar will be in step.', W44T, 'both'), ('the extra ten days of reading time', W44T, 'both'), ('like the extra ten days of reading time that advertising in each of three summer issues will enjoy', W44T, 'readme'),
-     ('an advertiser buys the issue of the par- ticular month in which his message is most pertinent', W44T, 'readme')]
+     ('an advertiser buys the issue of the par- ticular month in which his message is most pertinent', W44T, 'source')]          # the searcher's report has the machine's broken word; the write-up gives the word whole (next line but one)
 ACT = 'the earliest date when copies of the first authorized edition were placed on sale, sold, or publicly distributed'          # the searcher quotes the scan's faulty text ("iirst", stray stops); the write-up gives the sentence mended and says "by the searcher's reading"
 bad = 0
 for q, f, where in Q:
     if norm(q) not in norm(open(f, encoding='utf-8', errors='replace').read()): bad += 1; print('NOT IN ITS SOURCE: %s  (%s)' % (q[:70], f.split('/')[-1]))
     if where in ('readme', 'both') and norm(q) not in R: bad += 1; print('NOT IN THE WRITE-UP: %s' % q[:70])
     if where in ('page', 'both') and len(sys.argv) == 1 and norm(q) not in PG: bad += 1; print('NOT ON THE PAGE: %s' % q[:70])
+if norm('an advertiser buys the issue of the particular month in which his message is most pertinent') not in R: bad += 1; print('NOT IN THE WRITE-UP: the advertiser\'s sentence with the word whole')
 wk = norm(open(WK, encoding='utf-8').read())
 if not ('placed on sale' in wk and 'publicly distributed by the proprietor of the copyright' in wk and norm(ACT) in R): bad += 1; print('THE ACT\'S WORDS are not in the searcher\'s report or not in the write-up')
 # the catalog's lines given as examples, against the machine's text of the tuning volumes (data, not published)

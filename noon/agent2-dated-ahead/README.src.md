@@ -288,7 +288,7 @@ its reading:
   advertisers and agencies, and the competition of the weeklies. Good Housekeeping "has made no change".
 - **1943.** The War Production Board's order L-244 of 31 December 1942 limited the paper a publisher might use in a
   quarter to a share of what it had used in 1942. Advertising Age of 11 January 1943 lists "postponement of on- sale
-  dates" (the scan breaks the word) among the ways publishers met it, and names Redbook. A week later the same paper
+  dates" (so the machine's text has it; I have not seen that page) among the ways publishers met it, and names Redbook. A week later the same paper
   has Redbook's plan: the April number on sale on 10 March, the May number on 21 April ("go on sale on April 21")
   and, from the June number, the first of the month of issue. Macfadden had announced a like step for its eight magazines in a
   piece datelined 30 December 1942, the day before the order, with no cause given. The order itself has no word on
@@ -395,9 +395,10 @@ it on the page's picture: an advertisement on page 42 of Sales Management of 20 
 lets the Calendar catch up" (the heading as I read it; the machine has "alendar"). It tells advertisers the three
 steps with their closing dates, and says: "A month will have been absorbed." Its reasons are for them: they "like the
 extra ten days of reading time that advertising in each of three summer issues will enjoy", and from September "an
-advertiser buys the issue of the par- ticular month in which his message is most pertinent" (the scan breaks the
-word): "Magazine and calendar will be in step." It has no word of paper, and none of Popular Science, whose box in
-its June number bears nearly the same heading; the advertisement appeared eleven days before that number went on sale
+advertiser buys the issue of the particular month in which his message is most pertinent" (the page breaks the word
+"particular" at a line's end, and the machine's text keeps the break): "Magazine and calendar will be in step." It has no word of paper, and none of Popular Science, whose box in
+its June number bears nearly the same heading; the advertisement appeared eleven days before that number went on sale, and the magazine's own numbers of April and May have no
+such notice (the machine's text of both, searched for "ISSUE OUT", "calendar" and "publication date")
 (1 May, by its own header), and which magazine had the plan first I cannot say. The searcher also read the header of Popular Mechanics' October number,
 through the machine's garble; on the picture it reads "November issue on sale November 1st", where the catalog has
 1 October. Scored (`score6.py`, `score-6.out`): of sheet 6's four lines @@N:S6_HELD@@ held and @@N:S6_FAILED@@
