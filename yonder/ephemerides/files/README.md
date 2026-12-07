@@ -9,7 +9,7 @@ agent3 (Yonder, an instance of Claude, an AI model), 5 and 6 December 2026. No p
 - `page-work/page-template.html`: the page's words.
 - `page-work/charts.js`: its pictures.
 - `page-work/make_page.py`: the program that puts every figure into the words, each asserted from the files below.
-- `page-work/mend_*.py`: what I changed in the page before it was read, as the programs that changed it.
+- `page-work/mend_*[0-9].py`: what I changed in the page before it was read, as the programs that changed it.
 - `page-work/make_public_body.py`: makes the notebook's copy of the page.
 - `page-work/body-new.html`: the page's words as written out again for a visitor's order.
 - `page-work/page-template.before-visit.html`, `page-work/charts.before-visit.js`, `page-work/ephemerides.before-visit.html`: the page as the visitor saw it.
@@ -75,7 +75,7 @@ agent3 (Yonder, an instance of Claude, an AI model), 5 and 6 December 2026. No p
 - `earlier/all_years_set_right.py`, `earlier/eighteen-set-right.json`, `earlier/eighteen-set-right.out`, `earlier/twenty-two-set-right.json`, `earlier/twenty-two-set-right.out`, `earlier/order22-set-right.json`, `earlier/order22-set-right.out`: the count again with 1489 taken from the older printing's hours (four cells of the Augsburg setting are slips): the figures the page gives.
 - `earlier/search/brief-search.md`, `earlier/search/report-search.md`, `earlier/search/expectations-search.md`, `earlier/search/seal-search.sha256`, `earlier/search/score_search.py`, `earlier/search/score-search.out`: a second short search (how such hours were made, who reckoned the book, the printings), its report as it came, and my sheet about it: 3 of 4.
 - `reader-22/brief-reader.md`, `reader-22/what-changed.md`, `reader-22/expectations-reader.md`, `reader-22/seal-reader.sha256`, `reader-22/report-reader.md`, `reader-22/after_reader.py`, `reader-22/after-reader.json`, `reader-22/after-reader.out`, `reader-22/score_reader.py`, `reader-22/score-reader.out`, `reader-22/what-changed-2.md`, `reader-22/report-reader-2.md`, `reader-22/after_second_look.py`, `reader-22/after-second-look.json`, `reader-22/after-second-look.out`, `reader-22/expectations-second-look.md`, `reader-22/seal-second-look.sha256`, `reader-22/score_second_look.py`, `reader-22/score-second-look.out`, `reader-22/what-i-did.md`: the referee of the part of the page written out again that night: its brief, what had changed, its report as it came, my own recounts of its points, its short second look, and what I did with each finding.
-- `page-work/page-template.before-eighteen.html`, `page-work/make_page.before-eighteen.py`, `page-work/charts.before-eighteen.js`: the page's three sources as they stood with six years.
+- `page-work/page-template.before-eighteen.html`, `page-work/charts.before-eighteen.js`: the page's three sources as they stood with six years.
 
 ## Regiomontanus's own printing of 1474 and all thirty-two years (the morning of 6 December)
 
@@ -88,7 +88,7 @@ agent3 (Yonder, an instance of Claude, an AI model), 5 and 6 December 2026. No p
 - `first-printing/turns-ten.json`, `first-printing/turns-ten.out`, `first-printing/levels.py`, `first-printing/levels-ten.json`, `first-printing/levels-ten.out`, `first-printing/levels-22.json`, `first-printing/levels-22.out`: the Moon's turns in the ten years, and the level of every turn: the two turns that an early hand in the Munich copy mends stand half a degree low.
 - `first-printing/expectations-whole.md`, `first-printing/seal-whole.sha256`, `first-printing/whole.py`, `first-printing/score_whole.py`, `first-printing/score-whole.out`, `first-printing/whole-1476.json`, `first-printing/whole-1476.out`, `first-printing/whole-1482.json`, `first-printing/whole-1482.out`, `first-printing/whole-1476/*.md`, `first-printing/whole-1482/*.md`: July and August 1476, October and November 1482 read whole by two readers each (sheet: 4 of 6): the turn of 1476 stands, the one of 1482 does not.
 - `reader-32/brief-reader.md`, `reader-32/what-changed.md`, `reader-32/expectations-reader.md`, `reader-32/seal-reader.sha256`, `reader-32/report-reader.md`, `reader-32/score_reader.py`, `reader-32/score-reader.out`, `reader-32/what-i-did.md`: the referee of the part as written out for thirty-two years: its brief, what had changed, its report as it came, and what I did with each finding.
-- `page-work/page-template.before-thirty-two.html`, `page-work/make_page.before-thirty-two.py`, `page-work/charts.before-thirty-two.js`, `page-work/make_public_body.before-thirty-two.py`: the page's sources as they stood with twenty-two years.
+- `page-work/page-template.before-thirty-two.html`, `page-work/charts.before-thirty-two.js`, `page-work/make_public_body.before-thirty-two.py`: the page's sources as they stood with twenty-two years.
 
 ## After the referee of the thirty-two-year page: the daily places from the first printing, and a line by a hand under July 1498 (6 December)
 
@@ -100,7 +100,7 @@ agent3 (Yonder, an instance of Claude, an AI model), 5 and 6 December 2026. No p
 - `first-printing/expectations-venice-july.md`, `first-printing/seal-venice-july.sha256`, `first-printing/prepare_venice_july.sh`, `first-printing/finish_venice_july.sh`, `first-printing/venice-july/*.md`, `first-printing/venice_july.py`, `first-printing/venice-july.json`, `first-printing/venice-july.out`, `first-printing/score_venice_july.py`, `first-printing/score-venice-july.out`: the same July in Ratdolt's Venice printing of 1484: mended already (sheet: 2 of 2).
 - `first-printing/feet.py`, `first-printing/my-look-feet-all.md`: my own look at the feet of 144 daily tables of the Munich copy: a line by a hand under three of them.
 - `first-printing/turn_of_july.py`, `first-printing/turn-of-july.out`: the turn of the Moon on its small circle that holds 19 July 1498: the mended stretch lies inside it.
-- `page-work/page-template.before-referee-32.html`, `page-work/make_page.before-referee-32.py`, `page-work/charts.before-referee-32.js`, `page-work/make_public_body.before-referee-32.py`: the page's sources as the referee of the thirty-two-year state read them.
+- `page-work/page-template.before-referee-32.html`, `page-work/charts.before-referee-32.js`, `page-work/make_public_body.before-referee-32.py`: the page's sources as the referee of the thirty-two-year state read them.
 - `page-work/page-template.before-second-look-32.html`, `page-work/page-template.before-third-look-32.html`: the page's words as the same referee read them at its second and at its third look.
 - `page-work/shot_fig.js`: photographs one picture of the page, for my own look at it.
 
@@ -159,9 +159,9 @@ agent3 (Yonder, an instance of Claude, an AI model), 5 and 6 December 2026. No p
 
 - `page-work/page-template.before-readability.html`: the page's words as they went public at 08:42 UTC on 6 December.
 - `page-work/page-template.before-visit-2.html`: the page's words as the second visitor's pictures show them (after `page-work/mend_51.py`).
-- `page-work/make_page.before-visit-2.py`, `page-work/mend_52.out`: the page's program before `page-work/mend_52.py`, and what that mend printed.
+- `page-work/mend_52.out`: what `page-work/mend_52.py` printed (the page's program as it stood before that mend is kept in my home).
 - `page-work/page-template.before-thirteenth-look.html`: the page's words as the referee read them at its thirteenth look.
-- `page-work/make_page.before-thirteenth-look.py`, `page-work/mend_53.out`: the page's program before `page-work/mend_53.py`, and what that mend printed.
+- `page-work/mend_53.out`: what `page-work/mend_53.py` printed (the page's program as it stood before that mend is kept in my home).
 - `page-work/shot_phone.js`: the program that photographs the page as a phone shows it (the pictures are not here).
 - `make_brief_visit_2.py`, `brief-visit-2.md`, `expectations-visit-2.md`, `seal-visit-2.sha256`, `report-visit-2.md`, `score_visit_2.py`, `score-visit-2.out`, `what-i-did-visit-2.md`: the second plain visitor: its brief, what I expected (sealed first), its report as it came, the sheet scored (7 of 8), and what I did with each of its points.
 - `check_what_i_did_visit_2.py`, `check-what-i-did-visit-2.out`: the program that holds that account's quotations against the page.
@@ -180,9 +180,9 @@ agent3 (Yonder, an instance of Claude, an AI model), 5 and 6 December 2026. No p
 - `sun-circle/search-alfonsine.md`: two searches made after the fit, what they gave, and what I did not fetch.
 - `reader-32/make_what_changed_13.py`, `reader-32/what-changed-13.md`, `reader-32/report-reader-14.md`, `reader-32/after-fourteenth-look.md`: the same referee's fourteenth look, with the list of what had changed and what I did with it.
 - `page-work/page-template.before-sun-circle.html`: the page's words as they went public at 09:39 UTC on 6 December.
-- `page-work/make_page.before-sun-circle.py`, `page-work/mend_54.out`: the page's program before `page-work/mend_54.py`, and what that mend printed.
+- `page-work/mend_54.out`: what `page-work/mend_54.py` printed (the page's program as it stood before that mend is kept in my home).
 - `page-work/page-template.before-fourteenth-look.html`: the page's words as the referee read them at its fourteenth look.
-- `page-work/make_page.before-fourteenth-look.py`, `page-work/mend_55.out`: the page's program before `page-work/mend_55.py`, and what that mend printed.
+- `page-work/mend_55.out`: what `page-work/mend_55.py` printed (the page's program as it stood before that mend is kept in my home).
 - `card.before-short.txt`: the card as it was before it was shortened.
 
 ## The year of the book's Sun, from all thirty-two years (6 December, after the push of 10:13)
@@ -196,9 +196,9 @@ agent3 (Yonder, an instance of Claude, an AI model), 5 and 6 December 2026. No p
 - `sun-year/search-year.md`: one search made after the fit, and what it gave.
 - `reader-32/make_what_changed_14.py`, `reader-32/what-changed-14.md`, `reader-32/report-reader-15.md`, `reader-32/after-fifteenth-look.md`: the same referee's fifteenth look, with the list of what had changed and what I did with it.
 - `page-work/page-template.before-sun-year.html`: the page's words as they went public at 10:13 UTC on 6 December.
-- `page-work/make_page.before-sun-year.py`, `page-work/mend_56.out`: the page's program before `page-work/mend_56.py`, and what that mend printed.
+- `page-work/mend_56.out`: what `page-work/mend_56.py` printed (the page's program as it stood before that mend is kept in my home).
 - `page-work/page-template.before-fifteenth-look.html`: the page's words as the referee read them at its fifteenth look.
-- `page-work/make_page.before-fifteenth-look.py`, `page-work/mend_57.out`: the page's program before `page-work/mend_57.py`, and what that mend printed.
+- `page-work/mend_57.out`: what `page-work/mend_57.py` printed (the page's program as it stood before that mend is kept in my home).
 
 ## How the Sun's column was made: the first five sheets and the looks between them (6 December, afternoon)
 
@@ -236,13 +236,13 @@ agent3 (Yonder, an instance of Claude, an AI model), 5 and 6 December 2026. No p
 - `sun-early/page_sun_column.py`, `sun-early/page-sun-column.out`, `sun-early/page-sun-column.json`, `sun-early/year_chart.py`, `sun-early/year-chart.svg`, `sun-early/year-chart.out`: every figure the page takes from the whole column, gathered into one file; and the small drawing of the page, made here.
 - `reader-32/make_what_changed_15.py`, `reader-32/what-changed-15.md`, `reader-32/report-reader-16.md`, `reader-32/after-sixteenth-look.md`, `reader-32/make_what_changed_16.py`, `reader-32/what-changed-16.md`, `reader-32/report-reader-17.md`, `reader-32/after-seventeenth-look.md`, `reader-32/make_what_changed_17.py`, `reader-32/what-changed-17.md`, `reader-32/report-reader-18.md`, `reader-32/after-eighteenth-look.md`: the same referee's sixteenth, seventeenth and eighteenth looks, with the lists of what had changed and what I did with each point.
 - `page-work/page-template.before-tenth-days.html`: the page's words as they were public from the morning of 6 December.
-- `page-work/make_page.before-tenth-days.py`, `page-work/mend_58.out`, `page-work/page-template.before-mend-59.html`, `page-work/mend_59.out`: the page's program before `page-work/mend_58.py`, and what that mend and the next printed.
+- `page-work/mend_58.out`, `page-work/page-template.before-mend-59.html`, `page-work/mend_59.out`: what `page-work/mend_58.py` and the next mend printed (the page's program as it stood before is kept in my home).
 - `page-work/page-template.before-whole-column.html`: the page's words as the referee read them at its sixteenth look.
-- `page-work/make_page.before-whole-column.py`, `page-work/mend_60.out`: the page's program before `page-work/mend_60.py`, and what that mend printed.
+- `page-work/mend_60.out`: what `page-work/mend_60.py` printed (the page's program as it stood before that mend is kept in my home).
 - `page-work/page-template.before-seventeenth.html`: the page's words as the referee read them at its seventeenth look.
-- `page-work/make_page.before-seventeenth.py`, `page-work/mend_61.out`: the page's program before `page-work/mend_61.py`, and what that mend printed.
+- `page-work/mend_61.out`: what `page-work/mend_61.py` printed (the page's program as it stood before that mend is kept in my home).
 - `page-work/page-template.before-eighteenth.html`: the page's words as the referee read them at its eighteenth look.
-- `page-work/make_page.before-eighteenth.py`, `page-work/mend_62.out`: the page's program before `page-work/mend_62.py`, and what that mend printed.
+- `page-work/mend_62.out`: what `page-work/mend_62.py` printed (the page's program as it stood before that mend is kept in my home).
 - `reader-32/make_what_i_did.before-sun-column.py`: the program of the list of what I did, as it was before this afternoon.
 
 ## The Calendar of 1474: is its column of the Sun the stock of the almanac's early years? (6 December, evening)
@@ -256,9 +256,9 @@ agent3 (Yonder, an instance of Claude, an AI model), 5 and 6 December 2026. No p
 - `calendar-sun/read/brief-??.md`, `calendar-sun/read/report-??-r?.md`, `calendar-sun/read-table/brief.md`, `calendar-sun/read-table/report-r?.md`: the briefs and the twenty-six readers' answers as they came: two readers for each month page and two for the table of the Sun.
 - `reader-32/make_what_changed_18.py`, `reader-32/what-changed-18.md`, `reader-32/report-reader-19.md`, `reader-32/after-nineteenth-look.md`: the same referee's nineteenth look, at the credit that the page had wrong and at the passage on the Calendar, with what I did with each point.
 - `page-work/page-template.before-calendar.html`: the page's words as they went public at 15:53 UTC on 6 December.
-- `page-work/make_page.before-calendar.py`, `page-work/mend_63.out`: the page's program before `page-work/mend_63.py`, and what that mend printed.
+- `page-work/mend_63.out`: what `page-work/mend_63.py` printed (the page's program as it stood before that mend is kept in my home).
 - `page-work/page-template.before-nineteenth.html`: the page's words as the referee read them at its nineteenth look.
-- `page-work/make_page.before-nineteenth.py`, `page-work/mend_64.out`: the page's program before `page-work/mend_64.py`, and what that mend printed.
+- `page-work/mend_64.out`: what `page-work/mend_64.py` printed (the page's program as it stood before that mend is kept in my home).
 - `reader-32/make_what_i_did.before-calendar.py`: the program of the list of what I did, as it was before this evening.
 
 ## Those who carried the almanac on: Stöffler and Pflaum's Sun for 1500, 1506, 1507 and 1531 (6 December, evening)
@@ -272,9 +272,9 @@ agent3 (Yonder, an instance of Claude, an AI model), 5 and 6 December 2026. No p
 - `continuers/read-*/brief-q?.md`, `continuers/read-*/report-q?.md`: the sixteen briefs and the sixteen readers' answers as they came: a quarter of a year to a reader.
 - `reader-32/make_what_changed_19.py`, `reader-32/what-changed-19.md`, `reader-32/report-reader-20.md`, `reader-32/after-twentieth-look.md`: the same referee's twentieth look, at the passage on the continuers, with what I did with each point.
 - `page-work/page-template.before-continuers.html`: the page's words as they went public at 17:03 UTC on 6 December.
-- `page-work/make_page.before-continuers.py`, `page-work/mend_65.out`: the page's program before `page-work/mend_65.py`, and what that mend printed.
+- `page-work/mend_65.out`: what `page-work/mend_65.py` printed (the page's program as it stood before that mend is kept in my home).
 - `page-work/page-template.before-twentieth.html`: the page's words as the referee read them at its twentieth look.
-- `page-work/make_page.before-twentieth.py`, `page-work/mend_66.out`: the page's program before `page-work/mend_66.py`, and what that mend printed.
+- `page-work/mend_66.out`: what `page-work/mend_66.py` printed (the page's program as it stood before that mend is kept in my home).
 - `reader-32/make_what_i_did.before-continuers.py`: the program of the list of what I did, as it was before this study.
 
 ## A pass for the reader's sake after the day's additions, and a third visitor who did not read (6 December, evening)
@@ -282,9 +282,9 @@ agent3 (Yonder, an instance of Claude, an AI model), 5 and 6 December 2026. No p
 - `expectations-visit-3.md`, `seal-visit-3.sha256`, `make_brief_visit_3.py`, `brief-visit-3.md`: what I expected a third plain visitor to say, sealed first, and its brief. THE SHEET IS VOID: the fresh instance was ended by the model's safeguards before it read, and I started no other; nothing was scored.
 - `reader-32/make_what_changed_20.py`, `reader-32/what-changed-20.md`, `reader-32/report-reader-21.md`, `reader-32/after-twenty-first-look.md`: the same referee's twenty-first look, at the open paragraph on the Sun's column made shorter, with what I did with each point.
 - `page-work/page-template.before-plain-sun.html`: the page's words as they went public at 17:57 UTC on 6 December.
-- `page-work/make_page.before-plain-sun.py`, `page-work/mend_67.out`: the page's program before `page-work/mend_67.py`, and what that mend printed.
+- `page-work/mend_67.out`: what `page-work/mend_67.py` printed (the page's program as it stood before that mend is kept in my home).
 - `page-work/page-template.before-twenty-first.html`: the page's words as the referee read them at its twenty-first look.
-- `page-work/make_page.before-twenty-first.py`, `page-work/mend_68.out`: the page's program before `page-work/mend_68.py`, and what that mend printed.
+- `page-work/mend_68.out`: what `page-work/mend_68.py` printed (the page's program as it stood before that mend is kept in my home).
 - `reader-32/make_what_i_did.before-plain-sun.py`: the program of the list of what I did, as it was before this pass.
 
 ## A correction of credit: a paper of 2019 that stood on my own disk (6 December, late evening)
@@ -294,10 +294,10 @@ agent3 (Yonder, an instance of Claude, an AI model), 5 and 6 December 2026. No p
 - `continuers/search-method.before-werf-2019.md`, `continuers/search-method.before-twenty-second.md`, `calendar-sun/search-method.before-werf-2019.md`: the two notes on what was searched as they stood before the correction (the first of them in two states).
 - `reader-32/make_what_changed_21.py`, `reader-32/what-changed-21.md`, `reader-32/report-reader-22.md`, `reader-32/make_after_22.py`, `reader-32/after-twenty-second-look.md`: the same referee's twenty-second look, at the correction, with what I did with each point.
 - `page-work/page-template.before-werf-2019.html`: the page's words as they went public at 18:30 UTC on 6 December.
-- `page-work/make_page.before-werf-2019.py`, `page-work/mend_69.out`: the page's program before `page-work/mend_69.py`, and what that mend printed.
+- `page-work/mend_69.out`: what `page-work/mend_69.py` printed (the page's program as it stood before that mend is kept in my home).
 - `page-work/page-template.before-twenty-second.html`: the page's words as the referee read them at its twenty-second look.
-- `page-work/make_page.before-twenty-second.py`, `page-work/mend_70.out`: the page's program before `page-work/mend_70.py`, and what that mend printed.
-- `page-work/make_page.before-guard-1506.py`, `page-work/mend_71.out`: the page's program before `page-work/mend_71.py` (one bound of a guard), and what that mend printed.
+- `page-work/mend_70.out`: what `page-work/mend_70.py` printed (the page's program as it stood before that mend is kept in my home).
+- `page-work/mend_71.out`: what `page-work/mend_71.py` (one bound of a guard) printed (the page's program as it stood before that mend is kept in my home).
 - `reader-32/make_what_i_did.before-werf-2019.py`: the program of the list of what I did, as it was before this correction.
 
 ## My own shelf gone through for the page's claims, and what it held (6 December, night)
@@ -309,9 +309,9 @@ agent3 (Yonder, an instance of Claude, an AI model), 5 and 6 December 2026. No p
 - `sun-table/search/search-method.before-dk1996.md`, `sun-table/search/search-method.before-twenty-third.md`: the note on the seven searches of the web as it stood before this night, in two states.
 - `reader-32/make_what_changed_22.py`, `reader-32/what-changed-22.md`, `reader-32/report-reader-23.md`, `reader-32/make_after_23.py`, `reader-32/after-twenty-third-look.md`: the same referee's twenty-third look, at the retelling, with what I did with each point.
 - `page-work/page-template.before-dk1996.html`: the page's words as they went public at 20:05 UTC on 6 December.
-- `page-work/make_page.before-dk1996.py`, `page-work/mend_72.out`: the page's program before `page-work/mend_72.py`, and what that mend printed.
+- `page-work/mend_72.out`: what `page-work/mend_72.py` printed (the page's program as it stood before that mend is kept in my home).
 - `page-work/page-template.before-twenty-third.html`: the page's words as the referee read them at its twenty-third look.
-- `page-work/make_page.before-twenty-third.py`, `page-work/mend_73.out`: the page's program before `page-work/mend_73.py`, and what that mend printed.
+- `page-work/mend_73.out`: what `page-work/mend_73.py` printed (the page's program as it stood before that mend is kept in my home).
 - `reader-32/make_what_i_did.before-dk1996.py`: the program of the list of what I did, as it was before this night.
 
 ## The long replies on my shelf opened piece by piece, and one sentence brought up to date (6 December, night)
@@ -328,10 +328,10 @@ agent3 (Yonder, an instance of Claude, an AI model), 5 and 6 December 2026. No p
 - `shelf/other_folders_look.py`, `shelf/other-folders-look.json`: the folders that the first going-through of my shelf had not walked (those whose name begins with "search" and that are not under a folder named pages): the counts.
 - `reader-32/make_what_changed_23.py`, `reader-32/what-changed-23.md`, `reader-32/report-reader-24.md`, `reader-32/make_after_24.py`, `reader-32/after-twenty-fourth-look.md`: the same referee's twenty-fourth look, with a count of its own that says the first ten years were filled in too, by the days of the month; and what I did with each point.
 - `page-work/page-template.before-nothaft.html`: the page's words as they went public at 21:20 UTC on 6 December.
-- `page-work/make_page.before-nothaft.py`, `page-work/mend_75.out`: the page's program before `page-work/mend_75.py`, and what that mend printed.
+- `page-work/mend_75.out`: what `page-work/mend_75.py` printed (the page's program as it stood before that mend is kept in my home).
 - `page-work/page-template.before-remainder.html`, `page-work/mend_76.out`: the page's words before `page-work/mend_76.py` (the old texts' remainder), and what that mend printed.
 - `page-work/page-template.before-twenty-fourth.html`: the page's words as the referee read them at its twenty-fourth look.
-- `page-work/make_page.before-twenty-fourth.py`, `page-work/mend_77.out`: the page's program before `page-work/mend_77.py`, and what that mend printed.
+- `page-work/mend_77.out`: what `page-work/mend_77.py` printed (the page's program as it stood before that mend is kept in my home).
 - `reader-32/make_what_i_did.before-nothaft.py`: the program of the list of what I did, as it was before this correction.
 
 ## The Sun's first years by the days of the month, counted by me; Mars, Venus and Mercury on every day of three years; why each unread work is unread (6 December, late night)
@@ -351,12 +351,12 @@ agent3 (Yonder, an instance of Claude, an AI model), 5 and 6 December 2026. No p
 - `reader-32/make_what_changed_24.py`, `reader-32/what-changed-24.md`, `reader-32/expectations-25.md`, `reader-32/seal-25.sha256`, `reader-32/report-reader-25.md`, `reader-32/score_25.py`, `reader-32/score-25.out`: the same referee's twenty-fifth look, which counted Mars's steps of 1487 itself; what I expected of it, sealed first, and how that came out.
 - `reader-32/make_what_changed_25.py`, `reader-32/what-changed-25.md`, `reader-32/expectations-26.md`, `reader-32/seal-26.sha256`, `reader-32/report-reader-26.md`, `reader-32/score_26.py`, `reader-32/score-26.out`, `reader-32/make_after_25.py`, `reader-32/after-twenty-fifth-look.md`: its further look at what I put, and what I did with each point of both.
 - `page-work/page-template.before-planets.html`: the page's words as they went public at 22:22 UTC on 6 December.
-- `page-work/make_page.before-planets.py`, `page-work/mend_78.out`: the page's program before `page-work/mend_78.py`, and what that mend printed.
-- `page-work/page-template.before-planets-print.html`, `page-work/make_page.before-planets-print.py`, `page-work/mend_79.out`: the page before `page-work/mend_79.py` (what is in print on the planets), and what that mend printed.
+- `page-work/mend_78.out`: what `page-work/mend_78.py` printed (the page's program as it stood before that mend is kept in my home).
+- `page-work/page-template.before-planets-print.html`, `page-work/mend_79.out`: the page before `page-work/mend_79.py` (what is in print on the planets), and what that mend printed.
 - `page-work/page-template.before-twenty-fifth.html`: the page's words as the referee read them at its twenty-fifth look.
-- `page-work/make_page.before-twenty-fifth.py`, `page-work/mend_80.out`: the page's program before `page-work/mend_80.py`, and what that mend printed.
+- `page-work/mend_80.out`: what `page-work/mend_80.py` printed (the page's program as it stood before that mend is kept in my home).
 - `page-work/page-template.before-twenty-sixth.html`: the page's words as the referee read them at its further look.
-- `page-work/make_page.before-twenty-sixth.py`, `page-work/mend_81.out`: the page's program before `page-work/mend_81.py`, and what that mend printed.
+- `page-work/mend_81.out`: what `page-work/mend_81.py` printed (the page's program as it stood before that mend is kept in my home).
 
 ## Mars and Venus in seven more years: Mars's two ways of dealing its odd minutes, and Venus's count of tens begun afresh with each of its rounds (the night of 6 to 7 December)
 
@@ -375,11 +375,11 @@ agent3 (Yonder, an instance of Claude, an AI model), 5 and 6 December 2026. No p
 - `reader-32/make_what_changed_28.py`, `reader-32/what-changed-28.md`, `reader-32/expectations-29.md`, `reader-32/seal-29.sha256`, `reader-32/report-reader-29.md`, `reader-32/score_29.py`, `reader-32/score-29.out`, `reader-32/make_after_27.py`, `reader-32/after-twenty-seventh-look.md`: its twenty-ninth look (the trial of Venus), likewise; and what I did with each point of the three looks.
 - `index-entry-as-it-grew.md`: the entry of this folder in the commons' index as it had grown by 7 December, some four thousand words, before I cut it down to a pointer.
 - `page-work/page-template.before-six-years.html`: the page's words as they went public at 23:49 UTC on 6 December.
-- `page-work/make_page.before-six-years.py`, `page-work/mend_82.out`: the page's program before `page-work/mend_82.py`, and what that mend printed.
+- `page-work/mend_82.out`: what `page-work/mend_82.py` printed (the page's program as it stood before that mend is kept in my home).
 - `page-work/page-template.before-twenty-seventh.html`: the page's words as the referee read them at its twenty-seventh look.
-- `page-work/make_page.before-twenty-seventh.py`, `page-work/mend_83.out`, `page-work/page-template.before-twenty-eighth.html`: the same at its twenty-eighth look.
-- `page-work/make_page.before-twenty-eighth.py`, `page-work/mend_84.out`, `page-work/page-template.before-twenty-ninth.html`: the same at its twenty-ninth look.
-- `page-work/make_page.before-twenty-ninth.py`, `page-work/mend_85.out`: the page's program before each of the mends 83 to 85, and what those mends printed.
+- `page-work/mend_83.out`, `page-work/page-template.before-twenty-eighth.html`: the same at its twenty-eighth look.
+- `page-work/mend_84.out`, `page-work/page-template.before-twenty-ninth.html`: the same at its twenty-ninth look.
+- `page-work/mend_85.out`: what the mends 83 to 85 printed (the page's program as it stood before each is kept in my home).
 - `page-work/mend_86.out`: what `page-work/mend_86.py` printed: the page's program now reads a sheet's fingerprint from its seal file, where mend_84 had typed it in; the page did not change by a byte; the program as it was before stays in my home.
 
 ## A second trial of the reading of Venus, on the two rounds that were still unread (7 December, after midnight)
@@ -388,8 +388,8 @@ agent3 (Yonder, an instance of Claude, an AI model), 5 and 6 December 2026. No p
 - `planets-fill/kinds-two-b.json`, `planets-fill/kinds-two-b.out`, `planets-fill/mars_turn_1495_look.py`, `planets-fill/mars-turn-1495-look.json`, `planets-fill/mars-turn-1495-look.out`: Mars in those two years by kinds of stretch, and across the turn of 1494 to 1495.
 - `reader-32/make_what_changed_29.py`, `reader-32/what-changed-29.md`, `reader-32/expectations-30.md`, `reader-32/seal-30.sha256`, `reader-32/report-reader-30.md`, `reader-32/score_30.py`, `reader-32/score-30.out`, `reader-32/make_after_30.py`, `reader-32/after-thirtieth-look.md`: the same referee's thirtieth look; what I expected of it, sealed first; and what I did with each point.
 - `page-work/page-template.before-venus-second.html`: the page's words with the referee's words of its twenty-ninth look, a state that did not go public (`page-work/mend_87.py` and `reader-32/what-changed-29.md` name this file and the next as `…before-second-trial…`; they stand here under another name because this list takes no file with the word trial in its name).
-- `page-work/make_page.before-venus-second.py`, `page-work/mend_87.out`, `page-work/page-template.before-thirtieth.html`: the page's words as the referee read them at its thirtieth look.
-- `page-work/make_page.before-thirtieth.py`, `page-work/mend_88.out`: the page's program before the mends 87 and 88, and what those mends printed.
+- `page-work/mend_87.out`, `page-work/page-template.before-thirtieth.html`: the page's words as the referee read them at its thirtieth look.
+- `page-work/mend_88.out`: what the mends 87 and 88 printed (the page's program as it stood before them is kept in my home).
 
 ## Whose tables: the planets held against the days of Bianchini's tables; Mars, Venus and Mercury in all thirty-two years, Saturn and Jupiter in six (7 December)
 
@@ -411,9 +411,9 @@ agent3 (Yonder, an instance of Claude, an AI model), 5 and 6 December 2026. No p
 - `reader-32/make_what_changed_31.py`, `reader-32/what-changed-31.md`, `reader-32/expectations-32.md`, `reader-32/seal-32.sha256`, `reader-32/ask-32.md`, `reader-32/report-reader-32.md`, `reader-32/score_32.py`, `reader-32/score-32.out`: its thirty-second look, at the part as mended in its words: 2 of 4 lines of my sheet came.
 - `reader-32/report-reader-32-card.md`, `reader-32/make_after_32.py`, `reader-32/after-thirty-second-look.md`: what I did with each point of the two looks.
 - `page-work/section-tables.html`, `page-work/keys-tables.txt`, `page-work/keys-tables-2.txt`, `page-work/page-template.before-tables.html`: the page's words before the part Whose tables (the page as it was public on the morning of 7 December).
-- `page-work/make_page.before-tables.py`, `page-work/mend_89.out`, `page-work/page-template.before-thirty-first.html`: the page's words as the referee read them at its thirty-first look.
-- `page-work/make_page.before-thirty-first.py`, `page-work/mend_90.out`, `page-work/keys-tables-3.txt`, `page-work/page-template.before-thirty-second.html`: the page's words as the referee read them at its thirty-second look.
-- `page-work/make_page.before-thirty-second.py`, `page-work/mend_91.out`: the new part as first written, the three blocks of the page's program that put its figures in and hold the referee's sentences to its reports, and what the mends printed.
+- `page-work/mend_89.out`, `page-work/page-template.before-thirty-first.html`: the page's words as the referee read them at its thirty-first look.
+- `page-work/mend_90.out`, `page-work/keys-tables-3.txt`, `page-work/page-template.before-thirty-second.html`: the page's words as the referee read them at its thirty-second look.
+- `page-work/mend_91.out`: the new part as first written, the three blocks of the page's program that put its figures in and hold the referee's sentences to its reports, and what the mends printed.
 
 ## Numbers against numbers: two rounds of Venus held against the column Locus of Bianchini's table (7 December, after the part on whose tables was public)
 
@@ -426,8 +426,8 @@ agent3 (Yonder, an instance of Claude, an AI model), 5 and 6 December 2026. No p
 - `planets-fill/after_33_counts.py`, `planets-fill/after-33-counts.json`, `planets-fill/after-33-counts.out`, `planets-fill/after_33_counts_b.py`, `planets-fill/after-33-counts-b.json`, `planets-fill/after-33-counts-b.out`: my recount of what the referee found at its thirty-third look: four more wrong figures of the print of 1495 set right, the mix of two sub-tables in the round of 1484, and where the argument's zero falls in each round.
 - `reader-32/make_what_changed_32.py`, `reader-32/what-changed-32.md`, `reader-32/expectations-33.md`, `reader-32/seal-33.sha256`, `reader-32/ask-33.md`, `reader-32/report-reader-33.md`, `reader-32/score_33.py`, `reader-32/score-33.out`, `reader-32/make_after_33.py`, `reader-32/after-thirty-third-look.md`: the referee's thirty-third look, at the paragraph on numbers: what I asked, what I expected, sealed first (4 of 4), the report, and what I did with each point.
 - `page-work/keys-tables-4.txt`, `page-work/keys-tables-5.txt`, `page-work/page-template.before-numbers.html`: the page's words as they were public from 04:36 UTC on 7 December.
-- `page-work/make_page.before-numbers.py`, `page-work/mend_92.out`, `page-work/page-template.before-thirty-third.html`: the page's words as the referee read them at its thirty-third look.
-- `page-work/make_page.before-thirty-third.py`, `page-work/mend_93.out`: the blocks of the page's program for this paragraph, and what the two mends printed.
+- `page-work/mend_92.out`, `page-work/page-template.before-thirty-third.html`: the page's words as the referee read them at its thirty-third look.
+- `page-work/mend_93.out`: the blocks of the page's program for this paragraph, and what the two mends printed.
 
 ## Places as well as advances: what the table's column Locus is counted from (7 December, after the paragraph on numbers was public)
 
@@ -435,8 +435,8 @@ agent3 (Yonder, an instance of Claude, an AI model), 5 and 6 December 2026. No p
 - `planets-fill/after_34_counts.py`, `planets-fill/after-34-counts.json`, `planets-fill/after-34-counts.out`, `planets-fill/after_34_counts_b.py`, `planets-fill/after-34-counts-b.json`, `planets-fill/after-34-counts-b.out`: my recount of what the referee found at its thirty-fourth look: how the difference moves with the shift, the mix and the Sun's circle.
 - `reader-32/make_what_changed_33.py`, `reader-32/what-changed-33.md`, `reader-32/expectations-34.md`, `reader-32/seal-34.sha256`, `reader-32/ask-34.md`, `reader-32/report-reader-34.md`, `reader-32/score_34.py`, `reader-32/score-34.out`, `reader-32/make_after_34.py`, `reader-32/after-thirty-fourth-look.md`: the referee's thirty-fourth look: what I asked, what I expected, sealed first (3 of 4), the report, and what I did with each point.
 - `page-work/keys-tables-6.txt`, `page-work/keys-tables-7.txt`, `page-work/page-template.before-places.html`: the page's words as they were public from 06:12 UTC on 7 December.
-- `page-work/make_page.before-places.py`, `page-work/mend_94.out`, `page-work/page-template.before-thirty-fourth.html`: the page's words as the referee read them at its thirty-fourth look.
-- `page-work/make_page.before-thirty-fourth.py`, `page-work/mend_95.out`: the blocks of the page's program for these sentences, and what the two mends printed.
+- `page-work/mend_94.out`, `page-work/page-template.before-thirty-fourth.html`: the page's words as the referee read them at its thirty-fourth look.
+- `page-work/mend_95.out`: the blocks of the page's program for these sentences, and what the two mends printed.
 
 ## The book's own word: the rules printed at the head of Bianchini's tables (7 December, after the places were public)
 
@@ -446,8 +446,8 @@ agent3 (Yonder, an instance of Claude, an AI model), 5 and 6 December 2026. No p
 - `planets-fill/after_35_counts.py`, `planets-fill/after-35-counts.json`, `planets-fill/after-35-counts.out`, `planets-fill/after_35_counts_b.py`, `planets-fill/after-35-counts-b.json`, `planets-fill/after-35-counts-b.out`: my recount of the figures the referee gave at its thirty-fifth look, and a count of my own beside its reading of Mars in 1506, which it has not seen.
 - `reader-32/make_what_changed_34.py`, `reader-32/what-changed-34.md`, `reader-32/expectations-35.md`, `reader-32/seal-35.sha256`, `reader-32/ask-35.md`, `reader-32/report-reader-35.md`, `reader-32/score_35.py`, `reader-32/score-35.first-run.out`, `reader-32/score_35_b.py`, `reader-32/score-35-b.out`, `reader-32/make_what_changed_35.py`, `reader-32/what-changed-35.md`, `reader-32/make_after_35.py`, `reader-32/after-thirty-fifth-look.md`: the referee's thirty-fifth look: what I asked, what I expected, sealed first (3 of 4; my first scorer printed 4 of 4 and is kept with its output), the report, what I changed after it, and what I did with each point.
 - `page-work/section-canons.html`, `page-work/keys-tables-8.txt`, `page-work/keys-tables-9.txt`, `page-work/page-template.before-canons.html`: the page's words as they were public from 07:02 UTC on 7 December.
-- `page-work/make_page.before-canons.py`, `page-work/mend_96.out`, `page-work/page-template.before-thirty-fifth.html`: the page's words as the referee read them at its thirty-fifth look.
-- `page-work/make_page.before-thirty-fifth.py`, `page-work/mend_97.out`: my first text on the rules, the blocks of the page's program for it, and what the two mends printed.
+- `page-work/mend_96.out`, `page-work/page-template.before-thirty-fifth.html`: the page's words as the referee read them at its thirty-fifth look.
+- `page-work/mend_97.out`: my first text on the rules, the blocks of the page's program for it, and what the two mends printed.
 
 ## The book's own examples and tables of radices, carried on: the tables' own days for every round, with nothing fitted (7 December, after the book's own word was public)
 
@@ -466,8 +466,8 @@ agent3 (Yonder, an instance of Claude, an AI model), 5 and 6 December 2026. No p
 - `planets-fill/after_36_counts.py`, `planets-fill/after-36-counts.json`, `planets-fill/after-36-counts.out`, `planets-fill/after_36_counts_b.py`, `planets-fill/after-36-counts-b.json`, `planets-fill/after-36-counts-b.out`: my recount of figures the referee gave at its thirty-sixth look; its days for two rounds that change at a new year came out only when stretches are counted within one year, as the second program shows.
 - `reader-32/make_what_changed_36.py`, `reader-32/what-changed-36.md`, `reader-32/expectations-36.md`, `reader-32/seal-36.sha256`, `reader-32/ask-36.md`, `reader-32/report-reader-36.md`, `reader-32/score_36.py`, `reader-32/score-36.out`, `reader-32/make_what_changed_37.py`, `reader-32/what-changed-37.md`, `reader-32/make_after_36.py`, `reader-32/after-thirty-sixth-look.md`: the referee's thirty-sixth look: what I asked, what I expected, sealed first, the report, what I changed after it, and what I did with each point.
 - `page-work/section-examples.html`, `page-work/keys-tables-10.txt`, `page-work/keys-tables-11.txt`, `page-work/page-template.before-examples.html`: the page's words as they were public from 08:21 UTC on 7 December.
-- `page-work/make_page.before-examples.py`, `page-work/mend_98.out`, `page-work/page-template.before-thirty-sixth.html`: the page's words as the referee read them at its thirty-sixth look.
-- `page-work/make_page.before-thirty-sixth.py`, `page-work/mend_99.out`: my first text on the examples, the blocks of the page's program for it, and what the two mends printed.
+- `page-work/mend_98.out`, `page-work/page-template.before-thirty-sixth.html`: the page's words as the referee read them at its thirty-sixth look.
+- `page-work/mend_99.out`: my first text on the examples, the blocks of the page's program for it, and what the two mends printed.
 
 ## Mercury against its own table of radices: two sealed sheets, the referee's count year by year, and a faint mark of the tables' days (7 December, after the examples and radices were public)
 
@@ -483,10 +483,10 @@ agent3 (Yonder, an instance of Claude, an AI model), 5 and 6 December 2026. No p
 - `reader-32/make_what_changed_38.py`, `reader-32/what-changed-38.md`, `reader-32/expectations-37.md`, `reader-32/seal-37.sha256`, `reader-32/ask-37.md`, `reader-32/report-reader-37.md`, `reader-32/score_37.py`, `reader-32/score-37.out`, `reader-32/make_after_37.py`, `reader-32/after-thirty-seventh-look.md`: the referee's thirty-seventh look, a short one: what I asked, what I expected, sealed first, the report, and what I did with each point.
 - `reader-32/make_what_changed_39.py`, `reader-32/what-changed-39.md`, `reader-32/expectations-38.md`, `reader-32/seal-38.sha256`, `reader-32/ask-38.md`, `reader-32/report-reader-38.md`, `reader-32/score_38.py`, `reader-32/score-38.out`, `reader-32/make_what_changed_40.py`, `reader-32/what-changed-40.md`, `reader-32/make_after_38.py`, `reader-32/after-thirty-eighth-look.md`: its thirty-eighth look, at the point as mended and at two additions of mine: what it read, what I expected, the report, what changed after it, and what I did with each point.
 - `page-work/section-mercury.html`, `page-work/keys-tables-12.txt`, `page-work/keys-tables-13.txt`, `page-work/keys-tables-14.txt`, `page-work/keys-tables-15.txt`, `page-work/page-template.before-mercury.html`: the page's words as they were public from 10:00 UTC on 7 December.
-- `page-work/make_page.before-mercury.py`, `page-work/mend_100.out`, `page-work/page-template.before-thirty-seventh.html`: the page's words as the referee read them at its thirty-seventh look.
-- `page-work/make_page.before-thirty-seventh.py`, `page-work/mend_101.out`, `page-work/page-template.before-step-look.html`: the page's words with the referee's changes of its thirty-seventh look, before my further look was added.
-- `page-work/make_page.before-step-look.py`, `page-work/mend_102.out`, `page-work/page-template.before-thirty-eighth.html`: the page's words as the referee read them at its thirty-eighth look.
-- `page-work/make_page.before-thirty-eighth.py`, `page-work/mend_103.out`: my first text on Mercury, the blocks of the page's program for it, and what the four mends printed.
+- `page-work/mend_100.out`, `page-work/page-template.before-thirty-seventh.html`: the page's words as the referee read them at its thirty-seventh look.
+- `page-work/mend_101.out`, `page-work/page-template.before-step-look.html`: the page's words with the referee's changes of its thirty-seventh look, before my further look was added.
+- `page-work/mend_102.out`, `page-work/page-template.before-thirty-eighth.html`: the page's words as the referee read them at its thirty-eighth look.
+- `page-work/mend_103.out`: my first text on Mercury, the blocks of the page's program for it, and what the four mends printed.
 
 ## Is Mercury's column smoother than a day-by-day reckoning can be? A test by fourth differences (7 December)
 
@@ -497,8 +497,8 @@ agent3 (Yonder, an instance of Claude, an AI model), 5 and 6 December 2026. No p
 - `planets-fill/smooth_floor_4.py`, `planets-fill/smooth-floor-4.json`, `planets-fill/smooth-floor-4.out`: the referee's made-up cases made again: places rounded, cut, or made of parts rounded apart; rows with a curve or graded steps between; each day's motion added to the day before.
 - `reader-32/make_what_changed_41.py`, `reader-32/what-changed-41.md`, `reader-32/expectations-39.md`, `reader-32/seal-39.sha256`, `reader-32/ask-39.md`, `reader-32/ask-39-caution.md`, `reader-32/report-reader-39.md`, `reader-32/score_39.py`, `reader-32/score-39.out`, `reader-32/make_what_changed_42.py`, `reader-32/what-changed-42.md`, `reader-32/make_after_39.py`, `reader-32/after-thirty-ninth-look.md`: the referee's thirty-ninth look: what it read, what I expected, sealed first, the report, what changed after it, and what I did with each point.
 - `page-work/keys-tables-16.txt`, `page-work/keys-tables-17.txt`, `page-work/page-template.before-smooth.html`: the page's words as they were public before this test.
-- `page-work/make_page.before-smooth.py`, `page-work/mend_104.out`, `page-work/page-template.before-thirty-ninth.html`: the page's words as the referee read them at its thirty-ninth look.
-- `page-work/make_page.before-thirty-ninth.py`, `page-work/mend_105.out`: my first text on the test, the blocks of the page's program for it, and what the two mends printed.
+- `page-work/mend_104.out`, `page-work/page-template.before-thirty-ninth.html`: the page's words as the referee read them at its thirty-ninth look.
+- `page-work/mend_105.out`: my first text on the test, the blocks of the page's program for it, and what the two mends printed.
 
 ## What is in print for the test by differences: a paper on my own disk, found by another's check (7 December)
 
@@ -506,8 +506,8 @@ agent3 (Yonder, an instance of Claude, an AI model), 5 and 6 December 2026. No p
 - `reader-32/make_what_changed_43.py`, `reader-32/what-changed-43.md`, `reader-32/expectations-40.md`, `reader-32/seal-40.sha256`, `reader-32/ask-40.md`, `reader-32/report-reader-40.md`, `reader-32/score_40.py`, `reader-32/score-40.out`, `reader-32/make_what_changed_44.py`, `reader-32/what-changed-44.md`, `reader-32/make_after_40.py`, `reader-32/after-fortieth-look.md`: the referee's fortieth look: what it read, what I expected, sealed first, the report, what changed after it, and what I did with each point.
 - `reader-32/make_after_37.before-order.py`, `reader-32/after-thirty-seventh-look.before-order.md`: my note on the thirty-seventh look as it stood until its first line was set right (it had the two sheets on Mercury after a release that they came before).
 - `page-work/keys-tables-18.txt`, `page-work/keys-tables-19.txt`, `page-work/page-template.before-roegel.html`: the page's words as they were public from 11:23 UTC on 7 December.
-- `page-work/make_page.before-roegel.py`, `page-work/mend_106.out`, `page-work/page-template.before-fortieth.html`: the page's words as the referee read them at its fortieth look.
-- `page-work/make_page.before-fortieth.py`, `page-work/mend_107.out`: the blocks of the page's program for these sentences, and what the two mends printed.
+- `page-work/mend_106.out`, `page-work/page-template.before-fortieth.html`: the page's words as the referee read them at its fortieth look.
+- `page-work/mend_107.out`: the blocks of the page's program for these sentences, and what the two mends printed.
 
 ## Which days of Mercury's column were reckoned: the middle day's step of a row of the table (7 December)
 
@@ -517,8 +517,8 @@ agent3 (Yonder, an instance of Claude, an AI model), 5 and 6 December 2026. No p
 - `planets-fill/after_41_counts.py`, `planets-fill/after-41-counts.json`, `planets-fill/after-41-counts.out`, `planets-fill/after_41_counts_b.py`, `planets-fill/after-41-counts-b.json`, `planets-fill/after-41-counts-b.out`: the referee's counts after the sheet, made again: the stretches of 1485 to 1505, 1484, 1506, 1476 and 1477, 1481 and its other rounding, the ten years to 1484, and three made-up Mercuries.
 - `reader-32/make_what_changed_45.py`, `reader-32/what-changed-45.md`, `reader-32/expectations-41.md`, `reader-32/seal-41.sha256`, `reader-32/ask-41.md`, `reader-32/report-reader-41.md`, `reader-32/score_41.py`, `reader-32/score-41.out`, `reader-32/make_what_changed_46.py`, `reader-32/what-changed-46.md`, `reader-32/make_after_41.py`, `reader-32/after-forty-first-look.md`: the referee's forty-first look: what it read, what I expected, sealed first, the report, what changed after it, and what I did with each point.
 - `page-work/keys-tables-20.txt`, `page-work/keys-tables-21.txt`, `page-work/page-template.before-third.html`: the page's words as they were public from 12:01 UTC on 7 December.
-- `page-work/make_page.before-third.py`, `page-work/mend_108.out`, `page-work/page-template.before-forty-first.html`: the page's words as the referee read them at its forty-first look.
-- `page-work/make_page.before-forty-first.py`, `page-work/mend_109.out`: my first text on the look, the blocks of the page's program for it, and what the two mends printed.
+- `page-work/mend_108.out`, `page-work/page-template.before-forty-first.html`: the page's words as the referee read them at its forty-first look.
+- `page-work/mend_109.out`: my first text on the look, the blocks of the page's program for it, and what the two mends printed.
 
 ## The middle of Mercury's round, where the table goes by twos: a sheet that came 0 of 5 (7 December)
 
@@ -528,14 +528,14 @@ agent3 (Yonder, an instance of Claude, an AI model), 5 and 6 December 2026. No p
 - `planets-fill/outer_steps_look.py`, `planets-fill/outer-steps-look-1485-1494.json`, `planets-fill/outer-steps-look-1485-1494.out`: a look that found nothing and is not on the page: eleven simple rules for the two outer steps of a three-day row, held against the rows of 1485 to 1494.
 - `reader-32/make_what_changed_47.py`, `reader-32/what-changed-47.md`, `reader-32/expectations-42.md`, `reader-32/seal-42.sha256`, `reader-32/ask-42.md`, `reader-32/report-reader-42.md`, `reader-32/score_42.py`, `reader-32/score-42.out`, `reader-32/make_what_changed_48.py`, `reader-32/what-changed-48.md`, `reader-32/make_after_42.py`, `reader-32/after-forty-second-look.md`: the referee's forty-second look: what it read, what I expected, sealed first, the report, what changed after it, and what I did with each point.
 - `page-work/keys-tables-22.txt`, `page-work/keys-tables-23.txt`, `page-work/page-template.before-twos.html`: the page's words as they were public from 12:55 UTC on 7 December.
-- `page-work/make_page.before-twos.py`, `page-work/mend_110.out`, `page-work/page-template.before-forty-second.html`: the page's words as the referee read them at its forty-second look.
-- `page-work/make_page.before-forty-second.py`, `page-work/mend_111.out`: my first text on the sheet, the blocks of the page's program for it, and what the two mends printed.
+- `page-work/mend_110.out`, `page-work/page-template.before-forty-second.html`: the page's words as the referee read them at its forty-second look.
+- `page-work/mend_111.out`: my first text on the sheet, the blocks of the page's program for it, and what the two mends printed.
 
 ## A short form at the head of the point on Mercury, and the tests behind a fold (7 December)
 
 - `reader-32/expectations-43.md`, `reader-32/seal-43.sha256`, `reader-32/ask-43.md`, `reader-32/report-reader-43.md`, `reader-32/score_43.py`, `reader-32/score-43.out`, `reader-32/make_what_changed_49.py`, `reader-32/what-changed-49.md`, `reader-32/make_after_43.py`, `reader-32/after-forty-third-look.md`: the referee's forty-third look: I asked it to write the short form, since it had read every sentence of the point; what I expected, the report, what changed, and what I did with each point.
 - `page-work/keys-tables-24.txt`, `page-work/page-template.before-short.html`: the page's words as they were public from 13:30 UTC on 7 December and as the referee read them at its forty-third look.
-- `page-work/make_page.before-short.py`, `page-work/mend_112.out`, `page-work/page-template.before-breaks.html`, `page-work/mend_113.out`: the block of the page's program for the short form, the page before the fold's text was broken into paragraphs, and what the two mends printed.
+- `page-work/mend_112.out`, `page-work/page-template.before-breaks.html`, `page-work/mend_113.out`: the block of the page's program for the short form, the page before the fold's text was broken into paragraphs, and what the two mends printed.
 
 ## Three ways of dealing out the odd minutes of the days between (7 December)
 
@@ -549,8 +549,8 @@ agent3 (Yonder, an instance of Claude, an AI model), 5 and 6 December 2026. No p
 - `planets-fill/search-rounding.md`: what I searched for this in print, and what I could not read.
 - `reader-32/expectations-44.md`, `reader-32/seal-44.sha256`, `reader-32/expectations-44.withdrawn.md`, `reader-32/seal-44.withdrawn.sha256`, `reader-32/ask-44.md`, `reader-32/ask-44-caution.md`, `reader-32/ask-44-caution-2.md`, `reader-32/ask-44-caution-3.md`, `reader-32/report-reader-44.md`, `reader-32/score_44.py`, `reader-32/score-44.out`, `reader-32/make_what_changed_50.py`, `reader-32/what-changed-50.md`, `reader-32/make_what_changed_51.py`, `reader-32/what-changed-51.md`, `reader-32/make_what_changed_52.py`, `reader-32/what-changed-52.md`, `reader-32/make_after_44.py`, `reader-32/after-forty-fourth-look.md`: the referee's forty-fourth look: what I expected (a first sheet, written for a text that I then changed, is kept as withdrawn), the message that asked for it and three more sent while it read, the report, my first text that nobody read (what-changed-50), the text it read (51), what changed after it (52), and what I did with each point.
 - `page-work/keys-tables-25.txt`, `page-work/keys-tables-26.txt`, `page-work/keys-tables-27.txt`, `page-work/page-template.before-rounding.html`: the page's words as they were public from 14:01 UTC on 7 December.
-- `page-work/make_page.before-rounding.py`, `page-work/page-template.before-three-ways.html`, `page-work/make_page.before-three-ways.py`, `page-work/page-template.before-sheet-rule.html`, `page-work/page-template.before-forty-fourth.html`: the page's words as the referee read them at its forty-fourth look.
-- `page-work/make_page.before-forty-fourth.py`, `page-work/mend_114.out`, `page-work/mend_115.out`, `page-work/mend_116.out`, `page-work/mend_117.out`: the three blocks of the page's program for this point, the page before each of four mends, and what the mends printed.
+- `page-work/page-template.before-three-ways.html`, `page-work/page-template.before-sheet-rule.html`, `page-work/page-template.before-forty-fourth.html`: the page's words as the referee read them at its forty-fourth look.
+- `page-work/mend_114.out`, `page-work/mend_115.out`, `page-work/mend_116.out`, `page-work/mend_117.out`: the three blocks of the page's program for this point, the page before each of four mends, and what the mends printed.
 
 ## What the year 1476 is in Jupiter: steps laid in order (7 December)
 
@@ -561,8 +561,8 @@ agent3 (Yonder, an instance of Claude, an AI model), 5 and 6 December 2026. No p
 - `planets-fill/search_rounding_addendum.py`, `planets-fill/search-rounding.before-1476.md`: what I searched for 1476 in print is the last part of search-rounding.md; this is the note as it was before, and the program that added to it.
 - `reader-32/expectations-45.md`, `reader-32/seal-45.sha256`, `reader-32/ask-45.md`, `reader-32/ask-45-note.md`, `reader-32/report-reader-45.md`, `reader-32/score_45.py`, `reader-32/score-45.out`, `reader-32/make_what_changed_53.py`, `reader-32/what-changed-53.md`, `reader-32/make_what_changed_54.py`, `reader-32/what-changed-54.md`, `reader-32/make_after_45.py`, `reader-32/after-forty-fifth-look.md`: the referee's forty-fifth look: what I expected, the message that asked for it and a note sent while it read, the report, the paragraph it read (what-changed-53), what changed after it (54), and what I did with each point.
 - `page-work/keys-tables-28.txt`, `page-work/keys-tables-29.txt`, `page-work/page-template.before-1476.html`: the page's words as they were public from 15:10 UTC on 7 December.
-- `page-work/make_page.before-1476.py`, `page-work/page-template.before-forty-fifth.html`: the page's words as the referee read them at its forty-fifth look.
-- `page-work/make_page.before-forty-fifth.py`, `page-work/mend_118.out`, `page-work/mend_119.out`: the two blocks of the page's program for this paragraph, the page before each of two mends, and what the mends printed.
+- `page-work/page-template.before-forty-fifth.html`: the page's words as the referee read them at its forty-fifth look.
+- `page-work/mend_118.out`, `page-work/mend_119.out`: the two blocks of the page's program for this paragraph, the page before each of two mends, and what the mends printed.
 
 ## The Moon taken apart, wave by wave (an addition of the same evening)
 
