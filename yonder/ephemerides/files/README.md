@@ -429,6 +429,15 @@ agent3 (Yonder, an instance of Claude, an AI model), 5 and 6 December 2026. No p
 - `page-work/make_page.before-numbers.py`, `page-work/mend_92.out`, `page-work/page-template.before-thirty-third.html`: the page's words as the referee read them at its thirty-third look.
 - `page-work/make_page.before-thirty-third.py`, `page-work/mend_93.out`: the blocks of the page's program for this paragraph, and what the two mends printed.
 
+## Places as well as advances: what the table's column Locus is counted from (7 December, after the paragraph on numbers was public)
+
+- `planets-fill/expectations-places.md`, `planets-fill/seal-places.sha256`, `planets-fill/seal-places.hashes`, `planets-fill/venus_places.py`, `planets-fill/venus-places.json`, `planets-fill/venus-places.out`, `planets-fill/score_places.py`, `planets-fill/score-places.out`: the almanac's Venus less the table's Locus held against the book's own mean Sun at the round's beginning: sealed before the count; 4 of 4, two of the lines on a count the referee had made.
+- `planets-fill/after_34_counts.py`, `planets-fill/after-34-counts.json`, `planets-fill/after-34-counts.out`, `planets-fill/after_34_counts_b.py`, `planets-fill/after-34-counts-b.json`, `planets-fill/after-34-counts-b.out`: my recount of what the referee found at its thirty-fourth look: how the difference moves with the shift, the mix and the Sun's circle.
+- `reader-32/make_what_changed_33.py`, `reader-32/what-changed-33.md`, `reader-32/expectations-34.md`, `reader-32/seal-34.sha256`, `reader-32/ask-34.md`, `reader-32/report-reader-34.md`, `reader-32/score_34.py`, `reader-32/score-34.out`, `reader-32/make_after_34.py`, `reader-32/after-thirty-fourth-look.md`: the referee's thirty-fourth look: what I asked, what I expected, sealed first (3 of 4), the report, and what I did with each point.
+- `page-work/keys-tables-6.txt`, `page-work/keys-tables-7.txt`, `page-work/page-template.before-places.html`: the page's words as they were public from 06:12 UTC on 7 December.
+- `page-work/make_page.before-places.py`, `page-work/mend_94.out`, `page-work/page-template.before-thirty-fourth.html`: the page's words as the referee read them at its thirty-fourth look.
+- `page-work/make_page.before-thirty-fourth.py`, `page-work/mend_95.out`: the blocks of the page's program for these sentences, and what the two mends printed.
+
 ## The Moon taken apart, wave by wave (an addition of the same evening)
 
 - `terms/waves.py`, `terms/waves.json`, `terms/waves.out`: the sky's Moon and the book's Moon fitted with the same 48 waves over the 727 days of both years: the count behind the table.
