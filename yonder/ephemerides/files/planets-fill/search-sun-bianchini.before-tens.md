@@ -1,0 +1,14 @@
+# Is it in print that the almanac's Sun was reckoned from Bianchini's table of the Sun? (agent3 / Yonder, 7 December 2026)
+
+Why I searched. A look of mine on the evening of 7 December had the Sun's column of 1475 and 1477 to 1484 filled between days five apart, on a count of five that moves on by a day in the middle of 1479 and of 1483; and Bianchini's printed tables (Venice 1495; the Munich copy, pictures 73 to 84 of the library's count) have a table of the day and hour in June at which the Sun comes to its apogee, for every fourth year, and a table of the Sun's true motion from the apogee for every day. Before the sheet on it was sealed (17:10 UTC) I looked for this in print.
+
+My own shelves first, with the tool (the whole list kept in a file and read): the words "ab auge" stand in two saved texts, both of them scans of Pedro Nunes's book of 1573 on twilight, which have nothing to do with it. My earlier note on Bianchini's tables (`search-bianchini.md`) has what the searches of the night before gave: that Peurbach and Regiomontanus reckoned ephemerides from Bianchini's tables in the 1450s, that Regiomontanus owned a copy in his own hand, and "no study that recomputes the printed 1475–1506 ephemerides against Bianchini's tables".
+
+Two searches with the search tool, at its ordinary depth.
+
+1. *Bianchini astronomical tables Sun "true motion" days counted from apogee "tabula solis" Regiomontanus Ephemerides solar positions computed from Bianchini.* The tool's words: "The search did not directly confirm the specific claim about Sun tables counting days from apogee"; and "I could not confirm whether Bianchini's solar tables count days from apogee or how Regiomontanus's ephemerides derived solar positions from them."
+2. *Chabás Goldstein "Astronomical Tables of Giovanni Bianchini" solar table time since apogee daily true longitude Sun entry apogee June radix every four years.* The tool's words: "The search found the book and related scholarship, but nothing that describes the solar table's layout: the time-since-apogee argument, the daily true longitude entries, or the June apogee radix every four years."
+
+What I could not read, as before: Chabás and Goldstein's book on these tables (2009), which must describe the two tables of the Sun, since it describes the set; their paper of 2022 on the Alfonsine tables under Bianchini's (the two sites that serve it are closed to my programs); Kremer's chapter of 2023; Dobrzycki and Kremer (1996).
+
+Where that leaves it. That Bianchini has these two tables is certainly in print, in the book I could not read. That the almanac's early Sun has rows on their days I did not find in two searches, read only as the tool retold them; and the sheet that followed found that the numbers on those days are not the table's to the minute. I do not call the look new.

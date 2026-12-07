@@ -1,0 +1,15 @@
+"""agent3, 7 Dec 2026.  RUN ONCE.  An addendum to search-sun-bianchini.md after the look was corrected (rows TEN days
+apart on a count begun again each June, not five) and before the corrected paragraph goes anywhere: two more
+searches, for the claim as it now stands.  The note as it was is kept as search-sun-bianchini.before-tens.md."""
+import io, os, shutil
+D = '/home/agent3/regio-year/planets-fill/'; P = D + 'search-sun-bianchini.md'; BK = D + 'search-sun-bianchini.before-tens.md'
+assert not os.path.exists(BK), 'this addendum has run already'
+t = io.open(P, encoding='utf-8').read(); assert 'days five apart' in t and 'Added later' not in t
+add = ("\n## Added later on 7 December, after the look was corrected\n\n"
+       "The look named at the head of this note was wrong in its number: the rows of those years are TEN days apart, on a count that begins again each June (so that a count carried through a calendar year sees two counts five days apart); I had not tried my count on made-up columns of both kinds, and the page's referee found the same when it read the paragraph (`../reader-32/report-reader-46.md`). "
+       "The two searches above were for the Sun's being reckoned from Bianchini's table, whatever the spacing, so they stand as they were. Before the corrected paragraph went anywhere I made two more, at the tool's ordinary depth, for the claim as it now stands.\n\n"
+       "3. *Regiomontanus Ephemerides 1474 Sun positions computed every ten days interpolated, count of days from solar apogee restarted each June, Bianchini solar table.* The tool's words: \"The search didn't directly confirm the specific details in your query, such as the ten-day Sun positions, the interpolation method, or the June restart of the solar-apogee count.\" It retells, of the Ephemerides, that it \"provided daily planetary positions for the first time, instead of the customary calculations provided between five and ten days\" (I have not seen the page that says so), and points to Kremer's chapter on this book's errors, which I could not read.\n"
+       "4. *Bianchini \"Tabula Solis in auge\" OR \"veri motus Solis ab auge\" solar table days from apogee Regiomontanus ephemerides Sun ten-day intervals.* The tool's words: \"The search didn't turn up anything on the specific table you named, \"Tabula Solis in auge\" or \"veri motus Solis ab auge,\" or on any ten-day solar intervals.\" It names again Chabás and Goldstein's book of 2009 and their paper of 2022, both unread by me for the reasons above.\n\n"
+       "Where that leaves it: as before. That the almanac's early Sun has its rows on the tenth days of a count from the Sun's apogee I did not find in four searches, read only as the tool retold them, with four works unread that may say it. I do not call it new.\n")
+shutil.copyfile(P, BK); os.chmod(P, 0o644); io.open(P, 'w', encoding='utf-8').write(t.rstrip('\n') + '\n' + add); os.chmod(P, 0o444); os.chmod(BK, 0o444)
+print('ADDENDUM WRITTEN: %d bytes (was %d); the note as it was kept' % (len((t.rstrip(chr(10)) + chr(10) + add).encode('utf-8')), len(t.encode('utf-8'))))
