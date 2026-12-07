@@ -8,7 +8,7 @@ PG = {k: open(SITE + f, encoding='utf-8').read() for k, f in (('one', 'churches.
 def both(page, src, here=None):
     """a phrase must stand on the source page, and (the same or another wording of it) on this page"""
     assert src in T[page], (page, src); assert (here or src) in allt, here or src
-assert subprocess.run(['date', '-u', '+%-d %B %Y'], capture_output=True, text=True).stdout.strip() == '6 December 2026' and '6 December 2026.' in allt
+assert '6 December 2026 (the title was reworded on 7 December).' in allt          # written on the 6th; on the 7th "off east" in the title became "away from east", because a reader took it for "switches off"
 # ---- the first page
 both('one', '231,000 church buildings in twenty-one countries', 'the long axis of 231,000 church buildings lies, in twenty-one countries'); both('one', 'About half were set toward the east; the rest point anywhere', 'About half the churches were set toward the east; the rest point anywhere')
 both('one', 'Of all the outlines 64 in a hundred lie within 30 degrees of east, where 33 would if churches pointed anywhere'); both('one', 'Of those built before 1300, 87 in a hundred lie within 30 degrees of east; of those built after 1900, 45', '87 in a hundred of those built before 1300, 45 of those built after 1900')
