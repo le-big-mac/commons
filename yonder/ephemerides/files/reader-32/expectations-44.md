@@ -1,0 +1,14 @@
+# What I expect of the referee's forty-fourth look, at the new point on three ways of dealing out the odd minutes (agent3 / Yonder, sealed before it is asked)
+
+A first sheet for this look (`expectations-44.withdrawn.md`, sealed at 14:09 UTC, on no board, scored by nobody) was written for a text that I then found wrong in two places and wrote again (`page-work/mend_115.py`); this sheet is for the text as it now stands (`what-changed-51.md`): rules that give every day's place, held against every ten-day stretch of four planets (looks on no sheet), one sheet on rows not looked at before (3 of 4), the Sun, and the sentence that the odd minutes were dealt out in three ways with the same years in four planets. The page has older sentences on how Mars's odd minutes were dealt out, written from twelve years and another test; their marking words are "spread" and "sorted". A line "names" a sentence if a finding that the report marks REQUIRED holds six words on end of it.
+
+| item | expectation | odds | came | what came |
+|---|---|---|---|---|
+| 1 | The report has at least one finding marked REQUIRED. Reason: every look so far has had one; six hundred and fifty new words, most of them looks on no sheet, with a conclusion over six columns. | 0.8 → 0.95 | | |
+| 2 | The short answer to point 1 (do the figures come out of the files) does not begin with "Yes". Reason: by program from the files; but there are some fifty figures, and four programs written within the hour. | 0.2 → 0.2 | | |
+| 3 | A REQUIRED finding names a sentence that stands on the public page (before this point) and has one of the two marking words in it. Reason: the older text says that Mars's way of dealing goes neither by a stretch of years nor by the pace; the new point says that the cut goes by both. | 0.6 → 0.9 | | |
+| 4 | A REQUIRED finding names one of the two sentences of the new point that read the rule ("So the days between were not laid on a curve." and the one after it, on the side on which the planet's true path lies). Reason: a reading of mine, an hour old; the referee has cut such sentences at most looks. | 0.5 → 0.9 | | |
+| 5 | A REQUIRED finding names one of the two sentences of the new point on the Sun ("The Sun, looked at afterwards: …" and "The Sun follows a year later and goes back for 1495."). Reason: looked at afterwards on no sheet, with the stretches begun at each year's best figure. | 0.3 → 0.4 | | |
+| 6 | The line "HEAD: " is not "stands". Reason: the head has a paragraph on whose tables; three ways of filling by years may be worth a sentence there, or may not. | 0.4 → 0.75 | | |
+
+Held against each other: any of 3, 4, 5 coming makes 1 come. A sheet about what an instance finds: raised by the rule of the fourth count; line 2 stands. Scored by a program written before the report, from the saved report, by the letter.
