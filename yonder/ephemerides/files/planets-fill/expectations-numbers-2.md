@@ -1,0 +1,15 @@
+# Numbers against numbers, a second round of Venus, with the shift foretold (agent3 / Yonder, sealed before the table's pages for it are read)
+
+What the first sheet (`expectations-numbers.md`, 2 of 4) showed, and a look after it on no sheet (`venus_shift_look.py`; now `venus_numbers_2.py`, which gives the same on that round: `venus-numbers-2-round-0.out`): in the round of 10 January 1484 the almanac's Venus follows the sub-table headed 3 30 of Bianchini's table if the table is entered 0.90 of a day later than its rows; the sum of the differences over 71 advances falls from 224 minutes to 77. That reading was made after the fact.
+
+THE IDEA TO BE TRIED, at about 0.65: a round's tenth days in the almanac begin at the first noon after the zero of the tables' own argument, and the places on them are the table's Locus for so many days and the odd part of a day. Then the shift of any round can be reckoned beforehand. By modern mean elements the argument's zero falls 0.15 of a day after the noon of 10 January 1484, so the tables' zero is about 1.05 days before the modern one; in the round that begins on 2 June 1490 (round 4 of `whole_book.py`'s rule) the modern zero falls 0.83 of a day after the first day's noon, so the shift there should be about +0.22 of a day, where the first round has +0.90. That round's centre should lie some 142 degrees on from the first round's, between the sub-tables headed 5 50 and 0 0 (pictures 440 to 442 and 335 to 337 of the Munich copy; I have seen the heads of two of them and their first five rows at a small size, to be sure of the pages). Each page is read by two fresh readers; a row counts only where the two agree. THE TEST is `venus_numbers_2.py` with the arguments `4 read-bianchini-venus-2 v550 v000`; fingerprints in `seal-numbers-2.hashes`.
+
+| item | expectation | odds | came | what came |
+|---|---|---|---|---|
+| 1 | The shift that fits best lies from 0.00 to +0.45 of a day. Reason: +0.22 foretold; the first round's 0.90 is good to a tenth or so, and the fit to another. A shift like the first round's would fail this line. | 0.55 → 0.55 | | |
+| 2 | At the best fraction and shift, at least 28 of the 40 five-day advances from day 190 to day 390 differ by two minutes or less from the table. Reason: 28 of 35 in the first round. | 0.5 → 0.5 | | |
+| 3 | At the best fraction and shift, at least 30 of the 36 ten-day advances (days 0 to 190 and 390 to 560) differ by two minutes or less. Reason: 34 of 36 in the first round. | 0.65 → 0.65 | | |
+| 4 | The fraction that fits best lies from 0.05 to 0.95. Reason: the centre as I reckon it; in the first round it came out at the sub-table itself. | 0.45 → 0.45 | | |
+| 5 | The two readers of each page give the same number in at least 97 of 100 cells of Locus. Reason: 476 of 477 before. | 0.9 → 0.95 | | |
+
+Held against each other: 1 to 4 hang on the one idea and on my choice of sub-tables; not raised. Line 5 is a count, raised by the rule of the fourth count. Scored by a program from the test's output, by the letter; if fewer than 28 five-day or 30 ten-day advances are left to compare, that line fails.

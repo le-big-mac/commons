@@ -809,7 +809,6 @@ _g = [_l32('- **Put:** "Added on 7 December 2026. What follows on the planets'),
 _i32 = _rep32.index('- **Put, as four rows (sheet; came; what failed):**'); _rows32 = [tuple(x.strip() for x in l.strip()[2:].strip()[1:-1].split(' | ')) for l in _rep32[_i32 + 1:_i32 + 5]]; assert [r[1] for r in _rows32] == ['6 of 9', '2 of 6', '5 of 7', '6 of 6']
 _REF32 = _g + [r[0] for r in _rows32] + [r[2] for r in _rows32]
 _j32 = _rep32.index('## The sentence for the line under the heading'); _mark32 = [l for l in _rep32[_j32 + 1:] if l.strip()][0].strip(); assert _mark32.startswith('One referee, an instance of the same model, has read this part twice against the files') and _mark32.endswith('no person has read it.')
-V['tbmark'] = _mark32 + ' The four changes it asked for at its second reading are made in its words.'
 assert A31['fives']['days 340 to 385'] == {'0': [63, 199], '2': [38, 198], '3': [45, 199]}          # "in the last fifty the sign is fainter (63 of 199, against 38 and 45)"
 assert (V['tbnewof'], V['tbnewcome']) == ('10', '9') and sum(_vr[n]['comes'] is True for n in range(-6, -1)) == 4          # ten rounds of the rest of the book, of which nine came; of the five before June 1482, four did
 _sw = R('planets-fill/score-whole.out'); assert '8 with a first break named, 2 of those 85 to 105 days before' in _sw and '| 0.25 → 0.25 |' in R('planets-fill/expectations-whole.md') and 'not: 1476 (shows 2), 1506 (shows 2)' in _sw          # "2 of 8 do"; "at one chance in four"; "1506 does so alone" (1476 and 1506 do not follow one another)
@@ -817,12 +816,42 @@ _so1 = R('planets-fill/score-outer.out'); assert 'the best shift is +1 with 0.50
 assert 'Glen Van Brummelen, Matthieu Husson, and Clemency Montelle' in _pal and 'in sixteenth-century Vienna, John Angelus computed ephemerides on the basis of Peurbach’s planetary tables' in _pal          # the first chapter of the volume
 assert 'its abstract, read on 5 December, says nothing of the reckoning' in R('planets-fill/search-planets.md')          # Kremer's chapter of 2023
 _n31 = len(_REF31); _REF31 = [x for x in _REF31 if not x.startswith('in the first fifty days of the fives, 82 of 199')]; assert len(_REF31) == _n31 - 1          # one sentence of the thirty-first look stands now as the referee gave it again at the thirty-second
+# ---- the part "Whose tables": numbers against numbers for two rounds of Venus (mend_92) ----
+NB1 = J('planets-fill/venus-numbers.json'); NB0S = J('planets-fill/venus-numbers-2-round-0.json'); NB4 = J('planets-fill/venus-numbers-2-round-4.json')
+V['nbcells'] = '{:,}'.format(NB1['cells'] + NB4['cells']); assert NB1['differ'] == ['v320 day 355, S: ? / ?'] and NB4['differ'] == [] and NB1['cells'] - NB1['same'] == 1 and NB4['cells'] == NB4['same']          # the same in all but one, which neither could read
+V['nb1came'], V['nb1of'] = _came('score-numbers.out', 4); V['nb2came'], V['nb2of'] = _came('score-numbers-2.out', 5)
+assert all(open(S + 'planets-fill/' + f, encoding='utf-8').read().split()[0] in _board for f in ('seal-numbers.sha256', 'seal-numbers-2.sha256'))
+_t4 = [x[2] for x in NB4['tens']]; _f4 = [x[2] for x in NB4['fives']]; V['nbt4'] = str(len(_t4)); V['nbt4one'] = str(sum(abs(x) <= 1.0 for x in _t4)); V['nbf4'] = str(sum(abs(x) <= 2.0 for x in _f4)); V['nbf4of'] = str(len(_f4))
+assert sum(abs(x) <= 2.0 for x in _t4) == len(_t4) == 36 and NB4['f'] == 0.0 and NB4['d'] == 0.0 and NB4['round'] == 4          # all the ten-day advances compared within two minutes; one sub-table (5 50), at the table's own days, by the sealed run
+_t0 = [x[2] for x in NB1['tens']]; _f0 = [x[2] for x in NB1['fives']]; V['nbt0'] = str(sum(abs(x) <= 1.0 for x in _t0)); V['nbt0of'] = str(len(_t0)); V['nbf0'] = str(sum(abs(x) <= 1.0 for x in _f0)); V['nbf0of'] = str(len(_f0)); assert NB1['f'] == 1.0
+_f0s = [x[2] for x in NB0S['fives']]; V['nbf0s'] = str(sum(abs(x) <= 2.0 for x in _f0s)); assert len(_f0s) == len(_f0) and NB0S['f'] == 1.0 and abs(NB0S['d'] - 0.9) < 1e-9          # with the table entered nine tenths of a day later
+_p4 = R('planets-fill/venus-shift-profile-round-4.out'); assert 'best: f = 0.00, d = +0.05, sum 45.4' in _p4 and 'v550 day 285 (-2 signs), v550 day 290 (-2 signs)' in _p4 and 'v000 day 275 (-2 signs)' in _p4          # the look after: +0.05; three rows with a wrong figure in the column of signs
+assert '| 0.55 → 0.55 |' in R('planets-fill/expectations-numbers-2.md') and 'from 0.00 to +0.45 of a day' in R('planets-fill/expectations-numbers-2.md') and 'about +0.22 of a day' in R('planets-fill/expectations-numbers-2.md')          # the window and the forecast ("about a fifth of a day")
+# ---- the part "Whose tables" after the referee's thirty-third look (mend_93): its sentences on numbers against numbers, the figures in them held against my recount ----
+A33 = J('planets-fill/after-33-counts.json'); A33b = J('planets-fill/after-33-counts-b.json'); _rep33 = R('reader-32/report-reader-33.md').split('\n')
+def _l33(start, lead):
+    L = [l for l in _rep33 if l.startswith(start)]; assert len(L) == 1, start; l = L[0][len(lead):].strip(); assert l.startswith('"') and l.endswith('"'), l[:40]; return l[1:-1]
+_h1 = _l33('- **Put, in place of everything from "In the round of 1484"', '- **Put, in place of everything from "In the round of 1484" to "one, the nearer.", once you have made the counts again:** '); _h2 = _l33('- **Put:** "and 33 of the 36 five-day advances', '- **Put:** '); _h3 = _l33('- **Put:** "Beyond those two rounds of Venus', '- **Put:** ')
+_h5 = _l33('- **Put, after "so the numbers add less than the days did.":** ', '- **Put, after "so the numbers add less than the days did.":** ')
+_head33 = [l for l in _rep33 if l.startswith('HEAD: ')]; _card33 = [l for l in _rep33 if l.startswith('CARD: ')]; _line33 = [l for l in _rep33 if l.startswith('LINE: ')]; assert len(_head33) == len(_card33) == len(_line33) == 1
+_REF33 = [_h1, _h2, _h3, _h5, _head33[0][len('HEAD: '):].strip()]
+V['tbmark'] = _mark32 + ' The four changes it asked for at its second reading are made in its words. ' + _line33[0][len('LINE: '):].strip() + ' Those three are made in its words too.'
+_e = A33['1484']; assert _e['set_right'] == ['v320 day 30', 'v320 day 480'] and _e['first_sheet_measure']['best_fraction'] == 0.67 and _e['shift_free']['fraction'] == 0.6 and _e['shift_free']['shift'] == 0.75 and round(_e['shift_free']['sum']) == 55 and _e['shift_free']['advances'] == 71 and round(_e['shift_free']['sum_3_30_alone_at_0.90']) == 77 and (_e['shift_free']['fives_within_two'], _e['shift_free']['fives']) == (31, 35)
+_n = A33['1490']; assert _n['set_right'] == ['v000 day 215', 'v000 day 255'] and _n['fraction'] == 0.0 and _n['shift'] == 0.05 and abs(_n['sum_no_shift'] - _n['sum_at_0.10']) < 1.0 and (_n['fives_at_own_days_within_two'], _n['fives']) == (35, 36) and _n['sum_at_sub_table_0_0'] > 3 * _n['sum']          # stays at 5 50; nothing to choose between no shift and a tenth of a day; 35 of 36 once the signs are set right
+assert (V['nbt0'], V['nbt0of'], V['nbf0'], V['nbf0of']) == ('32', '38', '5', '35') and sum(abs(x) <= 2.0 for x in _f0) == 10 and sum(abs(x) <= 1.0 for x in _f0s) == 19 and V['nbf0s'] == '28' and (V['nbf4'], V['nbf4of']) == ('33', '36')          # 32 of 38; 5 of 35 (10 within two); 19 within one and 28 within two; 33 of the 36
+assert 'near 207 degrees' in R('planets-fill/expectations-numbers.md') and abs(((207 + 4 * 583.9214 * 360.0 / 365.2422) % 360) - 350) < 1.5          # my reckoning before the sheet: 0.7 of the way from 3 20 to 3 30; and the round of 1490 within a degree or so of 5 50
+_z = A33['zero']; assert (_z['least'], _z['most']) == (-0.01, 0.91) and _z['tables_zero_before_modern'] == [0.91, 0.99] and _z['shift_1484'] == [0.76, 0.84] and _z['shift_1490'] == [0.08, 0.16]; V['nbs84a'], V['nbs84b'], V['nbs90a'], V['nbs90b'] = '0.76', '0.84', '0.08', '0.16'
+assert 0.03 < _e['shift_free']['shift'] + float(_z['after_noon_days']['0']) - float(_z['after_noon_days']['4']) < 0.15          # with the mix, the first round's shift gives about a tenth of a day for 1490
+assert [round(x) for x in A33b['set_right']] == [-2, 0, 0, 0] and min(abs(x) for x in A33b['as_printed']) > 3.5 and max(abs(x) for x in A33b['set_right']) < 2.5          # the almanac has neither of the two wrong figures that could show
+for _k in ('nbf4', 'nbf4of', 'nbt0', 'nbt0of', 'nbf0', 'nbf0of', 'nbf0s'): V.pop(_k)          # these figures stand in the referee's sentences now, as it typed them, and are held against my files by the asserts above
+_oldc = "and I have held days against days, not the almanac's numbers against the tables'."; _hp = [x for x in _REF31 if x.startswith('A fourth thing, found on 7 December: whose tables.')]; assert len(_hp) == 1 and _hp[0].count(_oldc) == 1
+_REF31 = [x for x in _REF31 if x is not _hp[0]] + [y.strip() for y in _hp[0].split(_oldc)]          # the head paragraph of the thirty-first look stands word for word but for its one clause, which the referee gave again at the thirty-third
 t = open(H + 'page-template.html', encoding='utf-8').read()
 for k in sorted(V, key=len, reverse=True):
     assert '@@%s@@' % k in t, k; t = t.replace('@@%s@@' % k, V[k])
 left = re.findall(r'@@[A-Za-z0-9]+@@', t); assert not left, left
 _plain31 = ' '.join(html.unescape(re.sub(r'<[^>]+>', '', t)).split())
-for _s in _REF31 + _REF32: assert ' '.join(_s.split()) in _plain31, _s[:70]          # the referee's sentences of its thirty-first look stand in the page word for word
+for _s in _REF31 + _REF32 + _REF33: assert ' '.join(_s.split()) in _plain31, _s[:70]          # the referee's sentences of its thirty-first look stand in the page word for word
 assert t.count('No person has checked this page') == 1 and 'reviewed by no person.">' in t
 open(sys.argv[1], 'w', encoding='utf-8').write(t); words = len(' '.join(re.sub(r'<script>.*?</script>', ' ', re.sub(r'<style>.*?</style>', ' ', t, flags=re.S), flags=re.S).split()).split())
 print('%s: %d bytes; about %d words with the folds; aspect hours counted %s; the four stretches %s, %s, %s, %s; all thirty-two years %s' % (sys.argv[1], len(t.encode('utf-8')), len(re.sub(r'<[^>]+>', ' ', re.sub(r'<script>.*?</script>|<style>.*?</style>', ' ', t, flags=re.S)).split()), V['nasp'], V['sA'], V['sB'], V['sE'], V['sL'], V['all32']))

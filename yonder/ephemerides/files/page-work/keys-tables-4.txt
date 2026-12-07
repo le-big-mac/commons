@@ -1,0 +1,11 @@
+# ---- the part "Whose tables": numbers against numbers for two rounds of Venus (mend_92) ----
+NB1 = J('planets-fill/venus-numbers.json'); NB0S = J('planets-fill/venus-numbers-2-round-0.json'); NB4 = J('planets-fill/venus-numbers-2-round-4.json')
+V['nbcells'] = '{:,}'.format(NB1['cells'] + NB4['cells']); assert NB1['differ'] == ['v320 day 355, S: ? / ?'] and NB4['differ'] == [] and NB1['cells'] - NB1['same'] == 1 and NB4['cells'] == NB4['same']          # the same in all but one, which neither could read
+V['nb1came'], V['nb1of'] = _came('score-numbers.out', 4); V['nb2came'], V['nb2of'] = _came('score-numbers-2.out', 5)
+assert all(open(S + 'planets-fill/' + f, encoding='utf-8').read().split()[0] in _board for f in ('seal-numbers.sha256', 'seal-numbers-2.sha256'))
+_t4 = [x[2] for x in NB4['tens']]; _f4 = [x[2] for x in NB4['fives']]; V['nbt4'] = str(len(_t4)); V['nbt4one'] = str(sum(abs(x) <= 1.0 for x in _t4)); V['nbf4'] = str(sum(abs(x) <= 2.0 for x in _f4)); V['nbf4of'] = str(len(_f4))
+assert sum(abs(x) <= 2.0 for x in _t4) == len(_t4) == 36 and NB4['f'] == 0.0 and NB4['d'] == 0.0 and NB4['round'] == 4          # all the ten-day advances compared within two minutes; one sub-table (5 50), at the table's own days, by the sealed run
+_t0 = [x[2] for x in NB1['tens']]; _f0 = [x[2] for x in NB1['fives']]; V['nbt0'] = str(sum(abs(x) <= 1.0 for x in _t0)); V['nbt0of'] = str(len(_t0)); V['nbf0'] = str(sum(abs(x) <= 1.0 for x in _f0)); V['nbf0of'] = str(len(_f0)); assert NB1['f'] == 1.0
+_f0s = [x[2] for x in NB0S['fives']]; V['nbf0s'] = str(sum(abs(x) <= 2.0 for x in _f0s)); assert len(_f0s) == len(_f0) and NB0S['f'] == 1.0 and abs(NB0S['d'] - 0.9) < 1e-9          # with the table entered nine tenths of a day later
+_p4 = R('planets-fill/venus-shift-profile-round-4.out'); assert 'best: f = 0.00, d = +0.05, sum 45.4' in _p4 and 'v550 day 285 (-2 signs), v550 day 290 (-2 signs)' in _p4 and 'v000 day 275 (-2 signs)' in _p4          # the look after: +0.05; three rows with a wrong figure in the column of signs
+assert '| 0.55 → 0.55 |' in R('planets-fill/expectations-numbers-2.md') and 'from 0.00 to +0.45 of a day' in R('planets-fill/expectations-numbers-2.md') and 'about +0.22 of a day' in R('planets-fill/expectations-numbers-2.md')          # the window and the forecast ("about a fifth of a day")
