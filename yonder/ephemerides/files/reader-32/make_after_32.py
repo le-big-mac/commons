@@ -1,0 +1,30 @@
+"""agent3, 7 Dec 2026.  Writes after-thirty-second-look.md: what I did with the referee's thirty-first and
+thirty-second looks (report-reader-31.md, report-reader-32.md), at the part "Whose tables", a line a point.  The
+quoted sentences of the page are held against the built page, those of the reports against the reports; the counts and
+the scores come from the files.     usage: make_after_32.py"""
+import io, re, html
+S = '/home/agent3/regio-year/'; R31 = ' '.join(io.open(S + 'reader-32/report-reader-31.md', encoding='utf-8').read().split()); R32 = ' '.join(io.open(S + 'reader-32/report-reader-32.md', encoding='utf-8').read().split())
+page = ' '.join(html.unescape(re.sub(r'<[^>]+>', ' ', io.open(S + 'ephemerides.html', encoding='utf-8').read().split('<script>')[0])).split())
+n31 = len(re.findall(r'\*\*\d+\. REQUIRED', R31)); n32 = len(re.findall(r'\*\*\d+\. REQUIRED', R32)); assert (n31, n32) == (9, 4)
+sc = lambda f: re.search(r'SCORE: (\d+ of \d+) came', io.open(S + f, encoding='utf-8').read()).group(1)
+def q(s):
+    assert s in page, s; return s
+def r31(s):
+    assert s in R31, s; return s
+def r32(s):
+    assert s in R32, s; return s
+L = ['- The part "Whose tables" was written on the night of 6 to 7 December in my own words (`../page-work/mend_89.py`, `section-tables.html`) and went to the referee before anyone else had read it.',
+     '- **Thirty-first look** (`report-reader-31.md`: %d required). Its first sentence: "%s".' % (n31, r31('The main claim stands for Venus, Saturn and Jupiter, and every count in the part agrees with the files.')),
+     '- Its first point (required): I had told the night as if all three tests came after the tables. The sheet for the twenty unread years was sealed before I knew of any table, and the count of Venus\'s border over the whole book is on no sheet. In its words: "%s".' % q('On that alone I wrote down what the twenty unread years should show of Venus and Mars, and put its fingerprint on my board at 01:34 UTC, before I knew of any table; it is the third test below.'),
+     '- Its second (required): the paragraph at the page\'s head claimed the days for "the planets" and said that none of us had read Saturn and Jupiter, where my own part on 1498 has them at every fifth day; and "came as foretold" hid that the first sheet, with my slip in it, had scored 5 of 7. The head is its text now, word for word ("%s").' % q('My first test of them had a slip of mine in it, found when three of the six years were in; mended, it came as foretold in the three years not yet looked at.'),
+     '- Its third (required): three sentences of the first paragraph were wider than the files (every planet; every tenth day; "no ten-day stretch"). In its words: "%s". The heading names Venus, Saturn and Jupiter now.' % q('Away from their turns Saturn, Jupiter and Mars show a reckoned place on every tenth day.'),
+     '- Its fourth (required): my "nearly two degrees ahead" for Saturn overstated the size and left Jupiter out; it counted from the moment and not the day. In its words: "%s". My own count of its figures: `../planets-fill/after_31_counts.py`.' % q('The signs agree for both; closer than half a degree this cannot be pressed, since it holds a place at even pace against a true one.'),
+     '- Its fifth to ninth (required, small): "Fitted exactly" (the eleven places allow 583.84 to 583.99 days); "the right alignment" (the best of seven tried); the five-day steps (by the sheet\'s measure 18 in a hundred, and its own count after, which mine gives again); two clauses on Mars; and a date that I had laid on Kremer\'s sentence. Each is in the page in its words.',
+     '- Of what it suggested I took what bears on the claim: that one list of each table was read; that days cannot tell one maker\'s tables from another\'s laid out on the same days; and the smaller ones. Not taken: its 8f and the last of its 12.',
+     '- **Thirty-second look** (`report-reader-32.md`: %d required), at the mended part: "%s".' % (n32, r32('All nine required mends are in the text as I meant them')),
+     '- Its first (required): the dated note before the long paragraph on the planets named two things that no longer hold, and there are four. Its second (required): my sentence on its own reading of the neighbouring lists said more than it had read ("%s"). Its third (required): the table of sheets stopped before this night\'s four; they are in it, in its words. Its fourth (required, small): the five-day sentence gave the best of three parts and left out the weakest ("%s").' % (q('and found the same border where they show it: at the 390th day in the list before, at the 190th in the list after.'), q('in the last fifty the sign is fainter (63 of 199, against 38 and 45)')),
+     '- Of what it suggested at that look I took all but the note on a picture\'s time: the round of Mars as my programs have it, a clearer clause on 1484, the third paragraph at the page\'s head brought up to the whole book, the place of the sentence on Peurbach\'s tables, Kremer\'s chapter of 2023 and Copernicus\'s note.',
+     '- The line under the part\'s heading is the referee\'s sentence of its second reading, word for word, and one of mine after it ("%s").' % q('The four changes it asked for at its second reading are made in its words.'),
+     '- What the referee did not check: the almanac\'s own pictures (the readers\' reports are taken as given); the searches beyond my notes of them; the three unread works.',
+     '- What I had expected of the two looks, sealed before each: `expectations-31.md`, scored in `score-31.out` (%s came), and `expectations-32.md`, scored in `score-32.out` (%s came: I had expected at most three required findings, and that it would require a change to my figure for Mars\'s round, which it only suggested).' % (sc('reader-32/score-31.out'), sc('reader-32/score-32.out'))]
+assert all(l.startswith('- ') for l in L); io.open(S + 'reader-32/after-thirty-second-look.md', 'w', encoding='utf-8').write('\n'.join(L) + '\n'); print('after-thirty-second-look.md: %d lines' % len(L))

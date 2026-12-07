@@ -1,0 +1,19 @@
+# What I expect of Saturn and Jupiter, columns of the almanac that I have never read, if it was reckoned for the days of Bianchini's tables (agent3 / Yonder, sealed before the reading)
+
+What is known. In the twelve years of Regiomontanus's Ephemerides read before tonight, Venus's ten-day filling begins afresh where its mean argument is zero, holds from day 0 to day 190 of each round, stops there, and begins again at day 390 (`bianchini-twelve.out`, scored in `score-bianchini.out`): those are the days of Venus's table in Giovanni Bianchini's Tabulae as printed at Venice in 1495, where the place is given for every tenth day to 190, every fifth to 390 and every tenth to 580. Three fresh readers read the tables' columns of days as I had (`compare-bianchini-grid-2.out`). In the same book Saturn's place is given for every tenth day of its round from 0 to 370 and for day 378, Jupiter's for every tenth day from 0 to 390 and for day 398 (pictures 150 and 200 of the Munich copy, read by me alone, at a small size).
+
+THE ONE IDEA, at about 0.85: Saturn and Jupiter in the Ephemerides were reckoned for those days too, and filled in between. Then each planet's ten-day count begins afresh with each round, and since a round of Saturn is 378.09 days and one of Jupiter 398.88, the place of the count (the Julian day number of its first day, modulo ten) moves back by two from round to round for Saturn (now and then by one) and by one for Jupiter (now and then by two). What may hide it though it be so: both planets move slowly, so that a stretch laid across a day of the table is often straight as well; and near Mars's loops the rows are filled otherwise than evenly, which Saturn and Jupiter, being in their loops a third of the time, may share. The lines are priced for that.
+
+THE READING: Saturn and Jupiter on every day of six years, 1484 to 1489, in the first printing, one month to a fresh reader (`cut_outer.py`, `make_brief_outer.py`), started by a helper as the other readings are. THE TEST is `outer_look.py`, written before this sheet and tried on a made-up case (`outer-made-up.out`: it found the shift and the moving places that were put in); fingerprints in `seal-outer.hashes`. Rounds begin on the days on which the mean argument passes zero by modern mean elements, all moved together by a shift of whole days.
+
+| item | expectation | odds | came | what came |
+|---|---|---|---|---|
+| 1 | Jupiter: at the best of the shifts from -3 to +3 days, at least 0.6 of the table's ten-day intervals are straight. | 0.6 → 0.6 | | |
+| 2 | Jupiter: the share at the best shift is at least 0.15 above the median of the shares at the other six. | 0.55 → 0.55 | | |
+| 3 | Saturn: at the best of the shifts from -3 to +3 days, at least 0.6 of the table's ten-day intervals are straight. | 0.6 → 0.6 | | |
+| 4 | Saturn: the share at the best shift is at least 0.10 above the median of the shares at the other six. | 0.45 → 0.45 | | |
+| 5 | Jupiter: of the pairs of rounds that follow one another, in at least two thirds the place with the most straight ten-day stretches moves back by one or by two from the first round to the second (a round with no one place fails its pairs). Reason: chance would give two pairs in ten. | 0.5 → 0.5 | | |
+| 6 | Saturn: the same, back by two or by one. Reason: the slowest planet; a round's place may not stand out. | 0.35 → 0.35 | | |
+| 7 | Over the six years fewer than one cell in fifty comes back open or not a number. Reason: 4 of 13,149 in the twelve years of the other three planets. | 0.9 → 0.95 | | |
+
+Held against each other: 2 can come without 1 and 4 without 3; 5 and 6 need no shift and stand apart from 1 to 4. Lines 1 to 6 hang on the one idea and are not raised; line 7 is a count, raised by the rule of the fourth count. Scored by a program from `outer_look.py`'s output, by the letter.

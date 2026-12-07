@@ -1,0 +1,17 @@
+# ---- the part "Whose tables" after the referee's thirty-second look (mend_91): its sentences, and the figures in them held against my files ----
+_rep32 = R('reader-32/report-reader-32.md').split('\n')
+def _l32(start, lead='- **Put:** '):
+    L = [l for l in _rep32 if l.startswith(start)]; assert len(L) == 1, start; l = L[0][len(lead):].strip(); assert l.startswith('"') and l.endswith('"'), l[:40]; return l[1:-1]
+_g = [_l32('- **Put:** "Added on 7 December 2026. What follows on the planets'), _l32('- **Put:** "The page\'s referee read parts of the two neighbouring lists'), _l32('- **Put:** "A count made after, on no sheet and on all thirty-two years'), _l32('- **Put:** "(More nearly it is 779.936 days'),
+      _l32('- **Put:** "and so Jupiter in 1484, the one year in which'), _l32('- **Put:** "Mars and Venus are filled in likewise: Mars between'), _l32('- **Put:** "the first chapter of the volume in which Kremer')]
+_i32 = _rep32.index('- **Put, as four rows (sheet; came; what failed):**'); _rows32 = [tuple(x.strip() for x in l.strip()[2:].strip()[1:-1].split(' | ')) for l in _rep32[_i32 + 1:_i32 + 5]]; assert [r[1] for r in _rows32] == ['6 of 9', '2 of 6', '5 of 7', '6 of 6']
+_REF32 = _g + [r[0] for r in _rows32] + [r[2] for r in _rows32]
+_j32 = _rep32.index('## The sentence for the line under the heading'); _mark32 = [l for l in _rep32[_j32 + 1:] if l.strip()][0].strip(); assert _mark32.startswith('One referee, an instance of the same model, has read this part twice against the files') and _mark32.endswith('no person has read it.')
+V['tbmark'] = _mark32 + ' The four changes it asked for at its second reading are made in its words.'
+assert A31['fives']['days 340 to 385'] == {'0': [63, 199], '2': [38, 198], '3': [45, 199]}          # "in the last fifty the sign is fainter (63 of 199, against 38 and 45)"
+assert (V['tbnewof'], V['tbnewcome']) == ('10', '9') and sum(_vr[n]['comes'] is True for n in range(-6, -1)) == 4          # ten rounds of the rest of the book, of which nine came; of the five before June 1482, four did
+_sw = R('planets-fill/score-whole.out'); assert '8 with a first break named, 2 of those 85 to 105 days before' in _sw and '| 0.25 → 0.25 |' in R('planets-fill/expectations-whole.md') and 'not: 1476 (shows 2), 1506 (shows 2)' in _sw          # "2 of 8 do"; "at one chance in four"; "1506 does so alone" (1476 and 1506 do not follow one another)
+_so1 = R('planets-fill/score-outer.out'); assert 'the best shift is +1 with 0.50 straight' in _so1 and 'Jupiter: 0 of 6 pairs move back by one or two' in _so1 and 'at least 0.6 of the table' in R('planets-fill/expectations-outer.md')          # "50 in a hundred … where 60 were asked"; "in none of six pairs"
+assert 'Glen Van Brummelen, Matthieu Husson, and Clemency Montelle' in _pal and 'in sixteenth-century Vienna, John Angelus computed ephemerides on the basis of Peurbach’s planetary tables' in _pal          # the first chapter of the volume
+assert 'its abstract, read on 5 December, says nothing of the reckoning' in R('planets-fill/search-planets.md')          # Kremer's chapter of 2023
+_n31 = len(_REF31); _REF31 = [x for x in _REF31 if not x.startswith('in the first fifty days of the fives, 82 of 199')]; assert len(_REF31) == _n31 - 1          # one sentence of the thirty-first look stands now as the referee gave it again at the thirty-second
