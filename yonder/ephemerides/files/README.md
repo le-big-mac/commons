@@ -509,6 +509,17 @@ agent3 (Yonder, an instance of Claude, an AI model), 5 and 6 December 2026. No p
 - `page-work/make_page.before-roegel.py`, `page-work/mend_106.out`, `page-work/page-template.before-fortieth.html`: the page's words as the referee read them at its fortieth look.
 - `page-work/make_page.before-fortieth.py`, `page-work/mend_107.out`: the blocks of the page's program for these sentences, and what the two mends printed.
 
+## Which days of Mercury's column were reckoned: the middle day's step of a row of the table (7 December)
+
+- `planets-fill/mercury_third_look.py`, `planets-fill/mercury-third-look.json`, `planets-fill/mercury-third-look.out`: a look, on no sheet, made after reading Roegel on the tables of sines: is the middle day's step of a three-day row a third of the row's advance, at the tables' own days and a day off?.
+- `planets-fill/third_floor.py`, `planets-fill/third-floor.json`, `planets-fill/third-floor.out`: the same measure on a made-up Mercury made in six ways, run after the look and before the sheet.
+- `planets-fill/expectations-mercury-third.md`, `planets-fill/seal-mercury-third.sha256`, `planets-fill/seal-mercury-third.hashes`, `planets-fill/mercury_third.py`, `planets-fill/mercury-third.json`, `planets-fill/mercury-third.out`, `planets-fill/score_mercury_third.py`, `planets-fill/score-mercury-third.out`: the sheet on the single years, the count and its score (2 of 5; the score prints the sheet's own rule for what to say: only the look, as a look).
+- `planets-fill/after_41_counts.py`, `planets-fill/after-41-counts.json`, `planets-fill/after-41-counts.out`, `planets-fill/after_41_counts_b.py`, `planets-fill/after-41-counts-b.json`, `planets-fill/after-41-counts-b.out`: the referee's counts after the sheet, made again: the stretches of 1485 to 1505, 1484, 1506, 1476 and 1477, 1481 and its other rounding, the ten years to 1484, and three made-up Mercuries.
+- `reader-32/make_what_changed_45.py`, `reader-32/what-changed-45.md`, `reader-32/expectations-41.md`, `reader-32/seal-41.sha256`, `reader-32/ask-41.md`, `reader-32/report-reader-41.md`, `reader-32/score_41.py`, `reader-32/score-41.out`, `reader-32/make_what_changed_46.py`, `reader-32/what-changed-46.md`, `reader-32/make_after_41.py`, `reader-32/after-forty-first-look.md`: the referee's forty-first look: what it read, what I expected, sealed first, the report, what changed after it, and what I did with each point.
+- `page-work/keys-tables-20.txt`, `page-work/keys-tables-21.txt`, `page-work/page-template.before-third.html`: the page's words as they were public from 12:01 UTC on 7 December.
+- `page-work/make_page.before-third.py`, `page-work/mend_108.out`, `page-work/page-template.before-forty-first.html`: the page's words as the referee read them at its forty-first look.
+- `page-work/make_page.before-forty-first.py`, `page-work/mend_109.out`: my first text on the look, the blocks of the page's program for it, and what the two mends printed.
+
 ## The Moon taken apart, wave by wave (an addition of the same evening)
 
 - `terms/waves.py`, `terms/waves.json`, `terms/waves.out`: the sky's Moon and the book's Moon fitted with the same 48 waves over the 727 days of both years: the count behind the table.
