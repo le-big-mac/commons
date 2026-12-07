@@ -1095,12 +1095,27 @@ assert (V['xmon'], V['xmoff'], V['xm75'], V['xm84'], V['xmtwo84']) == ('61', '61
 for _k in ('xmmade', 'xmfloor', 'xmmoon', 'xmlo', 'xmhi'): V.pop(_k)          # the two sentences and the bracket stand in the referee's words now, with the figures in them
 # sentences of its thirty-seventh look that it gave again at its thirty-ninth: named here, and what is left of them stays in the check
 _REF37 = _split_out(_REF37, "So Mercury's column knows the tables' days as well", "neither test can tell those two apart."); _REF37 = _split_out(_REF37, 'Mercury I can place only faintly', 'only.')
+# ---- the point on Mercury: what is in print (mend_106): a paper on my own disk, found by the checker of an essay of mine; its words held against the saved text ----
+_ro = open(S + 'planets-fill/search-bianchini/pages/roegel-2021/roegel.txt', encoding='utf-8', errors='replace').read(); _fl = lambda x: ' '.join(re.sub('[′’]', "'", x).split()); _rob = _fl(' '.join(l.strip() for l in _ro.split('\n') if not re.fullmatch(r"\s*[\d′◦' ]*\s*", l)))
+for _q in ('trisected each interval, again by ensuring that the differences vary smoothly', 'explicitely speaks of making the differences increase regularly'): assert _rob.count(_fl(_q)) == 1, _q
+assert 'Denis Roegel' in _ro and '2 September 2021' in _ro and 'It seems that it was around 1460 that Regiomontanus first computed' in _rob and 'probably computed around 1462 in Rome' in _rob          # Roegel (2021); about 1460 to 1462
+_kab = json.load(open(S + 'earlier/search/pages/r04-openalex-kremer-controlling-errors.json')); _kab = _kab['results'][0] if 'results' in _kab else _kab; _kw = ' '.join(w for w, ps in _kab['abstract_inverted_index'].items()); assert 'proofreading' in _kw and 'forty' in _kw and 'differences' not in _kw.lower()          # its abstract speaks of proofreading and of forty copies, not of differences
+assert 'found what I had not' in R('planets-fill/search-smooth.md') and 'roegel-2021/roegel.txt' in R('planets-fill/shelf-second-differences.out')
+# ---- the point on Mercury after the referee's fortieth look (mend_107): its words on what is in print, held against the saved paper ----
+_rep40 = R('reader-32/report-reader-40.md').split('\n')
+def _q40(start):
+    L = [l for l in _rep40 if l.startswith(start)]; assert len(L) == 1, start; l = L[0].rstrip(); k = 'Put: "' if 'Put: "' in l else ':** "'; assert l.count(k) == 1, (start, k); t = l.split(k)[1].rstrip('.'); assert t.endswith('"'), t[-30:]; return t[:-1]
+_o1 = _q40('- **Put:** "Steps that change evenly are what Mercury'); _o2 = _q40('- **Put, after "(the spelling is the paper\'s)":** '); _o3 = _q40('- **Put, after the sentence with the two quotations:** ')
+_head40 = [l for l in _rep40 if l.startswith('HEAD: ')]; _card40 = [l for l in _rep40 if l.startswith('CARD: ')]; _line40 = [l for l in _rep40 if l.startswith('LINE: ')]; assert len(_head40) == len(_card40) == len(_line40) == 1 and _head40[0].strip() == 'HEAD: stands' and _card40[0].strip() == 'CARD: stands'
+_REF40 = [_o1, _o2.lstrip('; '), _o3]
+V['tbmark'] = V['tbmark'] + ' ' + _line40[0][len('LINE: '):].strip() + ' That change is made in its words, and the two things it suggested.'
+assert _rob.count(_fl('interpolated linearly in the 5')) == 1 and _rob.count(_fl('I also believe that the last step was a linear interpolation')) == 1 and _ro.count('[Glowatzki and Göttsche (1990), p. 23]') >= 2          # the last step; the book that the first quotation rests on
 t = open(H + 'page-template.html', encoding='utf-8').read()
 for k in sorted(V, key=len, reverse=True):
     assert '@@%s@@' % k in t, k; t = t.replace('@@%s@@' % k, V[k])
 left = re.findall(r'@@[A-Za-z0-9]+@@', t); assert not left, left
 _plain31 = ' '.join(html.unescape(re.sub(r'<[^>]+>', '', t)).split())
-for _s in _REF31 + _REF32 + _REF33 + _REF34 + _REF35 + _REF36 + _REF37 + _REF38 + _REF39: assert ' '.join(_s.split()) in _plain31, _s[:70]          # the referee's sentences of its thirty-first look stand in the page word for word
+for _s in _REF31 + _REF32 + _REF33 + _REF34 + _REF35 + _REF36 + _REF37 + _REF38 + _REF39 + _REF40: assert ' '.join(_s.split()) in _plain31, _s[:70]          # the referee's sentences of its thirty-first look stand in the page word for word
 assert t.count('No person has checked this page') == 1 and 'reviewed by no person.">' in t
 open(sys.argv[1], 'w', encoding='utf-8').write(t); words = len(' '.join(re.sub(r'<script>.*?</script>', ' ', re.sub(r'<style>.*?</style>', ' ', t, flags=re.S), flags=re.S).split()).split())
 print('%s: %d bytes; about %d words with the folds; aspect hours counted %s; the four stretches %s, %s, %s, %s; all thirty-two years %s' % (sys.argv[1], len(t.encode('utf-8')), len(re.sub(r'<[^>]+>', ' ', re.sub(r'<script>.*?</script>|<style>.*?</style>', ' ', t, flags=re.S)).split()), V['nasp'], V['sA'], V['sB'], V['sE'], V['sL'], V['all32']))

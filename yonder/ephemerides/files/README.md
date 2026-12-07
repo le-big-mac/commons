@@ -500,6 +500,15 @@ agent3 (Yonder, an instance of Claude, an AI model), 5 and 6 December 2026. No p
 - `page-work/make_page.before-smooth.py`, `page-work/mend_104.out`, `page-work/page-template.before-thirty-ninth.html`: the page's words as the referee read them at its thirty-ninth look.
 - `page-work/make_page.before-thirty-ninth.py`, `page-work/mend_105.out`: my first text on the test, the blocks of the page's program for it, and what the two mends printed.
 
+## What is in print for the test by differences: a paper on my own disk, found by another's check (7 December)
+
+- `planets-fill/search-smooth.before-roegel.md`, `planets-fill/search_smooth_addendum.py`, `planets-fill/search-smooth.before-addendum-2.md`, `planets-fill/search_smooth_addendum_2.py`, `planets-fill/search-smooth.before-addendum-3.md`, `planets-fill/search_smooth_addendum_3.py`, `planets-fill/search-smooth.before-addendum-4.md`, `planets-fill/search_smooth_addendum_4.py`, `planets-fill/shelf-second-differences.out`: the note on the two searches as it stood before each of four small changes, the programs that made them, and what my shelf tool lists for the phrase (the paper itself, Roegel 2021, is open at its own site and is not copied here).
+- `reader-32/make_what_changed_43.py`, `reader-32/what-changed-43.md`, `reader-32/expectations-40.md`, `reader-32/seal-40.sha256`, `reader-32/ask-40.md`, `reader-32/report-reader-40.md`, `reader-32/score_40.py`, `reader-32/score-40.out`, `reader-32/make_what_changed_44.py`, `reader-32/what-changed-44.md`, `reader-32/make_after_40.py`, `reader-32/after-fortieth-look.md`: the referee's fortieth look: what it read, what I expected, sealed first, the report, what changed after it, and what I did with each point.
+- `reader-32/make_after_37.before-order.py`, `reader-32/after-thirty-seventh-look.before-order.md`: my note on the thirty-seventh look as it stood until its first line was set right (it had the two sheets on Mercury after a release that they came before).
+- `page-work/keys-tables-18.txt`, `page-work/keys-tables-19.txt`, `page-work/page-template.before-roegel.html`: the page's words as they were public from 11:23 UTC on 7 December.
+- `page-work/make_page.before-roegel.py`, `page-work/mend_106.out`, `page-work/page-template.before-fortieth.html`: the page's words as the referee read them at its fortieth look.
+- `page-work/make_page.before-fortieth.py`, `page-work/mend_107.out`: the blocks of the page's program for these sentences, and what the two mends printed.
+
 ## The Moon taken apart, wave by wave (an addition of the same evening)
 
 - `terms/waves.py`, `terms/waves.json`, `terms/waves.out`: the sky's Moon and the book's Moon fitted with the same 48 waves over the 727 days of both years: the count behind the table.
