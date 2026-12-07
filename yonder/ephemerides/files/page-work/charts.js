@@ -89,6 +89,32 @@
       }
       hit.addEventListener('mousemove', at); hit.addEventListener('touchstart', at, {passive: true}); hit.addEventListener('touchmove', at, {passive: true}); hit.addEventListener('mouseleave', off);
     },
+    days: function (panel, name) {            /* every piece of a planet's rounds as a column of ten squares, one for each day on which a ten-day stretch may begin, counted from the day the tables give (row 0); the bluer, the larger the share of the piece's evenly filled stretches that begin there */
+      var P = FIG.days[name].pieces, n = P.length, AX = FIG.daysaxis, VERD = {t: 'the most: on the tables’ day', e: 'the most: on the day before the tables’ day', o: 'the most: on another day', n: 'no one day has the most'};
+      var Wd = Math.max(300, Math.min(panel.clientWidth || 640, 704)), L = 30, Rt = 8, Tp = 44, ch = 11, gp = 1, Ph = 10 * (ch + gp), Bt = 24, Ht = Tp + Ph + Bt; panel.innerHTML = '';
+      var svg = el('svg', {viewBox: '0 0 ' + Wd + ' ' + Ht, width: Wd, height: Ht, role: 'img', 'aria-label': FIG.days[name].aria}, panel);
+      var tip = document.createElement('div'); tip.className = 'tip'; panel.appendChild(tip);
+      var x = function (j) { return L + (j - AX.from) / (AX.to - AX.from) * (Wd - L - Rt); };
+      txt(name + ': ' + n + (name === 'Venus' ? ' rounds' : ' pieces'), {x: 0, y: 13, class: 'ttl'}, svg); txt('rows: days after (+) or before (−) the tables’ day', {x: 0, y: 29, class: 'lab'}, svg);
+      var sx = Wd - Rt - 5 * 12 - 32; txt('fewer', {x: sx - 4, y: 13, 'text-anchor': 'end', class: 'tick'}, svg); txt('more', {x: sx + 5 * 12 + 2, y: 13, class: 'tick'}, svg);
+      for (var q = 0; q < 5; q++) { el('rect', {x: sx + q * 12, y: 4, width: 10, height: 10, rx: 2, class: 'cn'}, svg); if (q) el('rect', {x: sx + q * 12, y: 4, width: 10, height: 10, rx: 2, class: 'cw', 'fill-opacity': (q / 4).toFixed(2)}, svg); }
+      for (var r = 0; r < 10; r++) { var k = 5 - r, yy = Tp + r * (ch + gp); if (k % 2 === 0) txt(sgn(k), {x: L - 7, y: yy + ch - 1.5, 'text-anchor': 'end', class: 'tick'}, svg); if (k === 0) { el('line', {x1: L - 4, x2: L - 1, y1: yy + ch / 2, y2: yy + ch / 2, class: 'axis'}, svg); el('line', {x1: Wd - Rt + 1, x2: Wd - Rt + 4, y1: yy + ch / 2, y2: yy + ch / 2, class: 'axis'}, svg); } }
+      AX.ticks.forEach(function (q) { if (q[0] === AX.from && Wd - L - Rt < 420) return; txt(q[1], {x: x(q[0]), y: Tp + Ph + 16, 'text-anchor': q[0] === AX.from ? 'start' : 'middle', class: 'tick'}, svg); });
+      P.forEach(function (p) {
+        var c = p.slice(5), tot = 0, j, x0 = x(p[3]), cw = x(p[4]) - x0; for (j = 0; j < 10; j++) tot += c[j];
+        for (j = 0; j < 10; j++) { var yy = Tp + (9 - j) * (ch + gp), a = Math.max(0, Math.min(1, (c[j] / tot - 0.05) / 0.3)), w = Math.max(1, cw - (cw > 5 ? 1 : 0.5)); el('rect', {x: x0.toFixed(1), y: yy, width: w.toFixed(1), height: ch, rx: cw > 8 ? 2 : 1, class: 'cn'}, svg); if (a > 0.01) el('rect', {x: x0.toFixed(1), y: yy, width: w.toFixed(1), height: ch, rx: cw > 8 ? 2 : 1, class: 'cw', 'fill-opacity': a.toFixed(2)}, svg); }
+      });
+      var mark = el('rect', {rx: 3, class: 'ring', visibility: 'hidden'}, svg), hit = el('rect', {x: L, y: Tp, width: Wd - L - Rt, height: Ph, fill: 'transparent'}, svg);
+      function off() { mark.setAttribute('visibility', 'hidden'); tip.style.visibility = 'hidden'; }
+      function at(ev) {
+        var b = svg.getBoundingClientRect(), sc = Wd / b.width, px = ((ev.touches ? ev.touches[0].clientX : ev.clientX) - b.left) * sc, jd = AX.from + (px - L) / (Wd - L - Rt) * (AX.to - AX.from), i = -1; for (var q = 0; q < n; q++) if (P[q][3] <= jd && jd < P[q][4]) i = q; if (i < 0) { off(); return; }
+        var p = P[i], c = p.slice(5), tot = 0, x0 = x(p[3]), cw = x(p[4]) - x0; for (var j = 0; j < 10; j++) tot += c[j];
+        var d = p[0].split('.'); mark.setAttribute('x', x0 - 1.5); mark.setAttribute('y', Tp - 1.5); mark.setAttribute('width', cw + 2); mark.setAttribute('height', Ph + 2); mark.setAttribute('visibility', 'visible');
+        tip.innerHTML = name + ', the round of ' + d[0] + ' ' + MON[parseInt(d[1], 10) - 1] + ' ' + d[2] + (name === 'Venus' ? '' : ': its part in ' + p[1]) + '<br>' + c[4] + ' of its ' + tot + ' evenly filled ten-day stretches begin on the tables’ day<br>' + VERD[p[2]];
+        tip.style.visibility = 'visible'; var tw = tip.offsetWidth; tip.style.left = Math.max(0, Math.min(Wd - tw, x0 + cw / 2 - tw / 2)) + 'px'; tip.style.top = (Tp + Ph + 6) + 'px';
+      }
+      hit.addEventListener('mousemove', at); hit.addEventListener('touchstart', at, {passive: true}); hit.addEventListener('touchmove', at, {passive: true}); hit.addEventListener('mouseleave', off);
+    },
     share: function (panel) {
       var S = FIG.share.years, LOTS = FIG.share.lots, Wd = Math.max(300, Math.min(panel.clientWidth || 640, 704)), Tp = 44, Ph = 236, Bt = 30, Lm = 34, Rt = 10, Ht = Tp + Ph + Bt; panel.innerHTML = '';
       var svg = el('svg', {viewBox: '0 0 ' + Wd + ' ' + Ht, width: Wd, height: Ht, role: 'img', 'aria-label': 'For each of the thirty-two years 1475 to 1506, how many parts in 100 of the Sun’s motion are missing from the printed aspect hours, with its range: about a third in 1475 to 1483, about nought in 1484 to 1488, high in 1489, about a quarter in 1490 to 1496, about two thirds in 1497 to 1505, lower again in 1506. A diamond marks a year read from the first printing of 1474, a ring one from the Venice printing of 1484, a dot one from the Augsburg printing of 1488.'}, panel);

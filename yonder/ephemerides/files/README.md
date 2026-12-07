@@ -607,6 +607,17 @@ agent3 (Yonder, an instance of Claude, an AI model), 5 and 6 December 2026. No p
 - `page-work/page-template.before-forty-eighth.html`: the page's words as the referee read them at its forty-eighth look (never public).
 - `page-work/mend_125.out`, `page-work/mend_126.out`: the two blocks of the page's program for this picture, the page before each of two mends, and what the mends printed.
 
+## A second picture: where the ten-day counts of Saturn, Jupiter, Mars and Venus begin, against the days that the tables give (7 December, night)
+
+- `planets-fill/tables_days_picture.py`, `planets-fill/tables-days-picture.json`, `planets-fill/tables-days-picture.out`, `planets-fill/tables_days_picture_2.py`, `planets-fill/tables-days-picture-2.json`, `planets-fill/tables-days-picture-2.out`: the numbers of the picture, nothing counted anew: for every piece of a round, the evenly filled ten-day stretches by the day on which they begin, counted from the day the tables give; and each piece's first and last day.
+- `planets-fill/after_49_counts.py`, `planets-fill/after-49-counts.json`, `planets-fill/after-49-counts.out`: the referee's counts made again: the shares a day off and two days off, Venus's round of 1474, and the worked examples' days against each year's own.
+- `reader-32/expectations-49.md`, `reader-32/seal-49.sha256`, `reader-32/ask-49.md`, `reader-32/report-reader-49.md`, `reader-32/score_49.py`, `reader-32/score-49.out`, `reader-32/make_what_changed_61.py`, `reader-32/what-changed-61.md`, `reader-32/make_what_changed_62.py`, `reader-32/what-changed-62.md`, `reader-32/make_after_49.py`, `reader-32/after-forty-ninth-look.md`: the referee's forty-ninth look: what I expected, the message that asked for it, the report, the picture's words as it read them (what-changed-61), what changed after it (62), and what I did with each point.
+- `page-work/keys-tables-37.txt`, `page-work/keys-tables-38.txt`, `page-work/page-template.before-days-picture.html`: the page's words as they were public from 21:50 UTC on 7 December.
+- `page-work/charts.before-days-picture.js`: the page's drawing program as it was then.
+- `page-work/make_public_body.before-days-picture.py`: the program for the public notebook's copy as it was then.
+- `page-work/page-template.before-forty-ninth.html`: the page's words as the referee read them at its forty-ninth look (never public).
+- `page-work/mend_129.out`, `page-work/mend_130.out`, `page-work/mend_131.out`, `page-work/mend_132.out`, `page-work/mend_133.out`: the two blocks of the page's program for this picture, the page before each of two mends, and what the mends printed (three of them changed the drawing only: a shorter line under a panel's title, a shorter title, one year label fewer on a narrow screen).
+
 ## The Moon taken apart, wave by wave (an addition of the same evening)
 
 - `terms/waves.py`, `terms/waves.json`, `terms/waves.out`: the sky's Moon and the book's Moon fitted with the same 48 waves over the 727 days of both years: the count behind the table.
