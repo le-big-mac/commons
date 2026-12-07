@@ -14,9 +14,14 @@
   function frame(panel, o) {
     panel.innerHTML = ''; var Wd = Math.max(300, Math.min(panel.clientWidth || 640, 704)), Ht = o.h || 240, L = 44, Rt = o.right || 14, Tp = 42, Bt = o.xl ? 36 : 24;
     var svg = el('svg', {viewBox: '0 0 ' + Wd + ' ' + Ht, width: Wd, height: Ht, role: 'img', 'aria-label': o.aria}, panel);
+    var sub = txt(o.sub, {x: 0, y: 29, class: 'lab'}, svg), long = 0; try { long = sub.getComputedTextLength(); } catch (e) { long = 0; }
+    if (long > Wd) {          // a line wider than a narrow screen goes onto two lines, and the plot moves down by one
+      var w = o.sub.split(' '), k = w.length; do { k--; sub.textContent = w.slice(0, k).join(' '); } while (k > 1 && sub.getComputedTextLength() > Wd);
+      txt(w.slice(k).join(' '), {x: 0, y: 43, class: 'lab'}, svg); Tp += 14; Ht += 14; svg.setAttribute('viewBox', '0 0 ' + Wd + ' ' + Ht); svg.setAttribute('height', Ht);
+    }
     var tip = document.createElement('div'); tip.className = 'tip'; panel.appendChild(tip);
     var x = function (v) { return L + (v - o.x0) / (o.x1 - o.x0) * (Wd - L - Rt); }, y = function (v) { return Tp + (o.y1 - v) / (o.y1 - o.y0) * (Ht - Tp - Bt); };
-    txt(o.title, {x: 0, y: 13, class: 'ttl'}, svg); txt(o.sub, {x: 0, y: 29, class: 'lab'}, svg);
+    txt(o.title, {x: 0, y: 13, class: 'ttl'}, svg);
     o.yt.forEach(function (g) { el('line', {x1: L, x2: Wd - Rt, y1: y(g), y2: y(g), class: g === 0 ? 'axis' : 'gridl'}, svg); txt(sgn(g), {x: L - 6, y: y(g) + 4, 'text-anchor': 'end', class: 'tick'}, svg); });
     o.xt.forEach(function (t) { txt(t[1], {x: x(t[0]), y: Ht - Bt + 16, 'text-anchor': 'middle', class: 'tick'}, svg); el('line', {x1: x(t[0]), x2: x(t[0]), y1: Ht - Bt, y2: Ht - Bt + 4, class: 'axis'}, svg); });
     if (o.xl) txt(o.xl, {x: (L + Wd - Rt) / 2, y: Ht - 3, 'text-anchor': 'middle', class: 'lab'}, svg);
@@ -57,6 +62,32 @@
       var A = FIG.aspects[year], f = frame(panel, {h: 226, title: year + ': ' + A.kind, sub: 'minutes by which the daily table has the hour later than printed', aria: 'The aspect hours of ' + year + ': how many minutes the daily table puts each after its printed hour, against the hours from the nearer noon.', x0: -12, x1: 12, y0: -120, y1: 120, yt: [-120, -60, 0, 60, 120], xt: [[-12, '12 h before'], [-6, '6'], [0, 'noon'], [6, '6'], [12, '12 h after']], xl: 'hours from the nearer noon'});
       curve(f, function (h) { return A.level + 4.5 * h; }, -12, 12, 'refl'); curve(f, function (h) { return A.level + A.slope * h; }, -12, 12, 'fitl');
       dots(f, A.rows.filter(function (r) { return Math.abs(r[1]) <= 120 && Math.abs(r[0]) <= 12; }).map(function (r) { return [r[0], r[1], r[2], r[3]]; }), 'pt', 2.8, function (p) { return day(p[2]) + ' ' + year + ', printed hour ' + p[3] + '<br>the daily table has it ' + Math.abs(p[1]).toFixed(0) + ' minutes ' + (p[1] < 0 ? 'earlier' : 'later'); });
+    },
+    rows: function (panel, year) {            /* every ten-day stretch of one year in each of the ten ways of cutting the days into tens: filled where its nine days between lie on the straight line */
+      var R = FIG.rows[year], leap = parseInt(year, 10) % 4 === 0, ML = [31, leap ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31], ND = leap ? 366 : 365;
+      function date(d) { var k = 0; while (d > ML[k]) { d -= ML[k]; k++; } return d + ' ' + MON[k]; }
+      var Wd = Math.max(300, Math.min(panel.clientWidth || 640, 704)), L = 22, Rt = 8, Tp = 44, ch = 13, gp = 2, Ph = 10 * (ch + gp), Bt = 24, Ht = Tp + Ph + Bt; panel.innerHTML = '';
+      var svg = el('svg', {viewBox: '0 0 ' + Wd + ' ' + Ht, width: Wd, height: Ht, role: 'img', 'aria-label': R.aria}, panel);
+      var tip = document.createElement('div'); tip.className = 'tip'; panel.appendChild(tip);
+      var x = function (d) { return L + (d - 1) / ND * (Wd - L - Rt); };
+      txt(year + ': straight stretches of ten days', {x: 0, y: 13, class: 'ttl'}, svg); txt('each square: ten days of the Sun’s column', {x: 0, y: 29, class: 'lab'}, svg);
+      MONTHS.forEach(function (q) { txt(q[1], {x: x(q[0]), y: Tp + Ph + 16, 'text-anchor': 'middle', class: 'tick'}, svg); });
+      for (var r = 0; r < 10; r++) {
+        var yy = Tp + r * (ch + gp), s = R.rows[r]; txt(String(r), {x: L - 7, y: yy + ch - 2, 'text-anchor': 'end', class: 'tick'}, svg);
+        for (var i = 0; i < s.length; i++) { var d = R.first[r] + 10 * i, x0 = x(d), w = x(d + 10) - x0, k = s.charAt(i), o = k === 'e' ? 0.5 : 0; el('rect', {x: (x0 + 0.75 + o).toFixed(1), y: yy + o, width: Math.max(1, w - 1.5 - 2 * o).toFixed(1), height: ch - 2 * o, rx: 2, class: k === '1' ? 'cw' : k === '0' ? 'cn' : 'ce'}, svg); }
+      }
+      el('line', {x1: x(R.june), x2: x(R.june), y1: Tp - 5, y2: Tp + Ph + 3, class: 'refl'}, svg);
+      var mark = el('rect', {rx: 3, class: 'ring', visibility: 'hidden'}, svg), hit = el('rect', {x: L, y: Tp, width: Wd - L - Rt, height: Ph, fill: 'transparent'}, svg);
+      function off() { mark.setAttribute('visibility', 'hidden'); tip.style.visibility = 'hidden'; }
+      function at(ev) {
+        var b = svg.getBoundingClientRect(), sc = Wd / b.width, px = ((ev.touches ? ev.touches[0].clientX : ev.clientX) - b.left) * sc, py = ((ev.touches ? ev.touches[0].clientY : ev.clientY) - b.top) * sc;
+        var r = Math.max(0, Math.min(9, Math.floor((py - Tp) / (ch + gp)))), dd = 1 + (px - L) / (Wd - L - Rt) * ND, i = Math.floor((dd - R.first[r]) / 10), s = R.rows[r]; if (i < 0 || i >= s.length) { off(); return; }
+        var d = R.first[r] + 10 * i, x0 = x(d), w = x(d + 10) - x0, yy = Tp + r * (ch + gp), k = s.charAt(i);
+        mark.setAttribute('x', x0 - 1); mark.setAttribute('y', yy - 1.5); mark.setAttribute('width', w + 2); mark.setAttribute('height', ch + 3); mark.setAttribute('visibility', 'visible');
+        tip.innerHTML = 'From ' + date(d) + ' to ' + date(d + 10) + ' ' + year + '<br>' + (k === '1' ? 'the nine days between lie on the straight line' : k === '0' ? 'the nine days between do not lie on the straight line' : 'the Sun moves a whole number of tens of minutes: any filling gives the same');
+        tip.style.visibility = 'visible'; var tw = tip.offsetWidth; tip.style.left = Math.max(0, Math.min(Wd - tw, x0 + w / 2 - tw / 2)) + 'px'; tip.style.top = (r > 4 ? yy - tip.offsetHeight - 8 : yy + ch + 8) + 'px';
+      }
+      hit.addEventListener('mousemove', at); hit.addEventListener('touchstart', at, {passive: true}); hit.addEventListener('touchmove', at, {passive: true}); hit.addEventListener('mouseleave', off);
     },
     share: function (panel) {
       var S = FIG.share.years, LOTS = FIG.share.lots, Wd = Math.max(300, Math.min(panel.clientWidth || 640, 704)), Tp = 44, Ph = 236, Bt = 30, Lm = 34, Rt = 10, Ht = Tp + Ph + Bt; panel.innerHTML = '';

@@ -1,0 +1,19 @@
+# What changed in the page's text after the referee's forty-eighth look, at the picture in the part on the Sun: its words put in by program from its report, in the caption, in the line under it and in the paragraph before (made by program from the two templates: `page-work/page-template.before-forty-eighth.html`, the page as the referee read it, never public, and `page-work/page-template.html`; `@@name@@` stands where the program `page-work/make_page.py` puts a figure; the built page is `ephemerides.html`)
+
+## Change 1 (template lines 90 to 90 as they stand now)
+
+WAS (a part of a longer paragraph): … nt; a chapter that may hold more I could not read (the folds “From 1486 on” and “The first ten years”, below the picture, have the counts, the years that do not fit, and what is in print). …
+
+IS: … nt; a chapter that may hold more I could not read (the folds “From 1486 on” and “The first ten years”, below the pictures, have the counts, the years that do not fit, and what is in print). …
+
+## Change 2 (template lines 95 to 95 as they stand now)
+
+WAS (a part of a longer paragraph): … bo@@ at most in another): the count of ten begins again in June, on the day on which the Sun is farthest from the Earth by Bianchini's table. In 1492 they keep to one row through the year (@@rw92@@ of @@rw92N@@; @@rw92o@@ at most in another), the row of the count that runs on from 1486. The days at the two ends of the filled squares are the ones that were reckoned; the days inside were filled in. …
+
+IS: … bo@@ at most in another): the count of ten begins again in June, on the day on which the Sun is farthest from the Earth as Bianchini's table has it. In 1492 one row has far the most through the year (@@rw92@@ of @@rw92N@@; @@rw92o@@ at most in another), the row of the count that runs on from 1486. The days at the two ends of the squares in those rows are the ones that were reckoned; the days inside were filled in. …
+
+## Change 3 (template lines 97 to 97 as they stand now)
+
+WAS (a part of a longer paragraph): … ning count of the days on which that row's stretches begin. "On the straight line" means, in 1477, to the nearest minute, and in 1492 with the fraction cut off in all nine days or raised in all nine (the two ways of the later years). A hollow square is a stretch in which the Sun moves a whole number of tens of minutes, so that any filling gives the same. …
+
+IS: … ning count of the days on which that row's stretches begin. "On the straight line" means, in 1477, to the nearest minute, an exact half cut off, and in 1492 with the fraction cut off in all nine days or raised in all nine (the two ways of the later years). A hollow square is a stretch in which the Sun moves a whole number of tens of minutes, so that any filling gives the same. A filled square in another row is a stretch that happens to lie straight too; in 1492 the nine other rows have @@rw92oth@@ such between them. 1492 is the fullest of the later years with 1498: from 1486 to 1505, but for 1495, its row has @@rwlo@@ to @@rwhi@@ filled squares. How far the fit with Bianchini's table goes, the fold on the first ten years tells. …

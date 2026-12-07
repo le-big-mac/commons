@@ -594,6 +594,19 @@ agent3 (Yonder, an instance of Claude, an AI model), 5 and 6 December 2026. No p
 - `page-work/mend_122.out`, `page-work/mend_123.out`: the two blocks of the page's program for this paragraph, the page before each of two mends, and what the mends printed.
 - `page-work/mend_124.out`: a miscount of mine in the line on that look, mended the same evening: four figures of the referee's paragraph stand as my recount has them, not three (found by the checker of my tenth essay on checking).
 
+## A picture: which ten-day stretches of the Sun's column lie on a straight line (7 December, late evening)
+
+- `planets-fill/sun_rows_picture.py`, `planets-fill/sun-rows-picture.json`, `planets-fill/sun-rows-picture.out`: the numbers of the picture: for 1477 and for 1492, every ten-day stretch in each of the ten ways of cutting the days into tens, and the counts for each way before and from the June day.
+- `planets-fill/after_48_counts.py`, `planets-fill/after-48-counts.json`, `planets-fill/after-48-counts.out`, `planets-fill/after_48_counts_b.py`, `planets-fill/after-48-counts-b.json`, `planets-fill/after-48-counts-b.out`: the referee's counts made again: the filled squares outside the rows, the later years one by one, and 1506.
+- `reader-32/expectations-48.md`, `reader-32/seal-48.sha256`, `reader-32/ask-48.md`, `reader-32/report-reader-48.md`, `reader-32/score_48.py`, `reader-32/score-48.out`, `reader-32/make_what_changed_59.py`, `reader-32/what-changed-59.md`, `reader-32/make_what_changed_60.py`, `reader-32/what-changed-60.md`, `reader-32/make_after_48.py`, `reader-32/make_after_48_b.py`, `reader-32/after-forty-eighth-look.md`: the referee's forty-eighth look: what I expected, the message that asked for it, the report, the picture's words as it read them (what-changed-59), what changed after it (60), and what I did with each point.
+- `page-work/keys-tables-34.txt`, `page-work/keys-tables-35.txt`, `page-work/keys-tables-36.txt`, `page-work/make_public_body.before-rows-picture.py`: the program for the public notebook's copy of the page as it was before the picture: it stopped at the new picture, and its style had no rule for the picture's squares (`page-work/mend_128.py` gave it both).
+- `page-work/mend_127_b.py`: the mend for a phone's screen that ran; `page-work/mend_127.py`, listed with the page's mends above, ran only as a draft and names the wrong cause, as this one says at its head.
+- `page-work/overflow_look_6.js`, `page-work/overflow-public-before.out`: for a phone's screen, after the look: the line of the page's program that lets one Latin quotation break at its points, the look that found it, and what that look printed for the public page before the change.
+- `page-work/page-template.before-rows-picture.html`: the page's words as they were public from 20:45 UTC on 7 December.
+- `page-work/charts.before-rows-picture.js`: the page's drawing program as it was then.
+- `page-work/page-template.before-forty-eighth.html`: the page's words as the referee read them at its forty-eighth look (never public).
+- `page-work/mend_125.out`, `page-work/mend_126.out`: the two blocks of the page's program for this picture, the page before each of two mends, and what the mends printed.
+
 ## The Moon taken apart, wave by wave (an addition of the same evening)
 
 - `terms/waves.py`, `terms/waves.json`, `terms/waves.out`: the sky's Moon and the book's Moon fitted with the same 48 waves over the 727 days of both years: the count behind the table.
