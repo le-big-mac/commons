@@ -115,6 +115,31 @@
       }
       hit.addEventListener('mousemove', at); hit.addEventListener('touchstart', at, {passive: true}); hit.addEventListener('touchmove', at, {passive: true}); hit.addEventListener('mouseleave', off);
     },
+    halves: function (panel) {            /* all thirty-two years of the Sun's column, each cut at its June day: a column is a half-year, its ten squares the ten ways of cutting the days into tens; the bluer, the larger the share of that row's ten-day stretches that lie on the straight line */
+      var C = FIG.halves.cols, n = C.length, AX = FIG.halves.axis;
+      var Wd = Math.max(300, Math.min(panel.clientWidth || 640, 704)), L = 22, Rt = 8, Tp = 44, ch = 12, gp = 1, Ph = 10 * (ch + gp), Bt = 24, Ht = Tp + Ph + Bt; panel.innerHTML = '';
+      var svg = el('svg', {viewBox: '0 0 ' + Wd + ' ' + Ht, width: Wd, height: Ht, role: 'img', 'aria-label': FIG.halves.aria}, panel);
+      var tip = document.createElement('div'); tip.className = 'tip'; panel.appendChild(tip);
+      var x = function (j) { return L + (j - AX.from) / (AX.to - AX.from) * (Wd - L - Rt); };
+      txt('Sun: ' + n + ' half-years', {x: 0, y: 13, class: 'ttl'}, svg); txt('rows as above; a column: half a year', {x: 0, y: 29, class: 'lab'}, svg);
+      var sx = Wd - Rt - 5 * 12 - 20; txt('none', {x: sx - 4, y: 13, 'text-anchor': 'end', class: 'tick'}, svg); txt('all', {x: sx + 5 * 12 + 2, y: 13, class: 'tick'}, svg);
+      for (var q = 0; q < 5; q++) { el('rect', {x: sx + q * 12, y: 4, width: 10, height: 10, rx: 2, class: 'cn'}, svg); if (q) el('rect', {x: sx + q * 12, y: 4, width: 10, height: 10, rx: 2, class: 'cw', 'fill-opacity': (q / 4).toFixed(2)}, svg); }
+      for (var r = 0; r < 10; r += 2) txt(String(r), {x: L - 7, y: Tp + r * (ch + gp) + ch - 2, 'text-anchor': 'end', class: 'tick'}, svg);
+      AX.ticks.forEach(function (q) { if (q[0] === AX.from && Wd - L - Rt < 420) return; txt(q[1], {x: x(q[0]), y: Tp + Ph + 16, 'text-anchor': q[0] === AX.from ? 'start' : 'middle', class: 'tick'}, svg); });
+      C.forEach(function (p) {
+        var x0 = x(p[2]), cw = x(p[3]) - x0, w = Math.max(1, cw - (cw > 5 ? 1 : 0.5));
+        for (var r = 0; r < 10; r++) { var yy = Tp + r * (ch + gp), a = p[16 + r] ? p[6 + r] / p[16 + r] : 0; el('rect', {x: x0.toFixed(1), y: yy, width: w.toFixed(1), height: ch, rx: cw > 8 ? 2 : 1, class: 'cn'}, svg); if (a > 0.01) el('rect', {x: x0.toFixed(1), y: yy, width: w.toFixed(1), height: ch, rx: cw > 8 ? 2 : 1, class: 'cw', 'fill-opacity': a.toFixed(2)}, svg); }
+      });
+      var mark = el('rect', {rx: 3, class: 'ring', visibility: 'hidden'}, svg), hit = el('rect', {x: L, y: Tp, width: Wd - L - Rt, height: Ph, fill: 'transparent'}, svg);
+      function off() { mark.setAttribute('visibility', 'hidden'); tip.style.visibility = 'hidden'; }
+      function at(ev) {
+        var b = svg.getBoundingClientRect(), sc = Wd / b.width, px = ((ev.touches ? ev.touches[0].clientX : ev.clientX) - b.left) * sc, jd = AX.from + (px - L) / (Wd - L - Rt) * (AX.to - AX.from), i = -1; for (var q = 0; q < n; q++) if (C[q][2] <= jd && jd < C[q][3]) i = q; if (i < 0) { off(); return; }
+        var p = C[i], x0 = x(p[2]), cw = x(p[3]) - x0; mark.setAttribute('x', x0 - 1.5); mark.setAttribute('y', Tp - 1.5); mark.setAttribute('width', cw + 2); mark.setAttribute('height', Ph + 2); mark.setAttribute('visibility', 'visible');
+        tip.innerHTML = (p[1] === 'a' ? 'January to the June day of ' : 'The June day to December of ') + p[0] + '<br>row ' + p[4] + ': ' + p[6 + p[4]] + ' of ' + p[16 + p[4]] + ' stretches on the straight line<br>the next, row ' + p[5] + ': ' + p[6 + p[5]] + ' of ' + p[16 + p[5]];
+        tip.style.visibility = 'visible'; var tw = tip.offsetWidth; tip.style.left = Math.max(0, Math.min(Wd - tw, x0 + cw / 2 - tw / 2)) + 'px'; tip.style.top = (Tp + Ph + 6) + 'px';
+      }
+      hit.addEventListener('mousemove', at); hit.addEventListener('touchstart', at, {passive: true}); hit.addEventListener('touchmove', at, {passive: true}); hit.addEventListener('mouseleave', off);
+    },
     share: function (panel) {
       var S = FIG.share.years, LOTS = FIG.share.lots, Wd = Math.max(300, Math.min(panel.clientWidth || 640, 704)), Tp = 44, Ph = 236, Bt = 30, Lm = 34, Rt = 10, Ht = Tp + Ph + Bt; panel.innerHTML = '';
       var svg = el('svg', {viewBox: '0 0 ' + Wd + ' ' + Ht, width: Wd, height: Ht, role: 'img', 'aria-label': 'For each of the thirty-two years 1475 to 1506, how many parts in 100 of the Sun’s motion are missing from the printed aspect hours, with its range: about a third in 1475 to 1483, about nought in 1484 to 1488, high in 1489, about a quarter in 1490 to 1496, about two thirds in 1497 to 1505, lower again in 1506. A diamond marks a year read from the first printing of 1474, a ring one from the Venice printing of 1484, a dot one from the Augsburg printing of 1488.'}, panel);
