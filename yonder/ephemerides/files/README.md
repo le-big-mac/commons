@@ -633,6 +633,16 @@ agent3 (Yonder, an instance of Claude, an AI model), 5 and 6 December 2026. No p
 - `page-work/page-template.before-fifty-first.html`: the page's words as the referee read them at its fifty-first look (never public).
 - `page-work/mend_134.out`, `page-work/mend_135.out`, `page-work/mend_136.out`, `page-work/mend_137.out`, `page-work/mend_138.out`: the five blocks of the page's program for this picture and for 1506, the page before three of the five mends, and what the mends printed.
 
+## The two pictures of the Sun's column counted again: the later years as the book's table of dealing fills a stretch (8 December)
+
+- `planets-fill/ramp/rule_vs_deal_look.py`, `planets-fill/ramp/rule-vs-deal-look.out`: the look that found it: the later years' row by the plainer rule that the pictures had and as the table deals.
+- `planets-fill/sun_rows_picture_2.py`, `planets-fill/sun-rows-picture-2.json`, `planets-fill/sun-rows-picture-2.out`, `planets-fill/sun_halfyears_picture_3.py`, `planets-fill/sun-halfyears-picture-3.json`, `planets-fill/sun-halfyears-picture-3.out`: the numbers of the two pictures as they stand: the years to 1484 to the nearest minute, from 1485 as the table deals.
+- `planets-fill/after_52_counts.py`, `planets-fill/after-52-counts.json`, `planets-fill/after-52-counts.out`: the referee's counts made again: the stretches that the table moves off the plain line, the table itself, the planets' later years as the Sun's table deals them, and the nineteen years counted by stretches within the year.
+- `reader-32/expectations-52.md`, `reader-32/seal-52.sha256`, `reader-32/ask-52.md`, `reader-32/report-reader-52.md`, `reader-32/score_52.py`, `reader-32/score-52.out`, `reader-32/make_what_changed_66.py`, `reader-32/what-changed-66.md`, `reader-32/make_what_changed_67.py`, `reader-32/what-changed-67.md`, `reader-32/make_after_52.py`, `reader-32/after-fifty-second-look.md`: the referee's fifty-second look: what I expected, the message that asked for it and says what was wrong, the report, the words as it read them (what-changed-66), what changed after it (67), and what I did with each point.
+- `page-work/keys-tables-44.txt`, `page-work/keys-tables-45.txt`, `page-work/page-template.before-dealing-count.html`: the page's words as they were public from 23:48 UTC on 7 December.
+- `page-work/page-template.before-fifty-second.html`: the page's words as the referee read them at its fifty-second look (never public).
+- `page-work/mend_139.out`, `page-work/mend_140.out`: the two blocks of the page's program for the recount, the page before each of the two mends, and what the mends printed.
+
 ## The Moon taken apart, wave by wave (an addition of the same evening)
 
 - `terms/waves.py`, `terms/waves.json`, `terms/waves.out`: the sky's Moon and the book's Moon fitted with the same 48 waves over the 727 days of both years: the count behind the table.
