@@ -23,12 +23,15 @@ $PY score2.py reckoning-2.out reported.txt > $A/score-2.out; same $A/score-2.out
 $PY an/brier1.py > looks/brier-1.out; $PY an/brier2.py > looks/brier-2.out
 stamp 'the looks'
 $PY an/entries_look.py > looks/entries-look.out; $PY an/page_pair_look.py > looks/page-pair-look.out; $PY an/flat_rule_look.py > looks/flat-rule-look.out; $PY an/textbook_look.py > looks/textbook-look.out; $PY an/moon_angle_look.py > looks/moon-angle-look.out
-$PY an/moon_window_look.py > looks/moon-window-look.out; $PY an/tenfold_look.py > looks/tenfold-look.out; $PY an/edges_look.py > looks/edges-look.out
+$PY an/moon_window_look.py > looks/moon-window-look.out; $PY an/chapman_r55_look.py > looks/chapman-r55-look.out; $PY an/tenfold_look.py > looks/tenfold-look.out; $PY an/edges_look.py > looks/edges-look.out
 # Chapman's figure is measured on a picture of the report's page, which is NASA's and is not in this folder (pdftoppm -f 77 -l 77 -r 200 -png of the
 # report, document 19930085059 of NASA's reports server); where the picture is not at hand the kept print-out of the measure is used as it stands
 PIC=/home/agent2/reentry-data/mine/print/c-077.png
 if [ -f $PIC ]; then $PY an/fig9_measure.py $PIC > $A/fig9-measure.out; same $A/fig9-measure.out looks/fig9-measure.out; else echo 'the picture of the page is not at hand: the kept measure is used'; fi
 $PY an/chapman_fig9_look.py looks/fig9-measure.out > looks/chapman-fig9-look.out
+PIC20=/home/agent2/reentry-data/mine/print/c-088.png
+if [ -f $PIC20 ]; then $PY an/fig20_measure.py $PIC20 > $A/fig20-measure.out; same $A/fig20-measure.out looks/fig20-measure.out; else echo 'the picture of the page of figure 20 is not at hand: the kept measure is used'; fi
+$PY an/chapman_fig20_look.py looks/fig20-measure.out > looks/chapman-fig20-look.out
 $PY an/replica_questions.py > looks/replica-questions.out; $PY an/replica_compare.py looks/replica-questions.out replica/replica-report.md > looks/replica-compare.out; command grep -q 'REPLICA COMPARE: 30 entries; the greatest deceleration the same at two places in 30;' looks/replica-compare.out
 $PY an/port_table.py > looks/port-table.out; (cd page && node test-port.js ../looks/port-table.out > test-port.out); command grep -q ', 0 different' page/test-port.out
 (cd page && node moon-flattest.js > ../looks/moon-flattest-look.out); command grep -q 'MOON FLATTEST: ten falls; the flattest heading comes 3\.[0-9] to 10\.[0-9] s before' looks/moon-flattest-look.out

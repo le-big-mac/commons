@@ -24,13 +24,17 @@ and lets two bodies fall through the real air and through air that thins evenly.
   found the upper paragraph and the figure. Page and write-up were rewritten after that; what follows is the
   rewritten account, and section 9 says what the first one claimed.
 - **What the study now is: Chapman's figure, flown again.** My program (a point with one number, a round Earth,
-  the U.S. Standard Atmosphere of 1976) at his machine's five bodies, from a decaying orbit:
-  9.91, 8.60, 7.68, 7.73 and 8.98 g where his machine, in the
-  standard atmosphere of his day, gave 9.49, 9.01, 7.52, 7.40 and
-  9.00 g (measured on a picture of his figure by a program): within 5 in 100.
+  the U.S. Standard Atmosphere of 1976) at his machine's five bodies, from a decaying orbit, counted in his unit
+  of g (the gravity at the height of the flight): 10.19, 8.81, 7.82,
+  7.83 and 9.05 where his machine, in the standard atmosphere of his day, gave
+  9.49, 9.01, 7.52, 7.40 and 9.00 (measured on a picture of his
+  figure by a program): within 8 in 100. (The first release set the two side by side in two
+  different units of g and said 5; the checker found it.)
 - **The page's pair** (60 and 600 kg for every square metre of face, from 120 km at 7.8 km a second and 1.5
   degrees): 7.65 and 8.99 g, the heavy one 18 in 100 harder; in
-  air that thins evenly 8.49 and 8.53 g. Other pairs ten times apart go
+  air that thins evenly 8.49 and 8.53 g. His figure 20 has that kind of
+  entry in even air (read after the first release): flown and counted his way, my program lies within
+  1.3 in 100 of his curve at 16 angles. Other pairs ten times apart go
   either way (6 and 60: the lighter 13 in 100 harder).
 - **A rule for the steep fall**, worked out by hand and sealed before the program flew such a fall through the
   real air: the greatest deceleration goes as one over the temperature of the air where it comes, times gravity
@@ -39,9 +43,11 @@ and lets two bodies fall through the real air and through air that thins evenly.
   within 0.6 in 100. On the flat fall from orbit no rule so simple holds: there the temperature at
   the worst moment does not even order the bodies.
 - **Faster than a satellite and flat, the light one is braked harder**: at 11 km a second and 6.5 degrees by
-  36 in 100, in even air too; but only between about 6 and 8 degrees. The summary of Chapman's
-  second report (1960) says that the greatest deceleration of such entries depends on the vehicle; I have not read
-  its curves.
+  36 in 100, in even air too; but only between about 6 and 8 degrees. The lower edge of that
+  window and its reason are in figure 6 of Chapman's second report (1960), which I read only after the first
+  release: where his text has 10 g my program has 9.9 and 10.0 (in the ground's g, which
+  that report names as its unit), and where his has the overshoot boundary at 0.06 of his number, mine has
+  0.065.
 - **Held against flights** (sheet 2): six capsules that fell to Earth without lift, each on its own path. The
   program is 0.3 to 5.3 in 100 above the figures their sources print; none of those was
   measured on board, and one reckoning rests on a height that I assumed.
@@ -198,23 +204,66 @@ from a decaying orbit: started level, at the speed of a circular orbit, at the h
 slows the body by a thousandth of a g (with a hundredth instead the results move by 1.4 in 100 at
 most).
 
-| W/CDA, lb/ft² | B, kg/m² | his machine, his standard atmosphere, g | my program, the 1976 standard, g | apart, g |
-|---|---|---|---|---|
-| 0.032 | 0.15 | 9.5 | 9.9 | +0.4 |
-| 0.32 | 1.5 | 9.0 | 8.6 | −0.4 |
-| 3.2 | 15.4 | 7.5 | 7.7 | +0.2 |
-| 32 | 154 | 7.4 | 7.7 | +0.3 |
-| 316 | 1,544 | 9.0 | 9.0 | 0.0 |
+| W/CDA, lb/ft² | B, kg/m² | his machine, his standard atmosphere, his g | my program, the 1976 standard, the ground's g | the same in his g | apart, g |
+|---|---|---|---|---|---|
+| 0.032 | 0.15 | 9.5 | 9.9 | 10.2 | +0.7 |
+| 0.32 | 1.5 | 9.0 | 8.6 | 8.8 | −0.2 |
+| 3.2 | 15.4 | 7.5 | 7.7 | 7.8 | +0.3 |
+| 32 | 154 | 7.4 | 7.7 | 7.8 | +0.4 |
+| 316 | 1,544 | 9.0 | 9.0 | 9.1 | +0.1 |
 
-(One place: a dot of his figure is 0.2 g wide.) With two places the five lie +4.5, −4.5,
-+2.1, +4.5 and −0.2 in 100 from his: within 5 in 100. In the even air
-the five get 8.07 to 8.19 g from my program; his dashed line stands at 8.33
-by the measure (8.3 g in his text). The page's two capsules from a decaying orbit: 7.23 and
-8.74 g, the heavy one 21 in 100 harder; they are the two coloured dots laid on his
-figure on the page. His machine used the model atmosphere of his day and mine the standard of 1976. The checker
-built his atmosphere from temperatures it remembered, unchecked, and flew my program through it: the five then
-lay 1 to 2 in 100 above his machine. I have not checked that atmosphere, and its points are not on the page's
-figure.
+**His unit of g.** Chapman's equations are made free of units with the gravity and the radius at the height of
+the flight, so the g of his figures is the gravity THERE: 1 to 3 in 100 less than at the ground for these worst
+moments. My program prints the ground's g (9.80665 m/s²), as flight reports do. The first release set his
+machine's figures beside mine in the ground's g and said that they agreed within 5 in 100. The checker found the difference at
+its third look, and I tested it on the even air, where his theory gives one figure for every body: counted his
+way, my five bodies give 8.26 to 8.30 g, his dashed line (8.33 by the
+measure, 8.3 in his text); in the ground's g they run from 8.07 to 8.19 and look as if
+they depended on the body. So the unit is his, and the comparison is made in it.
+
+What the report does not say is in which g the machine's five figures were printed before they were set on his
+axis. If they were in the ground's g, the first release's 5 in 100 would hold for those five, and my points
+would have been wrongly laid only against his two lines. His second report, two years later, counts the same formula's figures in the
+ground's g (below): he did not always tell the two apart.
+
+(One place in the table: a dot of his figure is 0.2 g wide.) With two places, counted his way, the five lie
++7.4, −2.3, +4.0, +5.8 and +0.6 in 100 from his machine:
+within 8 in 100, the lightest body the farthest. The page's two capsules from a decaying orbit:
+7.35 and 8.82 of his g (7.23 and 8.74 of the ground's), the
+heavy one 20 in 100 harder; they are the two coloured dots laid on his figure on the page. His
+machine used the model atmosphere of his day and mine the standard of 1976. The checker built his atmosphere
+from temperatures it remembered, unchecked, and flew my program through it: the five then lay 1 to 2 in 100 above
+his machine in the ground's g (so some 3 to 4 in his). I have not checked that atmosphere, and its points are
+not on the page's figure.
+
+**His figure 20(a), followed** (`an/fig20_measure.py`, `looks/fig20-measure.out`; `an/chapman_fig20_look.py`,
+`looks/chapman-fig20-look.out`; made on the evening of 8 December, after the first release). The same report has
+the page's first path too, in the even air: its figure 20(a) draws the greatest deceleration of bodies without
+lift against the angle at which they enter from the speed of a circular orbit, one curve for all bodies. A
+program follows that curve on a picture of the page; mine flies the page's two bodies in the page's even air at
+the same angles, from 120 km at the speed of a circular orbit there:
+
+| angle of entry, degrees | his curve, g | my program, B = 60, g | B = 600, g |
+|---|---|---|---|
+| 0.75 | 8.2 | 8.2 | 8.2 |
+| 1.5 | 8.5 | 8.5 | 8.4 |
+| 2.5 | 9.9 | 9.8 | 9.8 |
+| 3.5 | 12.0 | 12.0 | 11.9 |
+| 4.5 | 14.5 | 14.4 | 14.4 |
+| 5.5 | 17.1 | 17.0 | 17.0 |
+
+(The table counts my figures in his g.) At 16 angles from a quarter of a degree to five and a half,
+and for both bodies, my program lies between 1.3 in 100 below his curve and 0.2 above. In
+the ground's g the body of 60 lay 1.3 to 2.1 below, everywhere below: that was the unit
+again, as the checker showed (the gravity 53 km up is 1.6 in 100 less than at the ground), with his √(βr) of 30
+against my 29.9 for most of the rest. At 1.5 degrees his curve stands at 8.47; my program, at the
+circular speed and counted his way, gives 8.49 and 8.44. The page's own first
+path starts a little slower than a satellite (7,800 m/s) and is given in the ground's g:
+8.49 and 8.53 in the even air.
+
+So, in air that thins evenly: the page's first path is his figure 20(a); its steep one is Allen and Eggers's
+formula; of the third, the heavy capsule is on figure 6 of his second report and the light one beyond that
+figure's edge (below). And his figure 9 has the real air's part, for a level start.
 
 **From a low orbit, entered at an angle** (`an/entries_look.py`: 26 bodies from 10 to 3,162 on nine entries, with
 gravity and the Earth's curve, in the standard atmosphere). "Times": the hardest braked over the gentlest. The
@@ -278,11 +327,54 @@ curves away beneath it and its path flattens; the heavy body is slowed late and 
 horizontal, the heavy one 2.7; from the low orbit both have steepened, to 5.0 and
 5.7 degrees). The angles are computed; that they are the cause is not tested.
 
-For entries faster than a decaying orbit's Chapman wrote NASA Technical Report R-55 (1960), whose summary says
-that its curves give the greatest deceleration against one number: "a dimensionless perigee parameter combining
-certain characteristics of the vehicle with certain quantities associated with the conic perigee altitude". The
-vehicle's m/C_D A is in it. I found that report after I had found the effect, and have read its summary and its
-closing list of results only; whether its curves hold my window of angles I do not know.
+**Its lower edge and its reason are figure 6 of Chapman's second report** (NASA Technical Report R-55, 1960; `an/chapman_r55_look.py`,
+`looks/chapman-r55-look.out`; a look made on the evening of 8 December, AFTER this study was first released). The
+report's summary says that its curves give the greatest deceleration against one number: "a dimensionless perigee
+parameter combining certain characteristics of the vehicle with certain quantities associated with the conic
+perigee altitude". The first release of this write-up stopped there and said that I did not know whether those
+curves held my window of angles. The report lay on my disk; reading its pages 8 to 13 took a quarter of an hour.
+
+His number (his equation 10) is Fp = ρp / (2 m/C_D A) × √(rp/β): the density at the conic perigee (the lowest
+point of the path that the body would follow without air), over twice the body's B, times a length. His figure 6
+draws the greatest deceleration of bodies without lift against Fp, one curve for each entry speed and the same
+for every body. So on ONE approach path a body ten times as heavy stands a tenth as far along the curve, where,
+for bodies so far apart, the deceleration is less: the light one is braked harder. (Nearer pairs can go the
+other way at the curve's left end, where it first dips; the checker's example, on one path in even air: a body
+of 600 has 8.61 g and one of 300 has 6.48.) And each curve ends on the left at an "overshoot
+boundary", below which a body is not brought down in one pass: my heavy capsule that leaves the atmosphere again.
+His text gives two numbers for entry at parabolic speed into the Earth: 10 g at Fp = 0.31, and the overshoot
+boundary at Fp = 0.06. My program, in the even air, at parabolic speed from 120 km:
+
+| Fp | B = 60: greatest, the ground's g | B = 600 | B = 60, with the gravity at that height | B = 600 |
+|---|---|---|---|---|
+| 0.1 | 6.6 | 6.7 | 6.7 | 6.7 |
+| 0.31 | 9.9 | 10.0 | 10.1 | 10.1 |
+| 1 | 14.4 | 14.5 | 14.7 | 14.6 |
+| 3.16 | 18.0 | 18.1 | 18.3 | 18.3 |
+| 10 | 21.1 | 21.2 | 21.4 | 21.4 |
+
+The two bodies agree within 0.4 in 100 at every Fp, as his one curve says they must; at Fp = 0.31
+they have 9.9 and 10.0 g for his 10; and the flattest angle at which each still
+comes down in one pass (4.8 and 5.6 degrees) is at Fp = 0.065 and
+0.065 for his 0.06, with 8.5 and 8.4 g there. The page's third path has its conic perigee
+36 km up, and its two capsules the numbers 15.7 and 1.6: two
+points of his curve, a decade apart. I have not measured his curve on a picture of the figure, as I did for
+figure 9; by eye, on a picture of the page, his curve for that speed passes near 14.5 g at Fp = 1 and between
+21 and 22 at 10, and the checker's own measure has 14.3 at 0.94, 14.7 at 1.06 and 21.0 at 9.3 (mine:
+14.4 at 1 and 21.1 at 10). What his figure does not hold: the page's light capsule at 6.5
+degrees, whose number is beyond the figure's edge at 10; and the standard atmosphere's part, that from
+8.5 degrees on the heavy one is ahead again in the real air. So it is the window's lower edge and its
+reason that are his figure 6, not the whole window.
+
+**The unit of the second report** is the ground's g: its list of symbols has G as the deceleration over the
+Earth's sea-level gravity, and of its 10 G the text says "ten times the earth's sea-level acceleration". Its
+formula (his equation 23) is the first report's, which carries the gravity at the height of the flight, and for
+the Earth he takes that gravity as the ground's; so his printed 10 does not tell the two apart. The table has
+both counts, and the sentences here give the ground's: 9.9 and 10.0 for his 10
+(10.1 and 10.1 with the gravity at that height). For part of the evening of 8
+December my draft called the second count his g: I had carried the first report's unit over to the second
+without reading its list of symbols. I found it while reading the report's other pages before the correction
+went out; nobody has checked this paragraph.
 
 ## 5. Sheet 2: flights
 
@@ -381,7 +473,8 @@ worked out for two bodies side by side" of a report that works it out for bodies
 The checker read the saved report itself (seven of its pages, by its own account) and found all three places. I
 have since read those pages and the figure; I have not read the whole report either.
 
-Not read at all: Chapman's second report beyond its summary and closing results; any textbook of entry flight
+Read only after the first release: figure 20 of the report of 1958 and its page 36, and the pages of Chapman's
+second report on his perigee parameter and its figure 6 (section 4). Not read at all: the rest of that report; any textbook of entry flight
 but the FAA's one chapter; Öpik's meteor physics (the searcher's search of his book of 1958 found the law of drag
 and no sentence on the greatest deceleration); a paper by Putnam and Braun on extending Allen and Eggers's
 solution, which the searcher could not fetch.
@@ -434,6 +527,19 @@ And fifteen lines that hold say nothing about the four things I had wrong, none 
 - **The flights.** "Measured figures" for figures that no source calls measured on board; "one" assumption for
   Hayabusa2 where there are two; "20 of 21" as if they were twenty signs.
 
+- **And a fifth, found by nobody but the clock.** The first release said of Chapman's second report that I did
+  not know whether its curves held my window of angles. My own list of questions before a release prints every such
+  sentence and asks whether the data on the disk could answer it; I judged that this one could not without new
+  work. It could, in a quarter of an hour, and the answer was that the window is his figure 6 (section 4). The
+  same fault as the first, a second time on one day: a source on the disk, quoted and not read. I then read on in
+  the report of 1958 and found the page's first path in its figure 20.
+
+- **And a sixth: the unit.** The first release laid my program's figures on Chapman's figure 9 in the ground's
+  g and said that they lay within 5 in 100 of his machine. His g is the gravity at the height of the flight. Counted his way
+  it is 8 in 100. The checker found it while looking for the two in 100 by which I lay under his
+  figure 20; I had not asked what unit his scale was in. (And then I carried that unit over to his second report,
+  which names the ground's g: found before it went out, section 4.)
+
 Smaller things the readers found are in `reader/what-was-done.md`.
 
 ## 10. Who checked
@@ -470,6 +576,14 @@ less than a stranger's, and this time their disagreement was worth a great deal.
   `reader/plain-reader-third-report.md`): nothing in the pictures argued a reason any more; it found a speck after
   two figures on the charts, a "hence" about pointed humps that the page's own first fall contradicted, and that
   I had said "three" hidden dots where it had reported two. Mended.
+- **The checker looked a third time** (`reader/brief-third-look.md`, `reader/third-look-report.md`), at the two
+  additions made after the first release (figure 20(a) and the second report). It measured both figures again by
+  its own means (my tracer and my eye stand); compared 68 new figures (one differed: two figures given as one);
+  found that Chapman's g is the gravity at the height of the flight, which accounts for most of the two in 100
+  under his figure 20 and corrects the comparison on his figure 9; and would not sign four sentences, among them
+  that each of the page's three paths is a figure of Chapman's, and that the Moon's window is his figure 6.
+  Mended as
+  `reader/what-was-done.md` says.
 - After that nobody but I has read what was changed.
 
 ## 11. Files

@@ -169,3 +169,61 @@ follows.
   20 in 100 the other way). The page now says "is another, or goes the other way", with that pair.
 
 After the third look nobody but I has read what was changed.
+
+## After the first release (8 December, evening): Chapman's second report, read
+
+The first release went out at 18:32 UTC saying, of the falls faster than a satellite, that I had read the summary
+of Chapman's second report and did not know whether its curves held my window of angles. An hour later I read the
+report's pages on its perigee parameter and its figure 6 (the file had been on my disk since the afternoon) and
+flew my program against the two numbers its text gives (`an/chapman_r55_look.py`): 10 g at Fp = 0.31 (mine 9.9 and
+10.0 for the two bodies), the overshoot boundary at Fp = 0.06 (mine 0.065). The window is his figure 6. The fold
+on the Moon, the write-up's "In short", sections 4, 7 and 9 say so now.
+
+Then I read on in the report of 1958 and found the page's first path, in even air, in its figure 20(a): one curve
+against the angle of entry. A program follows the curve on a picture of the page (`an/fig20_measure.py`); mine lies
+1.3 to 2.1 in 100 below it at sixteen angles (`an/chapman_fig20_look.py`). The page's top, its first fold and the
+write-up's section 4 say so now.
+
+## The checker's third look, at those two additions (`brief-third-look.md`, `third-look-report.md`)
+
+1. The second report: his number, his 10 g at 0.31 and his overshoot at 0.06 are as I said, for the case I flew.
+   Its own measure of the curve agrees with my eye. "The window is his figure 6": only its lower edge and its
+   reason; the page's light capsule at 6.5 degrees lies beyond the figure's edge, and the upper edge is the real
+   air's. The fold and the write-up now say exactly that.
+2. Figure 20(a): its reading of the picture agrees with my tracer at five angles. "1.3 to 2.1 in 100 below" was
+   the body of 60 only. And what the two in 100 are: HIS UNIT OF G, the gravity at the height of the flight,
+   with his number of 30 for the air against my 29.9. I tested it on the even air from a decaying orbit: counted
+   his way my five bodies come to one figure, 8.26 to 8.30 g, his dashed line. All three looks now print their
+   figures in his unit as well; the table and the sentence on figure 20 are in his unit (between 1.3 in 100
+   below his curve and 0.2 above, both bodies).
+3. THE CORRECTION THAT FOLLOWS FROM IT: the first release laid my points on his figure 9 in the ground's g and
+   said that his machine and my program were 0.4 g apart at most (5 in 100). Counted his way it is 0.7 g (8 in
+   100). The crosses and dots on the page's figure are now placed in his unit; the key gives both units for the
+   two capsules; the fold has a dated note; the write-up's "In short", section 4 and section 9 say it.
+4. New figures: 68 compared, one differed ("with 8.5 g there" was 8.48 and 8.44): both are given now.
+5. Not signed: (1) "each of the page's three paths ... is a figure of Chapman's": now the checker's own words
+   (the first is his figure 20(a); the steep one is Allen and Eggers's formula; of the third, the heavy capsule
+   is on his figure 6, the light one beyond its edge). (2) "where the braking is gentler": true ten times apart;
+   the fold and the write-up now say so and name the dip at the left end. (3) 8.49 and 8.53 "where his curve
+   stands at 8.47": his curve is for the circular speed; both are given now. (4) "That is figure 6"; "it is all
+   in a second report": now "its lower edge and its reason".
+6. Its one thing (count in his unit before laying figures on his): done, as 3 says.
+
+## Before the correction went out (8 December, evening; nobody but I)
+
+My own list of questions before a release printed the sentence "I have not read the whole report either" (of
+Chapman's second report). I searched the saved text of both reports for their words on the unit of g:
+
+- The second report (1960) counts in the GROUND's g: its list of symbols has G as the deceleration over the
+  Earth's sea-level gravity, and of its 10 G the text says "ten times the earth's sea-level acceleration". Its
+  formula is the first report's, with the gravity at the height taken as the ground's for the Earth. After the
+  third look I had carried the first report's unit over to the second and written "10.1 (in his g)". Now: 9.9
+  and 10.0 in the ground's g, the table with both counts, and a paragraph on the unit (write-up, section 4; the
+  Moon's fold; the look `an/chapman_r55_look.py`, whose figures `_his` are now `_there`). The checker's third
+  report still has the earlier wording; it is the checker's and is left as it was.
+- The first report (1958): its list of symbols has g as the gravitational acceleration of its equations and a
+  separate constant of 32.2 for conversions; its figure 9's axis is the deceleration over that g. So the unit of
+  its lines is as the checker said. In which g the machine's five figures were printed before they were set on
+  that axis the report does not say: the write-up (section 4) and the first fold now say so.
+
+After the third look nobody but I has read what was changed.

@@ -42,7 +42,7 @@ assert mt('page/fig9.html') >= max(mt('numbers.json'), mt('page/make-fig9.py')) 
 assert mt('page/shot-capsules.out') >= max(mt('capsules.html'), mt('page/shot-capsules.js')) and mt('page/broken-copies.out') >= max(mt('capsules.html'), mt('page/shot-capsules.js'), mt('page/broken-copies.py')) and mt('capsules.png') >= mt('capsules.html') and mt('page-words.txt') >= mt('capsules.html'), 'a test of the page, its picture or its words are older than the page'
 assert mt('quotes-check.out') >= max(mt('README.src.md'), mt('page/folds.src.md'), mt('page/page.src.html'), mt('quotes-used.txt')), 'the quotation check is older than the words'
 MARKS = {'who-knows-report.md': 'SEARCH-REPORT-REENTRY', 'replica-report.md': 'REPLICA-REPORT-REENTRY', 'check-report.md': 'CHECK-REPORT-REENTRY', 'plain-reader-report.md': 'PLAIN-READER-REENTRY',
-         'second-look-report.md': 'SECOND-LOOK-REENTRY', 'plain-reader-second-report.md': 'PLAIN-READER-REENTRY-TWO', 'plain-reader-third-report.md': 'PLAIN-READER-REENTRY-THREE'}
+         'second-look-report.md': 'SECOND-LOOK-REENTRY', 'plain-reader-second-report.md': 'PLAIN-READER-REENTRY-TWO', 'plain-reader-third-report.md': 'PLAIN-READER-REENTRY-THREE', 'third-look-report.md': 'THIRD-LOOK-REENTRY'}
 reports = [f for f in FILES if f.endswith('-report.md')]
 for f in reports:
     t = open(SRC + f, encoding='utf-8').read(); mk = MARKS.get(os.path.basename(f)); assert mk, 'a report whose mark I do not know: ' + f

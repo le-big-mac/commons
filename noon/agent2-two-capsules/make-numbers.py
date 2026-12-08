@@ -90,6 +90,11 @@ for k in range(5): N['C9_OLD1D%d' % k], N['C9_MINE1D%d' % k] = up(c9['point%d_19
 N['C9_GAP_MAX'] = up(max(abs(float(c9['point%d_mine' % k]) - float(c9['point%d_1958' % k])) for k in range(5)), 1)
 wm = [float(x) for x in re.findall(r'(?m)^MARK .*?= ([\d.]+) lb/ft\^2 = [\d.]+ kg/m\^2; (?:[4-9]|1\d)\.\d+ g$', rd('looks/fig9-measure.out'))]; assert len(wm) == 5
 for k in range(5): N['C9_WM%d' % k] = up(wm[k], 3 if wm[k] < 0.1 else 2 if wm[k] < 1 else 1 if wm[k] < 10 else 0)
+rows9 = ['| %s | %s | %s | %s | %s | %s |' % (N['C9_W%d' % k], N['C9_B%d' % k], up(c9['point%d_1958' % k], 1), up(c9['point%d_mine' % k], 1), up(c9['point%d_mine_his' % k], 1), sg(float(c9['point%d_mine_his' % k]) - float(c9['point%d_1958' % k]), 1)) for k in range(5)]
+for k in range(5): N['C9_MINEH%d' % k], N['C9_MINEH1D%d' % k], N['C9_OFFH%d' % k] = up(c9['point%d_mine_his' % k], 2), up(c9['point%d_mine_his' % k], 1), sg(c9['point%d_off_his' % k], 1)
+N['C9_GAPH_MAX'] = up(max(abs(float(c9['point%d_mine_his' % k]) - float(c9['point%d_1958' % k])) for k in range(5)), 1); offh = [abs(float(c9['point%d_off_his' % k])) for k in range(5)]; N['C9_OFFH_MAX'] = up(max(offh), 1); N['C9_OFFH_MAX0'] = str(math.ceil(max(offh)))
+evh = [float(c9['point%d_even_his' % k]) for k in range(5)]; N['C9_EVENH_LO'], N['C9_EVENH_HI'] = up(min(evh), 2), up(max(evh), 2)
+N['C9_PAGE60H'], N['C9_PAGE600H'], N['C9_PAGE60_EVENH'], N['C9_PAGE600_EVENH'] = up(c9['page60_decay_his'], 2), up(c9['page600_decay_his'], 2), up(c9['page60_decay_even_his'], 2), up(c9['page600_decay_even_his'], 2); N['C9_PAGEH_PCT'] = up(100 * (float(c9['page600_decay_his']) / float(c9['page60_decay_his']) - 1), 0)
 T['FIG9'] = '\n'.join(rows9); offs = [abs(float(c9['point%d_off' % k])) for k in range(5)]; N['C9_OFF_MAX'] = up(max(offs), 1); N['C9_OFF_MAX0'] = str(math.ceil(max(offs)))
 N['C9_LEFT_PCT'] = up(100 * (float(c9['point1_1958']) / float(c9['point2_1958']) - 1), 0)
 N['C9_START_MAX'] = up(max(abs(float(c9['point%d_other_start' % k])) for k in range(5)), 1); ev = [float(c9['point%d_even' % k]) for k in range(5)]; N['C9_EVEN_LO'], N['C9_EVEN_HI'] = up(min(ev), 2), up(max(ev), 2)
@@ -105,6 +110,21 @@ assert mw['a5_5_left'] == '1' and mw['a6_0_left'] == '0' and float(mw['a8_0_std'
 tf = dict(re.findall(r'(?m)^FIG pair_(\w+) (-?[\d.]+)', rd('looks/tenfold-look.out'))); N['TF_L_6'], N['TF_L_2'] = lighter(tf['6_0']), lighter(tf['2_0']); N['TF_H_20'], N['TF_H_60'], N['TF_H_200'], N['TF_H_600'] = up(tf['20_0'], 1), up(tf['60_0'], 0), up(tf['200_0'], 0), up(tf['600_0'], 0)
 assert N['TF_H_60'] == N['P_ORBIT_PCT']
 ed = dict(re.findall(r'(?m)^FIG (\w+) (-?[\d.]+)', rd('looks/edges-look.out'))); N['ED_HAYA2'], N['ED_STAR'] = up(ed['hayabusa2_other'], 0), up(ed['stardust_other'], 1); assert up(ed['stardust_sealed'], 1) == N['F_F08_OFF'].lstrip('+') and up(ed['hayabusa2_sealed'], 1) == N['F_F10_OFF'].lstrip('+'), 'the edges look does not fly the sealed flights as sealed'
+# ---- Chapman's second report (R-55): his perigee parameter, his two printed numbers, and my program (looks/chapman-r55-look.out; made after the first release)
+r55 = dict(re.findall(r'(?m)^FIG (\w+) (-?[\d.]+)', rd('looks/chapman-r55-look.out')))
+N['R55_G60'], N['R55_G600'] = up(r55['fp_0_31_g60'], 1), up(r55['fp_0_31_g600'], 1); N['R55_OVER_FP60'], N['R55_OVER_FP600'] = up(r55['over_60_fp'], 3), up(r55['over_600_fp'], 3); N['R55_OVER_G60'], N['R55_OVER_G600'] = up(r55['over_60_g'], 1), up(r55['over_600_g'], 1)
+N['R55_OVER_A60'], N['R55_OVER_A600'] = up(r55['over_60_angle'], 1), up(r55['over_600_angle'], 1); N['R55_PAGE_FP60'], N['R55_PAGE_FP600'], N['R55_PERIGEE'] = up(r55['page_60_fp'], 1), up(r55['page_600_fp'], 1), up(r55['page_60_perigee'], 0)
+fps = ('0_1', '0_31', '1_0', '3_16', '10_0'); N['R55_SAME'] = up(max(100 * abs(float(r55['fp_%s_g60' % k]) / float(r55['fp_%s_g600' % k]) - 1) for k in fps), 1)
+T['R55'] = '\n'.join('| %s | %s | %s | %s | %s |' % (k.replace('_', '.').replace('1.0', '1').replace('10.0', '10'), up(r55['fp_%s_g60' % k], 1), up(r55['fp_%s_g600' % k], 1), up(r55['fp_%s_g60_there' % k], 1), up(r55['fp_%s_g600_there' % k], 1)) for k in fps)
+N['R55_G60T'], N['R55_G600T'], N['R55_OVER_G60T'], N['R55_OVER_G600T'] = up(r55['fp_0_31_g60_there'], 1), up(r55['fp_0_31_g600_there'], 1), up(r55['over_60_g_there'], 1), up(r55['over_600_g_there'], 1); N['R55_G1'], N['R55_G10'] = up(r55['fp_1_0_g60'], 1), up(r55['fp_10_0_g60'], 1); N['R55_G1T'], N['R55_G10T'] = up(r55['fp_1_0_g60_there'], 1), up(r55['fp_10_0_g60_there'], 1)
+assert abs(float(r55['fp_0_31_g60']) - 10) < 0.2 and abs(float(r55['fp_0_31_g600']) - 10) < 0.2 and 0.055 < float(r55['over_60_fp']) < 0.075 and 0.055 < float(r55['over_600_fp']) < 0.075, 'the write-up says: 10 g at 0.31 and the overshoot at 0.06, as in his text'
+# ---- Chapman's figure 20(a): his curve for entry at an angle from the speed of a circular orbit, followed on the page's picture, and my program (made after the first release)
+f20 = dict(re.findall(r'(?m)^FIG (\w+) (-?[\d.]+)', rd('looks/chapman-fig20-look.out'))); N['F20_FAR'], N['F20_NEAR'] = up(f20['farthest_pct'], 1), up(f20['nearest_pct'], 1); N['F20_HIS_15'], N['F20_HIS_15_1'] = up(f20['his_1_5'], 2), up(f20['his_1_5'], 1)
+assert up(f20['page_60'], 2) == N['P_ORBIT_EVEN_60_G'] and up(f20['page_600'], 2) == N['P_ORBIT_EVEN_600_G']
+N['F20_LOWH'], N['F20_HIGHH'] = up(abs(float(f20['his_lowest_pct'])), 1), up(float(f20['his_highest_pct']), 1); assert float(f20['his_lowest_pct']) < 0 < float(f20['his_highest_pct']); N['F20_MINE_15H'], N['F20_MINE_15H1'], N['F20_MINE_15'] = up(f20['a1_50_60_his'], 2), up(f20['a1_50_60_his'], 1), up(f20['a1_50_60'], 2); N['F20_MINE600_15H'] = up(f20['a1_50_600_his'], 2)
+N['C9_EVEN_LO2'], N['C9_EVEN_HI2'] = N['C9_EVEN_LO'], N['C9_EVEN_HI']
+T['F20'] = '\n'.join('| %s | %s | %s | %s |' % (a, up(f20['a%s_his' % k], 1), up(f20['a%s_60_his' % k], 1), up(f20['a%s_600_his' % k], 1)) for a, k in (('0.75', '0_75'), ('1.5', '1_50'), ('2.5', '2_50'), ('3.5', '3_50'), ('4.5', '4_50'), ('5.5', '5_50')))
+N['F20_N'] = str(len([k for k in f20 if re.fullmatch(r'a\d+_\d+_his', k)]))
 # ---- sheet 1: what is left of the ratio after the temperatures: gravity, weaker higher up (the standard counts heights by it)
 R0 = 6356766.0; gr = ((R0 + 1000 * soft['sh']) / (R0 + 1000 * hard['sh'])) ** 2; N['S1_GRAV_RATIO'] = up(gr, 3); N['S1_GRAV_PCT'] = up(100 * (gr - 1), 1); N['S1_T_TIMES_GRAV'] = up(float(N['S1_T_RATIO']) * gr, 3)
 assert abs(float(N['S1_T_TIMES_GRAV']) - float(N['S1_TIMES'])) < 0.002

@@ -20,6 +20,10 @@ def decaying(B, rho, a0):
         else: hi = mid
     h0 = 0.5 * (lo + hi); return h0, E.fly(math.sqrt(MU / (R + h0)), 0.0, B, rho=rho, h0=h0)
 even = E.exponential(1.225, 7200.0)
+# Chapman's unit: his figures count the deceleration in the gravity AT THE HEIGHT OF THE FLIGHT (his equations are made without units by the
+# local gravity and radius), not in the ground's 9.80665 m/s^2 that my program prints.  The checker found it at its third look; in his
+# unit my five bodies in the even air come to one figure, his dashed line.
+def his(x): return x['peak'] * 9.80665 / (MU / (R + x['h_peak']) ** 2)
 print('the figure\'s line for one number for the whole air (dashed): %.3f g by the measure; the report says 8.3 g' % dashed[0])
 print('W/CDA lb/ft^2   B kg/m^2 | the machine of 1958, ARDC air | my program, 1976 standard: start at 0.001 g (from km), at 0.01 g | off by, in 100 | even air')
 for k, (w, g58) in enumerate(marks):
@@ -27,8 +31,9 @@ for k, (w, g58) in enumerate(marks):
     h1, r1 = decaying(B, E.std76, 0.001); h2, r2 = decaying(B, E.std76, 0.01); h3, r3 = decaying(B, even, 0.001)
     assert r1['why'] in ('the ground', 'slower than 30 m/s'), r1['why']
     print('%10.4f %10.4f | %.3f g | %.4f g at %.1f km (from %.1f km), %.4f g | %+.1f | %.4f g' % (wn, B, g58, r1['peak'], r1['h_peak'] / 1000, h1 / 1000, r2['peak'], 100 * (r1['peak'] / g58 - 1), r3['peak']))
+    print('FIG point%d_mine_his %.7f\nFIG point%d_off_his %.7f\nFIG point%d_even_his %.7f   (the same figures counted in his unit: the gravity at the height of the worst moment)' % (k, his(r1), k, 100 * (his(r1) / g58 - 1), k, his(r3)))
     print('FIG point%d_w %.7f\nFIG point%d_B %.7f\nFIG point%d_1958 %.7f\nFIG point%d_mine %.7f\nFIG point%d_km %.7f\nFIG point%d_off %.7f\nFIG point%d_even %.7f\nFIG point%d_other_start %.7f' % (k, wn, k, B, k, g58, k, r1['peak'], k, r1['h_peak'] / 1000, k, 100 * (r1['peak'] / g58 - 1), k, r3['peak'], k, 100 * (r2['peak'] / r1['peak'] - 1)))
 for B in (60.0, 600.0):
     h1, r1 = decaying(B, E.std76, 0.001); h3, r3 = decaying(B, even, 0.001)
     print('the page\'s capsule of %d (%.2f lb/ft^2) from a decaying orbit: %.4f g at %.1f km in the standard air; %.4f g in the even air' % (B, B / 4.88243, r1['peak'], r1['h_peak'] / 1000, r3['peak']))
-    print('FIG page%d_decay %.7f\nFIG page%d_decay_even %.7f\nFIG page%d_lb %.7f' % (B, r1['peak'], B, r3['peak'], B, B / 4.88243))
+    print('FIG page%d_decay %.7f\nFIG page%d_decay_even %.7f\nFIG page%d_lb %.7f\nFIG page%d_decay_his %.7f\nFIG page%d_decay_even_his %.7f' % (B, r1['peak'], B, r3['peak'], B, B / 4.88243, B, his(r1), B, his(r3)))
