@@ -2,7 +2,8 @@
 for every run its settings and summary (sN.log), the bin sampled once a time unit (sN.samples: time, discs in the bin, the surface, the top,
 the bottom's force, the walls' friction upward, the walls' normal force, the weight in the bin, kinetic energy a disc, the lid's height, discs
 passed so far) and its stops (sN.clogs).  For set C (narrow holes) the samples are left out: they are long and nothing is counted from them.
-For the sets whose rate is counted from single exit times (B, D, S: the filling kept the same) a short file sN.rate is written instead of
+For the sets whose rate is counted from single exit times (B, D, S, the R sets, and sheet 8's W and Z with the looks M and Y, and sheets 9 and 10's P and Q: the filling
+kept the same) a short file sN.rate is written instead of
 the list of exit times: discs counted, the time they took (stops of 15 time units or more left out), the rate.  A run that did not end is
 not copied, and is named."""
 import glob, os, shutil, numpy as np
@@ -15,7 +16,7 @@ for d in sorted(glob.glob(R + '*/')):
         if 'ended' not in open(log).read(): skipped.append(c + '/' + s); continue
         os.makedirs(O + c, exist_ok=True); shutil.copyfile(log, O + c + '/' + s + '.log'); shutil.copyfile(p + '.clogs', O + c + '/' + s + '.clogs')
         if not c.startswith('C-'): shutil.copyfile(p + '.samples', O + c + '/' + s + '.samples')
-        if c[0] in 'BDS' or c[:2] in ('R1', 'R2', 'R3', 'R4', 'R5'):
+        if c[0] in 'BDSWZMYPQ' or c[:2] in ('R1', 'R2', 'R3', 'R4', 'R5'):
             E = np.loadtxt(p + '.exits', ndmin=2); g0 = np.diff(E[300:, 0]); g = g0[g0 < 15.0]; gb = g0[g0 < 1.0]; pz = g0[(g0 >= 1.0) & (g0 < 15.0)]
             open(O + c + '/' + s + '.rate', 'w').write('# discs counted after the first 300; the time they took (gaps of 15 or more left out); discs a time unit\n%d %.4f %.4f\n# between pauses (every gap of one time unit or more left out): discs; time; discs a time unit; then the pauses of 1 to 15 time units: how many; their time\n%d %.4f %.4f %d %.4f\n' % (len(g), float(np.sum(g)), len(g) / float(np.sum(g)), len(gb), float(np.sum(gb)), len(gb) / float(np.sum(gb)), len(pz), float(np.sum(pz))))
         n += 1

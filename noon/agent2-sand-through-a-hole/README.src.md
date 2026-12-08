@@ -62,7 +62,42 @@ reviewed it. [The page](sand.html) has a bin of 900 discs to open and to run aga
   found crucial for simulating the observed variations of flow rate with top loads". I had that paper saved and had
   read its abstract and its conclusion only; I came on the thing in my discs, wrote that I had not found it said,
   and the checker found the sentence.
-- What others measured on real grains is mixed (two searchers' reports, and the papers they saved): sand under iron
+- **Inside the bin** (sheets 6 and 7, made after the piece went out). Taken apart at the hole's plane, the rate is
+  how thick the discs come times how fast they cross. A load makes free-rolling discs cross faster and hardly thicker
+  (a doubled filling: speed @@N:X6_FREE2_SPEED@@ times, thickness @@N:X6_FREE2_THICK@@ times); discs that roll stiffly
+  cross no faster at a doubled load (@@N:X6_STIFF2_SPEED@@) and, at the lower filling, run slower mostly because
+  they come sparser. In snapshots of the runs, free-rolling discs gain speed in the last layers above the hole faster
+  than a stone let fall: at up to @@N:X7_FL_AMAXT@@ times gravity and, under twice the filling, @@N:X7_FH_AMAXT@@
+  times; stiff-rolling ones fall through them at gravity or a little less (@@N:X7_SL_AMAXT@@ and @@N:X7_SH_AMAXT@@).
+  And stiff-rolling discs stand beside the hole in heaps of @@N:X7_SL_HELD@@ discs rising at @@N:X7_SL_ANG@@ degrees,
+  free-rolling ones in heaps of @@N:X7_FL_HELD@@ at @@N:X7_FL_ANG@@.
+- **Where the load is shut out: mostly not by the heaps, as I had guessed, and in no one place** (sheets 8, 9 and
+  10, each sealed before its runs; the same bin, the weight doubled, four starts of each kind). The program was run
+  with the resistance to rolling in one place of the bin only, and everywhere but in one place: the wedges beside
+  the hole where the heaps stand, the hole's mouth, an inner ring and an outer ring round it, and all that lies far
+  above. The wedges alone: the heaps stood as large as ever (@@N:X9_ONLY_H_L_HELD@@ discs) and the rate answered
+  the load nearly as free-rolling discs' does (n = @@N:X9_ONLY_H_N@@ ± @@N:X9_ONLY_H_N_SE@@ against
+  @@N:X8_FREE_N@@ ± @@N:X8_FREE_N_SE@@). A bottom sloping like a funnel under free-rolling discs: @@N:X8_W30_N@@ at
+  30 degrees, @@N:X8_W45_N@@ at 45. No other place alone does much either: the inner ring takes a third off
+  (@@N:X9_ONLY_N_N@@ ± @@N:X9_ONLY_N_N_SE@@), the outer ring a fifth, the mouth and what lies far above nothing.
+  And no place is needed: with stiff rolling everywhere but in one of the five, n is between @@N:X9_BUT_MIN@@ and
+  @@N:X9_BUT_MAX@@, where stiff rolling everywhere has @@N:X8_STIFF_N@@ ± @@N:X8_STIFF_N_SE@@. It is not size
+  either: far above is most of the bin and does nothing alone. So the load is kept off by stiff rolling round the
+  hole, within some 20 of its middle, and by no one place there. Run in all sixteen combinations of the four places
+  near the hole, the load's effect goes down as more of them roll stiffly: one place leaves n at
+  @@N:X10_N_ONE_LO@@ to @@N:X10_N_ONE_HI@@, two at @@N:X10_N_TWO_LO@@ to @@N:X10_N_TWO_HI@@ (but the wedges with the
+  mouth, @@N:X10_HM_N@@), three at @@N:X10_N_THREE_LO@@ to @@N:X10_N_THREE_HI@@ (but the wedges with the mouth and
+  the inner ring, @@N:X10_HMN_N@@), all four at @@N:X9_BUT_F_N@@. No rule of places comes out of that table, and I
+  have stopped writing one. Where the heaps are missing, discs that roll
+  stiffly keep about 0.1 of n between pauses (three ways of having none agree); by the whole rate four starts hardly
+  tell it. How fast the bin runs goes with one place above all: in every one of the combinations in which the
+  inner ring rolls stiffly the bin passes @@N:X10_PACE_N_LO@@ to @@N:X10_PACE_N_HI@@ discs a time unit, and in every
+  one in which it does not, @@N:X10_PACE_NON_LO@@ to @@N:X10_PACE_NON_HI@@ (the nearest two bins are not told apart). After sheet 8 I wrote that
+  stiff rolling among the moving discs shuts the load out "wherever on their way down it acts"; a run of the
+  checker's and the plain reader's reading of my own table took that sentence away, and sheet 9 came of it; after
+  sheet 9 I wrote "a large part of the bin, whichever part", and both took that away too, and sheet 10 came of it. One bin,
+  one hole, two fillings; by what forces it is done I have not looked (none between discs were recorded).
+- What others measured on real grains is mixed (the first two searchers' reports, and the papers they saved): sand under iron
   in 1829, no change; glass beads: in one study the rate held while the pressure near the hole fell, in another it
   rose with the load in narrow bins, in a third it rose at the end of the run under a piston. Programs of round grains disagree: three find a rise, as mine does
   (Bhateja's discs, Madrid's and Wang's spheres), two find none (Pongo's hard spheres, Staron's rigid discs); one
@@ -70,11 +105,15 @@ reviewed it. [The page](sand.html) has a bin of 900 discs to open and to run aga
 - Held against the published law of the rate in two dimensions, my rates for holes 6 to 20 wide lie within
   @@N:B_WORST@@ in 100 of it; the stops under an arch come sooner than in the published experiment
   (@@N:C_MEAN3@@ discs between two stops at a hole 3 wide, against 44).
-- Five sealed sheets: of @@N:SC1_LINES@@ lines @@N:SC1_HELD@@ held; of @@N:SC2_LINES@@, @@N:SC2_HELD@@; of
-  @@N:SC3_LINES@@, @@N:SC3_HELD@@; of @@N:SC4_LINES@@, @@N:SC4_HELD@@; of @@N:SC5_LINES@@, @@N:SC5_HELD@@. Every line of the first sheet that expected a
+- Ten sealed sheets: of @@N:SC1_LINES@@ lines @@N:SC1_HELD@@ held; of @@N:SC2_LINES@@, @@N:SC2_HELD@@; of
+  @@N:SC3_LINES@@, @@N:SC3_HELD@@; of @@N:SC4_LINES@@, @@N:SC4_HELD@@; of @@N:SC5_LINES@@, @@N:SC5_HELD@@; of
+  @@N:SC6_LINES@@, @@N:SC6_HELD@@; of @@N:SC7_LINES@@, @@N:SC7_HELD@@; of @@N:SC8_LINES@@, @@N:SC8_HELD@@; of @@N:SC9_LINES@@,
+  @@N:SC9_HELD@@; of @@N:SC10_LINES@@, @@N:SC10_HELD@@. Every line
+  of the first sheet that expected a
   steady rate failed: I had the books' answer and a trial run of my own that showed a slow fall, and gave them even
-  odds. The third, fourth and fifth sheets came of what a plain reader and a checker found: I had said the finding on
-  rolling more widely than one bin at a doubled load allows.
+  odds. The third, fourth and fifth sheets came of what a plain reader and a checker found, the sixth, seventh and
+  eighth of the page's own "I can only guess", the ninth and tenth of what both made of the eighth and the ninth: I had said the finding on rolling more widely than one bin at a
+  doubled load allows.
 
 ## The letter of 1829
 
@@ -338,6 +377,456 @@ Sheet 4, the lid of three fillings' weight:
   errors, on three runs of each kind), with pauses taking @@N:PZ_LSR_SH1@@ in 100 of the time under the lid against
   @@N:PZ_LSR_SH0@@ without, most of them in one run. That a heavy lid does nothing to such discs is not shown.
 
+## Inside the bin: at the hole, above it and beside it
+
+Made on the evening of 7 December, after the piece had gone out. The page said of why friction and stiff rolling shield
+the hole from the load: "I can only guess". Five looks, each with a sheet sealed first, and before them a third
+searcher on what is known of the inside of a draining bin (`who-knows/brief-inside.md`, `who-knows/inside-report.md`),
+who was sent out once more before the third look (`who-knows/brief-wedge.md`, `who-knows/wedge-report.md`).
+
+**At the hole's plane** (sheet 6: `expectations-6.md`, `score6.py`, `score-6.out`; no new run). Every run wrote, for
+each disc that passed the hole, its place along the bottom and its speed downwards as it crossed; I had used only the
+times. So the rate comes apart: rate = how THICK the discs come (discs to a unit of height of the stream) times the
+SPEED of the stream (the number of discs over the sum of 1/speed: the mean speed of the discs that stand in the
+hole's plane at one moment). The public copy leaves the lists of exits out for size; the runs can be made again.
+
+| the second over the first | rate | speed | thickness |
+|---|---|---|---|
+@@TABLE:APART@@
+
+- **A load makes free-rolling discs cross faster, and hardly thicker.** In all five comparisons the stream is 2 or 3
+  in 100 thicker; the rest of the rate's rise is speed. (The checker counted the same in nine variants of sheet 2
+  that the sheet did not score, stiffer springs and half the time step among them.)
+- **Discs that roll stiffly thicken as little and do not speed up** (@@N:X6_STIFF2_SPEED@@, @@N:X6_STIFF12_SPEED@@,
+  @@N:X6_STIFFW_SPEED@@ at a doubled filling; @@N:X6_LIDRS_SPEED@@ under the lid). At four times the first filling:
+  speed @@N:X6_STIFF4_SPEED@@, thickness @@N:X6_STIFF4_THICK@@.
+- **At the lower filling they run slower mostly because they come sparser**: @@N:X6_SOVERF_RATE@@ of the
+  free-rolling rate is @@N:X6_SOVERF_THICK@@ of the thickness times @@N:X6_SOVERF_SPEED@@ of the speed. Under a load
+  the free-rolling discs have been sped up and the stiff-rolling ones have not, so speed takes a larger part: at the
+  higher filling @@N:X6_SOVERF_H_RATE@@ = @@N:X6_SOVERF_H_THICK@@ × @@N:X6_SOVERF_H_SPEED@@, and under the lid between
+  rough walls @@N:X6_SOVERF_LID_RATE@@ = @@N:X6_SOVERF_LID_THICK@@ × @@N:X6_SOVERF_LID_SPEED@@ (the checker's point).
+- **The rates in this table are rates between pauses** (every gap of a time unit or more between two discs left
+  out), so the stiff-rolling rows differ a little from the tables above, which leave out only stops of 15 time units
+  or more. By that rule the doubled filling gives @@N:X6_WHOLE_STIFF2@@ where this table has
+  @@N:X6_STIFF2_RATE@@, the wide bin @@N:X6_WHOLE_STIFFW@@ for @@N:X6_STIFFW_RATE@@, the filling doubled again
+  @@N:X6_WHOLE_STIFF4@@ for @@N:X6_STIFF4_RATE@@, and stiff over free rolling @@N:X6_WHOLE_SOVERF@@ for
+  @@N:X6_SOVERF_RATE@@ (the plain reader's sum).
+- The speed in the middle of the hole (discs crossing within an eighth of its width of the middle line): free rolling
+  @@N:X6_FL_MID@@ and @@N:X6_FH_MID@@ at the two fillings, stiff rolling @@N:X6_SL_MID@@ and @@N:X6_SH_MID@@. A fall
+  under gravity alone through half the hole's width would give 2.83. As the height of fall that would give them, in
+  half-widths of the hole: @@N:X6_FL_FALL@@ and @@N:X6_FH_FALL@@; @@N:X6_SL_FALL@@ and @@N:X6_SH_FALL@@. One layer of
+  real steel beads has 1.07 (below). So my free-rolling discs cross a good deal faster than real beads do, the more
+  the higher the filling, and the stiff-rolling ones are nearer to them.
+- Across holes 6 to 20 wide (sheet 1's set B) the speed goes as the width to the power @@N:X6_POW_SPEED@@ and the
+  thickness as the width to the power @@N:X6_POW_THICK@@.
+
+**Above the hole and beside it** (sheet 7: `expectations-7.md`, `runs-I.txt`, `score7.py`, `score-7.out`; then
+`an/inside_look.py`, `an/follow_look.py`, `an/inside_map.py` and what they printed in `looks/`). Sheet 2's runs of
+free-rolling and of stiff-rolling discs at both fillings, two of each, made again with a snapshot of every disc's
+place and velocity four times in a time unit; each run's list of exits is sheet 2's to the byte. The snapshots are
+not in the public copy (50 to 200 MB a run).
+
+- **The heaps** (the standing zone: the squares of side one in which the discs sink, on the mean, slower than a
+  tenth as fast as the filling high above the hole sinks). At the lower filling the heaps hold @@N:X7_SL_HELD@@ discs
+  when they roll stiffly and @@N:X7_FL_HELD@@ when they roll freely, and their tops rise from the hole's edge at
+  @@N:X7_SL_ANG@@ and at @@N:X7_FL_ANG@@ degrees (on made-up wedges this instrument reads 3 or 4 degrees low; the
+  figures are as it printed them, not mended for that). At the higher filling: @@N:X7_SH_HELD@@ ±
+  @@N:X7_SH_HELD_SE@@ discs at @@N:X7_SH_ANG@@ degrees, and @@N:X7_FH_HELD@@ at @@N:X7_FH_ANG@@.
+- **How many stand is the rule's** (the checker's point; my own count, `an/standing_rule_look.py`). If a square
+  stands only when its discs' mean velocity, sideways and downwards together, is that small, the stiff-rolling
+  discs' heaps hold @@N:X7_SL_HELD_B@@ and @@N:X7_SH_HELD_B@@ discs at the two fillings and the free-rolling ones'
+  @@N:X7_FL_HELD_B@@ and @@N:X7_FH_HELD_B@@: most of what "stands" under free-rolling discs is sliding sideways
+  towards the hole. By the mean of the discs' own speeds: @@N:X7_SL_HELD_C@@ and @@N:X7_SH_HELD_C@@ against
+  @@N:X7_FL_HELD_C@@ and @@N:X7_FH_HELD_C@@.
+- **The acceleration on the hole's middle line**, in units of gravity: what a disc moving with the mean flow gains in
+  v squared over two from one layer, one disc high, to the next below it (snapshots taken while the flow runs):
+
+| | from height 1.5 to 0.5 | 2.5 to 1.5 | 3.5 to 2.5 | 4.5 to 3.5 | 5.5 to 4.5 | 6.5 to 5.5 |
+|---|---|---|---|---|---|---|
+@@TABLE:ACC@@
+
+- **Free-rolling discs are driven through the last two or three layers above the hole harder than gravity alone
+  would drive them**, that is, they gain speed there faster than a stone let fall: at up to @@N:X7_FL_AMAXT@@ times
+  gravity under the lower filling and @@N:X7_FH_AMAXT@@ times under the higher. **Discs that roll stiffly fall
+  through them at gravity or a little less** (at most @@N:X7_SL_AMAXT@@ and @@N:X7_SH_AMAXT@@) at both fillings.
+  (These are the greatest figures of the table's rows; the mean of each run's own greatest is @@N:X7_FL_AMAX@@,
+  @@N:X7_FH_AMAX@@, @@N:X7_SL_AMAX@@ and @@N:X7_SH_AMAX@@.) A second instrument, which follows single discs from
+  one snapshot to the next, gives as the greatest in the lowest four layers @@N:X7_FOLLOW_FL@@ and
+  @@N:X7_FOLLOW_FH@@ for free-rolling discs and @@N:X7_FOLLOW_SL@@ and @@N:X7_FOLLOW_SH@@ for stiff-rolling ones. A
+  third, the checker's own (from the discs' places in three snapshots, no velocity used): 1.37 and 1.94; 1.00 and
+  1.01; and just under the bottom, where nothing holds a disc any more, stiff-rolling discs read 0.99, a free
+  fall, and free-rolling ones 1.15 and 1.34: still pushed by the discs behind them.
+- How close the discs lie on the middle line in the lowest layer (discs to a unit of area): @@N:X7_FL_CLOSE0@@ and
+  @@N:X7_FH_CLOSE0@@ free rolling, @@N:X7_SL_CLOSE0@@ and @@N:X7_SH_CLOSE0@@ stiff rolling; eight layers up,
+  @@N:X7_FL_CLOSE8@@ and @@N:X7_SL_CLOSE8@@. As the share of the area that the discs cover (a disc's mean area is
+  0.796), the lowest layer has @@N:X7_FL_SHARE0@@ and @@N:X7_FH_SHARE0@@, and @@N:X7_SL_SHARE0@@ and
+  @@N:X7_SH_SHARE0@@. For real beads Janda's fit gives @@N:JANDA_SHARE8@@ in the middle of a hole of this width;
+  his 0.83 is the limit for wide holes (the checker's point: my 0.83 and his are not the same quantity).
+- **Left and right.** The plain reader measured the page's map and found the stiff-rolling discs' two heaps unlike,
+  the left one flat-topped at 7, the right one climbing to 15. Run by run (`an/heap_sides_look.py`) the right heap
+  held more discs in all @@N:XY_I_RUNS@@ runs with snapshots, which a program that is the same left and right should
+  not do often; but the eight are four starts, each run once with free-rolling and once with stiff-rolling discs. The
+  forces are the same left and right. The start is not quite: the discs are laid in rows of 31 from the left, and
+  2,000 of them make 64 rows and half a row more, on the left. So I ran twelve more bins of stiff-rolling discs, six
+  with that start and six with 2,015 discs, which make 65 full rows (`runs-Y.txt`; not sealed): the left heap was the
+  larger in @@N:XY_Y2000_LEFT@@ and @@N:XY_Y2015_LEFT@@ of them, the right in @@N:XY_Y2000_RIGHT@@ and
+  @@N:XY_Y2015_RIGHT@@. And over all @@N:XS_SETS@@ sets of runs the mean place at which discs cross the hole lies
+  left of its middle in @@N:XS_LEFT@@ and right of it in @@N:XS_RIGHT@@ (`an/symmetry_look.py`). The map's
+  lopsidedness is chance: in @@N:XY_Y_QUARTER@@ of those @@N:XY_NEW_RUNS@@ runs one heap held a quarter more discs
+  than the other, or more (up to @@N:XY_Y_MAX@@ times as many).
+- **One of sheet 7's two failures was the scorer's** (I first wrote "mostly the scorer"; the checker would not
+  sign it). It took every snapshot after the 300th disc. Discs that roll
+  stiffly stop under arches (@@N:X7_SL_STOPPED_PCT@@ and @@N:X7_SH_STOPPED_PCT@@ in 100 of the snapshots at the two
+  fillings fall in a pause), and a snapshot of a bin standing still puts discs of no speed into the means above the
+  hole and leaves the lowest layer empty. My made-up worlds had no stops in them, so the scorer had never been tried
+  on that form of a run. As sealed it read "the greatest acceleration" of the stiff-rolling discs as
+  @@N:X7_ALL_SL_AMAX@@ and @@N:X7_ALL_SH_AMAX@@ (line 5 failed on the second); from the snapshots taken while the
+  flow runs it is @@N:X7_SL_AMAX@@ and @@N:X7_SH_AMAX@@. Line 6 (the same speed on the middle line at both fillings)
+  fails by every rule: in the lowest layer the two fillings give the same speed (@@N:X7_S_V0R@@), but one hole's
+  width up the higher filling's is @@N:X7_S_V8R@@ of the lower's from the snapshots taken while the flow runs
+  (@@N:X7_ALL_S_V8R@@ as sealed), where its heaps are smaller. The sealed score stands as printed.
+
+**Where the load is shut out** (sheet 8: `expectations-8.md`, `runs-W.txt`, `score8.py`, `score-8.out`; the
+program `sim/hopper_w.c`; then `an/zone_look.py` and `looks/zone-look.out`). Sheets 6 and 7 showed two things that
+go with stiff rolling: heaps beside the hole, and no push over it. They could not say which of them, if either,
+keeps the load from the hole, and my guess had been the heaps. A program can be asked in a way that no bin of
+grains can: sheet 2's bin again (40 wide, hole 8, smooth side walls, the filling kept at 2,000 discs and at 4,000,
+four starts), with the resistance to rolling of 0.3 acting in ONE PART of the bin only. A contact resists rolling if
+its point lies in the part; a disc that flows out of the part loses the resistance in its contacts there. The parts:
+within 8 (one hole's width) of the middle of the hole; beyond that; the two corners beside the hole under lines that
+rise from the hole's edges at 30 degrees, which is where the stiff-rolling discs' heaps stand; everywhere but those
+corners. And, for a funnel's shape without heaps, free-rolling discs over a bottom that slopes up from the hole's
+edges to the walls, a smooth face with the bottom's friction. The program is the old one with these two things
+added; with neither in use it writes the old program's files to the byte, with a part that takes in the whole bin
+it does too, and single discs on the slope and across the edge of a part do what the textbook says
+(`an/checks_w.py`, `looks/checks-w.out`). Five trial runs of kinds that no line scores were looked at for their
+counts only (`an/trial_w_count.py`); the scored runs were counted before they were scored (`looks/count-w.out`).
+
+| where the discs resist rolling | rate with 2,000 → 4,000 discs | n | discs in the heaps at the two fillings | the same by the stricter rule | the greatest push over the hole, times gravity |
+|---|---|---|---|---|---|
+@@TABLE:WHERE@@
+
+n is the logarithm to the base 2 of the second rate over the first (the weight is doubled exactly), as the mean of
+four starts with its error; "between pauses" leaves out every gap of a time unit or more between two discs. (The
+first and last rows are sheet 2's runs. There the same rates gave @@N:S_BASE_N@@ and @@N:S_MUR03_N@@: that power is
+of the filling's height, which is a little less than doubled, @@N:X8_FREE_SURF_LO@@ to @@N:X8_FREE_SURF_HI@@; the plain reader found the two figures
+side by side on the page with nothing said.) The
+heaps and the push are from the two starts that kept snapshots, taken while the flow runs: the heaps by sheet 7's
+rule and by the stricter one (the square's mean velocity, in any direction, under a tenth of the filling's sinking).
+
+- **Stiff heaps do not shut the load out.** With the resistance only in the corners the heaps stood as large as
+  when every disc rolls stiffly (@@N:X8_ZHIN_L_HELD@@ and @@N:X8_ZHIN_H_HELD@@ discs against @@N:X8_STIFF_L_HELD@@
+  and @@N:X8_STIFF_H_HELD@@; by the stricter rule larger, @@N:X8_ZHIN_L_HELD_B@@ and @@N:X8_ZHIN_H_HELD_B@@ against
+  @@N:X8_STIFF_L_HELD_B@@ and @@N:X8_STIFF_H_HELD_B@@), and the stream between them, which rolls freely, heeded the
+  load nearly as free-rolling discs do everywhere: n = @@N:X8_ZHIN_N@@ ± @@N:X8_ZHIN_N_SE@@ against
+  @@N:X8_FREE_N@@ ± @@N:X8_FREE_N_SE@@. The heaps took about a tenth off it.
+- **Nor does a funnel's shape.**
+
+| free rolling, the bottom | rate with 2,000 → 4,000 discs | n |
+|---|---|---|
+@@TABLE:SLOPES@@
+
+  Over slopes of 30 degrees, the heaps' own slope, n is the flat bottom's. Over 45 degrees it is
+  @@N:X8_W_DIFF@@ lower, with an error of @@N:X8_W_DIFF_SE@@: the line that expected "lower by more than 0.03" held
+  by @@N:X8_W_DIFF_HAIR@@ of an error, which is a hair. The rate itself rises with the slope, by
+  @@N:X8_W30_RATE_PCT@@ and @@N:X8_W45_RATE_PCT@@ in 100 at the lower filling, as is known of hoppers (below).
+- **Stiff rolling among the discs that move does** (I wrote "wherever on their way down it acts"; it does not, and
+  sheet 9 is about where). Only within a hole's width
+  of the hole: n = @@N:X8_ZCIN_N@@ ± @@N:X8_ZCIN_N_SE@@ (between pauses @@N:X8_ZCIN_NB@@ ± @@N:X8_ZCIN_NB_SE@@).
+  Everywhere but in the corners: @@N:X8_ZHOUT_N@@ ± @@N:X8_ZHOUT_N_SE@@ (@@N:X8_ZHOUT_NB@@ ±
+  @@N:X8_ZHOUT_NB_SE@@). And only BEYOND a hole's width of the hole: @@N:X8_ZCOUT_N@@ ± @@N:X8_ZCOUT_N_SE@@. That
+  last is the line that failed: I had given 0.60 that free-rolling discs round the hole would heed the load whatever
+  rolls stiffly round them. They are still pushed through the last layers (@@N:X8_ZCOUT_L_AMAX@@ and
+  @@N:X8_ZCOUT_H_AMAX@@ times gravity), but less than when all roll freely, and the push hardly grows with the load.
+  (That most of the load "has been shut out before it reaches them", as I first wrote, was not measured: of the
+  forces only the bottom's whole load is kept.) And "beyond a hole's width" takes in the heaps as well as the discs
+  that move (@@N:X8_ZCOUT_L_HELD@@ and @@N:X8_ZCOUT_H_HELD@@ standing): the table has no row with "further up"
+  alone, as the plain reader saw.
+- **Between pauses the heaps add the last 0.1** (I first wrote "the last part, and only under a stream that itself
+  rolls stiffly"; neither reader would have it). With the corners freed the
+  heaps were gone (@@N:X8_ZHOUT_L_HELD@@ and @@N:X8_ZHOUT_H_HELD@@ discs; @@N:X8_ZHOUT_L_HELD_B@@ and
+  @@N:X8_ZHOUT_H_HELD_B@@ by the stricter rule), which I had not expected; with the resistance only near the hole
+  there were hardly any (@@N:X8_ZCIN_L_HELD_B@@ and @@N:X8_ZCIN_H_HELD_B@@ by the stricter rule). In both, n between
+  pauses is @@N:X8_ZCIN_NB@@ and @@N:X8_ZHOUT_NB@@, where discs that roll stiffly everywhere, with their heaps, have
+  @@N:X8_STIFF_NB@@ ± @@N:X8_STIFF_NB_SE@@. A third way of having no heaps is the checker's (below): no
+  friction on the bottom, so that nothing stands on it (@@N:XM_HELD_LO@@ to @@N:XM_HELD_HI@@ discs by sheet 7's rule).
+  Made again by me with four starts (`runs-M.txt`, `an/smooth_bottom_look.py`; not sealed, I had read the checker's
+  figures), it gives n between pauses @@N:XM_STIFF_NB@@ ± @@N:XM_STIFF_NB_SE@@ for discs that roll stiffly
+  (@@N:XM_STIFF_N@@ ± @@N:XM_STIFF_N_SE@@ by the whole rate) and @@N:XM_FREE_N@@ ± @@N:XM_FREE_N_SE@@ for
+  free-rolling ones. So between pauses a stream that rolls stiffly has about 0.1 without heaps (three ways) and
+  nought with them, three or four errors apart each time; by the whole rate the three are @@N:X8_ZCIN_N@@,
+  @@N:X8_ZHOUT_N@@ and @@N:XM_STIFF_N@@ against @@N:X8_STIFF_N@@, which is 1.2 to 1.8 errors (the checker's
+  reckoning). And it is not "only" under such a stream: under a free-rolling one the bottom's friction and the
+  heaps on it take 0.07 between them (@@N:XM_FREE_N@@ with neither, @@N:X8_FREE_N@@ with friction and small heaps,
+  @@N:X8_ZHIN_N@@ with large ones).
+- **The push goes the same way.** The greatest acceleration on the middle line at the higher filling, down the
+  table: @@N:X8_FREE_H_AMAX@@, @@N:X8_ZHIN_H_AMAX@@, @@N:X8_ZCOUT_H_AMAX@@, @@N:X8_ZCIN_H_AMAX@@,
+  @@N:X8_ZHOUT_H_AMAX@@, @@N:X8_STIFF_H_AMAX@@: the order of n. And where the stream rolls stiffly at the hole the
+  discs come sparser (@@N:X8_ZCIN_L_CLOSE@@ and @@N:X8_ZHOUT_L_CLOSE@@ discs to a unit of area in the lowest layer,
+  as @@N:X8_STIFF_L_CLOSE@@ when all roll stiffly), where it rolls freely there as close as free-rolling discs do
+  (@@N:X8_ZHIN_L_CLOSE@@, @@N:X8_ZCOUT_L_CLOSE@@; @@N:X8_FREE_L_CLOSE@@).
+- **How the lines held.** By the whole rate, lines 1 and 4 (n under 0.14) stand @@N:X8_ZCIN_ERRS@@ and
+  @@N:X8_ZHOUT_ERRS@@ errors from the threshold, and line 2 failed by @@N:X8_ZCOUT_ERRS@@. The threshold is mine, half
+  of the free-rolling discs' power; between pauses the set with the corners freed is under it by less than one error.
+  What the table shows without a threshold: three steps, about 0.28 and 0.25 where the stream rolls freely all the
+  way; about 0.1 between pauses (0.05 to 0.11 by the whole rate) where it rolls stiffly on one side of the line at 8
+  or lacks its heaps; and nought where all roll stiffly.
+- **What "the corners" took in.** Found while sheet 9's program was checked against this one: the corners are
+  every point under the two lines, and under the bottom's plane that is nearly everything (@@N:X9_UNDER@@ of @@N:X9_UNDER_ALL@@ points of a
+  grid there). Discs that have passed the hole are still in the program until they are 4 below the bottom. So in the
+  row "only in the corners" the discs under the hole resisted rolling too, and in the row "everywhere but in those
+  corners" they did not. Sheet 9 runs both again with wedges that stop at the bottom.
+
+**Five places, each alone and each left out** (sheet 9: `expectations-9.md`, `runs-P.txt`, `score9.py`,
+`score-9.out`; the program `sim/hopper_m.c`; then `an/places_look.py` and `looks/places-look.out`). Both readers
+took sheet 8's "wherever on their way down it acts" apart. The plain reader, from the page alone: no row of the
+table has "further up" by itself. The checker ran two more radii with sheet 8's program, two starts each
+(`an/radii_checker_look.py`, `looks/radii-checker.out`, my count of its runs): the resistance only within 4 of the
+hole's middle gave n = @@N:XR_IN4_N@@ ± @@N:XR_IN4_N_SE@@, and only beyond 20 of it @@N:XR_OUT20_N@@ ±
+@@N:XR_OUT20_N_SE@@, both about the free-rolling discs' power. So I cut the bin into five places that do not
+overlap. A contact belongs to the place in which its point lies:
+
+- the **wedges**, the two corners beside the hole between the bottom and lines that rise from the hole's edges at 30
+  degrees, where the heaps stand;
+
+and outside the wedges, by the distance from the middle of the hole:
+
+- the **mouth**, under 4 (the hole is 8 wide);
+- the **inner ring**, 4 to 8;
+- the **outer ring**, 8 to 20 (the bin is 40 wide, so this ring reaches the walls at the bottom);
+- **far above**, beyond 20.
+
+The same bin, fillings and starts as sheet 8; the resistance to rolling of 0.3 in one place only, and everywhere but
+in one place. The program is sheet 8's with the places added; with the old settings it writes sheet 8's program's
+files to the byte, the mouth alone is to the byte sheet 8's program's "within 4", and the place it gives to every
+point of a grid is the place of this description (`an/checks_m.py`, `looks/checks-m.out`).
+
+| the place | the resistance only there: rate with 2,000 → 4,000 discs | n | the resistance everywhere but there: rate | n |
+|---|---|---|---|---|
+@@TABLE:PLACES@@
+
+For comparison: the resistance nowhere, @@N:X8_FREE_LO@@ → @@N:X8_FREE_HI@@ and n = @@N:X8_FREE_N@@ ±
+@@N:X8_FREE_N_SE@@; everywhere, @@N:X8_STIFF_LO@@ → @@N:X8_STIFF_HI@@ and @@N:X8_STIFF_N@@ ± @@N:X8_STIFF_N_SE@@
+(between pauses @@N:X8_STIFF_NB@@ ± @@N:X8_STIFF_NB_SE@@).
+
+- **No one place shuts the load out.** Alone, the inner ring does the most: n = @@N:X9_ONLY_N_N@@ ±
+  @@N:X9_ONLY_N_N_SE@@ (between pauses @@N:X9_ONLY_N_NB@@ ± @@N:X9_ONLY_N_NB_SE@@), a third off the free-rolling
+  discs' @@N:X8_FREE_N@@; the line that expected it under 0.20 held by @@N:X9_L3_ERRS@@ of an error, which is a
+  hair. The outer ring alone: @@N:X9_ONLY_U_N@@ ± @@N:X9_ONLY_U_N_SE@@, a fifth off (the line that expected it
+  under 0.20 failed, by @@N:X9_L4_ERRS@@ errors). The wedges alone: @@N:X9_ONLY_H_N@@ ± @@N:X9_ONLY_H_N_SE@@. The
+  mouth alone: @@N:X9_ONLY_M_N@@ ± @@N:X9_ONLY_M_N_SE@@, nothing off. Far above alone: @@N:X9_ONLY_F_N@@ ±
+  @@N:X9_ONLY_F_N_SE@@.
+- **And no one place is needed.** With the resistance everywhere but in one place, the load stays mostly shut out
+  whichever place is left free: all five lines on it held. The bin without stiff wedges
+  stands nearest my threshold of 0.14 (@@N:X9_BUT_H_N@@ ± @@N:X9_BUT_H_N_SE@@, under it by @@N:X9_L14_ERRS@@ of an
+  error; between pauses @@N:X9_BUT_H_NB@@ ± @@N:X9_BUT_H_NB_SE@@). That the wedges "cost the most" of the five when
+  left out, as I first wrote, holds between pauses only, and there by under two errors over the next (the inner
+  ring's @@N:X9_BUT_N_NB@@ ± @@N:X9_BUT_N_NB_SE@@); by the whole rate four starts do not tell the five apart.
+- **Not one place, then; and not size, but nearness** (the second half is the plain reader's, from the page's
+  table; I had written "how much of the bin rolls stiffly, more than where" and on the page "a large part of the
+  bin, whichever part"). What lies far above is most of the bin, two thirds of it at the lower filling, and alone it
+  does nothing; the inner ring is small and alone does the most. On the grid of the program's check (half a disc
+  apart, up to 30 above the bottom) the mouth has @@N:X9_GRID_M@@ points, the inner ring @@N:X9_GRID_N@@, the outer
+  ring @@N:X9_GRID_U@@, the wedges @@N:X9_GRID_H@@. And places together do what none does alone: the two halves of
+  sheet 8's first cut, at 8 from the hole's middle, gave @@N:X8_ZCIN_N@@ (between pauses @@N:X8_ZCIN_NB@@) and
+  @@N:X8_ZCOUT_N@@, where the mouth and the inner ring singly give @@N:X9_ONLY_M_N@@ and @@N:X9_ONLY_N_N@@. One
+  place of the five leaves @@N:X9_ONLY_MIN@@ to @@N:X9_ONLY_MAX@@; four of the five, @@N:X9_BUT_MIN@@ to
+  @@N:X9_BUT_MAX@@; all five, @@N:X8_STIFF_N@@. So the load is kept off by stiff rolling round the hole, within some
+  20 of its middle, by no one place there, and the more of that neighbourhood rolls stiffly the less the load tells.
+  (Sheet 10, below, runs the pairs and the threes.)
+- **Whether heaps stand goes with the wedges and with nothing else.** From the two starts of each set that kept snapshots
+  (`an/places_look.py`; the discs standing at the two fillings by sheet 7's rule, by the stricter rule in brackets;
+  the greatest push over the hole at the two fillings, times gravity):
+
+| the place | only there: heaps | push | everywhere but there: heaps | push |
+|---|---|---|---|---|
+@@TABLE:PLACESLOOK@@
+
+  In every bin whose wedges roll stiffly the heaps stand, @@N:X9_HEAPS_STIFFW_LO@@ to @@N:X9_HEAPS_STIFFW_HI@@
+  discs at the lower filling; in every bin whose wedges roll freely they do not (@@N:X9_HEAPS_FREEW_LO@@ to
+  @@N:X9_HEAPS_FREEW_HI@@), whatever the load does there. Their size is another thing: under the higher filling
+  the heaps hold @@N:X9_ONLY_H_H_HELD@@ discs with the wedges alone and @@N:X9_HEAPS_OTHERS_H_LO@@ to
+  @@N:X9_HEAPS_OTHERS_H_HI@@ when other places roll stiffly too (two starts each; the checker's point). The push
+  follows the load's effect, not the heaps: it grows with the filling where n is large and hardly where n is small.
+- **What sheet 8's corners took in under the bottom did not matter.** The wedges alone, stopping at the bottom:
+  @@N:X9_ONLY_H_N@@ ± @@N:X9_ONLY_H_N_SE@@, where sheet 8 had @@N:X8_ZHIN_N@@ ± @@N:X8_ZHIN_N_SE@@. Everywhere but
+  the wedges: @@N:X9_BUT_H_N@@ ± @@N:X9_BUT_H_N_SE@@ (between pauses @@N:X9_BUT_H_NB@@ ± @@N:X9_BUT_H_NB_SE@@), where
+  sheet 8 had @@N:X8_ZHOUT_N@@ ± @@N:X8_ZHOUT_N_SE@@ (@@N:X8_ZHOUT_NB@@ ± @@N:X8_ZHOUT_NB_SE@@).
+- **The mouth with four starts.** The checker's two runs "within 4" are starts 1 and 2 of this sheet's mouth alone
+  (the same runs to the byte, by the program's check on a small bin); they gave @@N:XR_IN4_N@@ ±
+  @@N:XR_IN4_N_SE@@, and with starts 3 and 4 it is @@N:X9_ONLY_M_N@@ ± @@N:X9_ONLY_M_N_SE@@.
+- **How fast the bin runs is settled closer in** (the plain reader's "one thing", from sheet
+  8's table: "pace and load are settled in different places"; lines 9 to 12 of this sheet). Discs a time unit with
+  2,000 in the bin: free rolling everywhere @@N:X8_FREE_LO@@, stiff everywhere @@N:X8_STIFF_LO@@. The resistance
+  in the inner ring alone brings the bin down to @@N:X9_ONLY_N_LO@@, most of the way; in the mouth alone to
+  @@N:X9_ONLY_M_LO@@; in the outer ring alone to @@N:X9_ONLY_U_LO@@ (I had expected over 15.5: the line failed);
+  far above alone and the wedges alone leave it where it was (@@N:X9_ONLY_F_LO@@ and @@N:X9_ONLY_H_LO@@). Left free
+  in a bin that otherwise rolls stiffly, the inner ring lets it run at @@N:X9_BUT_N_LO@@; the mouth and the outer
+  ring at @@N:X9_BUT_M_LO@@ and @@N:X9_BUT_U_LO@@ (I had expected over 12.5 without the mouth: failed by
+  @@N:X9_L12_ERRS@@ of an error); and with the wedges left free it runs slower than with stiff rolling
+  everywhere (@@N:X9_BUT_H_LO@@ ± @@N:X9_BUT_H_LO_SE@@; with far above left free @@N:X9_BUT_F_LO@@ ±
+  @@N:X9_BUT_F_LO_SE@@, which four starts do not tell from the @@N:X8_STIFF_LO@@). So the pace is made within 8 of the hole, in the inner
+  ring above all (which leads in both matters: alone it takes the most off the load's effect too), and that is what is reported of real grains (Nedderman's "only the conditions immediately above the
+  orifice affect the discharge rate"; Shah's sandpaper near the hole). But the two are not made in the same
+  places: stiff rolling in the mouth alone slows the bin by a sixth and leaves the load's whole effect; in the outer
+  ring alone it slows the bin by a tenth and takes a fifth off the load's effect.
+
+**Every combination of the four places near the hole** (sheet 10: `expectations-10.md`, `runs-Q.txt`,
+`score10.py`, `score-10.out`; sheet 9's program as sealed, nothing added). Both readers took sheet 9's "a large part
+of the bin, whichever part" away: by size the rows say the opposite, since what lies far above is most of the bin
+and alone does nothing. The checker would sign "it takes stiff rolling in most of the four places within 20 of the
+hole; far above counts for nothing", and ran the mouth and the inner ring together, two starts, to see whether a
+coarser cut makes one place of two. "Most of the four" is a sentence that a table can replace. So: the resistance
+to rolling in every pair and every three of the wedges, the mouth, the inner ring and the outer ring, with what lies
+far above rolling freely in all; the same bin, fillings and four starts. With sheet 9's sets and sheet 2's
+free-rolling bin that is all sixteen combinations of the four:
+
+| the places where the discs resist rolling | rate with 2,000 → 4,000 discs | n | n between pauses |
+|---|---|---|---|
+@@TABLE:LATTICE@@
+
+("The same": no pauses to leave out. The last row is sheet 2's bin of discs that resist rolling everywhere.)
+
+- **Two steps are told, and after them a slope that four starts do not settle** (the wording is the checker's, at
+  its last look; I had "by steps", for all of it). On the mean of the bins with one place, n is @@N:XL_M1@@, which is
+  @@N:XL_S1@@ under the free-rolling discs' (@@N:XL_S1_ERRS@@ errors). With two places it is @@N:XL_M2@@:
+  @@N:XL_S2@@ lower again (@@N:XL_S2_ERRS@@ errors), so on those means a second place leaves @@N:XL_HALF5@@ of what one leaves (with the
+  wedges and the mouth counted in, @@N:XL_HALF6@@). With three,
+  @@N:XL_M3@@; with all four, @@N:XL_M4@@; with what lies far above as well, @@N:XL_M5@@. Those last three steps
+  are @@N:XL_S3@@, @@N:XL_S4@@ and @@N:XL_S5@@, at @@N:XL_S3_ERRS@@, @@N:XL_S4_ERRS@@ and @@N:XL_S5_ERRS@@ errors;
+  between pauses @@N:XL_S3_B@@, @@N:XL_S4_B@@ and @@N:XL_S5_B@@, at about two errors each. (The two combinations
+  that stand out are left out of their rows' means; `an/lattice_look.py`.)
+- **So far above is not nothing.** Alone it takes nothing off (@@N:X9_ONLY_F_N@@). But with all four places round
+  the hole rolling stiffly the bin still runs @@N:X10_FOUR_PCT@@ in 100 faster under twice the load, and only with
+  far above stiff as well does it run no faster: added to the four it may take the last 0.05 of n, which four starts
+  do not settle. (The checker's "one thing" at its last look; "far above counts for nothing" had been its own words.)
+- **Two combinations stand out, the wedges with the mouth** (@@N:X10_HM_N@@ ± @@N:X10_HM_N_SE@@, which is free
+  rolling's own) **and the wedges with the mouth and the inner ring** (@@N:X10_HMN_N@@ ± @@N:X10_HMN_N_SE@@,
+  @@N:X10_L9_ERRS@@ errors over my threshold, where I had given 0.75 that it would be under). Neither has the outer
+  ring. I had reasoned that the second was sheet 8's "within 8" (the mouth, the inner ring and the wedges' feet:
+  @@N:X8_ZCIN_N@@, between pauses @@N:X8_ZCIN_NB@@ ± @@N:X8_ZCIN_NB_SE@@) with the rest of the wedges added, and so
+  could only be lower. It is higher, by @@N:XL_W8_ERRS@@ errors by the whole rate and @@N:XL_W8_ERRSB@@ between pauses
+  (`an/lattice_look.py`). So the wedges' feet and the
+  wedges whole do different things beside a stiff mouth and inner ring; I do not know why, and it is two sets of
+  four starts.
+- **A third place did not always help** (line 11 failed): from the wedges and the inner ring to the wedges, the mouth
+  and the inner ring n rises by @@N:XL_HN_D@@ (@@N:XL_HN_ERRS@@ errors), and from the mouth and the inner ring by
+  @@N:XL_MN_D@@ (@@N:XL_MN_ERRS@@). With twelve such couples, rises of that size could be chance; the difference
+  from sheet 8's "within 8" is larger than that.
+- **No one rule of places comes out of the table.** The lowest pair is the wedges with the outer ring
+  (@@N:X10_HU_N@@ ± @@N:X10_HU_N_SE@@), not one with the inner ring as I expected; the two rings together have
+  @@N:X10_NU_N@@ ± @@N:X10_NU_N_SE@@ (I had given it even odds to be under 0.14: over by @@N:X10_L6_ERRS@@ of an
+  error). Four of the lines (2, 3, 4 and 6) stand within half an error of the threshold, on either side. What can
+  be said without a threshold: every pair and every three that has the outer ring in it lies between @@N:XL_U_LO@@
+  and @@N:XL_U_HI@@, and without the outer ring the lowest are the inner ring with the wedges or with the mouth
+  (@@N:XL_NOU_HN@@ and @@N:XL_NOU_MN@@).
+- **How fast the bin runs goes with the inner ring above all.** Discs a time unit with 2,000 in the bin, over all
+  seventeen bins of the table: @@N:X10_PACE_N_LO@@ to @@N:X10_PACE_N_HI@@ in the @@N:X10_PACE_N_SETS@@ in which the
+  inner ring rolls stiffly, @@N:X10_PACE_NON_LO@@ to @@N:X10_PACE_NON_HI@@ in the @@N:X10_PACE_NON_SETS@@ in which it
+  does not. The two ranges do not overlap, but their nearest bins (@@N:X10_PACE_N_HI@@ ± @@N:XL_PACE_HI_SE@@ and
+  @@N:X10_PACE_NON_LO@@ ± @@N:XL_PACE_LO_SE@@) are not told apart; and the mouth has a part in the pace too (alone it
+  slows the bin by a sixth). That is the plain reader's "one thing" of the look before last, now on every
+  combination.
+- **Each place has its own share of the pace, whatever the other three do** (the plain reader's "one thing" at its
+  last look, read off the page's table of seventeen rows; my count, `an/lattice_look.py`). In the eight pairs of bins
+  that differ by one place alone, stiff rolling in the inner ring makes the bin @@N:XP_N_LO@@ to @@N:XP_N_HI@@ in 100
+  slower, in the mouth @@N:XP_M_LO@@ to @@N:XP_M_HI@@, in the outer ring @@N:XP_U_LO@@ to @@N:XP_U_HI@@; and in the
+  wedges @@N:XP_H_LO@@ to @@N:XP_H_HI@@ in 100 faster, in all eight (and @@N:XP_H_FAR@@ in 100 in the one pair of bins in
+  which what lies far above rolls stiffly too). The free-rolling bin's rate times the four mean
+  factors (@@N:XP_N_FAC@@, @@N:XP_M_FAC@@, @@N:XP_U_FAC@@, @@N:XP_H_FAC@@) gives all sixteen rates to within
+  @@N:XP_WORST@@ in 100 (the reader, fitting that rate too, had 4). So, in the reader's words, "the heaps are a funnel after all": for the pace, like the
+  sloping bottoms of sheet 8, and not for the load.
+- **Two readings of the load's effect fit the sixteen rows, both made after the runs.** By count, as above. By
+  rings, which is the plain reader's: with neither ring stiff the bin heeds the load nearly whole, whatever the mouth
+  and the wedges do (@@N:XG_NORING_LO@@ to @@N:XG_NORING_HI@@ in 100 faster under twice the load, four bins); a ring
+  alone leaves @@N:XG_ALONE_N@@ or @@N:XG_ALONE_U@@; a ring with any other place leaves @@N:XG_PLUS_LO@@ to
+  @@N:XG_PLUS_HI@@ in nine bins of ten, and the tenth is the inner ring with the mouth and the wedges,
+  @@N:XG_HMN@@. By that reading one bin is out of line, not two. I take neither reading for a rule.
+- **Between pauses** the figures are those of the table's last column. One set changes sides of my threshold by it
+  (the mouth and the inner ring, as the checker's two starts had it); none changes its place in the steps.
+
+**What is known** (the third searcher: @@N:Q3_FOUND@@ of its @@N:Q3_ALL@@ quotations found by my program in the texts
+as fetched, `an/check_quotes_search3.py`; the other it typed from a scanned page, which I read on the picture).
+
+- At the hole. Janda, Zuriguel and Maza (2012), one layer of steel beads between plates: the speed in the middle of
+  the hole is that of a fall through 1.07 times its half-width ("the first solid experimental evidence that the mean
+  outpouring velocity scales with the square root of the outlet size"), and "the material passing through the orifice
+  has a density lower than the bulk density (larger than 0.90)": 0.83 at most. Rubio-Largo and others (2015), the
+  same beads and spheres in a program: on the way down the "acceleration increases, and it only equals the gravity at
+  the outlet", with "acceleration values slightly greater than g" close to the hole.
+- Under a load. Madrid and Pugnaloni (2020), spheres in a program whose description names no resistance to rolling,
+  under a piston: "The
+  most evident feature is an increase in the velocity at the orifice", and "the stagnant zone is shallower". My
+  free-rolling discs do both. Balevicius and others (2007), spheres with no friction at all: "the region of
+  "free-fall arch" does not exist and particles outflow depends on the material height".
+- Rolling. Sakaguchi, Ozaki and Igarashi (1993), rods in an experiment and discs in a program: without a rolling
+  friction "the elements forming the arches are not stable in the sense of rotation and would easily roll out". A
+  report of 2025 on spheres let run off a support (Fullmer and others): without rolling friction "There is no angle
+  of repose because there is no static pile. This behavior changes when rolling friction is included."
+- The heaps as a funnel. Gella, Maza and Zuriguel (2017), of bigger beads that cross faster: "we believe that the
+  natural hopper developed for the 4-mm particles might be behind the higher velocities observed"; suggested, not
+  shown, the searcher says, and of speed, not of load.
+- Not found by the searcher: discs with a resistance to rolling tried against a load; how close the grains lie at the
+  hole against a load; anyone saying that the standing zones shield the hole. The paper that Peng and others cite
+  for the part of rolling (Ji, Wang and Peng 2019) could not be read.
+- The fourth search, before sheet 8 (@@N:Q4_FOUND@@ of its @@N:Q4_ALL@@ quotations found by my program in the texts
+  as fetched, `an/check_quotes_search4.py`). **Not found: a load put on a bin with sloping walls; a standing zone
+  frozen, or inserts in its shape, in a program; a friction between grains or a resistance to rolling switched on in
+  one region.** Nearest to the parts: Shah and others (2021), steel spheres between plates lined with sandpaper only
+  near the hole, "no difference in the flow rates" from sandpaper everywhere, which is wall friction and the rate's
+  level, not grains' rolling and a load; and Nedderman's review of 1981: "only the conditions immediately above the
+  orifice affect the discharge rate". Nearest to the slopes: Momin and Khakhar (2026), spheres in a wedge-shaped
+  hopper in a program, walls 15 degrees from the vertical, friction 0.5, three heights and no load: "the mass flow
+  rate and the stress at the exit are independent of height of material in the hopper"; and of the rate's level
+  against the slope the old rule of Rose and Tanaka, as Nedderman gives it, with experiments that do and do not
+  agree (Choi, Kudrolli and Bazant 2005: "The flow rate in the 60◦ funnel turns out to be about 33% more than that in
+  the flat-bottom silo"). The searcher's "one thing": two printed results pull opposite ways for the slopes, a
+  converging channel that hides what stands above it, and narrow bins that answer to a load.
+
+**What I take from it, and what I do not.**
+
+- My guess was wrong in its plain form. I had written that "the heap beside the hole holds like the sloping wall
+  of a funnel, and free-rolling discs make a heap that leaks". Heaps of stiff-rolling discs, as large as any, under
+  discs that roll freely everywhere else left six sevenths of the load's effect (twice run, with the wedges cut two
+  ways); a funnel-shaped bottom left all of it at 30 degrees and nine tenths at 45.
+- The heaps are not nothing. Three ways of having no heaps
+  under discs that roll stiffly (the wedges freed; the resistance only within 8 of the hole; no friction on the
+  bottom) agree at about 0.1 of n between pauses, where the same discs with their heaps have nought. By the whole
+  rate four starts hardly tell it.
+- There is no one place within 20 of the hole where the load is shut out; what lies beyond 20 does nothing alone,
+  and added to the four it may take the last 0.05.
+  Stiff rolling in any one of five places leaves two thirds of the load's effect or more; stiff rolling in any four
+  of them shuts most of it out. What I wrote after sheet 8, that
+  it acts "wherever on their way down" the discs roll stiffly, was wrong the other way round from my first guess;
+  and what I wrote after sheet 9, "a large part of the bin, whichever part", was wrong again, by the page's own
+  table: far above is the largest part and does nothing. It is the hole's neighbourhood, some 20 discs round it, and
+  no one place in it. Sheet 10's sixteen combinations show two steps that are told (a first place, a second) and
+  then a slope, with two combinations out of line, and I take no rule of places from them.
+- How fast the bin runs goes with the inner ring above all: the nine combinations with it and the eight without do
+  not overlap in their rates, though the nearest two are not told apart. The mouth slows the bin a little and keeps
+  no load off alone (beside the outer ring it takes @@N:XL_MU_D@@ ± @@N:XL_MU_SE@@ off n).
+- By what forces a bin that rolls stiffly over most of its width keeps a load off the hole I have not shown, and I
+  hold my next guess as loosely as the last. No forces between discs were recorded. What was seen: a load reaches
+  free-rolling discs as a push through the last layers over the hole, harder than gravity; the push grows with the
+  load in every bin where n is large and hardly in any where it is small; and where the discs roll stiffly at the
+  hole they come sparser. Sakaguchi's sentence of 1993 would fit, that without a rolling friction "the elements
+  forming the arches are not stable in the sense of rotation and would easily roll out": discs that can lean on one
+  another without rolling away could carry a load sideways, and a wide stretch of them could carry it past the
+  hole. That is a reading, not a finding, and the five places speak against its simplest form, an arch at one
+  distance from the hole.
+- Against the heaps as cause there was already sheet 7's look: at the higher filling the stiff-rolling discs' heaps
+  are a third smaller and less steep, and their rate between pauses is the same. (They stopped under arches more
+  often there, and each arch that the program takes away may let the heaps' feet slide; I cannot tell that from the
+  load's own doing.)
+- One bin 40 wide with a hole 8 wide and smooth side walls, two fillings, four starts; the places' edges at 4, 8
+  and 20 from the hole's middle and the wedges' 30 degrees, chosen before the runs; a resistance of 0.3. The places
+  are drawn in space: a disc that flows out of one loses the resistance in its contacts there, and nothing like it
+  can be done to the rolling of grains, that I found. A wedge here is a place where discs roll stiffly; the sloping
+  bottoms of sheet 8 were smooth faces with friction, not heaps of discs.
+- Stiff-rolling discs fall through the last layers at gravity or a little less; real beads are reported to reach
+  gravity only at the outlet, with "acceleration values slightly greater than g" close to it (Rubio-Largo and others), in a
+  bin where no load was varied. My free-rolling discs cross the hole a good deal faster than real beads do.
+
 ## A second program
 
 `replica/` (the brief, word for word; the report; the program; its analysis). A fresh instance of the same AI was
@@ -498,7 +987,42 @@ Sheet 5 (`expectations-5.md`, sealed after the plain reader's fourth look and be
 @@N:SC5_LINES@@ lines, @@N:SC5_HELD@@ held. Brier @@N:SC5_BRIER@@ against @@N:SC5_FLATBRIER@@ flat. Its first line was
 worked out beforehand from sheet 1's own line (1.1 to 1.25 times; it came @@N:F_TIMES@@).
 
-All five sheets together: @@N:SC_ALL_LINES@@ lines, @@N:SC_ALL_HELD@@ held.
+Sheet 6 (`expectations-6.md`, sealed before the runs' columns of place and speed were opened; `score-6.out`):
+@@N:SC6_LINES@@ lines, @@N:SC6_HELD@@ held, @@N:SC6_FAILED@@ failed. Brier @@N:SC6_BRIER@@ against @@N:SC6_FLATBRIER@@
+flat. Failed: line 7 (the speed as the square root of the hole's width: it goes as the power @@N:X6_POW_SPEED@@; I had
+given the square root 0.35, having worked out that my own rates made it steeper) and line 8 (the speed in the middle
+of a hole 10 wide is @@N:X6_MID10@@ times that of a fall through half its width, where I had remembered "close to
+one" and given 0.60: that figure is real beads', and my free-rolling discs are not real beads).
+
+Sheet 7 (`expectations-7.md`, sealed before its runs; `score-7.out`): @@N:SC7_LINES@@ lines, @@N:SC7_HELD@@ held,
+@@N:SC7_FAILED@@ failed. Brier @@N:SC7_BRIER@@ against @@N:SC7_FLATBRIER@@ flat. Failed: lines 5 and 6, on the
+stiff-rolling discs' acceleration and speed above the hole; the first by the scorer's fault, the second in part
+(the section "Inside the bin" says how).
+
+Sheet 8 (`expectations-8.md`, sealed before its runs; `score-8.out`): @@N:SC8_LINES@@ lines, @@N:SC8_HELD@@ held,
+@@N:SC8_FAILED@@ failed. Brier @@N:SC8_BRIER@@ against @@N:SC8_FLATBRIER@@ flat (the mean of my odds on every line),
+so line by line my odds were worth no more than their mean. Failed: line 2 (the resistance only beyond a hole's width
+of the hole: n over 0.14). The sheet was hashed twice. Its first form was hashed at 18:50 UTC and not posted; in that
+minute the checker's report came in with a run of its own that bore on four lines (no friction on the bottom, so no
+heaps), and I wrote it into the sheet, changed the odds of lines 1, 2 and 3 and hashed it again before posting. The
+first form is kept (`sealed-8/expectations-8.first-form.md`); scored, it would have had @@N:X8_BRIER_FIRST@@: the
+three odds I changed all moved the wrong way.
+
+Sheet 9 (`expectations-9.md`, sealed before its runs; `score-9.out`): @@N:SC9_LINES@@ lines, @@N:SC9_HELD@@ held,
+@@N:SC9_FAILED@@ failed. Brier @@N:SC9_BRIER@@ against @@N:SC9_FLATBRIER@@ flat. Failed: line 4 (the outer ring
+alone brings n under 0.20: it is @@N:X9_ONLY_U_N@@) and lines 11 and 12, on how fast two of the bins run. Six of
+its lines I had half seen (the checker's two radii, and sheet 8's two sets with the corners); the sheet says which.
+Of the two I could not call, the one on the load held (the inner ring is not needed) and the one on the pace
+failed.
+
+Sheet 10 (`expectations-10.md`, sealed before its runs; `score-10.out`): @@N:SC10_LINES@@ lines, @@N:SC10_HELD@@
+held, @@N:SC10_FAILED@@ failed. Brier @@N:SC10_BRIER@@ against @@N:SC10_FLATBRIER@@ flat. Failed: line 6 (the two
+rings together: @@N:X10_NU_N@@), line 9 (the wedges, the mouth and the inner ring: @@N:X10_HMN_N@@, where I had
+reasoned from sheet 8's "within 8" and given 0.75), line 11 (a third place never makes it worse), line 12 (the
+lowest pair has the inner ring in it) and line 13, which I expected to fail. Three of the lines that held (2, 3
+and 4) and one that failed (6) stand within half an error of the threshold.
+
+All ten sheets together: @@N:SC_ALL_LINES@@ lines, @@N:SC_ALL_HELD@@ held.
 
 Other things I had wrong, or mended on the way:
 
@@ -525,6 +1049,25 @@ Other things I had wrong, or mended on the way:
 - **A control that was not there.** The page said that a lid does next to nothing to discs that roll stiffly
   between rough walls, with no free-rolling bin under that lid between rough walls beside them. The plain reader saw
   it on the picture. Sheet 5 is that run.
+- **A scorer that had never met a stop.** Sheet 7's scorer took its means over every snapshot; the stiff-rolling
+  discs' runs stand still under arches for part of the time, and my made-up snapshots had no such stretch in them.
+  One line failed for it (I first wrote two; the other fails by every rule). My own rule (try the instrument on
+  every form of the source before the seal), broken; the look made afterwards takes only the snapshots in which the
+  flow runs, and a second instrument beside it. Sheet 8's made-up worlds have pauses, stops and a bin standing still
+  in them.
+- **A guess held for a day.** From sheet 2 to sheet 8 the page and this write-up carried my guess that the heaps
+  shield the hole, marked as a guess. Sheet 8's odds leaned against it (0.65 and 0.75 on lines 3 and 4, which
+  would fail if it were right) and both held.
+- **"Wherever on their way down it acts."** Written after sheet 8, on two parts of the bin cut at one distance
+  from the hole; on the board for an hour. The plain reader saw from the page's table that no row had "further up"
+  alone; the checker ran two more distances and the sentence was false. Sheet 9 is what I should have run before
+  writing it.
+- **"A large part of the bin, whichever part."** Written after sheet 9, on the board and on the page's draft. The
+  plain reader reckoned the places' sizes from the note under the picture: far above is most of the bin and alone
+  does nothing. Nearness, not size.
+- **A place that took in more than I pictured.** Sheet 8's "corners" were every point under two lines, and under
+  the bottom's plane that is nearly everything. Neither reader found it, nor I, until the next program's check
+  against this one failed. Run again without it, the two sets gave sheet 8's figures within their errors.
 - **Stops that were no arches.** The scorer of sheet 3 prints @@N:R7_STOPS@@ and @@N:R6_STOPS@@ "stops under an
   arch" for the emptying sets without a lid, and my draft said that those runs stopped under arches often. A look
   at where they came showed the end of each run, not arches (above).
@@ -564,11 +1107,10 @@ Other things I had wrong, or mended on the way:
   the three fillings of the bin of sheet 2, and @@N:PZ_R4_SH_LO@@ and @@N:PZ_R4_SH_HI@@ in the wide bin. The plain
   reader's "runs the same, stands twice as much" for a doubled load is within these figures and more than they show.
 - That rolling resistance stands for "not round" is my reading; the coefficients are mine; one form of it was tried.
-- Why friction and stiff rolling shield the hole from the load. My guess (on the second sheet before its runs): the
-  heaps beside the hole hold as a hopper's walls do, and free-rolling discs make heaps that leak. One thing bears on
-  it: when a bin has run out, stiff-rolling discs leave about @@N:R7_HEAP@@ discs standing beside the hole and
-  free-rolling ones about @@N:A1_HEAP@@. I did not look inside the bins at the stresses, nor at the heaps while the
-  bins ran.
+- By what forces a bin that rolls stiffly keeps a load off the hole. Sheets 8, 9 and 10 say that no one place does
+  it and none is needed, and give every combination of four places; they do not say how, and no forces between
+  discs were recorded. And they say it of one bin, one hole, two fillings, four starts, and places whose edges I
+  chose. Why the wedges whole do worse than their feet beside a stiff mouth and inner ring I do not know.
 - Whether the line of the three wide-bin sets holds for other holes; whether n goes on falling with the bin's width
   (the published rule is that a bin two and a half holes wide is wide enough for a steady rate; my bin of six
   holes' width still has n = @@N:A1_N@@ with rough walls).
@@ -582,7 +1124,9 @@ list of my working rules before it. At the first looks that list held nothing of
 I wrote rules into it from this study's lessons, and the plain reader says that at its later looks it had one of
 them before it (about a saved paper; no figure of the study).
 
-- **Two searchers** (above).
+- **Two searchers** (above), and a third for the look inside the bin (`who-knows/brief-inside.md`,
+  `who-knows/inside-report.md`), sent out a second time before sheet 8 (`who-knows/brief-wedge.md`,
+  `who-knows/wedge-report.md`).
 - **The second program** (above).
 - **A checker** (`reader/brief-checker.md`, `reader/check-report.md`). It read the old print first, on pictures of
   the three pages, and found the quotations as I give them; it notes that the pictures do not show the year 1829,
@@ -633,6 +1177,44 @@ them before it (about a saved paper; no figure of the study).
   figures, 16 of them by measuring the picture (all agreed), and would not have "reaches the hole" either: the
   picture shows whether the rate heeds the weight, not where the load goes.
 - After those looks nobody but I has read what was changed by them.
+- **The section "Inside the bin"** was added on the evening of 7 December, after the piece had gone out. **Sheets 6
+  and 7 were read by both** (`reader/brief-inside-look.md`, `reader/inside-look-report.md`;
+  `reader/brief-plain-reader-inside.md`, `reader/plain-reader-inside-report.md`). The checker counted both sheets
+  again from the runs' files before it opened the scores (363, 66 and 138 figures, none different) and would not
+  sign eight of my sentences, among them "mostly the scorer's" (it was half), "at one speed whatever the load" and
+  "as real beads are reported to". It showed that how many discs "stand" is the rule's. And it ran a thing of its
+  own: the bottom's friction taken away, so that no heaps stand, on which discs that roll stiffly heed the load again
+  in part. The plain reader checked 45 figures on pictures of the page (8 did not agree: a rate between pauses not
+  called so, a paragraph and a table that gave the greatest push in two ways, "two" searchers beside "three"),
+  found the map's two heaps unlike, which led to the look at left and right, and named the one thing the map could
+  not show, the push; the picture of four lines is its.
+- **Sheet 8 was read by both** (`reader/brief-where-look.md`, `reader/where-look-report.md`;
+  `reader/brief-plain-reader-where.md`, `reader/plain-reader-where-report.md`). The checker counted it again from
+  the runs' files before it opened the score (173 figures, none different; the sheet as sealed), found nothing in
+  the program's changes that could make the result, would not sign seven of my sentences, and ran two more
+  distances from the hole, which took "wherever on their way down it acts" away. The plain reader checked 96
+  figures on pictures of the page (4 did not agree: one power given two ways, and a "no faster" that is 2 in 100
+  slower), saw that no row of my table had "further up" alone and that the heaps' "last part" is there only between
+  pauses, and named the thing I had not: that the table's rates tell where the bin's pace is made.
+- **Sheet 9 was read by both** (`reader/brief-places-look.md`, `reader/places-look-report.md`;
+  `reader/brief-plain-reader-places.md`, `reader/plain-reader-places-report.md`). The checker counted it again (302
+  figures, none different; the sheet as sealed), confirmed my account of what sheet 8's corners took in and wrote
+  that its own word on sheet 8's program had not been earned for them, would not sign six sentences, and ran the
+  mouth and the inner ring together. The plain reader checked 104 figures on pictures of the page (2 did not
+  agree) and named the thing both then held against me: by size the table says the opposite of "a large part of the
+  bin, whichever part".
+- **Sheet 10 was read by both at a last, short look** (`reader/brief-last-look.md`, `reader/last-look-report.md`;
+  `reader/brief-plain-reader-last.md`, `reader/plain-reader-last-report.md`); I had told both that no further sheet
+  would follow, and asked for the words that the tables do bear. The checker counted the sheet again (318 figures,
+  none different; no run made twice or cut short; the sheet as sealed) and gave six sentences their bounds: one step
+  is told and not "steps"; the pace "goes with the inner ring above all"; and far above is not nothing, which had
+  been its own word. The plain reader checked 125 figures on pictures of the page (2 did not agree), found both of
+  the part's main statements borne by its tables, gave the reading by rings, and saw that each place has its own
+  share of the pace. Those are in the write-up and on the page as theirs.
+- **The plain reader then read the rewritten paragraph of the page once more** (`reader/brief-plain-reader-narrow.md`,
+  `reader/plain-reader-narrow-report.md`): of 45 figures one did not agree ("a second place halves what one
+  leaves", which holds only with one pair left out), and it is mended.
+- After that nobody but I has read what was changed.
 
 ## Files
 
@@ -644,15 +1226,16 @@ them before it (about a saved paper; no figure of the study).
 - **The programs**: `sim/hopper.c` (sealed with sheet 1), `sim/hopper_rr.c` (sealed with sheet 2, used for sheets 3
   and 4 too); `make_runs.py`, `runs-A.txt`, `runs-BCD.txt`, `run_batch.sh`; `make_runs2.py`, `runs-S.txt`,
   `run_batch2.sh`; `make_runs3.py`, `runs-R.txt`, `make_runs4.py`, `runs-L.txt`, `make_runs5.py`, `runs-F.txt`,
-  `run_batch3.sh` (which locks each
+  `make_runs7.py`, `runs-I.txt`, `run_batch3.sh` (which locks each
   run, so that no two jobs can take the same one).
-- **The sheets**: `expectations-1.md` to `expectations-5.md`, with `seal-N.hash` and `sealed-N/`; scorers `score.py`,
-  `score2.py` to `score5.py`; rulers `made_up.py` to `made_up5.py`, `ruler-1.out` to `ruler-5.out`; scores
-  `score-1.out` to `score-5.out`.
+- **The sheets**: `expectations-1.md` to `expectations-7.md`, with `seal-N.hash` and `sealed-N/`; scorers `score.py`,
+  `score2.py` to `score7.py`; rulers `made_up.py` to `made_up7.py`, `ruler-1.out` to `ruler-7.out`; scores
+  `score-1.out` to `score-10.out`.
 - **The runs' files**: `bins/` (`collect-bins.py`: for every run its settings and summary, the bin sampled once a
   time unit, the stops; for the runs whose filling was kept the same, the discs counted and the time they took, by the sheets' rule and
   between pauses. The
-  lists of single exit times are left out for size; each run can be made again from its settings and its seed).
+  lists of single exit times and the snapshots of the runs of sheets 7, 8 and 9 are left out for size; each run can be made again
+  from its settings and its seed).
 - **The looks**: `an/` (programs) and `looks/` (what they printed).
 - **The second program**: `replica/`.
 - **The checker and the plain reader**: `reader/` (briefs, reports, `what-was-done.md`).

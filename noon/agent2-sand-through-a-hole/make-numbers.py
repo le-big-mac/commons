@@ -149,9 +149,194 @@ if os.path.exists(U + 'score-5.out'):
     N['F_NOLID'], N['F_NOLID_RUNS'], N['F_LID'], N['F_LID_RUNS'], N['F_TIMES'], N['F_TIMES_SE'], N['F_PCT'] = m.group(1), m.group(2), m.group(3), m.group(4), m.group(5), m.group(6), whole(100 * (float(m.group(5)) - 1))
     low = [float(x) for x in re.findall(r'(?m)^free rolling, rough walls, (?:50 to 40|40 to 30|30 to 20) *: .*the lid makes it run ([\d.]+) \+- ', sc5)]; assert len(low) == 3; N['F_LOW_LO'], N['F_LOW_HI'], N['F_LOW_PCT_LO'], N['F_LOW_PCT_HI'] = f2(min(low)), f2(max(low)), whole(100 * (min(low) - 1)), whole(100 * (max(low) - 1))
     m = re.search(r'for comparison, rolling resisted at 0\.3, 150 to 90 *: ([\d.]+) \+- ([\d.]+)', sc5); N['F_CMP_STIFF'], N['F_CMP_STIFF_SE'] = f2(m.group(1)), f2(m.group(2))
+# ---- sheets 6 and 7: the rate taken apart at the hole's plane (score-6.out); inside the bin, from snapshots (score-7.out, looks/inside-look.out, looks/follow-look.out)
+if os.path.exists(U + 'score-6.out'):
+    v6, o6, sc6 = sheet(6, 8); rows = []
+    for key, name, what in (('free rolling, the bin of sheet 2, twice the filling', 'FREE2', 'free rolling, the bin of sheet 2, twice the filling'), ('free rolling, hole 12', 'FREE12', 'free rolling, a wider hole (12), twice the filling'), ('free rolling, the wide bin', 'FREEW', 'free rolling, the wide bin, twice the filling'),
+                            ('free rolling, rough walls, the lid over no lid', 'LIDRF', 'free rolling, rough walls, left to empty: the lid'), ('free rolling, smooth walls, the lid over no lid', 'LIDSF', 'free rolling, smooth walls, left to empty: the lid'),
+                            ('rolling resisted at 0.3, the same', 'STIFF2', 'rolling resisted at 0.3, the bin of sheet 2, twice the filling'), ('rolling resisted, hole 12', 'STIFF12', 'rolling resisted, a wider hole (12), twice the filling'), ('rolling resisted, the wide bin', 'STIFFW', 'rolling resisted, the wide bin, twice the filling'),
+                            ('rolling resisted at 0.3, the filling doubled again', 'STIFF4', 'rolling resisted, the bin of sheet 2, the filling doubled again'), ('rolling resisted, rough walls, the lid over no lid', 'LIDRS', 'rolling resisted, rough walls, left to empty: the lid'),
+                            ('rolling resisted over free rolling, the low filling', 'SOVERF', 'rolling resisted over free rolling, the bin of sheet 2, the low filling')):
+        m = re.search(r'(?m)^%s +([\d.]+) \+- ([\d.]+) +([\d.]+) \+- ([\d.]+) +([\d.]+) \+- ([\d.]+)$' % re.escape(key), sc6); assert m, key
+        K = 'X6_' + name + '_'; N[K + 'RATE'], N[K + 'RATE_SE'], N[K + 'SPEED'], N[K + 'SPEED_SE'], N[K + 'THICK'], N[K + 'THICK_SE'] = m.groups()
+        N[K + 'SPEED_PCT'] = whole(100 * abs(float(m.group(3)) - 1)); N[K + 'THICK_PCT'] = whole(100 * abs(float(m.group(5)) - 1)); rows.append('| %s | %s | %s ± %s | %s ± %s |' % (what, m.group(1), m.group(3), m.group(4), m.group(5), m.group(6)))
+    T['APART'] = '\n'.join(rows); T['APARTPAGE'] = T['APART'].replace('the bin of sheet 2', 'the bin of the first table').replace('rolling resisted at 0.3', 'rolling stiffly').replace('rolling resisted', 'rolling stiffly'); assert 'sheet' not in T['APARTPAGE']
+    for c, name in (('S-base-low', 'FL'), ('S-base-high', 'FH'), ('S-mur0.3-low', 'SL'), ('S-mur0.3-high', 'SH'), ('B-D10', 'B10')):
+        m = re.search(r'(?m)^%s +\d +([\d.]+) \+- [\d.]+ +([\d.]+) \+- [\d.]+ +([\d.]+) \+- [\d.]+ +([\d.]+) \+- [\d.]+ +([\d.]+) \+- [\d.]+' % re.escape(c), sc6); assert m, c
+        D6 = 10.0 if c == 'B-D10' else 8.0; N['X6_' + name + '_SPEED'], N['X6_' + name + '_MID'], N['X6_' + name + '_OUTER'] = f2(m.group(2)), f2(m.group(4)), f2(m.group(5)); N['X6_' + name + '_FALL'] = f2(float(m.group(4)) ** 2 / D6)
+    def row6(c):
+        m = re.search(r'(?m)^%s +\d +([\d.]+) \+- [\d.]+ +([\d.]+) \+- [\d.]+ +([\d.]+) \+- [\d.]+' % re.escape(c), sc6); assert m, c; return [float(x) for x in m.groups()]
+    for name, a, b in (('SOVERF_H', 'S-mur0.3-high', 'S-base-high'), ('SOVERF_LID', 'R7lid', 'F7lid'), ('SOVERF_ROUGH', 'R7', 'A1')):
+        x, y = row6(a), row6(b); N['X6_%s_RATE' % name], N['X6_%s_SPEED' % name], N['X6_%s_THICK' % name] = ['%.3f' % (x[k] / y[k]) for k in range(3)]
+    def two(txt, tag):
+        m = re.search(r'(?m)^%s +filling +[\d.]+: +([\d.]+) \+- [\d.]+ \(\d runs\); +filling +[\d.]+: +([\d.]+) \+-' % re.escape(tag), txt); assert m, tag; return float(m.group(1)), float(m.group(2))
+    w2, w4, w1, wb = two(rd('score-2.out'), 'mur0.3'), two(rd('score-3.out'), 'R4 mur 0.3'), two(rd('score-3.out'), 'R1 98-196'), two(rd('score-2.out'), 'base')
+    N['X6_WHOLE_STIFF2'], N['X6_WHOLE_STIFFW'], N['X6_WHOLE_STIFF4'], N['X6_WHOLE_SOVERF'] = '%.3f' % (w2[1] / w2[0]), '%.3f' % (w4[1] / w4[0]), '%.3f' % (w1[1] / w1[0]), '%.3f' % (w2[0] / wb[0])
+    m = re.search(r'the speed of the stream goes as the width to the power ([\d.]+), the thickness as the width to the power ([\d.]+)', sc6); N['X6_POW_SPEED'], N['X6_POW_THICK'] = f2(m.group(1)), f2(m.group(2))
+    m = re.search(r'the middle speed over the square root of 10: ([\d.]+)', sc6); N['X6_MID10'] = f2(m.group(1))
+    assert float(N['X6_FREE2_SPEED']) > 1.15 and float(N['X6_FREE2_THICK']) < 1.05 and abs(float(N['X6_STIFF2_SPEED']) - 1) < 0.03 and float(N['X6_SOVERF_SPEED']) > 0.9 > float(N['X6_SOVERF_THICK']), 'the write-up says: a load makes free-rolling discs faster and hardly thicker; stiff-rolling ones come sparser, not much slower'
+if os.path.exists(U + 'score-7.out'):
+    v7, o7, sc7 = sheet(7, 7); il = rd('looks/inside-look.out'); fl = il[il.index('== only the snapshots taken WHILE THE FLOW RUNS'):]; al = il[:il.index('== only the snapshots taken WHILE THE FLOW RUNS')]; rows = []
+    for c, name, what in (('I-free-low', 'FL', 'free rolling, 2,000 discs'), ('I-free-high', 'FH', 'free rolling, 4,000 discs'), ('I-stiff-low', 'SL', 'rolling resisted at 0.3, 2,000 discs'), ('I-stiff-high', 'SH', 'rolling resisted at 0.3, 4,000 discs')):
+        for part, tag in ((fl, ''), (al, 'ALL_')):
+            m = re.search(r'(?m)^%s +2 runs; snapshots kept (\d+)\+(\d+) of (\d+)\+(\d+); the filling sinks at ([\d.]+) \+- [\d.]+\n.*\n +speed down +(.*)\n +closeness +(.*)\n +acc/gravity +((?:-?[\d.]+ +)+)\(from each layer to the one below it; the greatest within a hole\'s width: ([\d.]+) \+- ([\d.]+)\)\n +the standing zone holds (\d+) \+- (\d+) discs; its top rises at ([\d.]+) \+- ([\d.]+) degrees' % c, part); assert m, (c, tag)
+            K = 'X7_' + tag + name + '_'; sp = m.group(6).split(); cl = m.group(7).split(); ac = m.group(8).split()
+            N[K + 'KEPT'], N[K + 'SEEN'], N[K + 'SINK'], N[K + 'AMAX'], N[K + 'AMAX_SE'], N[K + 'HELD'], N[K + 'HELD_SE'], N[K + 'ANG'], N[K + 'ANG_SE'] = str(int(m.group(1)) + int(m.group(2))), str(int(m.group(3)) + int(m.group(4))), f2(m.group(5)), m.group(9), m.group(10), m.group(11), m.group(12), whole(m.group(13)), whole(m.group(14))
+            N[K + 'V0'], N[K + 'V4'], N[K + 'V8'], N[K + 'CLOSE0'], N[K + 'CLOSE8'] = f2(sp[0]), f2(sp[4]), f2(sp[8]), f2(cl[0]), f2(cl[8])
+            N[K + 'AMAXT'] = '%.2f' % max(float(x) for x in ac[:8])
+            if not tag: rows.append('| %s | %s |' % (what, ' | '.join(ac[:6]))); N[K + 'STOPPED_PCT'] = whole(100 * (1 - float(N[K + 'KEPT']) / float(N[K + 'SEEN']))); N[K + 'ACC8'] = ' '.join(ac[:8])
+    T['ACC'] = '\n'.join(rows); T['ACCPAGE'] = T['ACC'].replace('rolling resisted at 0.3', 'rolling stiffly')
+    m = re.search(r'stiff, high filling over low: speed on the middle line at heights 0\.5, 4\.5, 8\.5: ([\d.]+), ([\d.]+), ([\d.]+); closeness in the lowest layer ([\d.]+)', fl); N['X7_S_V0R'], N['X7_S_V4R'], N['X7_S_V8R'], N['X7_S_CLOSER'] = [f2(x) for x in m.groups()]
+    m = re.search(r'stiff over free, low filling: closeness in the lowest layer ([\d.]+); standing discs ([\d.]+) times', fl); N['X7_SF_CLOSE'], N['X7_SF_HELD'] = f2(m.group(1)), m.group(2)
+    m = re.search(r'stiff, high filling over low: speed on the middle line at heights 0\.5, 4\.5, 8\.5: ([\d.]+), ([\d.]+), ([\d.]+)', al); N['X7_ALL_S_V8R'] = f2(m.group(3))
+    fo = rd('looks/follow-look.out')
+    for c, name in (('I-free-low', 'FL'), ('I-free-high', 'FH'), ('I-stiff-low', 'SL'), ('I-stiff-high', 'SH')):
+        m = re.search(r'(?m)^%s +((?:-?[\d.]+ *)+)$' % c, fo); assert m, c; N['X7_FOLLOW_' + name] = '%.2f' % max(float(x) for x in m.group(1).split()[:4])
+    assert float(N['X7_FL_AMAX']) > 1.2 and float(N['X7_FH_AMAX']) > 1.7 and float(N['X7_SL_AMAX']) <= 1.02 and float(N['X7_SH_AMAX']) <= 1.02 and float(N['X7_FOLLOW_FL']) > 1.2 and float(N['X7_FOLLOW_FH']) > 1.7 and float(N['X7_FOLLOW_SL']) <= 1.03 and float(N['X7_FOLLOW_SH']) <= 1.03, 'the write-up says: free-rolling discs are driven at more than gravity, stiff-rolling ones at gravity or less, by both instruments'
+    sr = rd('looks/standing-rule-look.out')
+    for c, name in (('I-free-low', 'FL'), ('I-free-high', 'FH'), ('I-stiff-low', 'SL'), ('I-stiff-high', 'SH')):
+        m = re.search(r'(?m)^%s +2 runs: A +(\d+) \(.*?\); B +(\d+) \(.*?\); C +(\d+) \(' % c, sr); assert m and m.group(1) == N['X7_' + name + '_HELD'], c; N['X7_' + name + '_HELD_B'], N['X7_' + name + '_HELD_C'] = m.group(2), m.group(3)
+        m = re.search(r'(?m)^%s +on the middle line in the lowest layer: ([\d.]+) discs to a unit of area, which is ([\d.]+) of the area covered' % c, sr); assert f2(m.group(1)) == N['X7_' + name + '_CLOSE0'], c; N['X7_' + name + '_SHARE0'] = m.group(2)
+    m = re.search(r'at a half-width R of 4 beads ([\d.]+); for wide holes 0\.83', sr); N['JANDA_SHARE8'] = m.group(1)
+    q3 = rd('looks/check-quotes-search3.out'); m = re.search(r'THIRD SEARCHER: (\d+) quotations in its list; (\d+) found in the texts as fetched, (\d+) only in its own normalised files, (\d+) typed by it from a scan, (\d+) not found', q3); N['Q3_ALL'], N['Q3_FOUND'], N['Q3_TYPED'] = m.group(1), m.group(2), m.group(4); assert m.group(3) == m.group(5) == '0'
+# ---- sheet 8: where in the bin the load is shut out (score-8.out, looks/zone-look.out, looks/brier-8.out, looks/checks-w.out)
+if os.path.exists(U + 'score-8.out'):
+    v8, o8, sc8 = sheet(8, 11); rows = []; prow = []
+    NAMES8 = (('S-base', 'FREE', 'free rolling everywhere (sheet 2)', 'nowhere', 'I-free'), ('ZH-in', 'ZHIN', 'resistance only in the corners where the heaps stand', 'only in the corners', 'ZH-in'), ('ZC-out', 'ZCOUT', 'resistance only beyond 8 of the hole\'s middle', 'everywhere but near the hole', 'ZC-out'),
+              ('ZC-in', 'ZCIN', 'resistance only within 8 of the hole\'s middle', 'only near the hole', 'ZC-in'), ('ZH-out', 'ZHOUT', 'resistance everywhere but in those corners', 'everywhere but in the corners', 'ZH-out'), ('S-mur0.3', 'STIFF', 'resistance everywhere (sheet 2)', 'everywhere', 'I-stiff'),
+              ('W30', 'W30', 'free rolling, the bottom sloping at 30 degrees', '', ''), ('W45', 'W45', 'free rolling, the bottom sloping at 45 degrees', '', ''))
+    zl = rd('looks/zone-look.out')
+    for c, name, what, pagewhat, zc in NAMES8:
+        m = re.search(r'(?m)^%s +.*\n +2,000 discs \(surface +([\d.]+), (\d) runs\): rate +([\d.]+) \+- ([\d.]+); between pauses +([\d.]+) \+- ([\d.]+); gaps of a time unit or more (\d+), of 15 or more (\d+)\n +4,000 discs \(surface +([\d.]+), (\d) runs\): rate +([\d.]+) \+- ([\d.]+); between pauses +([\d.]+) \+- ([\d.]+); gaps of a time unit or more (\d+), of 15 or more (\d+)\n +n = ([-+][\d.]+) \+- ([\d.]+); between pauses n = ([-+][\d.]+) \+- ([\d.]+)' % re.escape(c), sc8); assert m, c
+        g = m.groups(); K = 'X8_' + name + '_'; sg = lambda x: x.lstrip('+').replace('-', '−')
+        N[K + 'SURF_LO'], N[K + 'RUNS'], N[K + 'LO'], N[K + 'LO_SE'], N[K + 'BLO'], N[K + 'BLO_SE'], N[K + 'PAUSES_LO'], N[K + 'STOPS_LO'] = g[0], g[1], g[2], g[3], g[4], g[5], g[6], g[7]
+        N[K + 'SURF_HI'], N[K + 'HI'], N[K + 'HI_SE'], N[K + 'BHI'], N[K + 'BHI_SE'], N[K + 'PAUSES_HI'], N[K + 'STOPS_HI'] = g[8], g[10], g[11], g[12], g[13], g[14], g[15]; assert g[1] == g[9] == '4', c
+        N[K + 'N'], N[K + 'N_SE'], N[K + 'NB'], N[K + 'NB_SE'] = sg(g[16]), g[17], sg(g[18]), g[19]; N[K + 'PCT'] = whole(100 * abs(float(g[10]) / float(g[2]) - 1)); N[K + 'BPCT'] = whole(100 * abs(float(g[12]) / float(g[4]) - 1)); N[K + 'UP'] = 'faster' if float(g[10]) >= float(g[2]) else 'slower'
+        paused = int(g[6]) + int(g[14]) > 0; nb = ' (between pauses %s ± %s)' % (N[K + 'NB'], N[K + 'NB_SE']) if paused else ''
+        if zc:
+            z = {}
+            for tag in ('low', 'high'):
+                mz = re.search(r'(?m)^%s-%s +.*\n +standing discs, rule A: +(\d+) \(left +(\d+), right +(\d+)\); rule B: +(\d+) \(left +(\d+), right +(\d+)\)\n +acc/gravity +((?:-?[\d.]+ +)+)the greatest ([\d.]+); closeness in the lowest layer ([\d.]+); speed there ([\d.]+)' % (re.escape(zc), tag), zl); assert mz, (zc, tag)
+                T2 = 'L' if tag == 'low' else 'H'; N[K + T2 + '_HELD'], N[K + T2 + '_HELD_LEFT'], N[K + T2 + '_HELD_RIGHT'], N[K + T2 + '_HELD_B'], N[K + T2 + '_AMAX'], N[K + T2 + '_CLOSE'], N[K + T2 + '_V0'] = mz.group(1), mz.group(2), mz.group(3), mz.group(4), mz.group(8), f2(mz.group(9)), f2(mz.group(10)); z[tag] = mz
+            rows.append('| %s | %s → %s | %s ± %s%s | %s, %s | %s, %s | %s, %s |' % (what, g[2], g[10], N[K + 'N'], N[K + 'N_SE'], nb, N[K + 'L_HELD'], N[K + 'H_HELD'], N[K + 'L_HELD_B'], N[K + 'H_HELD_B'], N[K + 'L_AMAX'], N[K + 'H_AMAX']))
+            N[K + 'FASTER'] = ('%s in 100 %s' % (N[K + 'PCT'], N[K + 'UP'])) if float(g[10]) > float(g[2]) else 'no faster'
+            prow.append((pagewhat, N[K + 'FASTER'] + ((' (%s between pauses)' % (N[K + 'BPCT'] if N[K + 'BPCT'] != '0' else 'the same')) if paused else ''), N[K + 'L_HELD'], N[K + 'L_HELD_B'], N[K + 'L_AMAX'], N[K + 'H_AMAX']))
+    T['WHERE'] = '\n'.join(rows)
+    T['WHEREPAGE'] = '\n'.join('| %s | %s | %s (%s) | %s, %s |' % a for a in prow)
+    T['SLOPES'] = '\n'.join('| %s | %s ± %s → %s ± %s | %s ± %s |' % (w, N['X8_%s_LO' % k], N['X8_%s_LO_SE' % k], N['X8_%s_HI' % k], N['X8_%s_HI_SE' % k], N['X8_%s_N' % k], N['X8_%s_N_SE' % k]) for k, w in (('FREE', 'a flat bottom (sheet 2)'), ('W30', 'sloping at 30 degrees'), ('W45', 'sloping at 45 degrees')))
+    m = re.search(r'ZH-in, 2,000 discs: the standing zone holds (\d+) and (\d+) discs \(runs with snapshots: 2; snapshots kept (\d+)\+(\d+) of (\d+)\+(\d+)\); mean (\d+)', sc8); N['X8_ZHIN_HELD_A'], N['X8_ZHIN_HELD_B2'], N['X8_ZHIN_HELD'] = m.group(1), m.group(2), m.group(7); assert m.group(7) == N['X8_ZHIN_L_HELD']
+    m = re.search(r'n \+([\d.]+) at 30 degrees, \+([\d.]+) at 45: lower by ([\d.]+) \(the two errors together ([\d.]+)\)', sc8); N['X8_W_DIFF'], N['X8_W_DIFF_SE'] = m.group(3), m.group(4); N['X8_W_DIFF_HAIR'] = '%.1f' % ((float(m.group(3)) - 0.03) / float(m.group(4)))
+    for k, name in ((1, 'ZCIN'), (2, 'ZCOUT'), (4, 'ZHOUT')):
+        m = re.search(r'(?m)^ *%d\. (?:HELD|FAILED) .*\n +n = .*?; ([\d.]+) errors from 0\.14' % k, sc8); N['X8_%s_ERRS' % name] = m.group(1)
+    for k in ('W30', 'W45'): N['X8_%s_FASTER' % k] = '%s in 100 faster' % N['X8_%s_PCT' % k]
+    N['X8_W30_RATE_PCT'], N['X8_W45_RATE_PCT'] = whole(100 * (float(N['X8_W30_LO']) / float(N['X8_FREE_LO']) - 1)), whole(100 * (float(N['X8_W45_LO']) / float(N['X8_FREE_LO']) - 1))
+    b8 = rd('looks/brier-8.out'); m = re.search(r'Brier score of the sheet as sealed: ([\d.]+); of a flat 0\.5 on every line: ([\d.]+); of the sheet\'s first form .*?: ([\d.]+)', b8); N['X8_BRIER'], N['X8_BRIER_HALF'], N['X8_BRIER_FIRST'] = m.groups(); assert N['X8_BRIER'] == N['SC8_BRIER'], (N['X8_BRIER'], N['SC8_BRIER'])
+    cw = rd('looks/checks-w.out'); assert cw.count('5 of 5 files the same as the sealed program\'s, byte for byte') == 2 and cw.count('4 of 4 files (exits samples clogs snap) the same, byte for byte') == 2
+    q4 = rd('looks/check-quotes-search4.out'); m = re.search(r'FOURTH SEARCH: (\d+) quotations in its list; (\d+) found in the texts as fetched, (\d+) only in its own normalised files, (\d+) typed by it from a scan, (\d+) not found', q4); N['Q4_ALL'], N['Q4_FOUND'] = m.group(1), m.group(2); assert m.group(3) == m.group(4) == m.group(5) == '0'
+    sb = rd('looks/smooth-bottom-look.out'); held = []
+    for kind, name in (('stiff', 'STIFF'), ('free', 'FREE')):
+        for tag, T2 in (('low', 'LO'), ('high', 'HI')):
+            m = re.search(r'(?m)^M-%s-%s +\(bottom\'s friction 0\) 4 runs: rate +([\d.]+) \+- ([\d.]+); between pauses +([\d.]+) \+- ([\d.]+); .*; standing discs (\d+) and (\d+)' % (kind, tag), sb); assert m, (kind, tag)
+            N['XM_%s_%s' % (name, T2)], N['XM_%s_B%s' % (name, T2)] = m.group(1), m.group(3); held += [int(m.group(5)), int(m.group(6))]
+        m = re.search(r'(?m)^ +%s rolling: n = ([-+][\d.]+) \+- ([\d.]+); between pauses n = ([-+][\d.]+) \+- ([\d.]+)' % kind, sb); N['XM_%s_N' % name], N['XM_%s_N_SE' % name], N['XM_%s_NB' % name], N['XM_%s_NB_SE' % name] = m.group(1).lstrip('+').replace('-', '−'), m.group(2), m.group(3).lstrip('+').replace('-', '−'), m.group(4)
+    N['XM_HELD_LO'], N['XM_HELD_HI'] = str(min(held)), str(max(held)); N['XM_STIFF_NB1'] = '%.2f' % float(N['XM_STIFF_NB']); N['XM_FREE_N2'] = '%.2f' % float(N['XM_FREE_N'])
+    hs = rd('looks/heap-sides-look.out')
+    for c, name in (('Y-2000', 'Y2000'), ('Y-2015', 'Y2015'), ('I-', 'I')):
+        r = [(int(x), int(y)) for x, y in re.findall(r'(?m)^%s\S* +s\d+: standing discs left +(\d+), right +(\d+)' % re.escape(c), hs)]; N['XY_%s_RUNS' % name], N['XY_%s_LEFT' % name], N['XY_%s_RIGHT' % name] = str(len(r)), str(sum(x > y for x, y in r)), str(sum(y > x for x, y in r))
+    assert (N['XY_Y2000_RUNS'], N['XY_Y2015_RUNS'], N['XY_I_RUNS'], N['XY_I_RIGHT']) == ('6', '6', '8', '8'); N['XY_NEW_RUNS'], N['XY_NEW_LEFT'], N['XY_NEW_RIGHT'] = str(int(N['XY_Y2000_RUNS']) + int(N['XY_Y2015_RUNS'])), str(int(N['XY_Y2000_LEFT']) + int(N['XY_Y2015_LEFT'])), str(int(N['XY_Y2000_RIGHT']) + int(N['XY_Y2015_RIGHT']))
+    m = re.search(r'(?m)^I-stiff-low +s1: standing discs left +(\d+), right +(\d+)', hs); m2 = re.search(r'(?m)^I-stiff-low +s2: standing discs left +(\d+), right +(\d+)', hs); N['XY_MAP_LEFT'], N['XY_MAP_RIGHT'] = '%s and %s' % (m.group(1), m2.group(1)), '%s and %s' % (m.group(2), m2.group(2))
+    m = re.search(r'sets whose names begin with Y: (\d+) runs; the larger heap over the smaller: median ([\d.]+), from ([\d.]+) to ([\d.]+); a quarter larger or more in (\d+)', hs); assert m.group(1) == N['XY_NEW_RUNS']; N['XY_Y_MEDIAN'], N['XY_Y_MAX'], N['XY_Y_QUARTER'] = m.group(2), m.group(4), m.group(5)
+    sy = rd('looks/symmetry-look.out'); m = re.search(r'(\d+) sets; the mean place is LEFT of the middle in (\d+) and right of it in (\d+); beyond two errors to the left in (\d+), to the right in (\d+)', sy); N['XS_SETS'], N['XS_LEFT'], N['XS_RIGHT'], N['XS_LEFT2'], N['XS_RIGHT2'] = m.groups()
+    assert abs(float(N['XM_STIFF_NB']) - 0.1) < 0.05 and float(N['XM_FREE_N']) > 0.28 and int(N['XM_HELD_HI']) < 30 and N['XY_NEW_LEFT'] == N['XY_NEW_RIGHT'], 'the write-up says: with no friction on the bottom no heaps stand and stiff-rolling discs keep a power near 0.1; the left heap is the larger as often as the right in the twelve new runs'
+    assert float(N['X8_ZHIN_N']) > 0.2 and float(N['X8_W30_N']) > 0.2 and float(N['X8_W45_N']) > 0.2 and float(N['X8_ZCIN_N']) < 0.14 and float(N['X8_ZHOUT_N']) < 0.14 and float(N['X8_ZCOUT_N']) < 0.14 and int(N['X8_ZHIN_L_HELD']) > 140 and int(N['X8_ZHOUT_L_HELD']) < 60, 'the write-up says: stiff heaps under a free stream do not shut the load out, nor does a sloping bottom; stiff rolling in the moving discs does; with the corners freed the heaps are gone'
+# ---- sheet 9's program checked against sheet 8's (looks/checks-m.out): what sheet 8's corners took in under the bottom's plane
+if os.path.exists(U + 'looks/checks-m.out'):
+    cm = rd('looks/checks-m.out'); m = re.search(r'\(d\) a grid of (\d+) points, half a disc apart, from 4\.25 under the bottom to 30 above: the wedges (\d+), the mouth (\d+), the inner ring (\d+), the outer ring (\d+), far above (\d+); points whose place is not the description\'s: 0; points under the bottom\'s plane that sheet 8\'s corners took in: (\d+)', cm); assert m
+    N['X9_GRID_H'], N['X9_GRID_M'], N['X9_GRID_N'], N['X9_GRID_U'], N['X9_GRID_F'] = m.group(2), m.group(3), m.group(4), m.group(5), m.group(6)
+    N['X9_UNDER'] = m.group(7); N['X9_UNDER_ALL'] = str(9 * 80)          # the grid's nine rows under the plane (4.25 to 0.25 below it), 80 points to a row
+    assert cm.count('5 of 5 files the same as the sealed program\'s, byte for byte') == 7 and '66 of the 66 pairs' in cm and cm.count('4 of 4 files (exits samples clogs snap) the same, byte for byte') == 3
+# ---- sheet 9: five places, each alone and each left out (score-9.out, looks/places-look.out, looks/brier-9.out)
+if os.path.exists(U + 'score-9.out'):
+    v9, o9, sc9 = sheet(9, 16); PLN = {'H': 'the wedges where the heaps stand', 'M': 'the mouth (under 4 of the hole\'s middle)', 'N': 'the inner ring (4 to 8)', 'U': 'the outer ring (8 to 20)', 'F': 'far above (beyond 20)'}; rows = []; lrows = []
+    pl = rd('looks/places-look.out') if os.path.exists(U + 'looks/places-look.out') else ''
+    def set9(c, K):
+        m = re.search(r'(?m)^%s +.*\n +2,000 discs \((\d) runs\): rate +([\d.]+) \+- ([\d.]+); between pauses +([\d.]+) \+- ([\d.]+); gaps of a time unit or more (\d+), of 15 or more (\d+)\n +4,000 discs \((\d) runs\): rate +([\d.]+) \+- ([\d.]+); between pauses +([\d.]+) \+- ([\d.]+); gaps of a time unit or more (\d+), of 15 or more (\d+)\n +n = ([-+][\d.]+) \+- ([\d.]+); between pauses n = ([-+][\d.]+) \+- ([\d.]+)' % re.escape(c), sc9); assert m, c
+        g = m.groups(); sg = lambda x: x.lstrip('+').replace('-', '−'); assert g[0] == g[7] == '4', c
+        N[K + 'LO'], N[K + 'LO_SE'], N[K + 'BLO'], N[K + 'HI'], N[K + 'HI_SE'], N[K + 'BHI'] = g[1], g[2], g[3], g[8], g[9], g[10]; N[K + 'PAUSES'] = str(int(g[5]) + int(g[12])); N[K + 'STOPS'] = str(int(g[6]) + int(g[13]))
+        N[K + 'N'], N[K + 'N_SE'], N[K + 'NB'], N[K + 'NB_SE'] = sg(g[14]), g[15], sg(g[16]), g[17]; N[K + 'PCT'] = whole(100 * abs(float(g[8]) / float(g[1]) - 1)); N[K + 'BPCT'] = whole(100 * abs(float(g[10]) / float(g[3]) - 1))
+        N[K + 'FASTER'] = ('%s in 100' % N[K + 'PCT']) if float(g[8]) > float(g[1]) and N[K + 'PCT'] != '0' else 'no faster'; N[K + 'PAUSED'] = 'yes' if int(g[5]) + int(g[12]) > 4 else 'no'
+        if pl:
+            for tag, T2 in (('low', 'L'), ('high', 'H')):
+                mz = re.search(r'(?m)^%s-%s +.*\n +standing discs, rule A: +(\d+) \(left +(\d+), right +(\d+)\); rule B: +(\d+) \(left +(\d+), right +(\d+)\)\n +acc/gravity +((?:-?[\d.]+ +)+)the greatest ([\d.]+); closeness in the lowest layer ([\d.]+); speed there ([\d.]+)' % (re.escape(c), tag), pl); assert mz, (c, tag)
+                N[K + T2 + '_HELD'], N[K + T2 + '_HELD_B'], N[K + T2 + '_AMAX'], N[K + T2 + '_CLOSE'] = mz.group(1), mz.group(4), mz.group(8), f2(mz.group(9))
+        return ('%s → %s' % (g[1], g[8]), '%s ± %s' % (N[K + 'N'], N[K + 'N_SE']) + (' (between pauses %s ± %s)' % (N[K + 'NB'], N[K + 'NB_SE']) if N[K + 'PAUSED'] == 'yes' else ''))
+    for p9 in 'MNUFH':
+        a9, b9 = set9('P-only-' + p9, 'X9_ONLY_%s_' % p9), set9('P-but-' + p9, 'X9_BUT_%s_' % p9); rows.append('| %s | %s | %s | %s | %s |' % (PLN[p9], a9[0], a9[1], b9[0], b9[1]))
+        if pl: lrows.append('| %s | %s, %s (%s, %s) | %s, %s | %s, %s (%s, %s) | %s, %s |' % tuple([PLN[p9]] + [N['X9_%s_%s_%s' % (kd, p9, k)] for kd in ('ONLY', 'BUT') for k in ('L_HELD', 'H_HELD', 'L_HELD_B', 'H_HELD_B', 'L_AMAX', 'H_AMAX')]))
+    T['PLACES'] = '\n'.join(rows); T['PLACESLOOK'] = '\n'.join(lrows)
+    PGN = {'M': 'the mouth', 'N': 'the inner ring', 'U': 'the outer ring', 'F': 'far above', 'H': 'the wedges'}; T['PLACESPAGE'] = '\n'.join('| %s | %s ± %s | %s ± %s |' % (PGN[q], N['X9_ONLY_%s_N' % q], N['X9_ONLY_%s_N_SE' % q], N['X9_BUT_%s_N' % q], N['X9_BUT_%s_N_SE' % q]) for q in 'MNUFH')
+    for k9 in (3, 4, 14, 12): m = re.search(r'(?m)^ *%d\. (?:HELD|FAILED) .*\n +(?:n = .*?|rate .*?); ([\d.]+) errors from' % k9, sc9); N['X9_L%d_ERRS' % k9] = m.group(1)
+    on = sorted(float(N['X9_ONLY_%s_N' % q].replace('−', '-')) for q in 'HMNUF'); bn = sorted(float(N['X9_BUT_%s_N' % q].replace('−', '-')) for q in 'HMNUF'); N['X9_ONLY_MIN'], N['X9_ONLY_MAX'], N['X9_BUT_MIN'], N['X9_BUT_MAX'] = '%.2f' % on[0], '%.2f' % on[-1], ('%.2f' % bn[0]).replace('-', '−'), '%.2f' % bn[-1]
+    N['X9_N_SHARE'] = whole(100 * (1 - float(N['X9_ONLY_N_N']) / float(N['X8_FREE_N']))); N['X9_U_SHARE'] = whole(100 * (1 - float(N['X9_ONLY_U_N']) / float(N['X8_FREE_N']))); N['X9_H_SHARE'] = whole(100 * (1 - float(N['X9_ONLY_H_N']) / float(N['X8_FREE_N'])))
+    ho = sorted(int(N['X9_%s_H_HELD' % k]) for k in ('BUT_M', 'BUT_N', 'BUT_U', 'BUT_F')); N['X9_HEAPS_OTHERS_H_LO'], N['X9_HEAPS_OTHERS_H_HI'] = str(ho[0]), str(ho[-1])
+    hw = sorted(int(N['X9_%s_L_HELD' % k]) for k in ('ONLY_H', 'BUT_M', 'BUT_N', 'BUT_U', 'BUT_F')); hf = sorted(int(N['X9_%s_L_HELD' % k]) for k in ('BUT_H', 'ONLY_M', 'ONLY_N', 'ONLY_U', 'ONLY_F')); N['X9_HEAPS_STIFFW_LO'], N['X9_HEAPS_STIFFW_HI'], N['X9_HEAPS_FREEW_LO'], N['X9_HEAPS_FREEW_HI'] = str(hw[0]), str(hw[-1]), str(hf[0]), str(hf[-1])
+    assert hw[0] > 2 * hf[-1] and on[0] > 0.15 and bn[-1] < 0.14 and float(N['X9_ONLY_N_LO']) < 13 and float(N['X9_ONLY_F_LO']) > 16.5 and float(N['X9_BUT_N_LO']) > 14, 'the write-up says: no one place alone shuts the load out, none is needed, the heaps go with the wedges, and the pace is set near the hole'
+    for k9, c9 in (('ZHIN', 'ZH-in'), ('ZHOUT', 'ZH-out')):
+        m = re.search(r'(?m)^%s +.*\n.*\n.*\n +n = ([-+][\d.]+) \+- ([\d.]+); between pauses n = ([-+][\d.]+) \+- ([\d.]+)' % re.escape(c9), sc9); assert m and m.group(1).lstrip('+') == N['X8_%s_N' % k9].replace('−', '-'), c9
+    b9 = rd('looks/brier-9.out'); m = re.search(r'Brier score of the sheet: ([\d.]+); of the mean of my odds on every line: ([\d.]+); of one half on every line: ([\d.]+)', b9); N['X9_BRIER'], N['X9_BRIER_MEAN'], N['X9_BRIER_HALF'] = m.groups(); assert N['X9_BRIER'] == N['SC9_BRIER'], (N['X9_BRIER'], N['SC9_BRIER'])
+    rc = rd('looks/radii-checker.out'); m = re.search(r'(?s)X-in4 +high.*?\n +n = ([-+][\d.]+) \+- ([\d.]+);.*?X-out20 +high.*?\n +n = ([-+][\d.]+) \+- ([\d.]+);', rc); N['XR_IN4_N'], N['XR_IN4_N_SE'], N['XR_OUT20_N'], N['XR_OUT20_N_SE'] = m.group(1).lstrip('+'), m.group(2), m.group(3).lstrip('+'), m.group(4)
+# ---- sheet 10: every pair and every three of the four places near the hole (score-10.out, looks/brier-10.out); with sheets 2 and 9, all sixteen combinations
+if os.path.exists(U + 'score-10.out'):
+    v10, o10, sc10 = sheet(10, 13); NM = {'H': 'the wedges', 'M': 'the mouth', 'N': 'the inner ring', 'U': 'the outer ring'}; LAT = []
+    def words10(c): return NM[c] if len(c) == 1 else (NM[c[0]] + ' and ' + NM[c[1]]) if len(c) == 2 else (NM[c[0]] + ', ' + NM[c[1]] + ' and ' + NM[c[2]])
+    for c in ('HM', 'HN', 'HU', 'MN', 'MU', 'NU', 'HMN', 'HMU', 'HNU', 'MNU'):
+        m = re.search(r'(?m)^Q-%s +.*\n +2,000 discs \((\d) runs\): rate +([\d.]+) \+- ([\d.]+); between pauses +([\d.]+) \+- ([\d.]+); gaps of a time unit or more (\d+), of 15 or more (\d+)\n +4,000 discs \((\d) runs\): rate +([\d.]+) \+- ([\d.]+); between pauses +([\d.]+) \+- ([\d.]+); gaps of a time unit or more (\d+), of 15 or more (\d+)\n +n = ([-+][\d.]+) \+- ([\d.]+); between pauses n = ([-+][\d.]+) \+- ([\d.]+)' % c, sc10); assert m, c
+        g = m.groups(); sg = lambda x: x.lstrip('+').replace('-', '−'); assert g[0] == g[7] == '4', c; K = 'X10_%s_' % c
+        N[K + 'LO'], N[K + 'LO_SE'], N[K + 'BLO'], N[K + 'HI'], N[K + 'HI_SE'], N[K + 'BHI'] = g[1], g[2], g[3], g[8], g[9], g[10]; N[K + 'PAUSES'] = str(int(g[5]) + int(g[12]))
+        N[K + 'N'], N[K + 'N_SE'], N[K + 'NB'], N[K + 'NB_SE'] = sg(g[14]), g[15], sg(g[16]), g[17]; N[K + 'PCT'] = whole(100 * abs(float(g[8]) / float(g[1]) - 1)); N[K + 'BPCT'] = whole(100 * abs(float(g[10]) / float(g[3]) - 1))
+        N[K + 'FASTER'] = ('%s in 100' % N[K + 'PCT']) if float(g[8]) > float(g[1]) and N[K + 'PCT'] != '0' else 'no faster'; N[K + 'PAUSED'] = 'yes' if int(g[5]) + int(g[12]) > 4 else 'no'
+    def lat(label, K):          # one row of the table of sixteen: the rates, n, and n between pauses where the set pauses
+        paused = N.get(K + 'PAUSED', 'yes' if K in ('X8_STIFF_',) else 'no') == 'yes'
+        return ('| %s | %s → %s | %s ± %s | %s |' % (label, N[K + 'LO'], N[K + 'HI'], N[K + 'N'], N[K + 'N_SE'], ('%s ± %s' % (N[K + 'NB'], N[K + 'NB_SE'])) if paused else 'the same'), '| %s | %s | %s |' % (label, N[K + 'LO'], N[K + 'FASTER'] if K + 'FASTER' in N else ('%s in 100' % N[K + 'PCT'])))
+    order = [('none', 'X8_FREE_')] + [(NM[c], 'X9_ONLY_%s_' % c) for c in 'HMNU'] + [(words10(c), 'X10_%s_' % c) for c in ('HM', 'HN', 'HU', 'MN', 'MU', 'NU', 'HMN', 'HMU', 'HNU', 'MNU')] + [('all four', 'X9_BUT_F_'), ('all four and what lies far above', 'X8_STIFF_')]
+    N['X8_STIFF_FASTER'] = 'no faster'; N['X8_FREE_FASTER'] = '%s in 100' % N['X8_FREE_PCT']
+    T['LATTICE'] = '\n'.join(lat(a, b)[0] for a, b in order); T['LATTICEPAGE'] = '\n'.join(lat(a, b)[1] for a, b in order)
+    KEY = dict([('', 'X8_FREE_')] + [(c, 'X9_ONLY_%s_' % c) for c in 'HMNU'] + [(c, 'X10_%s_' % c) for c in ('HM', 'HN', 'HU', 'MN', 'MU', 'NU', 'HMN', 'HMU', 'HNU', 'MNU')] + [('HMNU', 'X9_BUT_F_')])
+    pct = lambda c: int(N[KEY[c] + 'PCT']); nn = lambda c: float(N[KEY[c] + 'N'].replace('−', '-')); lo = lambda c: float(N[KEY[c] + 'LO'])
+    ones = [pct(c) for c in 'HMNU']; twos = [pct(c) for c in ('HN', 'HU', 'MN', 'MU', 'NU')]; threes = [pct(c) for c in ('HMU', 'HNU', 'MNU')]
+    N['X10_ONE_LO'], N['X10_ONE_HI'], N['X10_TWO_LO'], N['X10_TWO_HI'], N['X10_HM_PCT'], N['X10_THREE_LO'], N['X10_THREE_HI'], N['X10_HMN_PCT'], N['X10_FOUR_PCT'] = str(min(ones)), str(max(ones)), str(min(twos)), str(max(twos)), str(pct('HM')), str(min(threes)), str(max(threes)), str(pct('HMN')), str(pct('HMNU'))
+    n1 = [nn(c) for c in 'HMNU']; n2 = [nn(c) for c in ('HN', 'HU', 'MN', 'MU', 'NU')]; n3 = [nn(c) for c in ('HMU', 'HNU', 'MNU')]
+    N['X10_N_ONE_LO'], N['X10_N_ONE_HI'], N['X10_N_TWO_LO'], N['X10_N_TWO_HI'], N['X10_N_THREE_LO'], N['X10_N_THREE_HI'] = '%.2f' % min(n1), '%.2f' % max(n1), '%.2f' % min(n2), '%.2f' % max(n2), '%.2f' % min(n3), '%.2f' % max(n3)
+    withN = [lo(c) for c in KEY if 'N' in c] + [float(N['X8_STIFF_LO'])]; without = [lo(c) for c in KEY if 'N' not in c]
+    N['X10_PACE_N_LO'], N['X10_PACE_N_HI'], N['X10_PACE_NON_LO'], N['X10_PACE_NON_HI'], N['X10_PACE_N_SETS'], N['X10_PACE_NON_SETS'] = '%.2f' % min(withN), '%.2f' % max(withN), '%.2f' % min(without), '%.2f' % max(without), str(len(withN)), str(len(without))
+    assert max(withN) < min(without) and max(twos) < min(ones) and pct('HM') > max(twos) + 5 and pct('HMN') > max(threes) + 5 and max(threes) <= max(twos) and pct('HMNU') <= min(threes), 'the write-up says: the bin runs slower in every combination with the inner ring than in any without; one place leaves more of the load\'s effect than any pair but the wedges with the mouth; the wedges with the mouth and the inner ring stand out among the threes'
+    for k10 in (2, 3, 4, 6, 9): m = re.search(r'(?m)^ *%d\. (?:HELD|FAILED) .*\n +n = .*?; ([\d.]+) errors from' % k10, sc10); N['X10_L%d_ERRS' % k10] = m.group(1)
+    PT = {'M': 'the mouth', 'N': 'the inner ring', 'U': 'the outer ring', 'F': 'far above', 'H': 'the wedges'}; T['PLACESTABLE'] = '\n'.join('| %s | %s | %s | %s | %s |' % (PT[q], N['X9_ONLY_%s_LO' % q], N['X9_ONLY_%s_FASTER' % q], N['X9_BUT_%s_LO' % q], N['X9_BUT_%s_FASTER' % q]) for q in 'MNUFH')
+    ll = rd('looks/lattice-look.out')
+    for tag, key in (('from sheet 8\'s "within 8" to the wedges, the mouth and the inner ring:', 'W8'), ('from the wedges and the inner ring to the wedges, the mouth and the inner ring:', 'HN'), ('from the mouth and the inner ring to the wedges, the mouth and the inner ring:', 'MN'), ('from the mouth and the inner ring to sheet 8\'s "within 8" (the wedges\' feet added):', 'FEET')):
+        m = re.search(re.escape(tag) + r' +by the whole rate ([-+][\d.]+) \+- ([\d.]+) \(([\d.]+) errors\); between pauses ([-+][\d.]+) \+- ([\d.]+) \(([\d.]+) errors\)', ll); assert m, key
+        N['XL_%s_D' % key], N['XL_%s_SE' % key], N['XL_%s_ERRS' % key], N['XL_%s_DB' % key], N['XL_%s_SEB' % key], N['XL_%s_ERRSB' % key] = m.group(1).lstrip('+').replace('-', '−'), m.group(2), m.group(3), m.group(4).lstrip('+').replace('-', '−'), m.group(5), m.group(6)
+    m = re.search(r'pairs and threes with the outer ring in them: n from ([\d.]+) to ([\d.]+); without it: HM ([\d.]+), HN ([\d.]+), MN ([\d.]+), HMN ([\d.]+)', ll); N['XL_U_LO'], N['XL_U_HI'], N['XL_NOU_HN'], N['XL_NOU_MN'] = m.group(1), m.group(2), m.group(4), m.group(5)
+    for tag, key in (('none', 'M0'), ('one place (four bins)', 'M1'), ('two places (five pairs; the wedges with the mouth left out)', 'M2'), ('three places (three; the wedges, the mouth and the inner ring left out)', 'M3'), ('all four', 'M4'), ('all four and far above', 'M5')):
+        m = re.search(r'mean n, ' + re.escape(tag) + r': +by the whole rate ([-+][\d.]+) \+- ([\d.]+); between pauses ([-+][\d.]+) \+- ([\d.]+)', ll); assert m, key; N['XL_%s' % key], N['XL_%s_B' % key] = m.group(1).lstrip('+').replace('-', '−'), m.group(3).lstrip('+').replace('-', '−')
+    for a9, b9, key in (('none', 'one place', 'S1'), ('one place', 'two places', 'S2'), ('two places', 'three places', 'S3'), ('three places', 'all four', 'S4'), ('all four', 'all four and far above', 'S5')):
+        m = re.search(r'step from "%s" to "%s": by the whole rate -([\d.]+) \+- ([\d.]+) \(([\d.]+) errors\); between pauses -([\d.]+) \+- ([\d.]+) \(([\d.]+) errors\)' % (a9, b9), ll); assert m, key
+        N['XL_%s' % key], N['XL_%s_SE' % key], N['XL_%s_ERRS' % key], N['XL_%s_B' % key], N['XL_%s_SEB' % key], N['XL_%s_ERRSB' % key] = m.groups()
+    m = re.search(r'the fastest bin with the inner ring stiff: Q-HN, ([\d.]+) \+- ([\d.]+); the slowest without: Q-MU, ([\d.]+) \+- ([\d.]+); apart by ([\d.]+) \+- ([\d.]+) \(([\d.]+) errors\)', ll); assert m and m.group(1) == N['X10_PACE_N_HI'] and m.group(3) == N['X10_PACE_NON_LO']; N['XL_PACE_HI_SE'], N['XL_PACE_LO_SE'], N['XL_PACE_GAP_ERRS'] = m.group(2), m.group(4), m.group(7)
+    m = re.search(r'from the outer ring alone to the mouth and the outer ring: +by the whole rate -([\d.]+) \+- ([\d.]+) \(([\d.]+) errors\)', ll); N['XL_MU_D'], N['XL_MU_SE'], N['XL_MU_ERRS'] = m.groups()
+    for nm, key in (('the wedges', 'H'), ('the mouth', 'M'), ('the inner ring', 'N'), ('the outer ring', 'U')):
+        m = re.search(r'stiff rolling in %s: +the bin with it over the bin without, in the 8 pairs of bins that differ by that place alone: ([\d.]+) to ([\d.]+) \(([-+]\d+) to ([-+]\d+) in 100\); their mean ([\d.]+)' % nm, ll); assert m, key
+        lo9, hi9 = sorted((abs(int(m.group(3))), abs(int(m.group(4))))); N['XP_%s_LO' % key], N['XP_%s_HI' % key], N['XP_%s_FAC' % key], N['XP_%s_DIR' % key] = str(lo9), str(hi9), m.group(5), 'faster' if int(m.group(3)) > 0 else 'slower'
+    m = re.search(r'a second place: the mean n of the five pairs in line over the mean of one place ([\d.]+); of all six pairs over it ([\d.]+)', ll); N['XL_HALF5'], N['XL_HALF6'] = m.group(1), m.group(2)
+    N['XP_H_FAR'] = whole(100 * (float(N['X8_STIFF_LO']) / float(N['X9_BUT_H_LO']) - 1))
+    m = re.search(r'the worst is off by ([\d.]+) in 100', ll); N['XP_WORST'] = m.group(1); assert N['XP_H_DIR'] == 'faster' and N['XP_M_DIR'] == N['XP_N_DIR'] == N['XP_U_DIR'] == 'slower'
+    m = re.search(r'faster under twice the load, in 100: with neither ring stiff \(4 bins\) (\d+) to (\d+); a ring alone (\d+) and (\d+); a ring with any other place \(10 bins\) HMNU (\d+), .*, (?:MU|NU) (\d+), HMN (\d+)$', ll, flags=re.M); assert m
+    N['XG_NORING_LO'], N['XG_NORING_HI'], N['XG_ALONE_N'], N['XG_ALONE_U'], N['XG_PLUS_LO'], N['XG_PLUS_HI'], N['XG_HMN'] = m.groups()
+    m = re.search(r'sets whose n stands within half its error of 0\.14: (.*)', ll); assert m.group(1).strip() == 'HN, MN, MU, NU', m.group(1)
+    b10 = rd('looks/brier-10.out'); m = re.search(r'Brier score of the sheet: ([\d.]+); of the mean of my odds on every line: ([\d.]+); of one half on every line: ([\d.]+)', b10); N['X10_BRIER'], N['X10_BRIER_MEAN'], N['X10_BRIER_HALF'] = m.groups(); assert N['X10_BRIER'] == N['SC10_BRIER'], (N['X10_BRIER'], N['SC10_BRIER'])
 if os.path.exists(U + 'score-3.out') and os.path.exists(U + 'score-4.out'):
-    SH = (1, 2, 3, 4, 5) if os.path.exists(U + 'score-5.out') else (1, 2, 3, 4)
-    N['SC_ALL_LINES'] = str(sum(int(N['SC%d_LINES' % k]) for k in SH)); N['SC_ALL_HELD'] = str(sum(int(N['SC%d_HELD' % k]) for k in SH)); N['SC_SHEETS'] = {4: 'four', 5: 'five'}[len(SH)]
+    SH = tuple(k for k in (1, 2, 3, 4, 5, 6, 7, 8, 9, 10) if os.path.exists(U + 'score-%d.out' % k))
+    N['SC_ALL_LINES'] = str(sum(int(N['SC%d_LINES' % k]) for k in SH)); N['SC_ALL_HELD'] = str(sum(int(N['SC%d_HELD' % k]) for k in SH)); N['SC_SHEETS'] = {4: 'four', 5: 'five', 6: 'six', 7: 'seven', 8: 'eight', 9: 'nine', 10: 'ten'}[len(SH)]; N['SC_ALL_FAILED'] = str(int(N['SC_ALL_LINES']) - int(N['SC_ALL_HELD']))
     pc = sorted(int(N[k + '_PCT']) for k in ('R2S', 'R3S', 'R4S')); N['RS_PCT_LO'], N['RS_PCT_HI'] = str(pc[0]), str(pc[-1]); pc = sorted(int(N[k + '_PCT']) for k in ('R2F', 'R3F', 'R4F')); N['RF_PCT_LO'], N['RF_PCT_HI'] = str(pc[0]), str(pc[-1])
 # ---- the pauses (looks/pauses-look.out), the page-bin trial (looks/page-stiff-trial.out), the heaps' heights, the second looks
 pz = rd('looks/pauses-look.out'); rows = []

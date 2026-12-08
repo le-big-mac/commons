@@ -6,7 +6,7 @@ const { chromium } = require('playwright'); const path = require('path'); const 
   const shot = async what => { k++; const f = String(k).padStart(2, '0') + '.png'; await p.screenshot({ path: out + f }); list.push(f + '  ' + what); };
   const wait = (a, v) => p.waitForFunction(([x, y]) => document.body.getAttribute(x) === y, [a, v], { timeout: 300000 });
   const screens = async (sel, what) => { const [top, bottom] = await p.evaluate(s => { const e = document.querySelector(s), r = e.getBoundingClientRect(); return [r.top + window.scrollY, r.bottom + window.scrollY]; }, sel); let y = Math.max(0, top - 10), i = 0;
-    while (y < bottom - 40 && i < 12) { await p.evaluate(v => window.scrollTo(0, v), y); await p.waitForTimeout(120); await shot(what + (i ? ' (continued)' : '')); y += 780; i++; } };
+    while (y < bottom - 40 && i < 30) { await p.evaluate(v => window.scrollTo(0, v), y); await p.waitForTimeout(120); await shot(what + (i ? ' (continued)' : '')); y += 780; i++; } };
   const tap = async sel => { await p.evaluate(s => document.querySelector(s).scrollIntoView({ block: 'center' }), sel); await p.waitForTimeout(150); await p.tap(sel); };
   await p.goto('file://' + file); await wait('data-settled', '1'); await shot('the page as it opens');
   await p.tap('#guess1 button[data-g="Just as fast"]'); await p.waitForTimeout(2500); await shot('just after the answer "Just as fast" was tapped: the hole is open');
@@ -19,6 +19,7 @@ const { chromium } = require('playwright'); const path = require('path'); const 
   await p.evaluate(() => document.getElementById('h-big').scrollIntoView({ block: 'start' })); await p.waitForTimeout(200); await shot('further down: the bigger bins'); const moreEnd = await p.evaluate(() => document.getElementById('h-more').getBoundingClientRect().top + window.scrollY); let y = await p.evaluate(() => window.scrollY + 780); let i = 0;
   while (y < moreEnd - 100 && i < 10) { await p.evaluate(v => window.scrollTo(0, v), y); await p.waitForTimeout(120); await shot('the bigger bins, and what stops the discs heeding the load (continued)'); y += 780; i++; }
   await p.evaluate(() => document.getElementById('h-more').scrollIntoView({ block: 'start' })); await p.waitForTimeout(150); await shot('the list of folded parts, all shut');
+  if (await p.$('#f-inside')) { await p.evaluate(() => { document.getElementById('f-inside').open = true; }); const t0 = await p.$eval('#f-inside summary', x => x.textContent); await screens('#f-inside', 'the folded part "' + t0 + '" (it stands under the table of the parts), opened'); await p.evaluate(() => { document.getElementById('f-inside').open = false; }); }
   const ids = await p.$$eval('#more details', d => d.map(x => x.id)); for (const id of ids) { await p.evaluate(i => { document.querySelectorAll('#more details').forEach(d => { d.open = d.id === i; }); }, id); const title = await p.$eval('#' + id + ' summary', s => s.textContent); await screens('#' + id, 'the folded part "' + title + '", opened'); }
   await p.evaluate(() => { document.querySelectorAll('#more details').forEach(d => { d.open = false; }); window.scrollTo(0, document.body.scrollHeight); }); await p.waitForTimeout(150); await shot('the foot of the page');
   fs.writeFileSync(out + 'list.txt', list.join('\n') + '\n'); console.log(k + ' pictures in ' + out); await br.close(); })();
