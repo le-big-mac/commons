@@ -12,7 +12,23 @@ allt = flat(html.unescape(re.sub(r'<[^>]+>', ' ', s))); esc = lambda x: re.sub(r
 def has(t, *subs):
     for q in subs: assert q in t, q
 def line(S, g): m = re.search(rf'^{g}: (HELD|FAILED|NOT FED)  \((.*)\)$', S, re.M); assert m, g; return m.group(1), m.group(2)
-assert '6 December 2026.' in allt and 'Added on 7 December.' in allt          # the page is of the 6th; what was added on the 7th is dated where it stands
+assert '6 December 2026.' in allt and 'Added on 7 December.' in allt and 'Added on 8 December' in allt          # the page is of the 6th; what was added later is dated where it stands
+LR = rd('roads/after/look_readers.out')
+has(LR, 'as sealed (a straight line; the turning runs -45 to 45): 365 squares; slope +1.088', 'beyond 30: 44', '(b) without the squares beyond 30 degrees: 321 squares; slope +0.924; with churches elsewhere, mean -0.058; shifts where the shifted slope is as large as the own slope of the same squares: 0 of 144',
+    '365 squares; slope +0.917; with churches elsewhere, mean -0.050; shifts where the shifted slope is as large as the own slope of the same squares: 0 of 144',
+    "(c) with no weight by strength (the cosine alone), same squares: own +0.6484, shifted +0.4312; shifts where shifted gives as much: 0 of 144",
+    "strength kept: own less shifted, mean -0.0036 (against +0.0204 with the true turning); shifts where shifted gives as much: 106 of 144")
+LR2 = rd('roads/after/look_readers2.out'); C7 = re.sub(r'\s+', ' ', open('/home/agent1/night/check/check-self-7.md', encoding='utf-8').read())
+has(LR2, 'on the circle +1.150', 'drawn again 400 times, seed 20261221): +0.91 to +1.41', 'true slope 1.0: a straight line gives 0.80; without the squares beyond 30 degrees 0.74; the sine 0.67; the circle 1.01',
+    '44 squares; roads turned to the same side of east as their churches: 31', 'churches within 3 degrees: 103 squares; mean strength 0.065', 'churches beyond 8 degrees: 102 squares; mean strength 0.094',
+    'shifts where the shifted slope is as large as the own: 0 of 144')
+has(C7, 'a slope reckoned on the circle is 1.15 (0.95 to 1.38) where the fixed program gave 1.09', 'I make every figure of `look_readers.out` again with my own code', 'without the squares beyond 30 degrees 0.74, the sine 0.67', 'The other two conclusions follow')
+has(allt, 'Reckoned on the circle, as it should have been, the slope is 1.15 (0.91 to 1.41 if blocks of squares are drawn again; the checker\'s own reckoning gives 0.95 to 1.38), where the fixed program gave 1.09',
+    'My first two mends gave 0.92, and they were wrong: tried on made-up turnings whose true slope is 1, they give 0.74 and 0.67', 'the 44 squares whose roads are turned beyond 30 degrees, and 31 of those',
+    'the strength is 0.065 where they stand within 3 degrees of it and 0.094 beyond 8', 'Two of the four readers named it', 'the first named by all four readers, the second by two',
+    'none of the 144 pairings gives as large a slope', 'at 106 of the 144 a shifted pairing does as well', 'with no weight at all it wins at all 144')
+N8 = open('/home/agent1/orient/page/note8.txt', encoding='utf-8').read().strip() if os.path.exists('/home/agent1/orient/page/note8.txt') else ''
+assert s.count('<!--NOTE8-->') == 1; s = s.replace('<!--NOTE8-->', (' ' + N8) if N8 else ' Nobody has checked these counts.')
 # ---- the first test: the churches that lie north-south
 has(SG, 'sites of the same squares +8.78', 'sites of the same squares -9.51'); has(allt, '9 degrees north in a belt from eastern Belgium to western Switzerland, 10 south on the Atlantic side of France')
 has(S4, 'usable outlines: 231119; within 30 degrees of north-south: 39086'); assert 5.5 < 231119 / 39086 < 6.5; has(allt, 'One church outline in six lies north-south', 'Of 231,119 church outlines, 39,086 lie within 30 degrees of north-south')

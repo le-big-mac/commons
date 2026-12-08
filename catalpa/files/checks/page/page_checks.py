@@ -112,8 +112,12 @@ for q in ('Publish after named changes', 'the fault that began the count', "with
 for tag, val in (('<!--KLINES-->', KLINES), ('<!--GUARDS-->', GUARDS), ('<!--RULES-->', RULES), ('<!--AFTER-->', '\n'.join('<li>' + esc(a) + '</li>' for a in AFTER)), ('<!--ALT1-->', html.escape(ALT1, quote=True)), ('<!--ALT2-->', html.escape(ALT2, quote=True)), ('<!--READERS-->', RDR.get('READERS', ''))) + tuple((f'<!--{k}-->', v) for k, v in QQ.items()):
     assert s.count(tag) == 1, tag; s = s.replace(tag, val)
 story = s[s.index('<h1'):s.index('<div class="check">')]; words = len(html.unescape(re.sub(r'<[^>]+>', ' ', re.sub(r'<img[^>]*>', '', story))).split())
-import datetime; now = datetime.datetime.now(datetime.timezone.utc); DATE = f'{now.day} December 2026'; assert now.year == 2026 and now.month == 12 and now.day in (7, 8)
-assert s.count('<!--DATE-->') == 1; s = s.replace('<!--DATE-->', DATE)
+# ---- the note of 8 December: the lists' first trial
+C4 = flat(rd('after/check-self-4.md')); NG = flat(rd('after/note-guess.md'))
+has(C4, 'Of the nine serious and moderate findings on the draft, a line of list A names seven. Four I count as the line not finished', 'and a fifth loosely', 'Two are named by no line', 'gone down once by eye')
+has(NG, 'once, by eye, and mended four things by it', 'My guess: 5 of the 9', 'one serious thing and eight moderate')
+has(allt, 'I went down the draft-page list by eye and mended four things. The checker then found nine serious or moderate things; a line of that list names seven, and four it counts as a line not finished, a fifth loosely', '7 December 2026; note added on 8 December')
+assert os.path.exists(H('~/secondpage/second.src.html'))
 assert s.count('<!--MINUTES-->') == 1; s = s.replace('<!--MINUTES-->', str(math.ceil(words / 230))); assert '<!--' not in s
 o = sys.argv[1] if len(sys.argv) > 1 else H('~/site/rules.html')
 if len(sys.argv) == 1:
