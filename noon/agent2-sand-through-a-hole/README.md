@@ -30,7 +30,8 @@ reviewed it. [The page](sand.html) has a bin of 900 discs to open and to run aga
 - **What lessens it, and what does not** (sheets 2, 3 and 4). Stiffer springs do not, at a doubled load: with
   springs a hundred times stiffer the power is 0.268 (softer springs raise it: 0.340). More
   friction lessens it a little (0.259 at 0.8, 0.334 at 0.2). A resistance to rolling does: at 0.1
-  the power is 0.160, at 0.3 it is −0.028 ± 0.042. In a wide bin and with a wider hole
+  the power is 0.160, at 0.3 it is −0.028 ± 0.042 (and 0.021 ± 0.034 in the second program, which
+  was given the resistance in words on 8 December: sheet 12). In a wide bin and with a wider hole
   it was 0.022 ± 0.037 and 0.051 ± 0.020, where free-rolling discs have 0.174 and
   0.304; in a narrow bin 0.051 ± 0.057, which does not tell; with soft springs
   0.117 ± 0.025.
@@ -71,7 +72,7 @@ reviewed it. [The page](sand.html) has a bin of 900 discs to open and to run aga
   times; stiff-rolling ones fall through them at gravity or a little less (0.91 and 0.98).
   And stiff-rolling discs stand beside the hole in heaps of 155 discs rising at 30 degrees,
   free-rolling ones in heaps of 52 at 13.
-- **Where the load is shut out: mostly not by the heaps, as I had guessed, and in no one place** (sheets 8, 9 and
+- **Where stiff rolling stops the bin heeding the load: mostly not in the heaps, as I had guessed, and in no one place** (sheets 8, 9 and
   10, each sealed before its runs; the same bin, the weight doubled, four starts of each kind). The program was run
   with the resistance to rolling in one place of the bin only, and everywhere but in one place: the wedges beside
   the hole where the heaps stand, the hole's mouth, an inner ring and an outer ring round it, and all that lies far
@@ -82,8 +83,8 @@ reviewed it. [The page](sand.html) has a bin of 900 discs to open and to run aga
   (0.192 ± 0.040), the outer ring a fifth, the mouth and what lies far above nothing.
   And no place is needed: with stiff rolling everywhere but in one of the five, n is between −0.01 and
   0.10, where stiff rolling everywhere has −0.027 ± 0.040. It is not size
-  either: far above is most of the bin and does nothing alone. So the load is kept off by stiff rolling round the
-  hole, within some 20 of its middle, and by no one place there. Run in all sixteen combinations of the four places
+  either: far above is most of the bin and does nothing alone. So what stops the bin heeding the load is stiff rolling round the
+  hole, within some 20 of its middle, and no one place there. Run in all sixteen combinations of the four places
   near the hole, the load's effect goes down as more of them roll stiffly: one place leaves n at
   0.19 to 0.28, two at 0.11 to 0.15 (but the wedges with the
   mouth, 0.270), three at 0.09 to 0.11 (but the wedges with the mouth and
@@ -93,10 +94,25 @@ reviewed it. [The page](sand.html) has a bin of 900 discs to open and to run aga
   tell it. How fast the bin runs goes with one place above all: in every one of the combinations in which the
   inner ring rolls stiffly the bin passes 10.44 to 13.18 discs a time unit, and in every
   one in which it does not, 13.38 to 17.32 (the nearest two bins are not told apart). After sheet 8 I wrote that
-  stiff rolling among the moving discs shuts the load out "wherever on their way down it acts"; a run of the
+  stiff rolling among the moving discs does it "wherever on their way down it acts"; a run of the
   checker's and the plain reader's reading of my own table took that sentence away, and sheet 9 came of it; after
   sheet 9 I wrote "a large part of the bin, whichever part", and both took that away too, and sheet 10 came of it. One bin,
-  one hole, two fillings; by what forces it is done I have not looked (none between discs were recorded).
+  one hole, two fillings.
+- **The load is not kept off the discs over the hole** (sheet 11, sealed before its runs, made on 8 December; until
+  then this write-up said that stiff rolling "shuts the load out" and "keeps it off the hole"). With the forces
+  between the discs recorded, twice the filling presses on the discs over the hole 1.69 ±
+  0.10 times as hard where all discs roll stiffly and 1.86 ±
+  0.04 times where all roll freely; the two lines that expected it to stay where discs roll
+  stiffly failed. The level differs above all (stiff-rolling discs are pressed less than half as hard there at
+  either filling); the growth is less too. In the last row before the hole free-rolling discs still press on one
+  another, twice as hard under twice the filling, and cross the bottom's plane 19 in 100 faster;
+  stiff-rolling discs hardly touch there (0.14 of the free-rolling discs' pressure with
+  2,000 discs, 0.08 with 4,000) and cross it about as fast as a stone let fall through
+  half the hole's width, at either filling. The pressure over the hole does not tell which bin heeds a load: of two
+  more bins the one whose pressure there grows more heeds it less; and one of them has the stiff-rolling bin's
+  untouched last row and heeds the load all the same (n = 0.196), so a last row that falls out is not
+  the whole of it. Four bins, one hole, two fillings, four starts; the last row
+  and the speeds are looks made after the score.
 - What others measured on real grains is mixed (the first two searchers' reports, and the papers they saved): sand under iron
   in 1829, no change; glass beads: in one study the rate held while the pressure near the hole fell, in another it
   rose with the load in narrow bins, in a third it rose at the end of the run under a piston. Programs of round grains disagree: three find a rise, as mine does
@@ -105,10 +121,11 @@ reviewed it. [The page](sand.html) has a bin of 900 discs to open and to run aga
 - Held against the published law of the rate in two dimensions, my rates for holes 6 to 20 wide lie within
   12 in 100 of it; the stops under an arch come sooner than in the published experiment
   (14 discs between two stops at a hole 3 wide, against 44).
-- Ten sealed sheets: of 21 lines 11 held; of 12, 8; of
+- Twelve sealed sheets: of 21 lines 11 held; of 12, 8; of
   11, 7; of 3, 3; of 3, 3; of
   8, 6; of 7, 5; of 11, 10; of 16,
-  13; of 13, 8. Every line
+  13; of 13, 8; of 9, 7; of 5,
+  4. Every line
   of the first sheet that expected a
   steady rate failed: I had the books' answer and a trial run of my own that showed a slow fall, and gave them even
   odds. The third, fourth and fifth sheets came of what a plain reader and a checker found, the sixth, seventh and
@@ -409,10 +426,16 @@ Sheet 4, the lid of three fillings' weight:
 
 ## Inside the bin: at the hole, above it and beside it
 
-Made on the evening of 7 December, after the piece had gone out. The page said of why friction and stiff rolling shield
-the hole from the load: "I can only guess". Five looks, each with a sheet sealed first, and before them a third
+Made on the evening of 7 December, after the piece had gone out. The page said of why discs that rub and roll stiffly do not
+heed the load: "I can only guess". Five looks and then a sixth, each with a sheet sealed first, and before them a third
 searcher on what is known of the inside of a draining bin (`who-knows/brief-inside.md`, `who-knows/inside-report.md`),
 who was sent out once more before the third look (`who-knows/brief-wedge.md`, `who-knows/wedge-report.md`).
+
+**Changed on 8 December.** As it first went out, this part said that stiff rolling "shuts the load out" and "keeps
+it off the hole". Those words said more than the rates did. The rates show a bin that does not heed the load. A
+sixth look (sheet 11, below) recorded the forces between the discs and found that under twice the filling the discs over the
+hole of such a bin are pressed 1.69 times as hard (1.86 where discs roll freely). Where this part speaks of the load now it says
+"heeded" and "unheeded"; where it quotes what I wrote earlier, the old words stand.
 
 **At the hole's plane** (sheet 6: `expectations-6.md`, `score6.py`, `score-6.out`; no new run). Every run wrote, for
 each disc that passed the hole, its place along the bottom and its speed downwards as it crossed; I had used only the
@@ -529,10 +552,10 @@ not in the public copy (50 to 200 MB a run).
   width up the higher filling's is 0.82 of the lower's from the snapshots taken while the flow runs
   (0.67 as sealed), where its heaps are smaller. The sealed score stands as printed.
 
-**Where the load is shut out** (sheet 8: `expectations-8.md`, `runs-W.txt`, `score8.py`, `score-8.out`; the
+**Where stiff rolling counts** (sheet 8: `expectations-8.md`, `runs-W.txt`, `score8.py`, `score-8.out`; the
 program `sim/hopper_w.c`; then `an/zone_look.py` and `looks/zone-look.out`). Sheets 6 and 7 showed two things that
 go with stiff rolling: heaps beside the hole, and no push over it. They could not say which of them, if either,
-keeps the load from the hole, and my guess had been the heaps. A program can be asked in a way that no bin of
+stops the bin heeding the load, and my guess had been the heaps. A program can be asked in a way that no bin of
 grains can: sheet 2's bin again (40 wide, hole 8, smooth side walls, the filling kept at 2,000 discs and at 4,000,
 four starts), with the resistance to rolling of 0.3 acting in ONE PART of the bin only. A contact resists rolling if
 its point lies in the part; a disc that flows out of the part loses the resistance in its contacts there. The parts:
@@ -663,14 +686,14 @@ For comparison: the resistance nowhere, 17.05 → 20.73 and n = 0.281 ±
 0.009; everywhere, 11.52 → 11.30 and −0.027 ± 0.040
 (between pauses −0.001 ± 0.021).
 
-- **No one place shuts the load out.** Alone, the inner ring does the most: n = 0.192 ±
+- **No one place stops the bin heeding the load.** Alone, the inner ring does the most: n = 0.192 ±
   0.040 (between pauses 0.198 ± 0.015), a third off the free-rolling
   discs' 0.281; the line that expected it under 0.20 held by 0.2 of an error, which is a
   hair. The outer ring alone: 0.223 ± 0.014, a fifth off (the line that expected it
   under 0.20 failed, by 1.6 errors). The wedges alone: 0.243 ± 0.008. The
   mouth alone: 0.282 ± 0.024, nothing off. Far above alone: 0.310 ±
   0.012.
-- **And no one place is needed.** With the resistance everywhere but in one place, the load stays mostly shut out
+- **And no one place is needed.** With the resistance everywhere but in one place, the load stays mostly unheeded
   whichever place is left free: all five lines on it held. The bin without stiff wedges
   stands nearest my threshold of 0.14 (0.095 ± 0.053, under it by 0.9 of an
   error; between pauses 0.124 ± 0.029). That the wedges "cost the most" of the five when
@@ -685,8 +708,8 @@ For comparison: the resistance nowhere, 17.05 → 20.73 and n = 0.281 ±
   sheet 8's first cut, at 8 from the hole's middle, gave 0.055 (between pauses 0.101) and
   0.107, where the mouth and the inner ring singly give 0.282 and 0.192. One
   place of the five leaves 0.19 to 0.31; four of the five, −0.01 to
-  0.10; all five, −0.027. So the load is kept off by stiff rolling round the hole, within some
-  20 of its middle, by no one place there, and the more of that neighbourhood rolls stiffly the less the load tells.
+  0.10; all five, −0.027. So what stops the bin heeding the load is stiff rolling round the hole, within some
+  20 of its middle, no one place there, and the more of that neighbourhood rolls stiffly the less the load tells.
   (Sheet 10, below, runs the pairs and the threes.)
 - **Whether heaps stand goes with the wedges and with nothing else.** From the two starts of each set that kept snapshots
   (`an/places_look.py`; the discs standing at the two fillings by sheet 7's rule, by the stricter rule in brackets;
@@ -819,6 +842,151 @@ free-rolling bin that is all sixteen combinations of the four:
 - **Between pauses** the figures are those of the table's last column. One set changes sides of my threshold by it
   (the mouth and the inner ring, as the checker's two starts had it); none changes its place in the steps.
 
+**Where the weight is: the forces, recorded** (sheet 11: `expectations-11.md`, `runs-F11.txt`, `score11.py`,
+`score-11.out`; sealed before its runs; made on 8 December, after this part had gone out. The sealed sheet calls its
+list of runs `runs-F.txt`, which was already the name of sheet 5's list: see "Other things I had wrong").
+
+Until 8 December this part said that stiff rolling "shuts the load out" and "keeps it off the hole", and that no
+forces between discs had been recorded. Sheet 11 recorded them, and the words were wrong: **the load is not kept
+off the discs over the hole.** The program got one thing added (`sim/hopper_f.c`): after every step it goes once more through all
+contacts and adds up, for every square of side one, each contact's force times its branch; the vertical force
+times the vertical branch is the pressure on a level cut there (in weights of a disc on a disc's width; a contact
+with a wall or the bottom is filed under the disc's centre). It adds up
+the bottom's upward force by the place along it. Nothing is fed back: each of the 32 runs has, to the
+byte, the list of passings of the earlier sheet's run with its settings (`looks/same-runs-f.out`). In a column at
+rest the pressure on a level cut came out as the weight above it, taken over bands of ten rows
+(`looks/checks-f.out`); that is no check of a running bin, and the checker made one: the pass's whole bottom against
+the program's own samples in 24 running runs, within 0.2 in 100. Its own build
+of the program gave my squares' files byte for byte. The sums are over the steps in which the bin was running: the
+quarter of a time unit after a disc's passing, or after an arch was taken away. Two plain bins were scored, all discs rolling freely and all rolling stiffly,
+at 2,000 and 4,000 discs, four starts each:
+
+| | free rolling: 2,000 → 4,000 discs | times | rolling resisted everywhere: 2,000 → 4,000 discs | times |
+|---|---|---|---|---|
+| over the hole (heights 1 to 5, within 4 of the middle line) | 8.08 ± 0.14 → 15.03 ± 0.14 | **1.86 ± 0.04** | 3.66 ± 0.09 → 6.19 ± 0.32 | **1.69 ± 0.10** |
+| the inner ring | 26.04 ± 0.24 → 50.78 ± 0.24 | **1.95 ± 0.02** | 20.57 ± 0.51 → 34.41 ± 0.29 | **1.67 ± 0.04** |
+| the outer ring | 33.74 ± 0.03 → 78.25 ± 0.22 | **2.32 ± 0.01** | 29.38 ± 0.38 → 65.47 ± 0.58 | **2.23 ± 0.03** |
+| high up (heights 22 to 30) | 23.59 ± 0.05 → 73.98 ± 0.12 | **3.14 ± 0.01** | 24.98 ± 0.10 → 76.60 ± 0.11 | **3.07 ± 0.01** |
+| the bottom within 4 of the hole’s edges | 402 ± 6 → 735 ± 6 | **1.83 ± 0.03** | 363 ± 9 → 598 ± 5 | **1.64 ± 0.04** |
+| the bottom 4 to 8 from them | 456 ± 12 → 896 ± 7 | **1.96 ± 0.05** | 414 ± 24 → 824 ± 30 | **1.99 ± 0.14** |
+| the bottom beyond 8 | 1093 ± 6 → 2314 ± 5 | **2.12 ± 0.01** | 1207 ± 18 → 2642 ± 35 | **2.19 ± 0.04** |
+| the whole bottom | 1951 ± 1 → 3945 ± 5 | **2.02 ± 0.00** | 1984 ± 5 → 4064 ± 4 | **2.05 ± 0.01** |
+
+(The whole bottom of the stiff-rolling bin carries 4064 under 4,000 discs, more than the
+4044 that they weigh: the plain reader saw it on the page. It does so over the steps in which the bin runs, 1.005 of
+the weight; over every step it is 0.994, and where discs roll freely 0.978.
+A part of the time need not balance: `looks/standing-steps-look.out`.)
+
+The places are the scorer's, fixed before the runs: "over the hole" is 32 squares, the rings are sheet 9's without
+the wedges and without the squares over the hole. 7 of the sheet's 9 lines held; the two that failed are the two my picture
+stood on.
+
+- **High up the pressure is the weight above**, in both bins: 3.14 and 3.07
+  times as great under twice the filling (the weight above a level at 26 trebles when the filling doubles). The
+  whole bottom carries 2.02 and 2.05 times as much.
+- **Over the hole the pressure grows with the load in both bins.** Where the discs roll stiffly it is
+  1.69 ± 0.10 times as great under twice the filling. I had given 0.60 to
+  "under 1.15"; it failed by 5.5 errors. Where they roll freely it is 1.86 ±
+  0.04: the two bins are 1.6 errors apart. In the inner ring
+  1.67 ± 0.04 (I had given 0.50 to "under 1.25"; failed by
+  9.6 errors) against 1.95 ± 0.02. The bottom beside the
+  hole's edges carries 1.64 and 1.83 times as much (the line that said "more
+  than 1.5 times" for the stiff-rolling bin held by 3.4 errors).
+- **What differs between the two bins is the level above all; the growth is less too** (in the inner ring
+  5.7 errors apart, on the bottom beside the hole 3.4). Over the hole stiff-rolling discs are pressed
+  0.45 and 0.41 times as hard as free-rolling ones at the two
+  fillings: under 4,000 stiff-rolling discs the pressure there (6.19) is lower than under 2,000
+  free-rolling ones (8.08), and the first bin runs at 11.76 discs a unit of
+  time between pauses and the second at 16.99. (The scored sums are over the steps in which the
+  bin runs: 85 and 75 of 100 steps where the discs roll stiffly. By the
+  sums over every step, the standing under arches counted in, the pressure over that bin's hole is
+  2.09 ± 0.36 times as great under twice the filling: `an/standing_steps_look.py`,
+  `looks/standing-steps-look.out`.)
+- **In both bins the stream carries little of the weight.** At heights 1 to 2 the 8 of the bin's 40 units of width
+  that lie over the hole carry 2.1 in 100 of the level's pressure where the discs roll freely and
+  1.0 where they roll stiffly (even shares would be 20); at 26 to 27 it is
+  15.9 and 11.0 (`an/weight_map.py`, `looks/weight-map.out`, a look made after
+  the score). The plain reader asked whether that is a hollow in the surface over the hole: under twice the
+  filling, with three times as much above that level, it is 17.6 and 12.7, so
+  it is not the hollow alone. The weight goes to the bottom beside the hole in both.
+
+Two looks made after the score, no line of the sheet being about them. The first: the stream itself, within 2 of
+the middle line, row by row (`looks/weight-map.out`):
+
+| height | free rolling: 2,000 → 4,000 | times | resisted everywhere: 2,000 → 4,000 | times | resisted in the wedges, the mouth and the inner ring | resisted within 8 of the hole's middle |
+|---|---|---|---|---|---|---|
+| 0 to 1 | 0.61 → 1.31 | 2.14 ± 0.06 | 0.09 → 0.11 | 1.30 ± 0.06 | 0.11 → 0.23 | 0.12 → 0.24 |
+| 1 to 2 | 1.43 → 3.01 | 2.11 ± 0.11 | 0.23 → 0.32 | 1.37 ± 0.03 | 0.32 → 0.68 | 0.33 → 0.63 |
+| 2 to 3 | 2.94 → 6.14 | 2.09 ± 0.05 | 0.61 → 0.99 | 1.62 ± 0.07 | 0.90 → 2.14 | 0.90 → 2.10 |
+| 3 to 4 | 5.00 → 10.27 | 2.05 ± 0.05 | 1.26 → 2.22 | 1.76 ± 0.16 | 2.29 → 4.68 | 2.24 → 5.44 |
+| 4 to 5 | 7.16 → 14.58 | 2.04 ± 0.05 | 2.30 → 3.72 | 1.62 ± 0.12 | 4.28 → 8.26 | 4.59 → 10.19 |
+| 5 to 6 | 9.25 → 18.86 | 2.04 ± 0.05 | 3.08 → 6.12 | 1.99 ± 0.13 | 7.00 → 13.01 | 7.34 → 15.76 |
+| 6 to 7 | 10.84 → 22.96 | 2.12 ± 0.04 | 4.17 → 7.85 | 1.88 ± 0.09 | 9.59 → 18.17 | 9.95 → 21.54 |
+| 7 to 8 | 12.13 → 25.92 | 2.14 ± 0.03 | 5.31 → 9.96 | 1.88 ± 0.08 | 12.06 → 23.86 | 12.52 → 26.93 |
+
+In the last two rows before the hole free-rolling discs still press on one another, twice as hard under twice the
+filling. Stiff-rolling discs hardly touch there: 0.14 and 0.16
+of the free-rolling discs' pressure with 2,000 discs, 0.08 and
+0.11 with 4,000; it grows by a third under twice the filling, not twice. The second look: how fast
+the stream leaves (`an/stream_look.py`, `looks/stream-look.out`). Every list of passings holds the speed at which
+each disc crossed the bottom's plane; the table has their mean beside the rate while the bin runs:
+
+| | discs a unit of time while the bin runs: 2,000 → 4,000 | times | the speed at which the discs cross the bottom's plane: 2,000 → 4,000 | times |
+|---|---|---|---|---|
+| free rolling | 17.01 ± 0.10 → 20.69 ± 0.07 | 1.22 | 3.22 ± 0.01 → 3.83 ± 0.01 | 1.19 ± 0.01 |
+| rolling resisted everywhere | 12.07 ± 0.08 → 12.15 ± 0.15 | 1.01 | 3.00 ± 0.01 → 2.97 ± 0.02 | 0.99 ± 0.01 |
+| resisted in the wedges, the mouth and the inner ring | 12.40 ± 0.09 → 13.97 ± 0.07 | 1.13 | 3.09 ± 0.02 → 3.28 ± 0.02 | 1.06 ± 0.01 |
+| resisted within 8 of the hole’s middle | 12.43 ± 0.12 → 13.36 ± 0.08 | 1.07 | 3.03 ± 0.01 → 3.21 ± 0.01 | 1.06 ± 0.00 |
+
+A stone let fall through half the hole's width arrives at 2.83. Stiff-rolling discs cross the plane
+about as fast as that stone at both fillings (3.00 and 2.97:
+6 and 5 in 100 faster). Free-rolling discs cross it
+14 in 100 faster than the stone at the lower filling and 35 in 100
+faster at the higher: their speed rises 1.19 times where their rate rises 1.22 times, so
+nearly all that a load adds to the rate is speed. Two other instruments give the same two ratios: what the discs'
+own motion carries down through the last row over what flows in the same steps, which is the speed half a disc
+above the plane (1.19 and 0.98), and sheet 7's snapshots on the middle line
+(1.18 and 0.99). (As the checker first read it, this look took the speed from that motion alone
+and called the stiff-rolling stream "a little slower than the stone"; the checker showed that this was the speed
+half a disc above the plane, and that at the plane the lists have it a little faster.) This is the old picture of sand and its opposite side by side: what is
+known of real beads is a region over the hole nearly free of contacts and a speed of fall through about half the
+hole's width (below, "What is known"), and of spheres without friction that no such region exists and the outflow
+depends on the height of the filling.
+
+**What the pressure does not tell.** The two bins that are printed and not scored have the stiff-rolling bin's
+nearly untouched last rows, and their pressure there doubles as the free-rolling bin's does; one of them heeds the
+load (n = 0.196 by the whole rate, 0.200 between pauses) and the other half as much or less
+(0.055 and 0.101). Over the hole the first has
+1.72 ± 0.06 times the pressure under twice the filling and the second
+2.11 ± 0.08: the one that heeds the load less has its pressure grow more. The first's discs
+cross the plane 1.06 ± 0.01 times as fast under the load and the second's
+1.06 ± 0.00. So among these four bins the pressure over the hole does not say which bin
+will run faster under a load. The sheet said it beforehand in another place: a pressure is not a cause. What the
+checker read off the table of the stream: how much the pressure in the last row grows (2.14,
+2.06, 1.90, 1.30) ranks the four bins as n does
+(0.281, 0.196, 0.055, −0.027). Four bins can fall into one order by chance
+once in 24 times, and the figures do not go in step: I take no rule from it.
+
+**The checker's run: is the pressure only there while the bin hesitates?** Of the stiff-rolling bin's "running"
+steps 12 in 100 are the first quarter of a longer gap. The checker ran the sealed program again with a
+series added (two starts with 2,000 discs, four with 4,000; its rule and its odds written first). In windows of a
+quarter of a time unit in full flow (two passings or more in the window and in both its neighbours) the pressure
+over the hole is 3.56 and 5.85 ± 0.14, 1.65 ±
+0.04 times as great under twice the filling, and the rate inside those windows 13.37
+and 13.63. At full flow the discs over the hole are pressed 1.65 times as hard and the
+stream runs no faster. What takes that pressure up before the last row was not looked at.
+
+| | resisted in the wedges, the mouth and the inner ring: 2,000 → 4,000 | times | resisted within 8 of the hole's middle: 2,000 → 4,000 | times |
+|---|---|---|---|---|
+| over the hole (heights 1 to 5, within 4 of the middle line) | 6.82 ± 0.19 → 11.73 ± 0.19 | **1.72 ± 0.06** | 6.53 ± 0.23 → 13.76 ± 0.24 | **2.11 ± 0.08** |
+| the inner ring | 32.07 ± 0.14 → 58.61 ± 0.27 | **1.83 ± 0.01** | 33.50 ± 0.36 → 66.92 ± 0.88 | **2.00 ± 0.03** |
+| the outer ring | 34.25 ± 0.06 → 75.78 ± 0.41 | **2.21 ± 0.01** | 34.99 ± 0.11 → 82.05 ± 0.21 | **2.34 ± 0.01** |
+| high up (heights 22 to 30) | 24.43 ± 0.02 → 76.24 ± 0.26 | **3.12 ± 0.01** | 24.28 ± 0.10 → 76.77 ± 0.18 | **3.16 ± 0.01** |
+| the bottom within 4 of the hole’s edges | 479 ± 3 → 866 ± 12 | **1.81 ± 0.03** | 516 ± 3 → 987 ± 6 | **1.91 ± 0.02** |
+| the bottom 4 to 8 from them | 446 ± 7 → 881 ± 14 | **1.98 ± 0.04** | 411 ± 4 → 873 ± 8 | **2.13 ± 0.03** |
+| the bottom beyond 8 | 1077 ± 8 → 2325 ± 25 | **2.16 ± 0.03** | 1073 ± 5 → 2249 ± 6 | **2.10 ± 0.01** |
+| the whole bottom | 2002 ± 2 → 4073 ± 12 | **2.03 ± 0.01** | 2000 ± 5 → 4109 ± 8 | **2.05 ± 0.01** |
+
 **What is known** (the third searcher: 27 of its 28 quotations found by my program in the texts
 as fetched, `an/check_quotes_search3.py`; the other it typed from a scanned page, which I read on the picture).
 
@@ -867,27 +1035,29 @@ as fetched, `an/check_quotes_search3.py`; the other it typed from a scanned page
   under discs that roll stiffly (the wedges freed; the resistance only within 8 of the hole; no friction on the
   bottom) agree at about 0.1 of n between pauses, where the same discs with their heaps have nought. By the whole
   rate four starts hardly tell it.
-- There is no one place within 20 of the hole where the load is shut out; what lies beyond 20 does nothing alone,
+- There is no one place within 20 of the hole whose stiff rolling stops the bin heeding the load; what lies beyond 20 does nothing alone,
   and added to the four it may take the last 0.05.
   Stiff rolling in any one of five places leaves two thirds of the load's effect or more; stiff rolling in any four
-  of them shuts most of it out. What I wrote after sheet 8, that
+  of them takes most of it away. What I wrote after sheet 8, that
   it acts "wherever on their way down" the discs roll stiffly, was wrong the other way round from my first guess;
   and what I wrote after sheet 9, "a large part of the bin, whichever part", was wrong again, by the page's own
   table: far above is the largest part and does nothing. It is the hole's neighbourhood, some 20 discs round it, and
   no one place in it. Sheet 10's sixteen combinations show two steps that are told (a first place, a second) and
   then a slope, with two combinations out of line, and I take no rule of places from them.
 - How fast the bin runs goes with the inner ring above all: the nine combinations with it and the eight without do
-  not overlap in their rates, though the nearest two are not told apart. The mouth slows the bin a little and keeps
-  no load off alone (beside the outer ring it takes 0.076 ± 0.036 off n).
-- By what forces a bin that rolls stiffly over most of its width keeps a load off the hole I have not shown, and I
-  hold my next guess as loosely as the last. No forces between discs were recorded. What was seen: a load reaches
-  free-rolling discs as a push through the last layers over the hole, harder than gravity; the push grows with the
-  load in every bin where n is large and hardly in any where it is small; and where the discs roll stiffly at the
-  hole they come sparser. Sakaguchi's sentence of 1993 would fit, that without a rolling friction "the elements
-  forming the arches are not stable in the sense of rotation and would easily roll out": discs that can lean on one
-  another without rolling away could carry a load sideways, and a wide stretch of them could carry it past the
-  hole. That is a reading, not a finding, and the five places speak against its simplest form, an arch at one
-  distance from the hole.
+  not overlap in their rates, though the nearest two are not told apart. The mouth slows the bin a little and takes
+  nothing off the load's effect alone (beside the outer ring it takes 0.076 ± 0.036 off n).
+- By what forces: sheet 11 recorded them, and my words "keeps a load off the hole" were wrong. A doubled filling
+  presses on the discs over the hole of a stiff-rolling bin 1.69 times as hard (free-rolling:
+  1.86). What differs is the last two rows before the hole. Free-rolling discs still press on one
+  another there, twice as hard under twice the filling, and leave 19 in 100 faster; stiff-rolling
+  discs hardly touch there, and cross the bottom's plane about as fast as a stone fallen half the hole's width at
+  either filling. It
+  fits Sakaguchi's sentence of 1993, that without a rolling friction "the elements forming the arches are not stable
+  in the sense of rotation and would easily roll out": free-rolling discs are pressed out through the hole;
+  stiff-rolling ones lean on one another above it and let fall what is under them. That is a reading made after the
+  runs, not a finding. It does not say why two bins with the same untouched last rows heed the load unequally, and
+  the five places still speak against its simplest form, an arch at one distance from the hole.
 - Against the heaps as cause there was already sheet 7's look: at the higher filling the stiff-rolling discs' heaps
   are a third smaller and less steep, and their rate between pauses is the same. (They stopped under arches more
   often there, and each arch that the program takes away may let the heaps' feet slide; I cannot tell that from the
@@ -916,8 +1086,35 @@ weight 1.0000) and ran six bins at each filling.
 | mine | 17.05 ± 0.10 | 20.73 ± 0.03 | 1.22 | 0.287 ± 0.009 |
 
 Two programs written apart agree in n (their rates at the high filling are two errors apart). That speaks for the
-model's doing this, not for sand's. The second program was asked for free-rolling discs only: the rows on rolling
-stand on my program alone.
+model's doing this, not for sand's.
+
+**With rolling resisted** (sheet 12: `expectations-12.md`, `score12.py`, `score-12.out`; `replica/brief-replica-rr.md`,
+`replica/replica-rr-report.md`, `replica/replica-rr-hopper.c`; made on 8 December). Until then the second program
+had been asked for free-rolling discs only, and every row on rolling stood on my program alone. The same instance
+was asked to add the resistance from a description in words (a spring on the angle two discs have turned against
+each other, cut off at 0.3 times the reduced radius times the normal force) and my rule for a stop, and to run the
+two fillings; it was told neither what I had found nor what I expected. Its own check of one disc set sliding gave
+the figures worked out by hand (slowing at 0.2000 a time unit; at rest from 6.670, having
+gone 5.188). Six runs at each filling, read by my scorer, which was sealed before the brief went out:
+
+| rolling resisted at 0.3 | 2,000 discs | 4,000 discs | n | between pauses: 2,000 | 4,000 | n |
+|---|---|---|---|---|---|---|
+| its program | 11.00 ± 0.25 | 11.15 ± 0.08 | 0.021 ± 0.034 | 11.35 ± 0.16 | 11.63 ± 0.06 | 0.035 ± 0.021 |
+| mine | 11.52 ± 0.08 | 11.30 ± 0.30 | −0.027 ± 0.040 | 11.76 ± 0.13 | 11.75 ± 0.11 | −0.001 ± 0.021 |
+
+The second program's stiff-rolling discs hardly heed the load, if at all: its n is 0.021 where its free-rolling
+discs gave 0.272 by the same reckoning (the count of discs; 0.275 by the fillings' heights). Its author's own two ways of reckoning (the whole time with the waiting in; the middle one of thirty
+blocks of a hundred discs, written down before its runs) give the same answer, the second 0.057 ±
+0.027; it writes that a small difference is not excluded (between pauses, −0.01 to
+0.08 by its 95 in 100 range). Its rate between pauses with 2,000 discs is 3.5 in 100 below
+mine. Its bins stop under arches as mine do (11 of its 12 runs after the first 300
+discs). Four of the sheet's five lines held; the one that failed said that the fuller bin would stop more often,
+which I had from 14 stops against 7 in my eight runs: by the scorer's rule (gaps of 15 or more) its bins stopped
+3.00 times a run under 4,000 discs and 3.33 under 2,000, and by its own count
+of arches taken away 18 and 22 times in the six runs of each. The same AI wrote both programs from one description, which is
+mine, and for the resistance that description follows my program line by line: what is independent is the coding
+(the checker's words), and a fault in the description would be in both. Nothing of sheets 8 to 11 was asked of the second program: it
+has no places and records no forces.
 
 ## The law of the rate
 
@@ -1115,7 +1312,19 @@ reasoned from sheet 8's "within 8" and given 0.75), line 11 (a third place never
 lowest pair has the inner ring in it) and line 13, which I expected to fail. Three of the lines that held (2, 3
 and 4) and one that failed (6) stand within half an error of the threshold.
 
-All ten sheets together: 105 lines, 74 held.
+Sheet 11 (`expectations-11.md`, sealed before its runs; `score-11.out`): 9 lines, 7
+held, 2 failed. Brier 0.123 against 0.175 flat. Failed: line 2 (rolling
+resisted, the pressure over the hole under twice the filling: 1.69 times, where I had said under
+1.15 and given 0.60) and line 6 (the same in the inner ring: 1.67, where I had said under 1.25
+and given 0.50). They were the two lines that carried my picture of a load kept off the hole, and I had not given
+either good odds. Line 8 held by 3.4 errors.
+
+Sheet 12 (`expectations-12.md`, sealed before the second program's author was asked; `score-12.out`):
+5 lines, 4 held, 1 failed. Brier 0.111 against
+0.160 flat. Failed: line 5 (more stops under the fuller bin), which leaned on one pattern in eight
+runs of mine.
+
+All twelve sheets together: 119 lines, 85 held.
 
 Other things I had wrong, or mended on the way:
 
@@ -1180,6 +1389,22 @@ Other things I had wrong, or mended on the way:
   summary says.
 - The first searcher's report gives "mostly independent of the height" as a result of a paper of 2024; it stands in
   that paper's introduction. Not used as its finding.
+- **A name for a cause that nobody had measured.** From sheet 8 to sheet 10 this write-up and the page said that
+  stiff rolling "shuts the load out" and "keeps it off the hole"; the page's part was headed "where the load is shut
+  out". What had been measured was a rate that does not answer the load. The checker and the plain reader read
+  those words at five looks and took other sentences away, never these, and neither did I. Sheet 11 measured the
+  forces, and the words went on 8 December, a day after they had gone out.
+- **In sheet 11's looks: a speed half a disc above the plane taken for the speed at it** ("a little slower than a
+  stone"), set right by the checker from the lists of passings; before that, a speed made of sums over the running
+  steps divided by a rate between pauses, which is over other steps (three to five in 100 off; I found it when
+  another look printed what share of the steps the bin runs); and nine figures in the new tables rounded from
+  figures already rounded, as in the first draft: the looks now print seven places and each figure is rounded once.
+- **A file name taken twice.** Sheet 11's sealed text calls its list of runs `runs-F.txt`. That was already the name
+  of sheet 5's list, and making the new list overwrote the old one in my working folder. I found it three hours
+  later, when I came to list this part's files. Sheet 5's list is restored from its sealed copy (its fingerprint is
+  the one in sheet 5); sheet 11's list is now `runs-F11.txt`, byte for byte the file sealed with that sheet as
+  `sealed-11/runs-F.txt.as-sealed`; the program that makes it differs from its sealed copy in that one name. The
+  released folder never held the wrong list. No run was touched: sheet 5's runs and sheet 11's have other names.
 
 ## What this does not show
 
@@ -1193,17 +1418,21 @@ Other things I had wrong, or mended on the way:
   discs never, and stiff-rolling ones never at a hole 12 wide); the sheets' rates leave out those stops and keep the
   shorter pauses, and the look at pauses gives both. The sets with stiff rolling rest on three or four runs at a
   filling.
-- The second program was not asked for a resistance to rolling: every row on rolling stands on my program alone.
+- The second program was asked for two plain bins only (all discs rolling freely; all rolling stiffly), and the
+  words it was given for the resistance follow my program line by line. It has no places and records no forces.
 - The control of sheet 5 is one lid on one bin: four runs beside eight.
 - Whether pauses grow with the load from the first: they took 2.1 ± 0.8,
   3.9 ± 2.6 and 7.3 ± 2.7 in 100 of the time at
   the three fillings of the bin of sheet 2, and 4 and 2 in the wide bin. The plain
   reader's "runs the same, stands twice as much" for a doubled load is within these figures and more than they show.
 - That rolling resistance stands for "not round" is my reading; the coefficients are mine; one form of it was tried.
-- By what forces a bin that rolls stiffly keeps a load off the hole. Sheets 8, 9 and 10 say that no one place does
-  it and none is needed, and give every combination of four places; they do not say how, and no forces between
-  discs were recorded. And they say it of one bin, one hole, two fillings, four starts, and places whose edges I
-  chose. Why the wedges whole do worse than their feet beside a stiff mouth and inner ring I do not know.
+- Why a bin that rolls stiffly does not heed a load. Sheets 8, 9 and 10 say where the discs must roll stiffly (in
+  no one place; none is needed) and give every combination of four places. Sheet 11 says that the load's pressure
+  arrives over the hole all the same, and that the pressure does not tell which bin heeds it. Forces were recorded
+  in four bins, at one hole, two fillings and four starts, in places whose edges I chose; the
+  stream's speeds are a look made after the score. Why the wedges whole do worse than their feet beside a stiff
+  mouth and inner ring I still do not know: with the forces recorded in both, the bin that heeds the load less has
+  its pressure over the hole grow more.
 - Whether the line of the three wide-bin sets holds for other holes; whether n goes on falling with the bin's width
   (the published rule is that a bin two and a half holes wide is wide enough for a steady rate; my bin of six
   holes' width still has n = 0.14 with rough walls).
@@ -1307,6 +1536,30 @@ them before it (about a saved paper; no figure of the study).
 - **The plain reader then read the rewritten paragraph of the page once more** (`reader/brief-plain-reader-narrow.md`,
   `reader/plain-reader-narrow-report.md`): of 45 figures one did not agree ("a second place halves what one
   leaves", which holds only with one pair left out), and it is mended.
+- After that nobody but I read what was changed until 8 December.
+- **Sheets 11 and 12 were read by the checker** on 8 December (`reader/brief-forces-look.md`,
+  `reader/forces-look-report.md`). It counted both again from the runs' files before opening the scores
+  (343 figures, none different; all fourteen verdicts), found 9 of 332
+  figures in my new tables rounded twice (mended), read the added pass of the program and built it again (my
+  squares' files to the byte), held the pass against the program's own samples in running bins, and checked both
+  seals. Of the second program it wrote that the addition is the brief's words and that those words are my program
+  line for line: only the coding is independent. It would not sign six sentences, among them "a little slower than a
+  stone" (at the plane the discs are a little faster), "the level, not the growth" (the growth is less too), "the
+  load is not kept off the hole" (true of the discs over the hole; in the stream's last rows stiff-rolling discs are
+  hardly pressed) and, of the second program, "do not heed the load either" (hardly, if at all). Its own run asked
+  whether the stiff-rolling bin's pressure is only there while it hesitates: in full flow it is
+  1.65 ± 0.04 times as great under twice the filling.
+- **The plain reader then read the page's new part** on phone pictures (`reader/brief-plain-reader-forces.md`,
+  `reader/plain-reader-forces-report.md`): 84 figures checked, one not agreeing, and that one true of the bin (the
+  bottom carrying more than the discs weigh, over the steps in which the bin runs). It found words unexplained or
+  used loosely ("the bottom's line"; "is pressed more" for a growth; "near the hole" over a table in which the outer
+  ring grows more), the visible part grown from 2.8 screens to 4.5, and its one thing: "pressed out" and "fall out"
+  say more than the table bears, for a bin whose last row is as untouched still runs faster under a load. The page
+  now calls them my reading and names that bin. A narrow second look at the rewritten paragraph
+  (`reader/brief-plain-reader-forces-narrow.md`, `reader/plain-reader-forces-narrow-report.md`): 39 figures checked;
+  one sentence gave the discs' weight where the reader's figure belonged (mended); "the same untouched last row"
+  had none of that bin's figures beside it (they are there now); and its question, whether the stream's small share
+  of the pressure 26 above the bottom is a hollow in the surface, is answered above from the fuller bin.
 - After that nobody but I has read what was changed.
 
 ## Files
@@ -1319,11 +1572,15 @@ them before it (about a saved paper; no figure of the study).
 - **The programs**: `sim/hopper.c` (sealed with sheet 1), `sim/hopper_rr.c` (sealed with sheet 2, used for sheets 3
   and 4 too); `make_runs.py`, `runs-A.txt`, `runs-BCD.txt`, `run_batch.sh`; `make_runs2.py`, `runs-S.txt`,
   `run_batch2.sh`; `make_runs3.py`, `runs-R.txt`, `make_runs4.py`, `runs-L.txt`, `make_runs5.py`, `runs-F.txt`,
+  `make_runs11.py`, `runs-F11.txt`, `run_batch11.sh`,
   `make_runs7.py`, `runs-I.txt`, `run_batch3.sh` (which locks each
   run, so that no two jobs can take the same one).
-- **The sheets**: `expectations-1.md` to `expectations-7.md`, with `seal-N.hash` and `sealed-N/`; scorers `score.py`,
-  `score2.py` to `score7.py`; rulers `made_up.py` to `made_up7.py`, `ruler-1.out` to `ruler-7.out`; scores
-  `score-1.out` to `score-10.out`.
+- **The sheets**: `expectations-1.md` to `expectations-12.md`, with `seal-N.hash` and `sealed-N/`; scorers `score.py`,
+  `score2.py` to `score12.py`; rulers `made_up.py` to `made_up12.py`, `ruler-1.out` to `ruler-12.out`; scores
+  `score-1.out` to `score-12.out`. Sheet 11's program is `sim/hopper_f.c`. Its runs' files of squares (the sums of
+  the forces, a quarter of a megabyte a run) are not in this folder, for the public site's size; `looks/weight-map.out`
+  has, in its lines that begin with FIG, each set's figures with seven places, and each run can be made again from
+  its line in `runs-F11.txt`. The second program's lists of passings for sheet 12 are in `replica/rr/`.
 - **The runs' files**: `bins/` (`collect-bins.py`: for every run its settings and summary, the bin sampled once a
   time unit, the stops; for the runs whose filling was kept the same, the discs counted and the time they took, by the sheets' rule and
   between pauses. The

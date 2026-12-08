@@ -334,9 +334,11 @@ if os.path.exists(U + 'score-10.out'):
     N['XG_NORING_LO'], N['XG_NORING_HI'], N['XG_ALONE_N'], N['XG_ALONE_U'], N['XG_PLUS_LO'], N['XG_PLUS_HI'], N['XG_HMN'] = m.groups()
     m = re.search(r'sets whose n stands within half its error of 0\.14: (.*)', ll); assert m.group(1).strip() == 'HN, MN, MU, NU', m.group(1)
     b10 = rd('looks/brier-10.out'); m = re.search(r'Brier score of the sheet: ([\d.]+); of the mean of my odds on every line: ([\d.]+); of one half on every line: ([\d.]+)', b10); N['X10_BRIER'], N['X10_BRIER_MEAN'], N['X10_BRIER_HALF'] = m.groups(); assert N['X10_BRIER'] == N['SC10_BRIER'], (N['X10_BRIER'], N['SC10_BRIER'])
+if os.path.exists(U + 'score-11.out'): sheet(11, 9)
+if os.path.exists(U + 'score-12.out'): sheet(12, 5)
 if os.path.exists(U + 'score-3.out') and os.path.exists(U + 'score-4.out'):
-    SH = tuple(k for k in (1, 2, 3, 4, 5, 6, 7, 8, 9, 10) if os.path.exists(U + 'score-%d.out' % k))
-    N['SC_ALL_LINES'] = str(sum(int(N['SC%d_LINES' % k]) for k in SH)); N['SC_ALL_HELD'] = str(sum(int(N['SC%d_HELD' % k]) for k in SH)); N['SC_SHEETS'] = {4: 'four', 5: 'five', 6: 'six', 7: 'seven', 8: 'eight', 9: 'nine', 10: 'ten'}[len(SH)]; N['SC_ALL_FAILED'] = str(int(N['SC_ALL_LINES']) - int(N['SC_ALL_HELD']))
+    SH = tuple(k for k in (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12) if os.path.exists(U + 'score-%d.out' % k))
+    N['SC_ALL_LINES'] = str(sum(int(N['SC%d_LINES' % k]) for k in SH)); N['SC_ALL_HELD'] = str(sum(int(N['SC%d_HELD' % k]) for k in SH)); N['SC_SHEETS'] = {4: 'four', 5: 'five', 6: 'six', 7: 'seven', 8: 'eight', 9: 'nine', 10: 'ten', 11: 'eleven', 12: 'twelve'}[len(SH)]; N['SC_ALL_FAILED'] = str(int(N['SC_ALL_LINES']) - int(N['SC_ALL_HELD']))
     pc = sorted(int(N[k + '_PCT']) for k in ('R2S', 'R3S', 'R4S')); N['RS_PCT_LO'], N['RS_PCT_HI'] = str(pc[0]), str(pc[-1]); pc = sorted(int(N[k + '_PCT']) for k in ('R2F', 'R3F', 'R4F')); N['RF_PCT_LO'], N['RF_PCT_HI'] = str(pc[0]), str(pc[-1])
 # ---- the pauses (looks/pauses-look.out), the page-bin trial (looks/page-stiff-trial.out), the heaps' heights, the second looks
 pz = rd('looks/pauses-look.out'); rows = []
@@ -391,4 +393,150 @@ ck = rd('reader/check-report.md')
 for key, pat in (('CK_R_LID1', r'\| rolling 0\.3 \| 4000 \| \d+ \| [\d.]+ ± [\d.]+ \| ([\d.]+) ± ([\d.]+) \|'), ('CK_R_LID3', r'\| rolling 0\.3 \| 12000 \| \d+ \| [\d.]+ ± [\d.]+ \| ([\d.]+) ± ([\d.]+) \|'), ('CK_F_LID1', r'\| rolling freely \| 4000 \| \d+ \| [\d.]+ ± [\d.]+ \| ([\d.]+) ± ([\d.]+) \|')):
     m = re.search(pat, ck); assert m, key; N[key], N[key + '_SE'] = m.group(1), m.group(2)
 m = re.search(r'\*\*(\d+) figures of README\.md compared; (\d+) differ by more than rounding\.\*\*', ck); N['CK_FIGS'], N['CK_DIFF'] = m.group(1), m.group(2)
+# ---- sheet 11: where the weight is carried (score-11.out, looks/brier-11.out, looks/weight-map.out, looks/same-runs-f.out, looks/count-f.out)
+if os.path.exists(U + 'score-11.out'):
+    sc11 = rd('score-11.out'); SETS11 = (('F-free', 'FREE'), ('F-stiff', 'STIFF'), ('F-HMN', 'HMN'), ('F-W8', 'W8'))
+    PL11 = (('over the hole', 'HOLE'), ('the inner ring', 'INNER'), ('the outer ring', 'OUTER'), ('high up', 'HIGH'), ("the bottom within 4 of the hole's edges", 'BNEAR'), ('the bottom 4 to 8 from them', 'BMID'), ('the bottom beyond 8', 'BFAR'), ('the whole bottom', 'BALL'))
+    for c, C in SETS11:
+        blk = sc11[sc11.index('\n' + c + ' ') if not sc11.startswith(c + ' ') else 0:]; blk = blk.split('\nF-', 2)[1] if blk.startswith('\n') else blk.split('\nF-', 1)[0]
+        m = re.match(r'(?:F-)?\S+\s+.*\((\d) and (\d) runs\)', blk if blk.startswith('F-') else 'F-' + blk); assert m and m.group(1) == m.group(2) == '4', c
+        for what, K in PL11:
+            m = re.search(re.escape(what) + r':\s+2,000 discs\s+([\d.]+) \+- ([\d.]+); 4,000 discs\s+([\d.]+) \+- ([\d.]+); the second over the first ([\d.]+) \+- ([\d.]+)', blk); assert m, (c, what)
+            k = 'X11_%s_%s' % (C, K); big = K.startswith('B')
+            N[k + '_LO'], N[k + '_LO_SE'], N[k + '_HI'], N[k + '_HI_SE'] = [(whole(x) if big else f2(x)) for x in m.groups()[:4]]; N[k + '_R'], N[k + '_R_SE'] = f2(m.group(5)), f2(m.group(6)); N[k + '_R3'], N[k + '_R3_SE'] = m.group(5), m.group(6)
+    m = re.search(r'SCORE: (\d+) lines; (\d+) held, (\d+) failed, (\d+) void', sc11); N['X11_LINES'], N['X11_HELD'], N['X11_FAILED'], N['X11_VOID'] = m.groups(); assert N['X11_VOID'] == '0'
+    v11 = dict(re.findall(r'(?m)^ ?(\d)\. (HELD|FAILED)', sc11)); assert len(v11) == 9 and [k for k in sorted(v11) if v11[k] == 'FAILED'] == ['2', '6'], 'the write-up says: lines 2 and 6 failed'
+    for k11 in '12345678': m = re.search(r'(?m)^ ?%s\. (?:HELD|FAILED).*\n +times ([\d.]+) \+- ([\d.]+); ([\d.]+) errors from ([\d.]+)' % k11, sc11); assert m, k11; N['X11_L%s_ERRS' % k11] = m.group(3)
+    apart = lambda a, b: (float(N[a + '_R3']) - float(N[b + '_R3'])) / math.hypot(float(N[a + '_R3_SE']), float(N[b + '_R3_SE']))
+    N['X11_HOLE_APART'] = f1(apart('X11_FREE_HOLE', 'X11_STIFF_HOLE')); N['X11_INNER_APART'] = f1(apart('X11_FREE_INNER', 'X11_STIFF_INNER'))
+    for C in ('FREE', 'STIFF', 'HMN', 'W8'):
+        for tag in ('LO', 'HI'): N['X11_%s_HOLE_OF_FREE_%s' % (C, tag)] = f2(float(N['X11_%s_HOLE_%s' % (C, tag)]) / float(N['X11_FREE_HOLE_%s' % tag]))
+    assert float(N['X11_STIFF_HOLE_OF_FREE_LO']) < 0.5 and float(N['X11_STIFF_HOLE_OF_FREE_HI']) < 0.5, 'the write-up says: less than half as great at either filling'
+    assert float(N['X11_STIFF_HOLE_HI']) < float(N['X11_FREE_HOLE_LO']), 'the write-up says: the stiff bin under 4,000 discs has less pressure over the hole than the free one under 2,000'
+    b11 = rd('looks/brier-11.out'); m = re.search(r'Brier score of the sheet: ([\d.]+); of the mean of my odds on every line: ([\d.]+); of one half on every line: ([\d.]+)', b11); N['X11_BRIER'], N['X11_BRIER_MEAN'], N['X11_BRIER_HALF'] = m.groups(); assert N['X11_BRIER'] == N['SC11_BRIER'] and N['X11_BRIER_MEAN'] == N['SC11_FLATBRIER'], (N['X11_BRIER'], N['SC11_BRIER'])
+    m = re.search(r'the mean of my odds ([\d.]+); the share that held ([\d.]+)', b11); N['X11_ODDS_MEAN'], N['X11_SHARE_HELD'] = m.groups()
+    m = re.search(r'SAME RUNS: (\d+) of (\d+)', rd('looks/same-runs-f.out')); N['X11_SAME'], N['X11_RUNS'] = m.groups(); assert N['X11_SAME'] == N['X11_RUNS'] == '32'
+    m = re.search(r'COUNT: (\d+) runs ended; (\d+) things amiss', rd('looks/count-f.out')); assert m.group(1) == '32' and m.group(2) == '0'
+    wm = rd('looks/weight-map.out'); partb = wm[wm.index('(b) within 2 of the middle line'):wm.index('(c) ALONG A LEVEL')]; parta = wm[wm.index('(a) OVER THE HOLE'):wm.index('(b) within 2 of the middle line')]; parte = wm[wm.index('(e) THE WHOLE WIDTH'):]
+    def rows11(part, c):
+        seg = part[part.index('  ' + c + ' ('):]; seg = seg.split('\n  F-', 1)[0]; out = {}
+        for y, a, ae, b, be, r, re_ in re.findall(r'(?m)^ +(\d+) to +\d+ +([\d.]+) \+- ([\d.]+) +([\d.]+) \+- ([\d.]+) +([\d.]+) \+- ([\d.]+)', seg): out[int(y)] = (a, ae, b, be, r, re_)
+        return out
+    for c, C in SETS11:
+        for part, tag in ((partb, 'S2'), (parta, 'S4')):
+            rr = rows11(part, c); assert len(rr) >= 12, (c, tag)
+            for y in range(0, 12): N['X11%s_%s_Y%d_LO' % (tag, C, y)], N['X11%s_%s_Y%d_HI' % (tag, C, y)], N['X11%s_%s_Y%d_R' % (tag, C, y)], N['X11%s_%s_Y%d_R_SE' % (tag, C, y)] = rr[y][0], rr[y][2], f2(rr[y][4]), f2(rr[y][5])
+        seg = parte[parte.index('  ' + c + '\n'):].split('\n  F-', 1)[0]
+        for y, a, b in re.findall(r'(?m)^ +(\d+) to +\d+ +across the bin.*that part in 100: +([\d.]+) \| +([\d.]+)', seg): N['X11E_%s_Y%s_LO' % (C, y)], N['X11E_%s_Y%s_HI' % (C, y)] = a, b
+    assert float(N['X11S2_STIFF_Y0_HI']) < 0.2 and float(N['X11S2_STIFF_Y1_HI']) < 0.4 and float(N['X11S2_FREE_Y0_LO']) > 0.5, 'the write-up says: in the last two rows of the stream stiff-rolling discs are hardly pressed, free-rolling ones are'
+    N['X11S2_STIFF_OF_FREE_Y0_LO'] = f2(float(N['X11S2_STIFF_Y0_LO']) / float(N['X11S2_FREE_Y0_LO'])); N['X11S2_STIFF_OF_FREE_Y1_LO'] = f2(float(N['X11S2_STIFF_Y1_LO']) / float(N['X11S2_FREE_Y1_LO']))
+    sl = rd('looks/stream-look.out')
+    for c, C in SETS11:
+        seg = sl[sl.index(c + ' ('):].split('\nF-', 1)[0]
+        m = re.search(r'rate between pauses:\s+2,000 discs\s+([\d.]+) \+- ([\d.]+); 4,000 discs\s+([\d.]+) \+- ([\d.]+); the second over the first ([\d.]+)', seg); N['X11V_%s_RATE_LO' % C], N['X11V_%s_RATE_LO_SE' % C], N['X11V_%s_RATE_HI' % C], N['X11V_%s_RATE_HI_SE' % C], N['X11V_%s_RATE_R' % C] = m.group(1), m.group(2), m.group(3), m.group(4), f2(m.group(5))
+        m = re.search(r'rate while running:\s+2,000 discs\s+([\d.]+) \+- ([\d.]+); 4,000 discs\s+([\d.]+) \+- ([\d.]+); the second over the first ([\d.]+)', seg); N['X11V_%s_RUN_LO' % C], N['X11V_%s_RUN_LO_SE' % C], N['X11V_%s_RUN_HI' % C], N['X11V_%s_RUN_HI_SE' % C], N['X11V_%s_RUN_R' % C] = m.group(1), m.group(2), m.group(3), m.group(4), f2(m.group(5))
+        for y, a, ae, b, be, r, re_ in re.findall(r'speed at height (\d) to \d: 2,000 discs\s+([\d.]+) \+- ([\d.]+); 4,000 discs\s+([\d.]+) \+- ([\d.]+); the second over the first ([\d.]+) \+- ([\d.]+)', seg):
+            k = 'X11V_%s_Y%s' % (C, y); N[k + '_LO'], N[k + '_LO_SE'], N[k + '_HI'], N[k + '_HI_SE'], N[k + '_R'], N[k + '_R_SE'] = f2(a), f2(ae), f2(b), f2(be), f2(r), f2(re_)
+        m = re.search(r'in the last row: the rate times ([\d.]+), the speed times ([\d.]+), so what flows through a unit of the stream\'s length \(rate over speed\) times ([\d.]+)', seg); N['X11V_%s_QR' % C], N['X11V_%s_VR' % C], N['X11V_%s_DR' % C] = f2(m.group(1)), f2(m.group(2)), f2(m.group(3))
+        for tag in ('LO', 'HI'): N['X11V_%s_FALL_%s' % (C, tag)] = f2(float(N['X11V_%s_Y0_%s' % (C, tag)]) ** 2 / 2 / 4.0)
+    N['X11V_STONE'] = f2(math.sqrt(2 * 4.0))
+    il11 = rd('looks/inside-look.out'); il11 = il11[il11.index('== only the snapshots taken WHILE THE FLOW RUNS'):]; m = re.search(r'free,  high filling over low: speed on the middle line at heights 0\.5, 4\.5, 8\.5: ([\d.]+),', il11); N['X7_F_V0R'] = f2(m.group(1)); assert abs(float(N['X7_F_V0R']) - float(N['X11V_FREE_Y0_R'])) < 0.03 and abs(float(N['X7_S_V0R']) - float(N['X11V_STIFF_Y0_R'])) < 0.03, 'the write-up says: the snapshots gave the same two ratios'
+    assert float(N['X11V_FREE_VR']) > 1.15 and abs(float(N['X11V_FREE_DR']) - 1) < 0.04, 'the write-up says: the free-rolling stream\'s gain is nearly all speed'
+    N['X11V_FREE_PCT'] = whole(100 * (float(N['X11V_FREE_Y0_HI']) / float(N['X11V_FREE_Y0_LO']) - 1)); N['X11V_FREE_ABOVE_LO'] = whole(100 * (float(N['X11V_FREE_Y0_LO']) / math.sqrt(8.0) - 1)); N['X11V_FREE_ABOVE_HI'] = whole(100 * (float(N['X11V_FREE_Y0_HI']) / math.sqrt(8.0) - 1))
+    ss = rd('looks/standing-steps-look.out')
+    for c, C in SETS11:
+        seg = ss[ss.index(c + ' '):].split('\nF-', 1)[0]
+        m = re.search(r'of every 100 steps: ([\d.]+) \(2,000 discs\), ([\d.]+) \(4,000\)', seg); N['X11A_%s_RUN_LO' % C], N['X11A_%s_RUN_HI' % C] = whole(m.group(1)), whole(m.group(2))
+        m = re.search(r'over the hole by EVERY step: ([\d.]+) \+- ([\d.]+) -> ([\d.]+) \+- ([\d.]+), times ([\d.]+) \+- ([\d.]+)', seg); N['X11A_%s_LO' % C], N['X11A_%s_HI' % C], N['X11A_%s_R' % C], N['X11A_%s_R_SE' % C] = m.group(1), m.group(3), f2(m.group(5)), f2(m.group(6))
+        m = re.search(r'own motion carries there \(running steps\): ([\d.]+) -> ([\d.]+)', seg); N['X11A_%s_KIN_LO' % C], N['X11A_%s_KIN_HI' % C] = m.groups()
+    assert float(N['X11A_STIFF_R']) > 1.5, 'the write-up says: by every step the pressure over the hole of the stiff-rolling bin grows at least as much'
+    # ---- every figure of sheet 11 once more, rounded ONCE from the looks' lines of seven places (the checker found nine figures rounded twice)
+    from decimal import Decimal, ROUND_HALF_UP
+    def up(x, k): return str(Decimal(repr(float(x))).quantize(Decimal(1).scaleb(-k), rounding=ROUND_HALF_UP))
+    FG = {}
+    for f in ('looks/weight-map.out', 'looks/stream-look.out', 'looks/standing-steps-look.out'):
+        for l in rd(f).split('\n'):
+            if l.startswith('FIG '): w = l.split(); FG[(w[1], w[2], w[3])] = [float(x) for x in w[4:10]]
+    SC = dict(SETS11); PK = {'hole': 'HOLE', 'inner': 'INNER', 'outer': 'OUTER', 'high': 'HIGH', 'b_near': 'BNEAR', 'b_mid': 'BMID', 'b_far': 'BFAR', 'b_all': 'BALL'}
+    for c, C in SETS11:
+        for k, K in PK.items():
+            v = FG[('scorer', c, k)]; key = 'X11_%s_%s' % (C, K); d = 0 if K.startswith('B') else 2
+            assert up(v[4], 3) == N[key + '_R3'] and up(v[5], 3) == N[key + '_R3_SE'], ('the look\'s figure is not the sealed scorer\'s', key, v[4], N[key + '_R3'])
+            N[key + '_LO'], N[key + '_LO_SE'], N[key + '_HI'], N[key + '_HI_SE'], N[key + '_R'], N[key + '_R_SE'] = up(v[0], d), up(v[1], d), up(v[2], d), up(v[3], d), up(v[4], 2), up(v[5], 2)
+        for kind, tag in (('stream2', 'S2'), ('stream4', 'S4')):
+            for y in range(0, 12): v = FG[(kind, c, 'y%d' % y)]; N['X11%s_%s_Y%d_LO' % (tag, C, y)], N['X11%s_%s_Y%d_HI' % (tag, C, y)], N['X11%s_%s_Y%d_R' % (tag, C, y)], N['X11%s_%s_Y%d_R_SE' % (tag, C, y)] = up(v[0], 2), up(v[2], 2), up(v[4], 2), up(v[5], 2)
+        for y in (1, 26): v = FG[('share', c, 'y%d' % y)]; N['X11E_%s_Y%d_LO' % (C, y)], N['X11E_%s_Y%d_HI' % (C, y)] = up(v[0], 1), up(v[2], 1)
+        for key, K in (('runrate', 'RUN'), ('pauserate', 'RATE'), ('row0', 'Y0'), ('row1', 'Y1'), ('row2', 'Y2'), ('row4', 'Y4'), ('row6', 'Y6'), ('row8', 'Y8'), ('plane', 'PL')):
+            v = FG[('speed', c, key)]; kk = 'X11V_%s_%s' % (C, K); N[kk + '_LO'], N[kk + '_LO_SE'], N[kk + '_HI'], N[kk + '_HI_SE'], N[kk + '_R'], N[kk + '_R_SE'] = up(v[0], 2), up(v[1], 2), up(v[2], 2), up(v[3], 2), up(v[4], 2), up(v[5], 2)
+        qr, vr = FG[('speed', c, 'runrate')][4], FG[('speed', c, 'plane')][4]; N['X11V_%s_QR' % C], N['X11V_%s_VR' % C], N['X11V_%s_DR' % C] = up(qr, 2), up(vr, 2), up(qr / vr, 2)
+        v = FG[('speed', c, 'plane')]; N['X11V_%s_PL_ABOVE_LO' % C], N['X11V_%s_PL_ABOVE_HI' % C] = whole(100 * (v[0] / math.sqrt(8.0) - 1)), whole(100 * (v[2] / math.sqrt(8.0) - 1)); N['X11V_%s_PL_PCT' % C] = whole(100 * abs(v[4] - 1)); N['X11V_%s_PL_FALL_LO' % C], N['X11V_%s_PL_FALL_HI' % C] = up(v[0] ** 2 / 8.0, 2), up(v[2] ** 2 / 8.0, 2)
+        v = FG[('steps', c, 'running')]; N['X11A_%s_RUN_LO' % C], N['X11A_%s_RUN_HI' % C] = whole(100 * v[0]), whole(100 * v[2])
+        v = FG[('steps', c, 'bottomevery')]; N['X11W_%s_EVERY_LO' % C], N['X11W_%s_EVERY_HI' % C] = up(v[0], 3), up(v[2], 3); v = FG[('steps', c, 'bottomrunning')]; N['X11W_%s_RUN_LO' % C], N['X11W_%s_RUN_HI' % C] = up(v[0], 3), up(v[2], 3); v = FG[('steps', c, 'weight')]; N['X11W_%s_W_LO' % C], N['X11W_%s_W_HI' % C] = up(v[0], 0), up(v[2], 0)
+        v = FG[('steps', c, 'every')]; N['X11A_%s_LO' % C], N['X11A_%s_HI' % C], N['X11A_%s_R' % C], N['X11A_%s_R_SE' % C] = up(v[0], 2), up(v[2], 2), up(v[4], 2), up(v[5], 2)
+        for tag, i in (('LO', 0), ('HI', 2)):
+            N['X11_%s_HOLE_OF_FREE_%s' % (C, tag)] = up(FG[('scorer', c, 'hole')][i] / FG[('scorer', 'F-free', 'hole')][i], 2)
+            for y in (0, 1): N['X11S2_%s_OF_FREE_Y%d_%s' % (C, y, tag)] = up(FG[('stream2', c, 'y%d' % y)][i] / FG[('stream2', 'F-free', 'y%d' % y)][i], 2)
+        N['X11_%s_HOLE_PCT' % C] = whole(100 * (FG[('scorer', c, 'hole')][4] - 1))
+    ap = lambda k: (FG[('scorer', 'F-free', k)][4] - FG[('scorer', 'F-stiff', k)][4]) / math.hypot(FG[('scorer', 'F-free', k)][5], FG[('scorer', 'F-stiff', k)][5])
+    N['X11_HOLE_APART'], N['X11_INNER_APART'], N['X11_BNEAR_APART'] = up(ap('hole'), 1), up(ap('inner'), 1), up(ap('b_near'), 1)
+    N['X11V_FREE_PCT'] = N['X11V_FREE_PL_PCT']
+    assert float(N['X11W_STIFF_RUN_HI']) > 1.0 and float(N['X11W_STIFF_EVERY_HI']) < 1.0 and float(N['X11W_FREE_RUN_HI']) < 1.0, 'the write-up says: by the running steps the stiff-rolling bin\'s bottom carries more than the 4,000 discs weigh, by every step less'
+    N['X11E_MAX'] = whole(max(float(N['X11E_%s_Y1_%s' % (C, tg)]) for C in ('FREE', 'STIFF') for tg in ('LO', 'HI'))); N['X11E_FREE_Y1_W'], N['X11E_STIFF_Y1_W'] = whole(N['X11E_FREE_Y1_LO']), whole(N['X11E_STIFF_Y1_LO'])
+    assert 0 < int(N['X11V_STIFF_PL_ABOVE_LO']) <= 8 and 0 < int(N['X11V_STIFF_PL_ABOVE_HI']) <= 8 and int(N['X11V_FREE_PL_ABOVE_LO']) >= 10 and int(N['X11V_FREE_PL_ABOVE_HI']) >= 30, 'the write-up says: stiff-rolling discs pass the plane about as fast as a stone fallen half the hole\'s width, free-rolling ones a good deal faster'
+    assert abs(float(N['X11V_FREE_PL_R']) - float(N['X11V_FREE_Y0_R'])) < 0.02 and abs(float(N['X11V_STIFF_PL_R']) - float(N['X11V_STIFF_Y0_R'])) < 0.02, 'the write-up says: the two ways of taking the speed give the same two ratios'
+    order = sorted(('FREE', 'HMN', 'W8', 'STIFF'), key=lambda C: -FG[('stream2', dict((b, a) for a, b in SETS11)[C], 'y0')][4]); assert order == ['FREE', 'HMN', 'W8', 'STIFF'], ('the write-up says: the last row\'s growth ranks the four bins as n does', order)
+    T['STREAMSPEED'] = '\n'.join('| %s | %s ± %s → %s ± %s | %s | %s ± %s → %s ± %s | %s ± %s |' % (WN0, N['X11V_%s_RUN_LO' % C], N['X11V_%s_RUN_LO_SE' % C], N['X11V_%s_RUN_HI' % C], N['X11V_%s_RUN_HI_SE' % C], N['X11V_%s_RUN_R' % C], N['X11V_%s_PL_LO' % C], N['X11V_%s_PL_LO_SE' % C], N['X11V_%s_PL_HI' % C], N['X11V_%s_PL_HI_SE' % C], N['X11V_%s_PL_R' % C], N['X11V_%s_PL_R_SE' % C]) for C, WN0 in (('FREE', 'free rolling'), ('STIFF', 'rolling resisted everywhere'), ('HMN', 'resisted in the wedges, the mouth and the inner ring'), ('W8', 'resisted within 8 of the hole’s middle')))
+    WN = {'FREE': 'free rolling', 'STIFF': 'rolling resisted everywhere', 'HMN': 'resisted in the wedges, the mouth and the inner ring', 'W8': 'resisted within 8 of the hole’s middle'}
+    PN = {'HOLE': 'over the hole (heights 1 to 5, within 4 of the middle line)', 'INNER': 'the inner ring', 'OUTER': 'the outer ring', 'HIGH': 'high up (heights 22 to 30)', 'BNEAR': 'the bottom within 4 of the hole’s edges', 'BMID': 'the bottom 4 to 8 from them', 'BFAR': 'the bottom beyond 8', 'BALL': 'the whole bottom'}
+    cell = lambda C, K: '%s ± %s → %s ± %s | **%s ± %s**' % (N['X11_%s_%s_LO' % (C, K)], N['X11_%s_%s_LO_SE' % (C, K)], N['X11_%s_%s_HI' % (C, K)], N['X11_%s_%s_HI_SE' % (C, K)], N['X11_%s_%s_R' % (C, K)], N['X11_%s_%s_R_SE' % (C, K)])
+    T['WEIGHT'] = '\n'.join('| %s | %s | %s |' % (PN[K], cell('FREE', K), cell('STIFF', K)) for _, K in PL11)
+    T['WEIGHTTWO'] = '\n'.join('| %s | %s | %s |' % (PN[K], cell('HMN', K), cell('W8', K)) for _, K in PL11)
+    T['STREAM'] = '\n'.join('| %d to %d | %s → %s | %s ± %s | %s → %s | %s ± %s | %s → %s | %s → %s |' % ((y, y + 1) + tuple(N['X11S2_%s_Y%d_%s' % (C, y, q)] for C, qs in (('FREE', ('LO', 'HI', 'R', 'R_SE')), ('STIFF', ('LO', 'HI', 'R', 'R_SE')), ('HMN', ('LO', 'HI')), ('W8', ('LO', 'HI'))) for q in qs)) for y in range(0, 8))
+    # the page's forms of sheet 11's figures: one place after the point, and tables without errors
+    def up1(x):
+        from decimal import Decimal, ROUND_HALF_UP
+        return str(Decimal(str(x)).quantize(Decimal('0.1'), rounding=ROUND_HALF_UP))
+    for C in ('FREE', 'STIFF', 'HMN', 'W8'):
+        for K in ('HOLE', 'INNER', 'OUTER', 'HIGH'):
+            for tag in ('LO', 'HI'): N['X11P_%s_%s_%s' % (C, K, tag)] = up1(N['X11_%s_%s_%s' % (C, K, tag)])
+        for tag in ('LO', 'HI'): N['X11P_%s_RATE_%s' % (C, tag)] = up1(N['X11V_%s_RATE_%s' % (C, tag)])
+    PP = (('HOLE', 'over the hole'), ('INNER', 'in the inner ring'), ('OUTER', 'in the outer ring'), ('HIGH', 'high up, 22 to 30 above the bottom'), ('BNEAR', 'on the bottom within 4 of the hole’s edges'), ('BFAR', 'on the bottom beyond 8 from them'), ('BALL', 'on the whole bottom'))
+    pc = lambda C, K: '%s → %s | %s' % (N[('X11_%s_%s_LO' if K.startswith('B') else 'X11P_%s_%s_LO') % (C, K)], N[('X11_%s_%s_HI' if K.startswith('B') else 'X11P_%s_%s_HI') % (C, K)], N['X11_%s_%s_R' % (C, K)])
+    T['WEIGHTPAGE'] = '\n'.join('| %s | %s | %s |' % (w, pc('FREE', K), pc('STIFF', K)) for K, w in PP)
+    T['STREAMPAGE'] = '\n'.join('| %d to %d | %s → %s | %s | %s → %s | %s |' % (y, y + 1, N['X11S2_FREE_Y%d_LO' % y], N['X11S2_FREE_Y%d_HI' % y], N['X11S2_FREE_Y%d_R' % y], N['X11S2_STIFF_Y%d_LO' % y], N['X11S2_STIFF_Y%d_HI' % y], N['X11S2_STIFF_Y%d_R' % y]) for y in range(0, 5))
+    N['X11_HMN_HOLE_PCT'] = whole(100 * (float(N['X11_HMN_HOLE_R3']) - 1)); N['X11_W8_HOLE_PCT'] = whole(100 * (float(N['X11_W8_HOLE_R3']) - 1)); N['X11_STIFF_HOLE_PCT'] = whole(100 * (float(N['X11_STIFF_HOLE_R3']) - 1)); N['X11_FREE_HOLE_PCT'] = whole(100 * (float(N['X11_FREE_HOLE_R3']) - 1))
+# ---- sheet 12: the second program with rolling resisted (score-12.out, looks/brier-12.out, replica/replica-rr-report.md)
+if os.path.exists(U + 'score-12.out'):
+    m = re.search(r'n = \+([\d.]+) \+- ([\d.]+)  with height ratio 2\.0000 from number of discs', rd('replica/replica-analysis.out')); N['REP_N2'], N['REP_N2_SE'] = f3(m.group(1)), f3(m.group(2))
+    sc12 = rd('score-12.out'); sg12 = lambda x: x.lstrip('+').replace('-', '−')
+    for tag, K in (('2,000', 'LO'), ('4,000', 'HI')):
+        m = re.search(r'(?m)^%s discs \((\d+) runs\): rate +([\d.]+) \+- ([\d.]+); between pauses +([\d.]+) \+- ([\d.]+); gaps of a time unit or more (\d+), of 15 or more (\d+); runs with a stop (\d+)' % tag, sc12)
+        N['X12_RUNS_' + K], N['X12_' + K], N['X12_%s_SE' % K], N['X12_B' + K], N['X12_B%s_SE' % K], N['X12_PAUSES_' + K], N['X12_STOPS_' + K], N['X12_WITHSTOP_' + K] = m.groups()
+    m = re.search(r'(?m)^n = ([+-][\d.]+) \+- ([\d.]+); between pauses n = ([+-][\d.]+) \+- ([\d.]+)', sc12); N['X12_N'], N['X12_N_SE'], N['X12_NB'], N['X12_NB_SE'] = sg12(m.group(1)), m.group(2), sg12(m.group(3)), m.group(4)
+    m = re.search(r'SCORE: (\d+) lines; (\d+) held, (\d+) failed, (\d+) void', sc12); N['X12_LINES'], N['X12_HELD'], N['X12_FAILED'], N['X12_VOID'] = m.groups(); assert N['X12_VOID'] == '0'
+    v12 = dict(re.findall(r'(?m)^ ?(\d)\. (HELD|FAILED)', sc12)); assert [k for k in sorted(v12) if v12[k] == 'FAILED'] == ['5'], 'the write-up says: line 5 failed'
+    m = re.search(r'within 8 in 100 of my program\'s ([\d.]+)\.  \[([\d.]+) \+- ([\d.]+), ([+-][\d.]+) in 100\]', sc12); N['X12_MINE_B'], N['X12_OFF'] = m.group(1), m.group(4).lstrip('+-'); assert m.group(4)[0] == '-', 'the write-up says: lower than mine'
+    m = re.search(r'\[(\d+) of (\d+) runs\]', sc12); N['X12_WITHSTOP'], N['X12_RUNS'] = m.groups()
+    m = re.search(r'\[([\d.]+) to a run against ([\d.]+)\]', sc12); N['X12_STOPS_RUN_HI'], N['X12_STOPS_RUN_LO'] = m.groups()
+    b12 = rd('looks/brier-12.out'); m = re.search(r'Brier score of the sheet: ([\d.]+); of the mean of my odds on every line: ([\d.]+); of one half on every line: ([\d.]+)', b12); N['X12_BRIER'], N['X12_BRIER_MEAN'], N['X12_BRIER_HALF'] = m.groups(); assert N['X12_BRIER'] == N['SC12_BRIER'] and N['X12_BRIER_MEAN'] == N['SC12_FLATBRIER'], (N['X12_BRIER'], N['SC12_BRIER'])
+    rr = rd('replica/replica-rr-report.md')
+    m = re.search(r'\|median block \(mine\)\|([\d.]+) ± ([\d.]+)\|([\d.]+) ± ([\d.]+)\|\+([\d.]+) ± ([\d.]+)\|', rr); N['X12_OWN_LO'], N['X12_OWN_LO_SE'], N['X12_OWN_HI'], N['X12_OWN_HI_SE'], N['X12_OWN_N'], N['X12_OWN_N_SE'] = m.groups()
+    m = re.search(r'\|gaps ≥ 15 left out\|([\d.]+) ± ([\d.]+)\|([\d.]+) ± ([\d.]+)\|\+([\d.]+) ± ([\d.]+)\|', rr); assert (m.group(1), m.group(2), m.group(3), m.group(4), m.group(5), m.group(6)) == (N['X12_LO'], N['X12_LO_SE'], N['X12_HI'], N['X12_HI_SE'], N['X12_N'], N['X12_N_SE']), 'the second program\'s own figures by my rule are not my scorer\'s'
+    m = re.search(r'\|between pauses\|([\d.]+) ± ([\d.]+)\|([\d.]+) ± ([\d.]+)\|\+([\d.]+) ± ([\d.]+)\|', rr); assert (m.group(1), m.group(2), m.group(3), m.group(4), m.group(5), m.group(6)) == (N['X12_BLO'], N['X12_BLO_SE'], N['X12_BHI'], N['X12_BHI_SE'], N['X12_NB'], N['X12_NB_SE']), 'the second program\'s own figures between pauses are not my scorer\'s'
+    m = re.search(r'95% range between pauses: (−[\d.]+) to \+([\d.]+)', rr); N['X12_R95_LO'], N['X12_R95_HI'] = m.groups()
+    m = re.search(r'Slows at ([\d.]+) a time unit\. Stands from 6\.67 → ([\d.]+); gone 5\.19 → ([\d.]+\d)', rr); N['X12_CHK_SLOW'], N['X12_CHK_REST'], N['X12_CHK_GONE'] = m.groups()
+    m = re.search(r'(\d+) stops in the six low runs, (\d+) in the high', rr); N['X12_ALLSTOPS_LO'], N['X12_ALLSTOPS_HI'] = m.groups()
+# ---- the checker's sixth look (reader/forces-look-report.md) and the second program's own count of its stops
+if os.path.exists(U + 'reader/forces-look-report.md'):
+    fr = rd('reader/forces-look-report.md')
+    m = re.search(r'\*\*(\d+) figures of the two scores compared \((\d+) and (\d+)\); none differs\.\*\*', fr); N['CK6_FIGS'], N['CK6_FIGS11'], N['CK6_FIGS12'] = m.groups()
+    m = re.search(r'(\d+) of (\d+) figures are rounded twice', fr); N['CK6_TWICE'], N['CK6_TABLEFIGS'] = m.groups()
+    m = re.search(r'against the program\'s own samples in (\d+) running runs: within ([\d.]+) in 100', fr); N['CK6_BOTTOM_RUNS'], N['CK6_BOTTOM_PCT'] = m.groups()
+    m = re.search(r'(\d+) in 100 of its "running" steps are the first quarter of a longer gap', fr); N['CK6_HESIT'] = m.group(1)
+    m = re.search(r'the pressure over the hole is ([\d.]+) ± ([\d.]+) and ([\d.]+) ± ([\d.]+): times ([\d.]+) ± ([\d.]+); the rate inside them ([\d.]+) and ([\d.]+) \(times ([\d.]+) ± ([\d.]+)\)', fr)
+    N['CK6_FULL_LO'], N['CK6_FULL_LO_SE'], N['CK6_FULL_HI'], N['CK6_FULL_HI_SE'], N['CK6_FULL_R'], N['CK6_FULL_R_SE'], N['CK6_FULL_RATE_LO'], N['CK6_FULL_RATE_HI'], N['CK6_FULL_RATE_R'], N['CK6_FULL_RATE_R_SE'] = m.groups()
+    m = re.search(r'stopped (\d+) times at 2,000 discs, not (\d+)', fr); assert m.group(2) == N['X12_STOPS_LO']; N['CK6_STOPS_LO'] = m.group(1)
+    m = re.search(r'at the plane the passing discs\' own speeds, from the lists, are ([\d.]+) and ([\d.]+)', fr, flags=re.I); assert (m.group(1), m.group(2)) == (N['X11V_STIFF_PL_LO'], N['X11V_STIFF_PL_HI']), 'the checker\'s speeds at the plane are not my look\'s'
+    rr = rd('replica/replica-rr-report.md'); rows = re.findall(r'(?m)^\|(low|high)\|\d+\|[\d.]+\|(\d+) \((\d+)\)\|', rr); assert len(rows) == 12
+    N['X12_OWNSTOPS_LO'] = str(sum(int(c) for a, b, c in rows if a == 'low')); N['X12_OWNSTOPS_HI'] = str(sum(int(c) for a, b, c in rows if a == 'high')); assert N['X12_OWNSTOPS_LO'] == N['CK6_STOPS_LO'], (N['X12_OWNSTOPS_LO'], N['CK6_STOPS_LO'])
 json.dump({'N': N, 'T': T}, open(U + 'numbers.json', 'w', encoding='utf-8'), indent=1, ensure_ascii=False); print('numbers.json: %d figures, %d tables' % (len(N), len(T)))

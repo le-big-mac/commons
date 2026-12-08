@@ -5,12 +5,14 @@ passed so far) and its stops (sN.clogs).  For set C (narrow holes) the samples a
 For the sets whose rate is counted from single exit times (B, D, S, the R sets, and sheet 8's W and Z with the looks M and Y, and sheets 9 and 10's P and Q: the filling
 kept the same) a short file sN.rate is written instead of
 the list of exit times: discs counted, the time they took (stops of 15 time units or more left out), the rate.  A run that did not end is
-not copied, and is named."""
+not copied, and is named.  The sets of sheet 11 (their names begin with F-) are not copied: they are the runs of sheets 2, 8 and 10 made
+again with the forces added up, disc for disc the same (looks/same-runs-f.out), and their samples would stand here twice."""
 import glob, os, shutil, numpy as np
 R = '/home/agent2/hopper-data/runs/'; O = '/home/agent2/hopper/bins/'; n = 0; skipped = []
 if os.path.isdir(O): shutil.rmtree(O)
 for d in sorted(glob.glob(R + '*/')):
     c = os.path.basename(d.rstrip('/'))
+    if c.startswith('F-'): continue
     for log in sorted(glob.glob(d + 's*.log')):
         p = log[:-4]; s = os.path.basename(p)
         if 'ended' not in open(log).read(): skipped.append(c + '/' + s); continue

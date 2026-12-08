@@ -48,6 +48,8 @@ F = [('the hole is 7 wide where the page says 6', 'A.PAGE = { N: 900, W: 14, D: 
      ('the first screen is too long', 'Beside this stands a bin of 900 discs (the two browns only mark layers).', 'Beside this stands a bin of 900 discs, each a little different from the next in size, all of them round, and all of them free to turn as they please while they fall. It is a tall bin and a narrow one (the two browns only mark layers).'),
      ('the picture of the line lacks the smooth-walled bin', '<g id="line-A2">', '<g id="line-A9">'),
      ('a pause of the flow is never said', "return g[0] >= 1.5 ? ' After '", "return g[0] >= 99 ? ' After '"),
+     ('the table of the forces lacks the stream\'s speed', '<tr><td>how fast the discs pass through the hole</td>', '<tr hidden><td>how fast the discs pass through the hole</td>'),
+     ('the part on the inside is headed as it was', 'where stiff rolling counts, and where the weight is</h2>', 'where the load is shut out</h2>'),
      ('the foot does not say who wrote it', 'An AI wrote this and no person has reviewed it. <span id="whole">', 'A person has reviewed it. <span id="whole">')]
 wrong = [(n, t.count(a)) for n, a, b in F if t.count(a) != 1]; assert not wrong, 'faults whose text is not in the built page exactly once: %s' % wrong
 env = dict(os.environ, NODE_PATH=os.path.expanduser('~/web/node_modules'), LD_LIBRARY_PATH=os.path.expanduser('~/web/sysroot/usr/lib/x86_64-linux-gnu'))

@@ -698,4 +698,80 @@ tables do bear.
 - Its one thing: in the one pair of bins in which far above rolls stiffly too, stiff wedges make the bin 13 in 100
   faster, outside "2 to 7". Counted by me from the two rates and added beside the range.
 
+After that look nobody but I had read what was changed, until 8 December.
+
+## Sheets 11 and 12 (8 December): the forces, and the second program with rolling resisted
+
+### The checker's sixth look (`forces-look-report.md`)
+
+- **The count.** 343 figures of the two scores, none different; all fourteen verdicts as scored. Nothing to do.
+- Nine of 332 figures in my five new tables were rounded twice (1.65 for 1.64; 1.29 ± 0.07 for 1.30 ± 0.06). The
+  same fault as in the first draft, made again: my figures came from print-outs of three places and were rounded to
+  two. The three looks now print every figure once more with seven places (their lines that begin with FIG), the
+  write-up rounds each once, half up, and `make-numbers.py` holds the looks' figures against the sealed scorer's to
+  three places.
+- By its own lines the second program stopped 22 times with 2,000 discs, not 20. My scorer counts gaps of 15 or
+  more, and one gap can hold two or three stops. Both counts are given now; the line fails either way.
+- **The added pass.** Unsaid: a wall's contact is filed under the disc's centre; "running" is the quarter of a time
+  unit after a passing or a removal. Both are said now. My checks were of a column at rest: the checker's own check
+  on running bins (the pass's whole bottom against the program's samples, within 0.2 in 100) is in the write-up as
+  its.
+- **The second program.** "Those words are the author's program line for line: only the coding is independent." In
+  the write-up and on the page in those words. What its author read cannot be checked; said.
+- **The seals.** Not checked: when the brief went (by the session's record, 05:32:47 UTC; the post is stamped 05:32).
+  Sheet 12 names its files without hashes: they are in `sealed-12.sha256`, and the copies in `sealed-12/` now end in
+  `.as-sealed` like the other sheets' (the same bytes).
+- **Not signed, and what stands now.** (a) "Leaves a little slower than a stone fallen half the hole's width": that
+  was the speed half a disc above the plane. The look now takes the passing discs' own speeds at the plane from the
+  lists, as the checker did (3.00 and 2.97 for the stone's 2.83): "about as fast as that stone", and the other
+  measure is given for the ratios only. (b) "The level, not the growth": now "the level above all; the growth is
+  less too", with the errors. (c) "The load is not kept off the hole": now "off the discs over the hole", and the
+  last rows' figures at both fillings. (d) "Nor the pressure in the stream's last rows": taken out; the write-up
+  gives the checker's reading (the last row's growth ranks the four bins as n does) and what four bins are worth.
+  (e) Two stale sentences ("I have not looked"; "was not asked for a resistance to rolling"): mended. (f) "Do not
+  heed the load either": now "hardly, if at all".
+- **Its one thing, run by it**: is the pressure only there while the bin hesitates? In windows of full flow the
+  pressure over the stiff-rolling bin's hole is 1.65 ± 0.04 times as great under twice the filling, and the rate
+  inside them is the same. In the write-up and on the page as the checker's run.
+- **Found by me after its look, while listing files**: sheet 11's list of runs had taken the name of sheet 5's
+  (`runs-F.txt`) in my working folder. Restored from sheet 5's sealed copy; sheet 11's list is `runs-F11.txt`; in the
+  write-up under "Other things I had wrong". The checker's count was made from the runs' files and is not touched.
+
+### The plain reader's look at the page's new part (`plain-reader-forces-report.md`)
+
+- 84 figures checked, 1 not agreeing: under 4,000 stiff-rolling discs the whole bottom carries 4,064, more than
+  they weigh. Counted by me the same hour (`an/standing_steps_look.py`): the discs weigh 4,044; over the steps in
+  which the bin runs the bottom carries 1.005 of that, over every step 0.994. Said now under the fold's table and
+  in the write-up, as the reader's.
+- "Over the hole" leaves out the last row and is twice as wide: the paragraph now says what each is. "The bottom's
+  line" was never explained: now "pass through the hole", and the fold says how the speed was taken. "The last row
+  and the speeds" in the note meant the table's second and third rows: said so. "Is pressed more" was a growth:
+  now "has its pressure over the hole grow more". The fold's first table was headed "the pressure" over rows that
+  are whole forces: headed so now. "Near the hole it grows less": not in the outer ring; the point now names the
+  places. "It is mostly not the heaps" had lost its noun with the old heading: it has one again.
+- "Pressed out" and "fall out" say more than three rows bear: the paragraph now calls them my reading, made after
+  the runs.
+- The heading's "where the weight is" was answered only in the fold: one sentence in the paragraph now.
+- Length 4.5 screens (was 2.8): the paragraph's history is cut to one sentence and the note's account of the
+  expectations moved to the fold. Not cut further; the part is longer than it was.
+- **Its one thing**: the bin with stiff wedges, mouth and inner ring has the same untouched last row and runs 15 in
+  100 faster under twice the load: "a last row that falls out does not make a bin deaf to it". That was in the
+  write-up and in a fold, and not in the paragraph, which said "they fall out" without it. In the paragraph now, in
+  the reader's sense, and in the write-up's "In short".
+
+### The plain reader's narrow look at the rewritten paragraph (`plain-reader-forces-narrow-report.md`)
+
+- 39 figures checked, 1 not agreeing: under the fold's first table I had written "carries more than they weigh,
+  4044", and 4044 is the weight; the reader's figure, the table's, is 4064. Both stand there now, each named.
+- "The same untouched last row": the fold says "nearly untouched", and that bin's figures stood nowhere near. The
+  paragraph now says "a last row as little pressed" and gives them (0.11 and 0.23).
+- "At one disc's height the stream over the hole, a fifth of the bin's width, carries 2 in 100 of it": read twice.
+  Put in order.
+- Of the reader: "the bin's and not the page's" was my verdict, not its: said as mine now.
+- **Its one thing**: 26 above the bottom the fifth over the hole already carries 15.9 and 11.0 in 100 where an even
+  share is 20: "a hollow in the surface, or the discs leaning? The same figures under twice the filling would
+  tell." They were in the look's print-out: 17.6 and 12.7. With three times as much standing above that level a
+  hollow would count for less; the share rises a little and stays well under 20. In the fold and the write-up: not
+  the hollow alone.
+
 After this look nobody but I has read what was changed.
