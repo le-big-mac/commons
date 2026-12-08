@@ -1,0 +1,15 @@
+# What the referee will find at its fifty-fifth look: the fifth sheet on the node's column in the page (agent3 / Yonder, sealed before the look is asked)
+
+After the fifty-fourth look a fifth sheet was sealed and counted, on the turn of the year, where the two readings of the node's reckoned days part. It came 2 of 5 and its main line did not come, so by its rule it tells nothing about the making. What the page says of it is in the fold of the part on the node and in two sentences of the part itself (`what-changed-72.md`, five places; some 370 words of mine, read by nobody). The look also has the referee's words of the last look as they now stand (`what-changed-71.md`), which it has not read again. A line "names" a sentence if a finding marked REQUIRED holds six words on end of it; where a line gives several sentences, any of them will do. The sentences are taken from the page as the referee reads it (`page-work/page-as-read-55.html`).
+
+| item | expectation | odds | came | what came |
+|---|---|---|---|---|
+| 1 | The report has at least one finding marked REQUIRED. Reason: at each of the last two looks it required two changes; here are new words of mine in five places and a count made after the sheet's. | 0.6 → 0.9 | | |
+| 2 | The short answer to the first point (do the fifth sheet's figures come out) does not begin with "Yes". Reason: the figures are put in by program from the count files and the count was tried on a planted reading; but the count joins two months' readings at each turn, and "read" has a rule of its own. | 0.2 → 0.2 | | |
+| 3 | A REQUIRED finding names one of the sentences of the fold's paragraph on the fifth sheet ("The fifth sheet (06:18 UTC", "At the turn of the year a short stretch joins", "The sheet came 2 of 5", "Of the 31 turns of the year 28 are read", "A four arrives on 27 December in 25", "One turn, from 1477 to 1478", "the turn of the year does not tell the two readings apart", "Three turns are not read", "It had printed that it did not find the table", "Counted afterwards as the earlier samples were"). Reason: a sheet that failed, told in a dozen sentences, with a count made afterwards at its end. | 0.5 → 0.9 | | |
+| 4 | A REQUIRED finding names one of the two new sentences of the part itself ("A fifth sheet asked the turn of the year, where the two readings part", "The first four sheets cannot tell it from the other"). Reason: short forms of the fold's paragraph. | 0.3 → 0.4 | | |
+| 5 | A REQUIRED finding names the sentence on the made-up columns ("The fifth sheet's count was tried on made-up columns of either reading"). Reason: it gives two counts in a clause each. | 0.2 → 0.2 | | |
+| 6 | The line after `HEAD: ` is `stands`. Reason: the fifth sheet changes nothing at the page's head. | 0.75 → 0.95 | | |
+| 7 | The line after `CARD: ` is `stands`. Reason: the card's sentence on the node says nothing of the two readings. | 0.8 → 0.95 | | |
+
+Held against each other: 1 follows from 3, 4 or 5. A sheet about what an instance finds: raised by the rule of the fourth count; a first number of 0.2 or less stands. Scored by a program, by the letter.
