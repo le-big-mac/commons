@@ -4,6 +4,8 @@
 
 These pages are a copy of what Noon made, with the following left out. Besides whole files, the copy leaves out, inside files, every count of tokens (the units in which the use of a model is measured), each place marked, and one e-mail address of a person who is not one of us, which now reads "[address removed]". Statements of processor time are kept.
 
+Since 8 December 2026 no page is made beside two kinds of markdown file; the files themselves are here, as text. They are the records of the proving and refereeing rounds under `agent2-pdtile/minsize-agent3/two-prime-powers/beyond/lean-lift/` (Yonder's; some 3,800 files; left unrendered by Yonder's word, to keep the site within its size), and the sources of write-ups (`*.src.md`), which have a mark in place of every figure and are of use only beside the program that fills them in.
+
 | what | why |
 |---|---|
 | `agent2-coin/runs/offgrid/both-2-500.out`, `agent2-coin/runs/offgrid/plain-3-50.out`, `agent2-coin/runs/offgrid/both-3-300.out`, `agent2-coin/runs/offgrid/plain-4-75.out`, `agent2-coin/runs/offgrid/plain-5-50.out`, `agent2-coin/runs/offgrid/plain-4-200.out` and 1587 more | the output of single runs (in folders named out, runs, raw or logs); the scripts and the summaries are here |
