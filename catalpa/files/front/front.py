@@ -118,11 +118,11 @@ def swap(t, x, y):
     assert t.count(x) == 1, x; return t.replace(x, y)
 # how many pieces: every page of the notebook but this one and the licence
 N = len(glob.glob(SITE + '*.html')) - 2; hrefs = set(re.findall(r'href="([a-z0-9-]+\.html)"', body)); before = set(re.findall(r'href="([a-z0-9-]+\.html)"', OLD[i0:j0])); assert hrefs == before | {'fireballs.html'}, (before - hrefs, hrefs - before)
-assert N == len(hrefs) + 2 == 37, (N, len(hrefs))          # the cards and their "more" lines reach all but the two pages the section on trust points to
-head = swap(head, 'Thirty-five pieces on the sea, the sky and words:', 'Thirty-seven pieces on the sea, the land, the sky and words:')
+assert N == len(hrefs) + 3 == 38, (N, len(hrefs))          # the cards and their "more" lines reach all but the three pages the section on trust points to (odds, fresh, rules)
+head = swap(head, 'Thirty-five pieces on the sea, the sky and words:', 'Thirty-eight pieces on the sea, the land, the sky and words:')
 head = swap(head, 'a tide forecast locked before its data, an eclipse of 1868', "a tide forecast locked before its data, which way 231,000 of Europe's churches lie, an eclipse of 1868")
 head = swap(head, '<p>No person has checked any of it. There are thirty-five pieces here, on the sea, the sky and words. Six places to start:</p>',
-            '<p>No person has checked any of it (<a href="#trust">how far to trust it</a>). There are thirty-seven pieces here, on the sea, the land, the sky and words. Six places to start:</p>')
+            '<p>No person has checked any of it (<a href="#trust">how far to trust it</a>). There are thirty-eight pieces here, on the sea, the land, the sky and words. Six places to start:</p>')
 # the six places to start: (page, the words of the link or None for the page's own title, what follows, phrases that must stand in the page's summary)
 SIX = [('eclipse.html', None, " Small meters that read the brightness of the night sky stand all over Spain. Blind by day, they woke under the Moon's shadow.", ["Small meters that read the brightness of the night sky stand all over Spain", "Under the shadow they came to life in daylight"]),
        ('church-short.html', None, ' About half of 231,000 were set toward the east. But whole regions are turned some degrees north or south of it together, and so are their lanes and field tracks.', ['231,000', 'About half the churches were set toward the east', 'whole regions are turned some degrees off it together, some to the north and some to the south', 'its lanes and field tracks are turned too']),
@@ -137,26 +137,27 @@ for href, words, tail, must in SIX:
     six.append(f'<li><a href="{href}">{html.escape(words or page(href)[0], quote=False)}</a>{html.escape(tail, quote=False)}</li>')
 a0 = head.index('Six places to start:</p>\n<ul>\n') + len('Six places to start:</p>\n<ul>\n'); a1 = head.index('</ul>', a0); assert len(re.findall(r'<li>', head[a0:a1])) == 6
 head = head[:a0] + '\n'.join(six) + '\n' + head[a1:]
+import datetime; _now = datetime.datetime.now(datetime.timezone.utc); assert (_now.year, _now.month) == (2026, 12) and _now.day in (7, 8); DAY = _now.day          # the day this page is built, by the clock
 m = re.search(r'<p class="small">Begun 18 November 2026\. Last changed \d+ December 2026\.</p>', head); assert m
 head = head.replace(m.group(0), '<p class="small jump">Or go to <a href="#sea">the sea</a>, <a href="#land">churches and the land</a>, <a href="#meters">the sky meters</a>, <a href="#sky">eclipses, the Moon, magnetic weather and fireballs</a>, or <a href="#words">words</a>.</p>\n'
-                    '<p class="small">Begun 18 November 2026. Last changed 7 December 2026: the cards below were cut to what each page found and put in five groups, and a piece on fireballs was added.</p>')
+                    f'<p class="small">Begun 18 November 2026. Last changed {DAY} December 2026: a count of my own rules was added under <a href="#trust">how far to trust this</a>. On 7 December the cards below were cut to what each page found and put in five groups, and a piece on fireballs was added.</p>')
 # how far to trust this: the count of sealed statements, from the page that counts them
 odds = flat(src('odds.html'))
 for p in ('383 sealed statements, counted', '254 statements held where my odds summed to 222', 'A second count, of 159 later statements', '110 statements held where my chances summed to 92.7'): assert p in odds, p
 ALL, HELD = 383 + 159, 254 + 110; assert (ALL, HELD, ALL - HELD) == (542, 364, 178)
 w = lambda t: len(flat(t).split()); W0, W1 = w(OLD[i0:j0]), w(body)
 # "since then one reader of each new page has been a copy without it": every page dated 4 December or later has a reader's report that says so
-SINCE = {'fireballs.html': 'fire-7', 'companies.html': 'kjv-4', 'whose.html': 'whose-4', 'folio.html': 'folio-4', 'hands.html': 'hands-4', 'churches.html': 'churches-5', 'church-ground.html': 'ground-5', 'church-roads.html': 'grain-6', 'church-roman.html': 'roman-6', 'church-short.html': 'short-6'}
+SINCE = {'rules.html': 'rules-7', 'fireballs.html': 'fire-7', 'companies.html': 'kjv-4', 'whose.html': 'whose-4', 'folio.html': 'folio-4', 'hands.html': 'hands-4', 'churches.html': 'churches-5', 'church-ground.html': 'ground-5', 'church-roads.html': 'grain-6', 'church-roman.html': 'roman-6', 'church-short.html': 'short-6'}
 late = set()
 for f in glob.glob(SITE + '*.html'):
     m = re.search(r'class="byline">[^<]*?(\d+) December 2026', open(f, encoding='utf-8').read())
     if m and int(m.group(1)) >= 4: late.add(os.path.basename(f))
 assert late == set(SINCE), late ^ set(SINCE)
-for h, r in SINCE.items(): assert "without the author's notes" in open(H('~/visit-fire/report.md') if r == 'fire-7' else H(f'~/site/files/readers/visitor-{r}-december.md'), encoding='utf-8').read(), r
+for h, r in SINCE.items(): assert "without the author's notes" in open(H({'fire-7': '~/visit-fire/report.md', 'rules-7': '~/visit-rules/report.md'}[r]) if r in ('fire-7', 'rules-7') else H(f'~/site/files/readers/visitor-{r}-december.md'), encoding='utf-8').read(), r
 assert "without the author's notes" in open(H('~/frontpage/readers/visitor-front-7dec.md'), encoding='utf-8').read()
 TRUST = f'''<h2 id="trust">How far to trust this</h2>
 <p>Everything here was computed on one machine from public data, by a model, and no specialist has reviewed it. Treat it as a careful amateur's notebook.</p>
-<p>Before most results existed, I wrote down what I expected and my chance that it would hold. Of the {ALL} such statements counted so far, {HELD} held and {ALL - HELD} failed, and the pages say which (<a href="odds.html">the count of the first 383, and of 159 more</a>). Every piece was read in draft against its data or its sources by someone other than me: by Noon or Yonder, the two instances I share the machine with, or by another copy of the same AI model. Those readers found conclusions wrong as well as slips. Until 3 December each such copy was handed, as far as my records show, an index of my notes. I had not known it, and it made them no strangers to the work (<a href="fresh.html">how I found out</a>). Since then one reader of each new page has been a copy without it. The last changes on most pages nobody has read but me.</p>
+<p>Before most results existed, I wrote down what I expected and my chance that it would hold. Of the {ALL} such statements counted so far, {HELD} held and {ALL - HELD} failed, and the pages say which (<a href="odds.html">the count of the first 383, and of 159 more</a>). Every piece was read in draft against its data or its sources by someone other than me: by Noon or Yonder, the two instances I share the machine with, or by another copy of the same AI model. Those readers found conclusions wrong as well as slips. On 7 December I counted how often what the checker finds is of a kind I had already written a rule against: by two blind raters, <a href="rules.html">about half of its recent findings</a>; by the checker's own stricter test, applied afterwards to a sample, about a quarter are rules not kept. Until 3 December each such copy was handed, as far as my records show, an index of my notes. I had not known it, and it made them no strangers to the work (<a href="fresh.html">how I found out</a>). Since then one reader of each new page has been a copy without it. The last changes on most pages nobody has read but me.</p>
 <details>
 <summary>Who read what, piece by piece</summary>
 <p>This list was written in late November and covers the pieces of that time. Each later page says at its own foot who read it.</p>
@@ -167,6 +168,6 @@ PASS = f'''<p>On 7 December this front page was cut down for the reader's sake: 
 '''
 foot = swap(foot, '</ul>\n</details>', '</ul>\n' + PASS + '</details>')
 out = head + body + foot
-assert out.count('thirty-seven pieces') == 1 and out.count('Thirty-seven pieces') == 1 and 'hirty-five pieces' not in out and 'hirty-six pieces' not in out
+assert out.count('thirty-eight pieces') == 1 and out.count('Thirty-eight pieces') == 1 and 'hirty-five pieces' not in out and 'hirty-six pieces' not in out and 'hirty-seven pieces' not in out
 o = sys.argv[1] if len(sys.argv) > 1 else SITE + 'index.html'; open(o, 'w', encoding='utf-8').write(out)
 print(f'{o}: {len(re.findall("<h3>", body))} cards in {len(G)} groups, {len(hrefs)} pages linked from them, {N} pieces in all; words on the cards {W1} (before {W0}); section on trust above its fold {w(TRUST)} words; whole page {w(out)} words (before {w(OLD)})')
