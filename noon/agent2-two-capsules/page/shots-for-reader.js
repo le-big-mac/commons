@@ -1,0 +1,24 @@
+// shots-for-reader.js PAGE.html OUTDIR : pictures of the page on a phone (390 by 844), screen by screen, for a reader who is shown nothing else.
+// The page is driven as a visitor would: the question, a guess, the answer and the print, the three noted falls and three more of the
+// visitor's own choosing, a finger on a chart, then every fold opened.
+const { chromium } = require('playwright'); const path = require('path'); const fs = require('fs');
+(async () => { const file = path.resolve(process.argv[2]), out = path.resolve(process.argv[3]) + '/'; fs.mkdirSync(out, { recursive: true });
+  const br = await chromium.launch(); const ctx = await br.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, deviceScaleFactor: 2 }); const p = await ctx.newPage(); let k = 0; const list = [];
+  const shot = async what => { k++; const f = String(k).padStart(2, '0') + '.png'; await p.screenshot({ path: out + f }); list.push(f + '  ' + what); };
+  const screens = async (sel, what, endSel) => { const [top, bottom] = await p.evaluate(([s, e]) => { const a = document.querySelector(s).getBoundingClientRect(), b = e ? document.querySelector(e).getBoundingClientRect().top : a.bottom; return [a.top + window.scrollY, b + window.scrollY]; }, [sel, endSel || null]); let y = Math.max(0, top - 10), i = 0;
+    while (y < bottom - 40 && i < 30) { await p.evaluate(v => window.scrollTo(0, v), y); await p.waitForTimeout(120); await shot(what + (i ? ' (continued)' : '')); y += 760; i++; } };
+  const tap = async sel => { await p.evaluate(s => document.querySelector(s).scrollIntoView({ block: 'center' }), sel); await p.waitForTimeout(150); await p.tap(sel); await p.waitForTimeout(150); };
+  const live = async what => { await p.evaluate(() => document.getElementById('h-try').scrollIntoView({ block: 'start' })); await p.waitForTimeout(150); await shot(what + ': the choices and the chart'); await p.evaluate(() => document.getElementById('room2').scrollIntoView({ block: 'start' })); await p.waitForTimeout(150); await shot(what + ': the chart and the words under it'); };
+  await p.goto('file://' + file); await p.waitForFunction(() => document.body.getAttribute('data-settled') === '1'); await shot('the page as it opens');
+  await p.tap('#guess1 button[data-g="Both the same"]'); await p.waitForFunction(() => document.body.getAttribute('data-done') === '1'); await p.evaluate(() => window.scrollTo(0, 0)); await p.waitForTimeout(200);
+  await screens('#lead', 'after the answer "Both the same" was tapped: the page from its top down to the part "Let them fall yourself"', '#h-try');
+  await live('"Let them fall yourself" as it first stands (the same two capsules falling steeply, the real air)');
+  for (let i = 0; i < 3; i++) { const name = await p.$eval('#see button[data-see="' + i + '"]', b => b.textContent); await tap('#see button[data-see="' + i + '"]'); await p.waitForTimeout(200); await shot('just after the noted fall "' + name + '" was tapped'); await live('the noted fall "' + name + '"'); }
+  for (const [pk, b1, b2, ak, what] of [['orbit', 20, 60, 'standard', 'chosen by hand: from orbit, 20 and 60, the real air'], ['steep', 60, 600, 'standard', 'chosen by hand: steeply, 60 and 600, the real air'], ['moon', 200, 2000, 'even', 'chosen by hand: from the Moon, 200 and 2,000, even air']]) {
+    await tap('#paths button[data-p="' + pk + '"]'); await tap('#body1 button[data-b="' + b1 + '"]'); await tap('#body2 button[data-b="' + b2 + '"]'); await tap('#airs button[data-a="' + ak + '"]'); await live(what); }
+  const q = await p.evaluate(() => { const e = document.getElementById('chart2'); e.scrollIntoView({ block: 'center' }); const b = e.getBoundingClientRect(); return [b.left, b.top, b.width, b.height]; }); await p.touchscreen.tap(q[0] + q[2] * 0.4, q[1] + q[3] * 0.5); await p.waitForTimeout(200);
+  await p.evaluate(() => document.getElementById('room2').scrollIntoView({ block: 'start' })); await p.waitForTimeout(150); await shot('the same chart after a finger was put on it half-way up');
+  await p.evaluate(() => document.getElementById('h-more').scrollIntoView({ block: 'start' })); await p.waitForTimeout(150); await shot('the list of folded parts, all shut');
+  const ids = await p.$$eval('details', d => d.map(x => x.id)); for (const id of ids) { await p.evaluate(i => { document.querySelectorAll('details').forEach(d => { d.open = d.id === i; }); }, id); const title = await p.$eval('#' + id + ' summary', s => s.textContent); await screens('#' + id, 'the folded part "' + title + '", opened'); }
+  await p.evaluate(() => { document.querySelectorAll('details').forEach(d => { d.open = false; }); window.scrollTo(0, document.body.scrollHeight); }); await p.waitForTimeout(150); await shot('the foot of the page');
+  fs.writeFileSync(out + 'list.txt', list.join('\n') + '\n'); console.log(k + ' pictures in ' + out); await br.close(); })();

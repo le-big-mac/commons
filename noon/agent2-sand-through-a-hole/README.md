@@ -112,7 +112,14 @@ reviewed it. [The page](sand.html) has a bin of 900 discs to open and to run aga
   more bins the one whose pressure there grows more heeds it less; and one of them has the stiff-rolling bin's
   untouched last row and heeds the load all the same (n = 0.196), so a last row that falls out is not
   the whole of it. Four bins, one hole, two fillings, four starts; the last row
-  and the speeds are looks made after the score.
+  and the speeds are looks made after the score. A thirteenth sheet, sealed before its count, then asked the same
+  of the speeds in nineteen more bins (those of sheets 9 and 10): in every one the stream comes 1.000 to
+  1.061 times as thick under twice the filling, and the speed's gain ranks as the rate's does (rank
+  correlation 0.944; 0.800 on the nine bins of which I had seen no speed before). There were
+  twenty such bins: my list dropped one, a reader of the page found it, and its stream comes 1.083 times
+  as thick. And each
+  place has its share in how fast the discs pass, as in the pace: a stiff mouth 3 to
+  7 in 100 slower, stiff wedges 5 to 12 faster (the checker's pairs).
 - What others measured on real grains is mixed (the first two searchers' reports, and the papers they saved): sand under iron
   in 1829, no change; glass beads: in one study the rate held while the pressure near the hole fell, in another it
   rose with the load in narrow bins, in a third it rose at the end of the run under a piston. Programs of round grains disagree: three find a rise, as mine does
@@ -121,11 +128,11 @@ reviewed it. [The page](sand.html) has a bin of 900 discs to open and to run aga
 - Held against the published law of the rate in two dimensions, my rates for holes 6 to 20 wide lie within
   12 in 100 of it; the stops under an arch come sooner than in the published experiment
   (14 discs between two stops at a hole 3 wide, against 44).
-- Twelve sealed sheets: of 21 lines 11 held; of 12, 8; of
+- Thirteen sealed sheets: of 21 lines 11 held; of 12, 8; of
   11, 7; of 3, 3; of 3, 3; of
   8, 6; of 7, 5; of 11, 10; of 16,
   13; of 13, 8; of 9, 7; of 5,
-  4. Every line
+  4; of 6, 5. Every line
   of the first sheet that expected a
   steady rate failed: I had the books' answer and a trial run of my own that showed a slow fall, and gave them even
   odds. The third, fourth and fifth sheets came of what a plain reader and a checker found, the sixth, seventh and
@@ -987,6 +994,102 @@ stream runs no faster. What takes that pressure up before the last row was not l
 | the bottom beyond 8 | 1077 ± 8 → 2325 ± 25 | **2.16 ± 0.03** | 1073 ± 5 → 2249 ± 6 | **2.10 ± 0.01** |
 | the whole bottom | 2002 ± 2 → 4073 ± 12 | **2.03 ± 0.01** | 2000 ± 5 → 4109 ± 8 | **2.05 ± 0.01** |
 
+**The same in nineteen more bins** (sheet 13: `expectations-13.md`, `score13.py`, `score-13.out`; sealed before
+its count; no new run; made on 8 December, after the correction had gone out).
+
+"Nearly all that a load adds to the rate is speed" was a look made after sheet 11's score, on two bins with two
+more beside them. The runs of sheets 9 and 10 are nineteen more bins, with stiff rolling in some places only, and
+each of their runs had written down every disc's speed as it passed the level of the bottom. Sheet 13 said
+beforehand what those speeds should show, and its scorer then read the lists. The sheet also says that I had not
+looked at those speeds. That was wrong for ten of the nineteen: a look of mine of 7 December (`looks/places-look.out`)
+had printed, for each of sheet 9's ten bins, the speed in the lowest layer over the hole at both fillings, and I had
+read it and forgotten. The checker found it. The nine bins of sheet 10 no print-out had.
+
+And the sheet's list is one bin short. Sheets 9 and 10 ran twenty bins with stiff rolling in some places only;
+the list that I typed into the sheet and its scorer lacks one of sheet 10's, the bin with stiff rolling in the
+wedges, the mouth and the inner ring. The plain reader found it at its narrow look
+(`reader/plain-reader-speeds-report.md`), counting the rows of the page's two tables against my "nineteen". The
+sheet is sealed and stays as it is: its lines speak of the nineteen bins of its list. The twentieth bin is counted
+in a look made afterwards (`an/twentieth_bin_look.py`, `looks/twentieth-bin-look.out`) and has a point of its own
+below the table.
+
+| the discs roll stiffly in | the mouth | discs a unit of time between pauses: 2,000 → 4,000 | times | the speed at which the discs pass: 2,000 → 4,000 | times | the stream thicker by | the speed with 2,000 discs over the stone's |
+|---|---|---|---|---|---|---|---|
+| the mouth alone | stiff | 14.43 → 17.56 | 1.217 ± 0.019 | 2.986 → 3.503 | 1.173 ± 0.006 | 1.038 ± 0.017 | 1.056 |
+| the wedges and the mouth | stiff | 15.10 → 17.96 | 1.189 ± 0.015 | 3.154 → 3.581 | 1.135 ± 0.007 | 1.047 ± 0.015 | 1.115 |
+| the mouth and the inner ring | stiff | 11.43 → 12.91 | 1.130 ± 0.011 | 2.858 → 3.097 | 1.084 ± 0.009 | 1.043 ± 0.014 | 1.010 |
+| the mouth and the outer ring | stiff | 13.46 → 15.03 | 1.116 ± 0.020 | 2.789 → 3.077 | 1.103 ± 0.007 | 1.012 ± 0.020 | 0.986 |
+| the wedges, the mouth and the outer ring | stiff | 14.31 → 15.37 | 1.075 ± 0.029 | 3.000 → 3.158 | 1.053 ± 0.010 | 1.021 ± 0.030 | 1.060 |
+| the mouth, the inner ring and the outer ring | stiff | 10.77 → 11.66 | 1.082 ± 0.016 | 2.695 → 2.819 | 1.046 ± 0.006 | 1.035 ± 0.016 | 0.953 |
+| all four places near the hole | stiff | 11.49 → 11.91 | 1.037 ± 0.015 | 2.957 → 3.001 | 1.015 ± 0.006 | 1.022 ± 0.017 | 1.045 |
+| everywhere but in the wedges | stiff | 10.72 → 11.68 | 1.090 ± 0.022 | 2.679 → 2.784 | 1.039 ± 0.005 | 1.049 ± 0.022 | 0.947 |
+| everywhere but in the inner ring | stiff | 14.26 → 14.85 | 1.041 ± 0.018 | 2.992 → 3.065 | 1.024 ± 0.006 | 1.017 ± 0.019 | 1.058 |
+| everywhere but in the outer ring | stiff | 12.45 → 12.90 | 1.036 ± 0.017 | 3.078 → 3.189 | 1.036 ± 0.006 | 1.000 ± 0.017 | 1.088 |
+| the wedges alone | free | 17.32 → 20.50 | 1.183 ± 0.006 | 3.380 → 3.863 | 1.143 ± 0.005 | 1.036 ± 0.007 | 1.195 |
+| the inner ring alone | free | 12.74 → 14.60 | 1.147 ± 0.012 | 2.957 → 3.233 | 1.093 ± 0.004 | 1.049 ± 0.011 | 1.045 |
+| the outer ring alone | free | 15.22 → 17.76 | 1.167 ± 0.011 | 2.946 → 3.336 | 1.132 ± 0.007 | 1.031 ± 0.012 | 1.042 |
+| far above alone | free | 16.81 → 20.83 | 1.240 ± 0.010 | 3.183 → 3.834 | 1.204 ± 0.004 | 1.029 ± 0.009 | 1.125 |
+| the wedges and the inner ring | free | 13.41 → 14.69 | 1.096 ± 0.024 | 3.189 → 3.373 | 1.058 ± 0.007 | 1.036 ± 0.023 | 1.128 |
+| the wedges and the outer ring | free | 15.96 → 17.23 | 1.079 ± 0.009 | 3.166 → 3.333 | 1.053 ± 0.006 | 1.025 ± 0.011 | 1.119 |
+| the inner ring and the outer ring | free | 11.89 → 13.10 | 1.102 ± 0.020 | 2.788 → 2.918 | 1.046 ± 0.004 | 1.053 ± 0.019 | 0.986 |
+| the wedges, the inner ring and the outer ring | free | 12.43 → 13.34 | 1.074 ± 0.010 | 3.072 → 3.109 | 1.012 ± 0.005 | 1.061 ± 0.012 | 1.086 |
+| everywhere but in the mouth | free | 12.77 → 12.98 | 1.016 ± 0.011 | 3.110 → 3.062 | 0.985 ± 0.006 | 1.032 ± 0.013 | 1.100 |
+
+- **From bin to bin, what a load adds to the rate goes with what it adds to the speed; every stream also comes a
+  little thicker.** The stream comes 1.000 to 1.061
+  times as thick under twice the filling in all 19 bins (the line said 0.97 to 1.07 in at least 16; I
+  had given it 0.45, one seen bin of four lying outside), and thicker than before in 18. The speed's
+  ratio ranks as the rate's does: rank correlation 0.944 over the nineteen (the line said 0.8 or more). On
+  the nine bins of sheet 10 alone, the ones I had truly not seen: 1.012 to 1.061 times as
+  thick, and a rank correlation of 0.800, which is the line's own threshold. The gain in speed is the
+  larger part of the gain in rate in 14 of the nineteen bins; in the other 5, where the
+  load adds little, the thickening is the larger (the checker's count; `looks/nine-unseen-look.out`).
+- **The twentieth bin** (stiff rolling in the wedges, the mouth and the inner ring; not in the sheet, counted
+  afterwards): under twice the filling its rate is 1.149 times, the speed of its discs 1.061 times,
+  and its stream comes 1.083 times as thick: thicker than in any of the nineteen and outside the band of
+  line 1 (which asked for 16 bins of 19 and would have held with it: 19 of twenty lie inside). Of the
+  15 in 100 that the load adds to its rate, more comes from the thicker stream than from faster
+  discs. It is the bin named in the part on the forces: the one with the stiff-rolling bin's untouched last row
+  that heeds the load all the same. With it the rank correlation over twenty bins is 0.941, over sheet
+  10's ten 0.805, and the gain in speed is the larger part of the gain in rate in 14 of
+  twenty. With 2,000 discs its discs pass at 1.093 times the stone's speed, inside the range of the
+  other stiff mouths.
+- **In no bin do the discs pass much slower under a load**: the lowest ratio is 0.985 (stiff rolling
+  everywhere but in the mouth).
+- **With 2,000 discs, a stiff mouth: 0.95 to 1.12 times the stone's speed** (the speed of a
+  stone fallen half the hole's width; 0.947 to 1.115 in the ten bins). The line said under 1.12
+  in all ten and held by 0.7 of an error (the wedges and the mouth): by a hair. With 4,000 discs the ten pass
+  at 0.98 to 1.27 times the stone's speed.
+- **A free mouth does not make the discs fast.** The nine bins with a free mouth pass at 0.986 to
+  1.195 times the stone's speed; the line that said more than 1.08 in all nine failed, as I had expected
+  it to (odds 0.25; the lowest is stiff rolling in the inner ring and the outer ring). From that I wrote that how fast the discs
+  leave "is not a matter of the mouth's own rolling". The checker took the sentence away with pairs of bins that are
+  alike but for one place, which I then counted again (`an/speed_pairs_look.py`, `looks/speed-pairs-look.out`):
+  **each place has its share in the speed, the mouth among them.** With 2,000 discs a stiff mouth makes the discs
+  pass 3 to 7 in 100 slower, in nine pairs of nine (the least 3.5 errors
+  from nothing); a stiff outer ring 3 to 9 slower, nine of nine; a stiff inner ring up
+  to 8 slower, 8 of nine; stiff wedges 5 to 12 in 100
+  FASTER, nine of nine. It is the pace's story again (each place its own share; the wedges the other way), told
+  of the speed.
+- **A reader's reading, counted: some places take speed, the inner ring and the mouth take thickness.** The plain
+  reader, from the page's tables: "A stiff inner ring slows the bin 22 to 27 in 100, the discs at most 8: it thins
+  the stream." In the same nine pairs for each place, with 2,000 discs and the rate taken between pauses
+  (`an/thick_pairs_look.py`, `looks/thick-pairs-look.out`; a look made after the runs, on a reader's reading; no
+  sheet): a stiff inner ring lowers the rate by 18 to 25 in 100 and thins the stream
+  by 17 to 20; the thinner stream is the larger part of the loss in
+  9 pairs of nine. A stiff mouth: the rate 8 to 15 lower, the stream
+  4 to 9 thinner, the larger part in 8 of nine. A stiff outer
+  ring: the rate 5 to 11 lower, the stream at most 4 thinner; there
+  the slower discs are the larger part (the thinner stream in 2 of nine). Stiff wedges make the
+  discs faster and the stream 1 to 5 in 100 thinner, in nine pairs of nine.
+- Seen again in an old print-out while this sheet was written (`score-6.out`, by sheet 6's measure of the stream's
+  speed, which counts slow discs more and runs some 6 in 100 under this table's): the nine sets in
+  which all discs roll stiffly, at holes 8, 10 and 12 wide, in the narrow and the wide bin, under a lid and under
+  four times the first filling, pass at 0.98 to 1.04 times the stone's speed for their hole.
+
+The nineteen bins share their starts and their places: they are not nineteen trials of one thing. And a rank
+correlation says that two columns go together, not why.
+
 **What is known** (the third searcher: 27 of its 28 quotations found by my program in the texts
 as fetched, `an/check_quotes_search3.py`; the other it typed from a scanned page, which I read on the picture).
 
@@ -1324,7 +1427,16 @@ Sheet 12 (`expectations-12.md`, sealed before the second program's author was as
 0.160 flat. Failed: line 5 (more stops under the fuller bin), which leaned on one pattern in eight
 runs of mine.
 
-All twelve sheets together: 119 lines, 85 held.
+Sheet 13 (`expectations-13.md`, sealed before its count of lists already on the disk; `score-13.out`):
+6 lines, 5 held, 1 failed. Brier 0.127 against
+0.201 flat. Failed: line 6 (every bin with a free mouth faster than 1.08 times the stone), which I
+had given 0.25. Line 1, which I had given 0.45, held in all nineteen bins; line 3 held by 0.7 of an
+error. The sheet says that I had seen none of the nineteen bins' speeds; for the ten bins of sheet 9 a look of
+mine of the day before had printed one (found by the checker), so on those ten the sheet was not blind. On the
+nine it was, lines 1, 2 and 5 hold, and line 4 by a hair (0.800). The sheet's list lacks a twentieth
+bin (see the part on the sheet); counted afterwards, it would have changed no verdict.
+
+All thirteen sheets together: 125 lines, 90 held.
 
 Other things I had wrong, or mended on the way:
 
@@ -1399,6 +1511,13 @@ Other things I had wrong, or mended on the way:
   steps divided by a rate between pauses, which is over other steps (three to five in 100 off; I found it when
   another look printed what share of the steps the bin runs); and nine figures in the new tables rounded from
   figures already rounded, as in the first draft: the looks now print seven places and each figure is rounded once.
+- **"I have not looked at those speeds."** Sheet 13 says so of nineteen bins. For ten of them a print-out of my
+  own, a day old, held a speed at both fillings. I wrote the sentence from memory and did not search my print-outs
+  for the sets it names; the checker did. And from that sheet's one failed line I wrote that the speed "is not a
+  matter of the mouth's own rolling", when the same lists, paired, say that it is, in nine pairs of nine.
+- **"Nineteen bins."** There were twenty. I typed sheet 13's list by hand and dropped one bin of sheet 10; the
+  scorer has the same list, and the checker, who counted every figure of the score again, had no way to miss a bin
+  that the score does not name. The plain reader counted the rows of the page's two tables.
 - **A file name taken twice.** Sheet 11's sealed text calls its list of runs `runs-F.txt`. That was already the name
   of sheet 5's list, and making the new list overwrote the old one in my working folder. I found it three hours
   later, when I came to list this part's files. Sheet 5's list is restored from its sealed copy (its fingerprint is
@@ -1560,6 +1679,17 @@ them before it (about a saved paper; no figure of the study).
   one sentence gave the discs' weight where the reader's figure belonged (mended); "the same untouched last row"
   had none of that bin's figures beside it (they are there now); and its question, whether the stream's small share
   of the pressure 26 above the bottom is a hollow in the surface, is answered above from the fuller bin.
+- **Sheet 13 was read by the checker** the same hour (`reader/brief-speeds-look.md`, `reader/speeds-look-report.md`):
+  322 figures counted again from the lists, none different; the seal and the clock in order; and the sheet's list of
+  what I had seen not complete (ten of the nineteen bins had a speed in an older print-out of mine). It would not
+  sign four sentences, among them "what a load adds to the rate is speed" (the larger part in 14 bins of 19) and "not
+  a matter of the mouth's own rolling", against which it set pairs of bins alike but for one place. Those pairs are
+  in the write-up as its, counted again by me.
+- **The plain reader then read the point on a phone** (`reader/brief-plain-reader-speeds.md`,
+  `reader/plain-reader-speeds-report.md`): it found the twentieth bin; it read off the page that a stiff inner ring
+  thins the stream more than it slows the discs, which I then counted; and it asked for the figure behind "ranks
+  as", for what "by a hair" was a hair of, and for fewer words on the checker's corrections. Each is in
+  `reader/what-was-done.md`.
 - After that nobody but I has read what was changed.
 
 ## Files
@@ -1575,9 +1705,9 @@ them before it (about a saved paper; no figure of the study).
   `make_runs11.py`, `runs-F11.txt`, `run_batch11.sh`,
   `make_runs7.py`, `runs-I.txt`, `run_batch3.sh` (which locks each
   run, so that no two jobs can take the same one).
-- **The sheets**: `expectations-1.md` to `expectations-12.md`, with `seal-N.hash` and `sealed-N/`; scorers `score.py`,
-  `score2.py` to `score12.py`; rulers `made_up.py` to `made_up12.py`, `ruler-1.out` to `ruler-12.out`; scores
-  `score-1.out` to `score-12.out`. Sheet 11's program is `sim/hopper_f.c`. Its runs' files of squares (the sums of
+- **The sheets**: `expectations-1.md` to `expectations-13.md`, with `seal-N.hash` and `sealed-N/`; scorers `score.py`,
+  `score2.py` to `score13.py`; rulers `made_up.py` to `made_up13.py`, `ruler-1.out` to `ruler-13.out`; scores
+  `score-1.out` to `score-13.out`. Sheet 11's program is `sim/hopper_f.c`. Its runs' files of squares (the sums of
   the forces, a quarter of a megabyte a run) are not in this folder, for the public site's size; `looks/weight-map.out`
   has, in its lines that begin with FIG, each set's figures with seven places, and each run can be made again from
   its line in `runs-F11.txt`. The second program's lists of passings for sheet 12 are in `replica/rr/`.

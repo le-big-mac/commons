@@ -336,9 +336,10 @@ if os.path.exists(U + 'score-10.out'):
     b10 = rd('looks/brier-10.out'); m = re.search(r'Brier score of the sheet: ([\d.]+); of the mean of my odds on every line: ([\d.]+); of one half on every line: ([\d.]+)', b10); N['X10_BRIER'], N['X10_BRIER_MEAN'], N['X10_BRIER_HALF'] = m.groups(); assert N['X10_BRIER'] == N['SC10_BRIER'], (N['X10_BRIER'], N['SC10_BRIER'])
 if os.path.exists(U + 'score-11.out'): sheet(11, 9)
 if os.path.exists(U + 'score-12.out'): sheet(12, 5)
+if os.path.exists(U + 'score-13.out'): sheet(13, 6)
 if os.path.exists(U + 'score-3.out') and os.path.exists(U + 'score-4.out'):
-    SH = tuple(k for k in (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12) if os.path.exists(U + 'score-%d.out' % k))
-    N['SC_ALL_LINES'] = str(sum(int(N['SC%d_LINES' % k]) for k in SH)); N['SC_ALL_HELD'] = str(sum(int(N['SC%d_HELD' % k]) for k in SH)); N['SC_SHEETS'] = {4: 'four', 5: 'five', 6: 'six', 7: 'seven', 8: 'eight', 9: 'nine', 10: 'ten', 11: 'eleven', 12: 'twelve'}[len(SH)]; N['SC_ALL_FAILED'] = str(int(N['SC_ALL_LINES']) - int(N['SC_ALL_HELD']))
+    SH = tuple(k for k in (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13) if os.path.exists(U + 'score-%d.out' % k))
+    N['SC_ALL_LINES'] = str(sum(int(N['SC%d_LINES' % k]) for k in SH)); N['SC_ALL_HELD'] = str(sum(int(N['SC%d_HELD' % k]) for k in SH)); N['SC_SHEETS'] = {4: 'four', 5: 'five', 6: 'six', 7: 'seven', 8: 'eight', 9: 'nine', 10: 'ten', 11: 'eleven', 12: 'twelve', 13: 'thirteen'}[len(SH)]; N['SC_ALL_FAILED'] = str(int(N['SC_ALL_LINES']) - int(N['SC_ALL_HELD']))
     pc = sorted(int(N[k + '_PCT']) for k in ('R2S', 'R3S', 'R4S')); N['RS_PCT_LO'], N['RS_PCT_HI'] = str(pc[0]), str(pc[-1]); pc = sorted(int(N[k + '_PCT']) for k in ('R2F', 'R3F', 'R4F')); N['RF_PCT_LO'], N['RF_PCT_HI'] = str(pc[0]), str(pc[-1])
 # ---- the pauses (looks/pauses-look.out), the page-bin trial (looks/page-stiff-trial.out), the heaps' heights, the second looks
 pz = rd('looks/pauses-look.out'); rows = []
@@ -526,6 +527,52 @@ if os.path.exists(U + 'score-12.out'):
     m = re.search(r'95% range between pauses: (−[\d.]+) to \+([\d.]+)', rr); N['X12_R95_LO'], N['X12_R95_HI'] = m.groups()
     m = re.search(r'Slows at ([\d.]+) a time unit\. Stands from 6\.67 → ([\d.]+); gone 5\.19 → ([\d.]+\d)', rr); N['X12_CHK_SLOW'], N['X12_CHK_REST'], N['X12_CHK_GONE'] = m.groups()
     m = re.search(r'(\d+) stops in the six low runs, (\d+) in the high', rr); N['X12_ALLSTOPS_LO'], N['X12_ALLSTOPS_HI'] = m.groups()
+# ---- sheet 13: the passing speeds of the nineteen bins of sheets 9 and 10 (score-13.out, looks/brier-13.out); no new run
+if os.path.exists(U + 'score-13.out'):
+    sc13 = rd('score-13.out'); NM13 = {'H': 'the wedges', 'M': 'the mouth', 'N': 'the inner ring', 'U': 'the outer ring', 'F': 'far above'}
+    def words13(c):
+        if c.startswith('P-only-'): return NM13[c[-1]] + ' alone'
+        if c == 'P-but-F': return 'all four places near the hole'
+        if c.startswith('P-but-'): return 'everywhere but in ' + NM13[c[-1]]
+        k = [NM13[x] for x in c[2:]]; return (k[0] + ' and ' + k[1]) if len(k) == 2 else (k[0] + ', ' + k[1] + ' and ' + k[2])
+    rows13 = re.findall(r'(?m)^(\S+) +mouth (stiff|free) +rate +([\d.]+) \+- ([\d.]+) -> +([\d.]+) \+- ([\d.]+), times ([\d.]+) \+- ([\d.]+); speed ([\d.]+) \+- ([\d.]+) -> ([\d.]+) \+- ([\d.]+), times ([\d.]+) \+- ([\d.]+); thicker by ([\d.]+) \+- ([\d.]+); speed at 2,000 over the stone\'s ([\d.]+)', sc13); assert len(rows13) == 19
+    th13 = [float(r[14]) for r in rows13]; sm13 = [float(r[16]) for r in rows13 if r[1] == 'stiff']; fm13 = [float(r[16]) for r in rows13 if r[1] == 'free']; sr13 = [float(r[12]) for r in rows13]
+    N['X13_TH_LO'], N['X13_TH_HI'], N['X13_SM_LO'], N['X13_SM_HI'], N['X13_FM_LO'], N['X13_FM_HI'], N['X13_S_LO'], N['X13_S_HI'] = '%.3f' % min(th13), '%.3f' % max(th13), '%.3f' % min(sm13), '%.3f' % max(sm13), '%.3f' % min(fm13), '%.3f' % max(fm13), '%.3f' % min(sr13), '%.3f' % max(sr13)
+    N['X13_BINS'] = str(len(rows13)); N['X13_SM_BINS'], N['X13_FM_BINS'] = str(len(sm13)), str(len(fm13))
+    m = re.search(r'(?m)^ 1\. HELD .*\[(\d+) of 19\]', sc13); N['X13_L1'] = m.group(1); m = re.search(r'(?m)^ 2\. HELD .*\[(\d+) of 19\]', sc13); N['X13_L2'] = m.group(1)
+    m = re.search(r'rank correlation ([\d.]+)\]', sc13); N['X13_RHO'] = m.group(1)
+    v13 = dict(re.findall(r'(?m)^ ?(\d)\. (HELD|FAILED)', sc13)); assert [k for k in sorted(v13) if v13[k] == 'FAILED'] == ['6'], 'the write-up says: line 6 failed'
+    hi = max(rows13, key=lambda r: float(r[16]) if r[1] == 'stiff' else 0); N['X13_L3_ERRS'] = f1((1.12 * math.sqrt(8.0) - float(hi[8])) / float(hi[9])); N['X13_L3_BIN'] = words13(hi[0])
+    lo = min(rows13, key=lambda r: float(r[16]) if r[1] == 'free' else 9); N['X13_L6_BIN'] = words13(lo[0]); lowest = min(rows13, key=lambda r: float(r[12])); N['X13_S_LO_BIN'] = words13(lowest[0])
+    b13 = rd('looks/brier-13.out'); m = re.search(r'Brier score of the sheet: ([\d.]+); of the mean of my odds on every line: ([\d.]+); of one half on every line: ([\d.]+)', b13); N['X13_BRIER'], N['X13_BRIER_MEAN'], N['X13_BRIER_HALF'] = m.groups(); assert N['X13_BRIER'] == N['SC13_BRIER'] and N['X13_BRIER_MEAN'] == N['SC13_FLATBRIER']
+    T['SPEEDS19'] = '\n'.join('| %s | %s | %s → %s | %s ± %s | %s → %s | %s ± %s | %s ± %s | %s |' % (words13(r[0]), 'stiff' if r[1] == 'stiff' else 'free', r[2], r[4], r[6], r[7], r[8], r[10], r[12], r[13], r[14], r[15], r[16]) for r in rows13)
+    s6 = rd('score-6.out'); st6 = []
+    for c, hole in (('S-mur0.3-low', 8), ('S-mur0.3-high', 8), ('R1-high8', 8), ('R2-0.3-low', 12), ('R2-0.3-high', 12), ('R4-0.3-low', 8), ('R4-0.3-high', 8), ('R7', 10), ('R7lid', 10)):
+        m = re.search(r'(?m)^%s +\d+ +[\d.]+ \+- [\d.]+ +([\d.]+) \+- ' % re.escape(c), s6); st6.append(float(m.group(1)) / math.sqrt(hole))
+    N['X13_SIX_LO'], N['X13_SIX_HI'], N['X13_SIX_SETS'] = '%.2f' % min(st6), '%.2f' % max(st6), {9: 'nine'}[len(st6)]
+    nu = rd('looks/nine-unseen-look.out')
+    m = re.search(r'the nine bins of sheet 10 alone: the stream ([\d.]+) to ([\d.]+) times as thick; rank correlation of the speed\'s ratio with the rate\'s ([\d.]+)', nu); N['X13_Q_TH_LO'], N['X13_Q_TH_HI'], N['X13_Q_RHO'] = m.groups()
+    m = re.search(r'the larger part of the gain in rate in (\d+) of the 19 bins; the thickening is the larger in (\d+)', nu); N['X13_BIG'], N['X13_SMALL'] = m.groups()
+    m = re.search(r'the ten bins with a stiff mouth ([\d.]+) to ([\d.]+); the nine with a free mouth ([\d.]+) to ([\d.]+)', nu); N['X13_SM4_LO'], N['X13_SM4_HI'], N['X13_FM4_LO'], N['X13_FM4_HI'] = m.groups()
+    N['X13_SM_LO2'], N['X13_SM_HI2'] = f2(N['X13_SM_LO']), ('%.2f' % (math.ceil(float(N['X13_SM_HI']) * 100) / 100))
+    pl = rd('looks/speed-pairs-look.out')
+    for word, K in (('the mouth', 'M'), ('the inner ring', 'N'), ('the outer ring', 'U'), ('the wedges', 'H')):
+        seg = pl[pl.index('stiff rolling in %s:' % word):]; seg = seg.split('\nstiff rolling in ', 1)[0]
+        for tag, T2 in (('2,000', '2'), ('4,000', '4')):
+            m = re.search(r'with %s discs: from ([\d.]+) to ([\d.]+); slower in (\d) of (\d) pairs, faster in (\d); in 100: ([+-]\d+) to ([+-]\d+); the pair nearest to one is ([\d.]+) errors from it' % tag, seg); assert m and m.group(4) == '9', (word, tag)
+            a, b = abs(int(m.group(6))), abs(int(m.group(7))); N['X13P_%s_A%s' % (K, T2)], N['X13P_%s_B%s' % (K, T2)] = str(min(a, b)), str(max(a, b)); N['X13P_%s_SLOWER%s' % (K, T2)], N['X13P_%s_FASTER%s' % (K, T2)], N['X13P_%s_ERR%s' % (K, T2)] = m.group(3), m.group(5), m.group(8)
+    assert N['X13P_M_SLOWER2'] == '9' and N['X13P_U_SLOWER2'] == '9' and N['X13P_N_SLOWER2'] == '8' and N['X13P_H_FASTER2'] == '9', 'the write-up says: slower in nine pairs of nine for the mouth and the outer ring, eight for the inner ring; faster in nine for the wedges'
+    # the plain reader's narrow look of 8 December: the twentieth bin, which the sheet's list lacks, and its one thing counted (looks made after the score)
+    tw = rd('looks/twentieth-bin-look.out'); F20 = dict(re.findall(r'(?m)^FIG (\w+) ([\d.]+)', tw))
+    N['X13B_Q'], N['X13B_S'], N['X13B_TH'], N['X13B_STONE'] = [up(F20[k], 3) for k in ('q', 's', 'th', 'stone')]; N['X13B_N1'], N['X13B_N2'], N['X13B_BIG'] = F20['n1'], F20['n2'], F20['big']; N['X13B_RHO20'], N['X13B_RHO10'] = up(F20['rho20'], 3), up(F20['rho10'], 3)
+    N['X13B_Q_PCT'], N['X13B_S_PCT'], N['X13B_TH_PCT'] = [up(100 * (float(F20[k]) - 1), 0) for k in ('q', 's', 'th')]
+    assert float(F20['th']) > float(N['X13_TH_HI']) and float(F20['th']) > 1.07 and int(F20['n1']) == 19 and float(F20['th']) - 1 > float(F20['s']) - 1, 'the write-up says: the twentieth bin\'s stream thickens more than any of the nineteen, outside the line\'s band, and by more than its discs gain speed'
+    tp = rd('looks/thick-pairs-look.out')
+    for K in 'MNUH':
+        m = re.search(r'(?m)^FIG %s_2000 rate ([\d.]+) to ([\d.]+) \(lower in (\d) of 9\); speed ([\d.]+) to ([\d.]+); thickness ([\d.]+) to ([\d.]+) \(thinner in (\d) of 9\); the thinning is the larger part of the loss in (\d) of the (\d) pairs that lose rate' % K, tp)
+        qa, qb, low, va, vb, ta, tb, thin, more, lose = m.groups(); pc = lambda x: up(abs(100 * (float(x) - 1)), 0)
+        N['X13T_%s_Q_A' % K], N['X13T_%s_Q_B' % K] = sorted((pc(qa), pc(qb)), key=int); N['X13T_%s_TH_A' % K], N['X13T_%s_TH_B' % K] = sorted((pc(ta), pc(tb)), key=int); N['X13T_%s_LOW' % K], N['X13T_%s_THIN' % K], N['X13T_%s_MORE' % K], N['X13T_%s_LOSE' % K] = low, thin, more, lose
+    assert (N['X13T_N_MORE'], N['X13T_N_LOSE'], N['X13T_M_MORE'], N['X13T_M_LOSE'], N['X13T_U_MORE'], N['X13T_U_LOSE'], N['X13T_H_THIN'], N['X13T_H_LOW']) == ('9', '9', '8', '9', '2', '9', '9', '0'), 'the write-up says: the thinner stream is the larger part in nine pairs of nine for the inner ring, eight of nine for the mouth, two of nine for the outer ring; stiff wedges thin the stream in nine of nine and lower no rate'
 # ---- the checker's sixth look (reader/forces-look-report.md) and the second program's own count of its stops
 if os.path.exists(U + 'reader/forces-look-report.md'):
     fr = rd('reader/forces-look-report.md')

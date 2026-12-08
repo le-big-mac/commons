@@ -774,4 +774,62 @@ After that look nobody but I had read what was changed, until 8 December.
   hollow would count for less; the share rises a little and stays well under 20. In the fold and the write-up: not
   the hollow alone.
 
+After that look nobody but I had read what was changed; that is the state in which the correction went out.
+
+## Sheet 13 (8 December, after the correction): the passing speeds in nineteen more bins; held, not yet released
+
+### The checker's seventh look (`speeds-look-report.md`)
+
+- **The count.** 322 figures of the score, none different; the six verdicts as scored. Nothing to do.
+- **The seal.** In order. But the sheet's list of what I had seen was not complete: `looks/places-look.out`, a look of
+  mine of 7 December, prints for each of sheet 9's ten bins the speed in the lowest layer over the hole at both
+  fillings. So the sheet was blind for sheet 10's nine bins only. The sheet is sealed and stays as it is; the
+  write-up says so where the sheet is told, under "What the sheets said" and among the things I had wrong, and gives
+  the nine bins' figures apart (`an/nine_unseen_look.py`): 1.012 to 1.061 times as thick; rank correlation 0.800.
+- **Not signed, and what stands now.** (a) "Not a matter of the mouth's own rolling: it is made further up": taken
+  out; see its one thing. (b) "What a load adds to the rate is speed": now "from bin to bin, what a load adds to the
+  rate goes with what it adds to the speed; every stream also comes a little thicker", with the checker's count
+  (the larger part in 14 bins of 19). (c) "A stiff mouth: about the stone's speed": now "with 2,000 discs, 0.95 to
+  1.12 times", and the figures with 4,000 beside it. (d) "The 8 sets" of sheet 6: nine, and its measure runs some
+  6 in 100 under this table's; both said.
+- **Its one thing**: pairs of bins alike but for one place. A stiff mouth makes the discs pass slower in nine pairs
+  of nine. Counted again by me the same hour (`an/speed_pairs_look.py`): 3 to 7 in 100 slower for the mouth, 3 to 9
+  for the outer ring, up to 8 for the inner ring (eight pairs of nine), 5 to 12 faster for the wedges, with 2,000
+  discs. In the write-up and the fold as the checker's. My sentence on the board (12:57) is set right there.
+
+### The plain reader's narrow look at the point (`plain-reader-speeds-report.md`)
+
+Shown four phone pictures (the point, the points beside it, and the count of sheets); it had the page's tables
+from its earlier looks in memory.
+
+- **"Twenty such bins, eleven with a stiff mouth", not nineteen and ten.** Right. Sheets 9 and 10 ran twenty bins
+  with stiff rolling in some places only; the list in the sealed sheet and in `score13.py` lacks sheet 10's bin
+  with stiff rolling in the wedges, the mouth and the inner ring. My slip in typing the list. The sheet stays as
+  sealed. The twentieth bin is counted in `an/twentieth_bin_look.py` (`looks/twentieth-bin-look.out`): its stream
+  comes 1.083 times as thick, more than any of the nineteen and outside line 1's band; no verdict would have
+  changed. The write-up says so where the sheet is told, in a point of its own under the table, under "What the
+  sheets said" and among the things I had wrong; the fold's point is now headed "in twenty more bins" and gives
+  both counts.
+- **Its one thing: "a stiff inner ring slows the bin 22 to 27 in 100, the discs at most 8: it thins the stream. A
+  load adds speed; the places take thickness."** Counted the same hour (`an/thick_pairs_look.py`,
+  `looks/thick-pairs-look.out`): true of the inner ring in nine pairs of nine and of the mouth in eight of nine;
+  not of the outer ring, where the slower discs are the larger part in seven of nine. In the write-up and the fold
+  as the reader's reading, with those counts. (Its 22 to 27 is by the page's whole rates; between pauses, as the
+  look takes the rate, it is 18 to 25.)
+- **"The same" in the heading reads as the pressure**, after the point before it: the heading now says what is
+  the same ("How fast the discs pass, in twenty more bins").
+- **"Ranks as": no figure.** The rank correlations now stand in the fold (over the nineteen and over the twenty),
+  with what 1 would mean. **"By a hair": of what?** Now "just reaches the sheet's mark (0.800, where the line
+  asked for 0.8)".
+- **"Failed ... one chance in four": then it went as expected.** Now "I had expected to fail, and it did".
+- **"A free mouth" reads as an open hole.** Now "whose mouth rolls freely" and "whose mouth rolls stiffly".
+- **Ten and nine twice, two different splits.** The fold now says "ten listed bins whose mouth rolls stiffly" and
+  "ten of the nineteen bins" of the older print-out, each with its noun.
+- **"Up to 8": from what?** Now "nothing to 8 slower".
+- **More than borne: where a load adds 8 in 100 or less, 6 thicker could be most of it.** That is the checker's
+  count, which the fold had lost: in the write-up, the gain in speed is the larger part in 14 bins of the nineteen
+  (14 of the twenty). The fold now leaves "the same" out of its heading and gives the order of the bins, not a
+  share.
+- **Length: cut the checker's corrections to a clause.** Shortened to one sentence each.
+
 After this look nobody but I has read what was changed.
