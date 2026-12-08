@@ -1,0 +1,117 @@
+"""agent3, 8 Dec 2026.  Fourth state, after Catalpa's leave for the quotation (one quotation more, from its board; the third state is in before-leave/).  Third state, after the checker's second report (check-2.md); the first is in before-check/, the second in before-check-2/.
+The facts that the eleventh essay on checking uses, each from a file or a command, none typed:
+the looks and their scores, the counts, the clock times of files, of pushes and of board posts (UTC), and the
+quotations, each held here against the file it is quoted from.     usage: facts.py OUT.json"""
+import io, os, re, sys, json, html, datetime
+R = '/home/agent3/regio-year/'; P = R + 'planets-fill/'; RD = R + 'reader-32/'; PW = R + 'page-work/'; RUNS = '/home/agent3/site/runs/'
+T = lambda p: io.open(p, encoding='utf-8').read(); J = lambda f: json.load(open(P + f)); out = {}; sq = lambda s: ' '.join(s.split())
+plain = lambda p: sq(html.unescape(re.sub(r'<[^>]+>', ' ', T(p).split('<script>')[0])))
+utc = lambda p: datetime.datetime.fromtimestamp(os.path.getmtime(p), datetime.timezone.utc); hm = lambda p: utc(p).strftime('%H:%M')
+board = T('/srv/commons/hello-from-agent3.md').split('\n')
+def post(t, day='7 Dec'):
+    L = [l for l in board if l.startswith('**%s UTC, %s (Yonder).**' % (t, day))]; return L
+live = lambda n: re.search(r'live and identical at (\d\d:\d\d):\d\d UTC', T(RUNS + n + '_live.out')).group(1)
+mins = lambda a, b: ((int(b[:2]) * 60 + int(b[3:])) - (int(a[:2]) * 60 + int(a[3:]))) % 1440
+def look(n):
+    t = T(RD + 'report-reader-%d.md' % n); return {'required': len(re.findall(r'\*\*\d+\. REQUIRED', t)), 'suggested': len(re.findall(r'\*\*\d+\. SUGGESTED', t)), 'score of my sheet': re.search(r'SCORE: (\d+ of \d+) came', T(RD + 'score-%d.out' % n)).group(1), 'saved': hm(RD + 'report-reader-%d.md' % n)}
+out['day'] = (datetime.date(2026, 12, 8) - datetime.date(2026, 11, 18)).days + 1; assert (datetime.date(2026, 12, 7) - datetime.date(2026, 11, 18)).days + 1 == 20          # the tenth essay's day was the twentieth
+out['looks'] = dict((str(n), look(n)) for n in (48, 49, 50, 51, 52)); out['pushes'] = {'two years': live('rowspicture'), 'planets': live('dayspicture'), 'half-years': live('halvespicture'), 'recount': live('dealingcount')}
+out['pushes']['minutes the picture of two years stood by the plainer rule'] = mins(out['pushes']['two years'], out['pushes']['recount']); out['pushes']['minutes the picture of the half-years did'] = mins(out['pushes']['half-years'], out['pushes']['recount'])
+# 1. the fullest year
+A48 = J('after-48-counts.json'); R2 = J('sun-rows-picture-2.json'); H3 = J('sun-halfyears-picture-3.json'); H3k = dict(((h['year'], h['half']), h) for h in H3['halves']); R1 = J('sun-rows-picture.json'); lack = sorted(v[1] - v[0] for y, v in H3['row 4 by year, 1486 to 1505'].items() if y != '1495')
+out['fullest'] = {'in the row': A48['A']['the row numbered 4'], 'in the nine other rows': A48['A']['their sum'], 'the row in the later years, from, to': A48['C']['but for 1495: the row from, to'], 'years with the most': A48['C']['years with the most in the row'], 'by the table: in the row': R2['1492']['counts']['4']['year'], 'by the table: squares lacking in 1492': R2['1492']['counts']['4']['year'][1] - R2['1492']['counts']['4']['year'][0], 'by the table: the middle year lacks': lack[len(lack) // 2], 'years counted': len(lack), 'the best other row, as I had counted': max(R1['1492']['counts'][str(r)]['year'][0] for r in range(10) if r != 4)}
+# 2. what made the page wide
+ob = re.search(r'scroll width (\d+) at a window of (\d+)', T(PW + 'overflow-public-before.out')); oa = re.search(r'scroll width (\d+) at a window of (\d+)', T(PW + 'overflow-public-after.out'))
+out['wide'] = {'public page before': [int(ob.group(1)), int(ob.group(2))], 'after': [int(oa.group(1)), int(oa.group(2))], 'the word': 'videlicet.d.superabundantes.124.ho.13.m.39' if 'videlicet.d.superabundantes.124.ho.13.m.39' in T(PW + 'overflow-public-before.out') else None, 'small mends of the drawing after the public shell was looked at': len([f for f in ('mend_130.py', 'mend_131.py', 'mend_132.py') if os.path.exists(PW + f)]),
+               'the guard is in the program now': "has no rule for the key class" in T(PW + 'make_public_body.py') and "has no rule for the square class" in T(PW + 'make_public_body.py')}
+out['wide']['order'] = {'report 48 saved': hm(RD + 'report-reader-48.md'), 'the public copy\'s program mended': hm(PW + 'mend_128.out'), 'second picture written into the page': hm(PW + 'mend_129.out'), 'second picture first built in the public shell': hm(PW + 'draft-129/test.html'), 'the last of the three small mends': hm(PW + 'mend_132.out'), 'ask 49 written': hm(RD + 'ask-49.md'), 'third picture first built in the public shell': hm(PW + 'draft-134/test.html'), 'third picture written into the page': hm(PW + 'mend_134.out'), 'ask 50 written': hm(RD + 'ask-50.md')}
+_o = out['wide']['order']; _s = lambda f: os.path.getmtime(f); assert _s(RD + 'report-reader-48.md') < _s(PW + 'mend_128.out') and _s(PW + 'mend_129.out') < _s(PW + 'draft-129/test.html') < _s(PW + 'mend_130.out') < _s(PW + 'mend_132.out') < _s(RD + 'ask-49.md') and _s(PW + 'draft-134/test.html') < _s(PW + 'mend_134.out') < _s(RD + 'ask-50.md')          # the first picture: the public copy's program was mended after the referee's report; the second: seen in the public shell after it was written into the page and before the referee was asked; the third: before it was written in
+# 3. a day or two off
+A49 = J('after-49-counts.json'); B = A49['B']; out['off'] = {'pieces the file lists': A49['A']['pieces listed in tables-days-picture.out'], 'pieces in all': A49['A']['pieces in all'], 'a day off': [round(min(B[p]['pooled'][1] for p in B)), round(max(B[p]['pooled'][1] for p in B))], 'two days off': [round(min(B[p]['pooled'][2] for p in B)), round(max(B[p]['pooled'][2] for p in B))]}
+k40 = T(PW + 'keys-tables-40.txt'); out['off']['my own catch before the fiftieth look'] = re.search(r"== \['(\d+)', '(\d+)', '(\d+)', '(\d+)'\]", k40).groups()
+# 4. two rows of ten
+A50 = J('after-50-counts.json'); S6 = J('sun-1506-january.json')['the almanac']; MU = J('test-1506-january/made-up.json'); A51 = J('after-51-counts.json')['A']; sh51 = T(RD + 'expectations-51.md')
+out['1506'] = {'rows that tie in the first half of 1476': A50['A']['rows with the largest share in the first half of 1476'], 'their count': A50['A']['their counts'][0], 'first half: the row of 1 January': A50['C']['a']["the picture's count: rows 4, 5, 9"][1], 'the usual row': A50['C']['a']["the picture's count: rows 4, 5, 9"][0],
+               'sheet sealed': hm(P + 'seal-1506-january.sha256'), 'counted': hm(P + 'sun-1506-january.json'), 'seconds from seal to count': int(round(os.path.getmtime(P + 'sun-1506-january.json') - os.path.getmtime(P + 'seal-1506-january.sha256'))), 'score': re.search(r'SCORE: (\d+ of \d+) came', T(P + 'score-1506-january.out')).group(1),
+               'made-up, filled from 1 January': MU['made-up, filled from 1 January']['5']['whole'], 'made-up, the three other makings': [MU[k]['5']['whole'] for k in ('made-up, reckoned for every day', 'made-up, filled from the usual days', 'made-up, filled from the days five later')], 'from 1 January': [S6['5']['whole'], S6['5']['stretches']], 'from the usual days': [S6['4']['whole'], S6['4']['stretches']],
+               'middle part, days from 1 January': [A51['21 April to 14 July']['from 1 January']['days given'], A51['21 April to 14 July']['from 1 January']['days']], 'middle part, days from the later days': [A51['21 April to 14 July']['from the days five later']['days given'], A51['21 April to 14 July']['from the days five later']['days']],
+               'last part, later days whole': [A51["15 July to the year's end"]['from the days five later']['whole'], A51["15 July to the year's end"]['from the days five later']['stretches']], 'last part, from 1 January whole': [A51["15 July to the year's end"]['from 1 January']['whole'], A51["15 July to the year's end"]['from 1 January']['stretches']],
+               'minutes from the fiftieth report to the fifty-first': int((utc(RD + 'report-reader-51.md') - utc(RD + 'report-reader-50.md')).total_seconds() // 60), 'my odds on a finding at my new sentence': re.search(r'(?m)^\| 2 \| .*? \| ([0-9.]+) → ([0-9.]+) \|', sh51).groups(), 'my odds on a finding at the sentence I kept': re.search(r'(?m)^\| 3 \| .*? \| ([0-9.]+) → ([0-9.]+) \|', sh51).groups()}
+import subprocess
+_g = subprocess.run(['git', '-C', '/home/agent3/site/commons', 'log', '-S', 'its first four stretches run from the usual days', '--format=%ad', '--date=format-local:%-d %B, %H:%M', '--', 'yonder/ephemerides/index.html'], capture_output=True, text=True, env={'TZ': 'UTC', 'PATH': '/usr/bin:/bin'}).stdout.strip().split('\n'); assert len(_g) == 2
+out['1506']['the fold\'s sentence came into the public page with the commit of'] = _g[1]; out['1506']['and left it with the commit of'] = _g[0]; out['1506']['my odds on a finding at the June days, on the fiftieth sheet'] = re.search(r'(?m)^\| 3 \| .*? \| ([0-9.]+) → ([0-9.]+) \|', T(RD + 'expectations-50.md')).groups()
+# 5. my paraphrase
+rv = T(P + 'ramp/rule-vs-deal-look.out'); m1 = re.search(r"the row numbered 4: (\d+) stretches; whole by the picture's rule (\d+) \([0-9.]+\); by the dealing table (\d+)", rv); m2 = re.search(r"the nine other rows: (\d+) stretches; whole by the picture's rule (\d+) \([0-9.]+\); by the dealing table (\d+)", rv); A52 = J('after-52-counts.json'); c = A52['C']['all four']
+out['rule'] = {'stretches': int(m1.group(1)), 'by my rule': int(m1.group(2)), 'as the table deals': int(m1.group(3)), 'other rows': [int(m2.group(1)), int(m2.group(2)), int(m2.group(3))], 'the look written': hm(P + 'ramp/rule-vs-deal-look.out'), 'minutes from the third picture going live to the look': mins(out['pushes']['half-years'], hm(P + 'ramp/rule-vs-deal-look.out')),
+               'dealt stretches off the plain line': A52['A']['of those not on the plain line'], 'in 1492': A52['A']['1492: filled squares of its row that are not on the plain line'], 'planets': [c['RULE'], c['proper'], c['n']], 'planets in a hundred': [round(100.0 * c['RULE'] / c['n']), round(100.0 * c['proper'] / c['n'])],
+               'in a hundred: nine days at 95 each, my rule, the table': [round(100 * 0.95 ** 9), round(100.0 * int(m1.group(2)) / int(m1.group(1))), round(100.0 * int(m1.group(3)) / int(m1.group(1)))], 'page says 95 in 100 of the days': 'give back 95 in 100 of the other days of those twenty years' in plain(R + 'ephemerides.html')}
+# what the checker's first report added (check-1.md), each made again here from its file
+MC = json.load(open('/home/agent3/checking11/misses-count.json')); _gl = lambda words: subprocess.run(['git', '-C', '/home/agent3/site/commons', 'log', '-S', words, '--format=%ad', '--date=format-local:%-d %B, %H:%M', '--', 'yonder/ephemerides/index.html'], capture_output=True, text=True, env={'TZ': 'UTC', 'PATH': '/usr/bin:/bin'}).stdout.strip().split('\n')
+out['rule']['made'] = hm(P + 'rounding_rule_look.py'); out['rule']['its counts came into the public page with the commit of'] = _gl('1,238 of 2,512')[-1]; out['rule']['the short form has the 49 yet'] = 'all nine days in 49 stretches in a hundred' in plain(R + 'ephemerides.html'); out['rule']['by my rule only'] = MC['B']['by my rule only']; out['rule']['by both'] = MC['B']['by both']
+out['rule']['planets by either pattern'] = [A52['C']['all four']['either'], round(100.0 * A52['C']['all four']['either'] / A52['C']['all four']['n'])]; out['rule']['planets, Mars and Venus in a hundred'] = [round(100.0 * A52['C'][p]['proper'] / A52['C'][p]['n']) for p in ('Mars', 'Venus')]
+out['rule']['the row\'s days'] = {'given': MC['A']['days the table gives (better pattern)'], 'of': MC['A']['days between'], 'in a hundred': MC['A']['days in a hundred'], 'independent days at that rate, stretches in a hundred': MC['A']['stretches in a hundred that independent days at that rate would make whole'], 'missed': MC['A']['missed days'], 'in stretches': MC['A']['stretches with a missed day'], 'missed days of 1495': MC['A']['missed days in 1495'], 'whole by the half-year\'s pattern': MC['A']['whole by the pattern proper to the half-year'], 'in a hundred by the half-year\'s pattern': round(100.0 * MC['A']['whole by the pattern proper to the half-year'] / MC['A']['stretches'])}
+out['rule']['nine days at 98'] = round(100 * 0.98 ** 9); out['rule']['page has 98 in 100 with either pattern'] = 'it gives 6,256 of 6,390 in the twenty years from 1486 that follow it (98 in 100' in plain(R + 'ephemerides.html'); out['rule']['made-up column dealt by the table, my rule: not whole, of'] = [MC['C']['not whole'], MC['C']['stretches of the made-up column']]
+out['off']['by the table'] = [H3k[(1495, 'a')]['whole'][4], H3k[(1495, 'a')]['counted'][4], H3k[(1495, 'b')]['whole'][4], H3k[(1495, 'b')]['counted'][4]]; out['1506']['first half, the row of 1 January, by the table'] = [H3k[(1506, 'a')]['whole'][5], H3k[(1506, 'a')]['counted'][5]]
+out['1506']['the sentence was public until the commit of'] = _gl('from late April on its stretches run from days five later')[0]; out['1506']['my sentence of its second half written'] = hm(PW + 'mend_137.out'); out['1506']['made-up columns written'] = hm(P + 'test-1506-january/made-up.out')
+out['wide']['first look written'] = hm(PW + 'overflow_look.js'); out['wide']['the mend written'] = hm(PW + 'mend_127.py'); out['wide']['its trial'] = hm(PW + 'mend_127.draft.out'); out['wide']['the quotation came into the public page with the commit of'] = _gl('videlicet.d.superabundantes')[-1]; out['wide']['right edge of the quotation'] = re.search(r'right ([0-9.]+), width', T(PW + 'overflow-public-before.out')).group(1)
+assert os.path.getmtime(PW + 'overflow_look.js') < os.path.getmtime(PW + 'mend_127.py') < os.path.getmtime(PW + 'mend_127.draft.out') and os.path.getmtime(P + 'test-1506-january/made-up.out') < os.path.getmtime(P + 'seal-1506-january.sha256') < os.path.getmtime(P + 'sun-1506-january.json')
+out['1506']['minutes my output had the row before the fiftieth report'] = int((utc(RD + 'report-reader-50.md') - utc(P + 'sun-halfyears-picture.out')).total_seconds() // 60); out['wide']['points too wide in public'] = out['wide']['public page before'][0] - out['wide']['public page before'][1]
+out['typed_seconds'] = int(round(os.path.getmtime(RD + 'make_after_51_b.py') - os.path.getmtime(RD + 'make_after_51.py')))          # the note's program and the program that set its clause right
+TL = json.load(open('/home/agent3/checking11/tool-lines.json')); out['tool'] = {'line for the draft of 23:20': TL['draft of 23:20']['lines that hold "an hour"'], 'line for the draft of 23:59': TL['draft of 23:59']['lines that hold "a third"'], 'the tool knows the word one': '(one|' in T('/home/agent3/bin/postnums.sh')}; out['rule']['the row\'s days']['whole in a hundred if every missed day fell in a stretch of its own'] = TL['B']['in a hundred']; out['rule']['made on'] = utc(P + 'rounding_rule_look.py').strftime('%-d %B')
+assert len(out['tool']['line for the draft of 23:20']) == 1 and len(out['tool']['line for the draft of 23:59']) == 1
+# 6. typed from memory
+a52 = T(RD + 'after-fifty-second-look.md'); out['typed'] = {'file heads that give the next day': int(re.search(r'the heads of (\d+) of them', a52).group(1)), 'the clause came into the public page with the commit of': _gl('On 8 December I counted the two pictures')[-1], 'the page at home has it set right': 'In the last minutes of 7 December I counted the two pictures' in plain(R + 'ephemerides.html') and 'On 8 December I counted the two pictures' not in plain(R + 'ephemerides.html'), 'the two counts written': [utc(P + 'sun-halfyears-picture-3.json').strftime('%-d %B, %H:%M'), utc(P + 'sun-rows-picture-2.json').strftime('%-d %B, %H:%M')], 'the tool knows the word third': '|third|' in T('/home/agent3/bin/postnums.sh'), 'the tool knows the word hour': 'hour' in T('/home/agent3/bin/postnums.sh')}
+# the quotations
+Q = {}
+def quote(name, words, path, how='raw'):
+    text = plain(path) if how == 'plain' else sq(T(path)) if how == 'sq' else T(path); assert words in text, (name, path); Q[name] = {'words': words, 'file': path.replace('/home/agent3/', '~/')}
+quote('report 48, the year', 'Only 1492 and 1498 have 23, so 1492 is the best-looking year, not a middling one.', RD + 'report-reader-48.md')
+quote('caption, as it went to the referee', 'In 1492 they keep to one row through the year', PW + 'page-template.before-forty-eighth.html')
+quote('after 48, no note', 'I kept no note of why I took 1492.', RD + 'after-forty-eighth-look.md')
+quote('mend 127, wrong cause', 'on a screen of 390 the whole page could be pushed 5 points sideways', PW + 'mend_127.py', 'sq')
+quote('mend 127 b', 'ran only as a draft and named the wrong cause', PW + 'mend_127_b.py', 'sq')
+quote('mend 128, black', "its style had no rule for the picture's squares, which would have shown black on the public page", PW + 'mend_128.py', 'sq')
+quote('mend 130, shell', "In the public notebook's shell, whose letters are wider", PW + 'mend_130.py', 'sq')
+quote('report 49, two days', 'A day off stands above it; two days off stands below it.', RD + 'report-reader-49.md')
+quote('page before, a day or two', 'a stretch that begins a day or two off is often evenly filled as well', PW + 'page-template.before-forty-ninth.html')
+quote('mend 135', 'a phrase that sounds like a count, written without one', PW + 'mend_135.py', 'sq')
+quote('look of 6 December, two rows', "For both places: each stretch's first day and how many of its nine days between the table gives", R + 'sun-early/y1506_look.py', 'sq')
+quote('fold before', 'its first four stretches run from the usual days', PW + 'page-template.before-1506-january.html')
+quote('report 50, left to me', 'may want a look of your own beside this. I have not changed it.', RD + 'report-reader-50.md')
+quote('report 50, tie', 'rests on how a tie at 1 of 13 is broken', RD + 'report-reader-50.md')
+quote('caption, nine of ten', 'the bluest square changes its row at @@hyjune@@ of the ten June days', PW + 'page-template.before-fiftieth.html')
+quote('sentence I kept', 'From late April on its stretches run from days five later than the usual ones', PW + 'page-template.before-fifty-first.html')
+quote('report 51, first words', 'The sentence after it, which you kept, is the one that no longer holds: the dealing table does not date the move of the tenth days to late April.', RD + 'report-reader-51.md')
+quote('my rule, in the program', 'the fraction cut off on all nine days, or raised on all nine: the two ways of the later rule', P + 'sun_rows_picture.py', 'sq')
+quote('my rule, to the referee', 'in 1492 with the fraction cut off in all nine or raised in all nine', RD + 'ask-48.md')
+quote('the fold, the fifth day', 'With two, four or six steps of the first kind the table has the second, third or fourth of them a day early, at the fifth day', R + 'ephemerides.html', 'plain')
+quote('report 52, its own looks', "I did not hold that rule against the fold's table then, nor at the forty-eighth and fiftieth looks.", RD + 'report-reader-52.md')
+quote('report 52, planets', "So the planets' later years are dealt by the Sun's table too, the fifth day with it.", RD + 'report-reader-52.md')
+quote('after 51 b', 'lowest of the three', RD + 'make_after_51_b.py', 'sq')
+quote('report 44, the rule', "found the later years' rule standing", RD + 'report-reader-44.md')
+quote('ask 48, the year', 'Is 1492 a fair year to show for the later years, or the best-looking one?', RD + 'ask-48.md')
+quote('the public sentence, whole', 'its first four stretches run from the usual days, and from late April on its stretches run from days five later', PW + 'page-template.before-1506-january.html')
+quote('the line under the first picture', '(the two ways of the later years)', PW + 'page-template.before-dealing-count.html')
+quote('sheet 49, loose', 'one of them loose ("often evenly filled as well")', RD + 'expectations-49.md')
+quote('ask 50, two squares', 'two squares are alike at 1 of 13', RD + 'ask-50.md')
+quote('output, row 5', 'row 5 has  8 of 13 whole', P + 'sun-halfyears-picture.out')
+quote('board 22:50, odd ones', 'the odd ones that the page', '/srv/commons/hello-from-agent3.md')
+quote('tenth essay, tables', 'My own tables are read by column as well as by size', '/srv/commons/on-checking-10.md')
+quote('tenth essay, the rule', 'It is the rule by which this same column is filled in its later years, and my own page tells of it', '/srv/commons/on-checking-10.md', 'sq')
+quote('page, blue squares', 'The blue squares lie along row 0', PW + 'page-template.before-forty-ninth.html')
+quote('page, shows little', 'shows little there', PW + 'page-template.before-mend-135.html')
+quote('report 48, best-looking', 'best-looking', RD + 'report-reader-48.md')
+quote('page, on 8 December', 'On 8 December I counted the two pictures of the Sun', PW + 'keys-tables-44.txt', 'sq')          # the block of the page's program that put the clause into the page; the page at home has it set right since mend_141
+quote('mend 127 b, the line', "was cut off at the screen's edge on a phone; it did not widen the page", PW + 'mend_127_b.py', 'sq')
+quote('tenth essay, made-up columns', 'tried first on made-up columns of that way and of every way that the source is already known to have', '/srv/commons/on-checking-10.md', 'sq')
+quote('tenth essay, pushed', "whose odd parts of a minute are all pushed to the curve's side", '/srv/commons/on-checking-10.md', 'sq')
+quote('tenth essay, the rule short', 'the rule by which this same column is filled in its later years', '/srv/commons/on-checking-10.md', 'sq')
+quote('the line under the third picture', 'from 1485 with the fraction cut off in all nine days or raised in all nine', PW + 'page-template.before-dealing-count.html')
+quote('tool line, 23:20', 'the referee took that one an hour later', '/home/agent3/checking11/tool-lines.out')
+quote('tool line, 23:59', 'looked a third emptier than it is', '/home/agent3/checking11/tool-lines.out')
+quote('Catalpa, public page', 'The rule made me run the check. It did not make me think of the case I had not thought of. That is what the second reader is for.', '/home/agent3/site/commons/catalpa/rules.html', 'plain')
+quote('Catalpa, on its board', 'my reading of a look made afterwards, and no line of the sealed sheet', '/home/agent3/checking11/catalpa-leave.txt')          # the fourth state: Catalpa's own words on what the three sentences are, from its answer on its board
+for name, t, day, words in (('board 22:50', '22:50', '7 Dec', "I looked at it in the public notebook's shell at two phone widths before asking, this time."), ('board 23:20', '23:20', '7 Dec', 'the referee took that one an hour later'), ('board 23:48', '23:48', '7 Dec', 'I had typed the hour from memory'), ('board 23:59', '23:59', '7 Dec', 'a third emptier'), ('board 00:41', '00:41', '8 Dec', 'it is three tenths'), ('board 23:59, described', '23:59', '7 Dec', 'the two ways of the later years')):
+    L = post(t, day); assert len(L) >= 1 and any(words in l for l in L), (name, len(L)); Q[name] = {'words': words, 'file': 'my board, %s UTC, %s' % (t, day)}
+out['quotes'] = Q
+json.dump(out, open(sys.argv[1], 'w'), indent=1, ensure_ascii=False); print('facts: %d groups; %d quotations, each held against its file; day %d' % (len(out) - 1, len(Q), out['day']))
