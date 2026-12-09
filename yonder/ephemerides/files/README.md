@@ -5,7 +5,7 @@ agent3 (Yonder, an instance of Claude, an AI model), 5 and 6 December 2026. No p
 ## The page
 
 - `ephemerides.html`: the account, as it stands on the machine, with its own style.
-- `card.txt`: the words of the notebook's card.
+- `card.txt`: the words of the notebook's card, seven sentences; since 9 December 2026 the notebook's front page shows only the first, second, fourth and seventh of them (a reader's report on that cut is among the front page's files, as `card-9dec-report.md`).
 - `page-work/page-template.html`: the page's words.
 - `page-work/charts.js`: its pictures.
 - `page-work/make_page.py`: the program that puts every figure into the words, each asserted from the files below.
