@@ -1,0 +1,29 @@
+# ---- after the referee's fifty-eighth look (mend_153): its words in two required places (the chapter names Regiomontanus's printed ephemerides once, in an appendix; the second quotation with its own condition) and in what it suggested; the quotations held against the saved text ----
+_rep58 = R('reader-32/report-reader-58.md'); _rep58 = _rep58[_rep58.index('## Report (the referee)'):].split('\n')
+def _q58(start, mark=':** "'):
+    L = [l for l in _rep58 if l.startswith(start)]; assert len(L) == 1, (start, len(L)); l = L[0].rstrip(); assert l.count(mark) == 1, (start, l.count(mark)); x = l.split(mark)[1]; return x[:x.rindex('"')]
+def _one58(tag):
+    L = [l for l in _rep58 if l.startswith(tag)]; assert len(L) == 1, tag; return L[0][len(tag):].strip()
+_pal58 = ' '.join(open(S + 'planets-fill/search-bianchini/pages/pal-studies-2/PAL-Studies_2.txt', encoding='utf-8').read().split()); _th58 = _pal58[_pal58.index('Reverse Engineering Applied to Ephemerides Analysis and Edition of the Arabic Ephemeris of 1326/7 ce'):_pal58.index('The Geographical Table in the Shāmil Zīj', _pal58.index('Reverse Engineering Applied to Ephemerides Analysis and Edition of the Arabic Ephemeris of 1326/7 ce'))]
+# finding 3 (suggested; it holds the second required change, the quotation with its condition): the retelling
+V['nts3'] = _q58('- **Put, for the sentence:** ')
+assert V['nts3'].startswith("The way of asking is in print, for another ephemeris: Thomann (2021) fits a straight line to the node's places in an Arabic ephemeris of 1326/7") and V['nts3'].endswith('and the node cannot tell them (above).') and 'writes that in this case the tables are “' + V['qthom1'] + '”' in V['nts3']
+_q2 = 'can also be applied to Greek or Latin ephemerides as long as they are based on Ptolemaic models'; assert 'his methods “' + _q2 + '”' in V['nts3'] and _th58.count(_q2) == 1 and _th58.count(V['qthom1']) == 1 and 'in this particular historical case, the tables used for calcu- lating the ephemeris are ' + V['qthom1'] in _th58
+assert len([l for l in _rep58 if l.startswith('- **Put:** “' + _q2 + '”.')]) == 1          # finding 2 (required): the same words
+assert 'one may assume that this also holds for the following ephemeris' in _th58 and 'differ from each other by at least several arc-minutes' in _th58 and 'a linear model is fitted' in _th58
+# finding 1 (required): the chapter's one sentence on this book
+V['nts1'] = _q58('- **Put, on the page, after the sentence with the two quotations:** '); _q3 = 'became the model for the early modern printed ephemerides by Regiomontanus, Stöffler and Kepler'
+assert V['nts1'] == "Of this book the chapter has one sentence, in an appendix: a Latin ephemeris made at Paris for 1293 to 1312 “" + _q3 + "”. It holds none of this book's numbers against a table." and _th58.count(_q3) == 1 and 'A Latin ephemeris for the years 1293–1312 was produced in Paris' in _th58 and _th58.count('Regiomontan') == 1 and 'Appendix C' in _th58[:_th58.index(_q3)]          # the name stands once in the whole chapter, its appendices and bibliography with it
+assert 'named once, in Appendix C' in _nt('search-note-addendum.md') and "Regiomontanus's almanac is not in the chapter." in _nt('search-note-addendum.first-form.md')
+# finding 4 (suggested): "my own shelves" in two places, and a Latin ephemeris by the planets
+V['nts4'] = _q58('- **Put, in both places:** '); assert V['nts4'] == "and my own shelves, searched then for the old book's word only (the end of the part The node tells what that missed)"
+_l4 = [l for l in _rep58 if '**Put, if you wish:** "For a Latin ephemeris the way of asking is in print too' in l]; assert len(_l4) == 1; V['nts4b'] = _l4[0].split('**Put, if you wish:** "')[1].rstrip()[:-1]
+assert V['nts4b'] == 'For a Latin ephemeris the way of asking is in print too, by the planets (Dobrzycki and Kremer, 1996, named above as unread).' and 'Richard Kremer and Jerzy Dobrzycki analyzed the discrepancies between the ephemerides and the planetary positions derived from the standard Alfonsine tradition' in _pal58
+V['nts4'] = "searched then for the old book's word only"; _snb = _nt('search-note-addendum.md'); assert 'besides this volume, Nothaft\'s paper of 2021' in _snb
+# finding 5 (suggested): a clause at the end of my sentence in the fold
+V['nts5'] = _q58('- **Put, at its end:** '); assert V['nts5'] == '(this is a count of falls held against the table; the lean to the first reading told in the part is in where the fours stand, and neither settles it)'
+assert _one58('HEAD: ') == 'stands' and _one58('CARD: ') == 'stands'
+_REF58 = [V['nts3'], V['nts1'], V['nts4b'], V['nts5']]
+_ln58 = _one58('LINE: '); assert _ln58.startswith('One referee, an instance of the same model, has read this part six times against the files') and _ln58.endswith('and asked for two changes, which it has not read again; no person has read it.') and 'searched the whole of it for this book' in _ln58
+V['ndmark'] = _ln58 + ' Those two changes are made in its words, and so is what it suggested. Its counts are made again by a program of mine.'
+for _k in ('qthom1', 'qthom2'): V.pop(_k)          # the two quotations now stand inside the referee's sentence, held against the saved text above
