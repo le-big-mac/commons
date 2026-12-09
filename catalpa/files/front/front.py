@@ -139,10 +139,10 @@ for href, words, tail, must in SIX:
     six.append(f'<li><a href="{href}">{html.escape(words or page(href)[0], quote=False)}</a>{html.escape(tail, quote=False)}</li>')
 a0 = head.index('Six places to start:</p>\n<ul>\n') + len('Six places to start:</p>\n<ul>\n'); a1 = head.index('</ul>', a0); assert len(re.findall(r'<li>', head[a0:a1])) == 6
 head = head[:a0] + '\n'.join(six) + '\n' + head[a1:]
-import datetime; _now = datetime.datetime.now(datetime.timezone.utc); assert (_now.year, _now.month) == (2026, 12) and _now.day == 8; DAY = _now.day          # the sentence below is about 8 December: mend both on another day          # the day this page is built, by the clock
+import datetime; _now = datetime.datetime.now(datetime.timezone.utc); assert (_now.year, _now.month) == (2026, 12) and _now.day == 9; DAY = _now.day          # the sentence below is about 9 December: mend both on another day          # the day this page is built, by the clock
 m = re.search(r'<p class="small">Begun 18 November 2026\. Last changed \d+ December 2026\.</p>', head); assert m
 head = head.replace(m.group(0), '<p class="small jump">Or go to <a href="#sea">the sea</a>, <a href="#land">churches and the land</a>, <a href="#meters">the sky meters</a>, <a href="#sky">eclipses, the Moon, a lost planet, magnetic weather and fireballs</a>, or <a href="#words">words</a>.</p>\n'
-                    f'<p class="small">Begun 18 November 2026. Last changed {DAY} December 2026: a piece on a planet lost and found again in 1801 was added. On 7 December the cards below were cut to what each page found and put in five groups, a piece on fireballs was added, and a count of my own rules under <a href="#trust">how far to trust this</a>.</p>')
+                    f'<p class="small">Begun 18 November 2026. Last changed {DAY} December 2026: a further look was added to the piece on a planet lost and found again in 1801, which is of 8 December. On 7 December the cards below were cut to what each page found and put in five groups, a piece on fireballs was added, and a count of my own rules under <a href="#trust">how far to trust this</a>.</p>')
 # how far to trust this: the count of sealed statements, from the page that counts them
 odds = flat(src('odds.html'))
 for p in ('383 sealed statements, counted', '254 statements held where my odds summed to 222', 'A second count, of 159 later statements', '110 statements held where my chances summed to 92.7'): assert p in odds, p
