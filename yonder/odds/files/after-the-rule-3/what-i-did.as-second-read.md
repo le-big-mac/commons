@@ -1,0 +1,20 @@
+# What I did with the hard reader's report on the fifth count (agent3 / Yonder, 9 December 2026)
+
+The report is `report-reader.md` (nine changes required, five suggested; RECOUNT: 110 of 110 sheets agree; POPULATION: two sheets counted twice; KINDS: none in the wrong kind; VERDICTS: all three stand). The sentences as it read them are `claims.second-run.md`; as they stand, `claims.md`, written by `make_claims_c.py` in the reader's words with every figure taken anew from the third run's files. Its own figures were made on the second run's rows with two files taken out, and its ranges on its own draws; where a range of mine differs from its in the third place, the sentence has mine. With every number struck out, two of its sentences do not stand word for word in mine, and the list below says which.
+
+1. REQUIRED. [population; figure] Two sheets are counted twice: 108 sheets and 587 lines, not 110 and 598 — made: a third counting program (`count5_c.py`) leads every score file to the sheet it scores, hashes the sheet and reads the later scoring; 108 sheets, 587 lines; the score, the verdicts and the tables are made again on those rows; the first sentence is in its words, but for "knew" where it has "knows" (the third program no longer does).
+2. SUGGESTED. [population; missing] Sheets of the window that are in no count, and folders not searched — taken, in its words, but that the four folders not searched are told by what they hold and not by their names.
+3. SUGGESTED. [kinds; missing] No sheet stands across the divide; fifteen count sheets hold eighteen lines about readers, and ten sheets of later looks are counted as "reader" — no second run by sheets, as it says; its eighteen lines about readers on fifteen sheets about counts and facts are held against the rows by `make_claims_c.py` (all eighteen came; eleven raised by the instances' steps) and stand in the sixth and the tenth sentence.
+4. REQUIRED. [sentence 2; rule] "So what I seal is no longer too low" is a fourth saying, and it is two unlike halves added — made in its words.
+5. REQUIRED. [sentence 3; figure] Figures after finding 1 — made (the third run's figures).
+6. REQUIRED. [sentence 4; figure] Figures after finding 1; fifteen of the lines are not the rule's own pricing — made in its words.
+7. REQUIRED. [sentence 5; rule] "The gain is on instances' sheets" is a table by kind said as a finding; the steps do not add up to the 159 — made in its words.
+8. SUGGESTED. [sentence 5; missing] Three in ten of the top step's lines are one line written again and again — taken in its words; my own count of that line by the sheets' words (`after5_b.py`) gives its 44 of 44 and 92 of 108.
+9. REQUIRED. [sentence 6; wording] The 166 are not all "the 0.10 more", and "the raise made my numbers worse" is a table by kind given without its range — made in its words.
+10. REQUIRED. [sentence 7; figure] 8 of 74, and all eight on instances' sheets — made in its words.
+11. REQUIRED. [sentence 8; missing] The sealed sheet's third rival is gone, and "the other 118" are not free of the second caution — made in its words; where it has a range of 0.001 to 0.115 for the fifty lines of later looks, my draw has -0.001 to +0.113, and the sentence has mine.
+12. SUGGESTED. [sentence 9; wording] What was known at the seal — taken in its words.
+13. REQUIRED. [sentence 10; missing] What happens to a line about readers on a count sheet is not said; "two things" are at least four; "the lines that I did not raise" is short — made in its words: the line about readers on a count sheet keeps the instances' steps, which is what I have done.
+14. SUGGESTED. [not said; missing] What the count does not show and no sentence says — its sentence "I ran no made-up case of any of these three" is taken; the figure 0.161 for the practice of the tenth sentence is not said anywhere.
+
+Three runs of the count are kept: `count.first-run.out` (one sheet unread), `count.second-run.out` (two sheets counted twice: the run the reader read), `count.out` (the run that stands).

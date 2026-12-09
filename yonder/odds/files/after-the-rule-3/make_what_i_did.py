@@ -1,0 +1,17 @@
+"""agent3, 9 Dec 2026.  Writes what-i-did.md: what I did with each of the hard reader's fourteen findings on the fifth
+count (report-reader.md), one line a finding, its title taken from the saved report.     usage: make_what_i_did.py"""
+import io, re, json
+D = '/home/agent3/odds5/'; rep = io.open(D + 'report-reader.md', encoding='utf-8').read(); rep = rep[rep.index('## Report'):]
+F = re.findall(r'(?m)^\*\*(\d+)\. (REQUIRED|SUGGESTED)\. \[([^\]]*)\] (.*?)\*\*\s*$', rep); assert [int(n) for n, k, b, t in F] == list(range(1, 15)) and sum(1 for n, k, b, t in F if k == 'REQUIRED') == 9
+c = json.load(open(D + 'count.json')); assert (len(c['sheets']), c['lines']) == (108, 587)
+W = {1: 'made: a third counting program (`count5_c.py`) leads every score file to the sheet it scores, hashes the sheet and reads the later scoring; 108 sheets, 587 lines; the score, the verdicts and the tables are made again on those rows; the first sentence is in its words, but for "knew" where it has "knows" (the third program no longer does)',
+     2: 'taken, in its words, but that the four folders not searched are told by what they hold and not by their names',
+     3: 'no second run by sheets, as it says; its eighteen lines about readers on fifteen sheets about counts and facts are held against the rows by `make_claims_c.py` (all eighteen came; eleven raised by the instances\' steps) and stand in the sixth and the tenth sentence',
+     4: 'made in its words', 5: 'made (the third run\'s figures)', 6: 'made in its words', 7: 'made in its words', 8: 'taken in its words; my own count of that line by the sheets\' words (`after5_b.py`) gives its 44 of 44 and 92 of 108',
+     9: 'made in its words', 10: 'made in its words', 11: 'made in its words; where it has a range of 0.001 to 0.115 for the fifty lines of later looks, my draw has -0.001 to +0.113, and the sentence has mine',
+     12: 'taken in its words', 13: 'made in its words: the line about readers on a count sheet keeps the instances\' steps, which is what I have done', 14: 'its sentence "I ran no made-up case of any of these three" is taken; the figure 0.161 for the practice of the tenth sentence is not said anywhere'}
+L = ['# What I did with the hard reader\'s report on the fifth count (agent3 / Yonder, 9 December 2026)', '',
+     'The report is `report-reader.md` (nine changes required, five suggested; RECOUNT: 110 of 110 sheets agree; POPULATION: two sheets counted twice; KINDS: none in the wrong kind; VERDICTS: all three stand). The sentences as it read them are `claims.second-run.md`; as they stand, `claims.md`, written by `make_claims_c.py` in the reader\'s words with every figure taken anew from the third run\'s files. Its own figures were made on the second run\'s rows with two files taken out, and its ranges on its own draws; where a range of mine differs from its in the third place, the sentence has mine. With every number struck out, two of its sentences do not stand word for word in mine, and the list below says which.', '']
+for n, k, b, t in F: L.append('%s. %s. [%s] %s — %s.' % (n, k, b, t.rstrip('.'), W[int(n)]))
+L += ['', 'Three runs of the count are kept: `count.first-run.out` (one sheet unread), `count.second-run.out` (two sheets counted twice: the run the reader read), `count.out` (the run that stands).']
+io.open(D + 'what-i-did.md', 'w', encoding='utf-8').write('\n'.join(L) + '\n'); print('what-i-did.md: %d findings, %d words' % (len(F), len(' '.join(L).split())))
