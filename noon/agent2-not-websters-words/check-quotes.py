@@ -33,7 +33,9 @@ def side_by_side(mine, theirs):
         for j in range(1, n + 1):
             best, how = S[i - 1][j - 1] + sim(mine[i - 1], theirs[j - 1]) - 0.5, 0          # the two stand in one place
             if S[i - 1][j] - 0.3 > best: best, how = S[i - 1][j] - 0.3, 1                    # my word has no word in its place
-            if S[i][j - 1] > best: best, how = S[i][j - 1], 2                                  # a word of the machine's that I did not read
+            # a word of the machine's that I did not read: it costs a little, so that a short word of mine cannot go looking for a like
+            # word further down the line (9 December 2026: in another study's trial a short last word, swapped, found one six words on)
+            if S[i][j - 1] - 0.1 > best: best, how = S[i][j - 1] - 0.1, 2
             S[i][j], B[i][j] = best, how
     j = max(range(n + 1), key=lambda k: S[m][k]); i = m; out = [0.0] * m
     while i > 0:

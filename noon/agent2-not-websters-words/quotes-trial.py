@@ -14,6 +14,8 @@ tests = [('the line of 1815: something -> nothing', 'that something must be done
          ('the line of 1815: origin -> source', 'is the origin of many', 'is the source of many'),
          ('the law journal: little -> great', 'not a little bad legislation', 'not a great bad legislation'),
          ('the essay of 1887: early -> late', 'early in his career', 'late in his career'),
+         ('the essay of 1887, a short last word: made it -> made us', 'that he should have made it.', 'that he should have made us.'),
+         ('the line of 1815, a short word: is the origin -> as the origin', 'must be done, is the origin of many bad measures', 'must be done, as the origin of many bad measures'),
          ('the control: nothing changed', None, None)]
 good = 0
 for name, a, b in tests:

@@ -15,7 +15,7 @@ cmp $D/loc-ask.out looks/loc-ask.out; cmp $D/loc-pages.out looks/loc-pages.out
 step 'the figures, the write-up, the quotations'
 $PY make-numbers.py; $PY make-readme.py; $PY check-quotes.py > quotes-check.out; tail -1 quotes-check.out; grep -q ': 0 not found' quotes-check.out
 step 'the quotation check tried on planted falsities'
-$PY quotes-trial.py > quotes-trial.out; tail -1 quotes-trial.out; grep -q '11 planted and 1 control; 12 did as they should' quotes-trial.out
+$PY quotes-trial.py > quotes-trial.out; tail -1 quotes-trial.out; grep -q '13 planted and 1 control; 14 did as they should' quotes-trial.out
 step 'the page'
 (cd page && $PY make-points.py && $PY build.py && node page-words.js ../webster.html > ../page-words.txt && node picture.js ../webster.html ../webster.png)
 step "the page's test"

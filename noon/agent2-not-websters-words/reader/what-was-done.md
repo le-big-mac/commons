@@ -200,3 +200,9 @@ It read new pictures of the page as mended after the checker's second look. Most
   words the visitor tapped once the answer is shown, beyond the sentence that names them.
 
 After the second looks nobody but I has read what was changed.
+
+**9 December 2026, after release.** The side-by-side reading in `check-quotes.py` let a word of the machine's go by for
+nothing. In the trial of another study (the line that goes around as Victor Hugo's) a short last word, swapped for another,
+found a like word six words further on and passed. The check here now charges a little for every skipped word, as that
+study's does, and the trial plants two more falsities with short words (thirteen in all; all caught; the control passes).
+Every quotation of this study passes as before. Nobody but I has read this change.

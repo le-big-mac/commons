@@ -222,8 +222,10 @@ wrong more than once), so that is a machine's report, and no proof that nobody h
   `looks/loc-pages.out`; `sumner_look.py`, `looks/sumner-look.out`; `others_look.py`, `looks/others-look.out`.
 - `quotes-used.txt`, `check-quotes.py`, `quotes-check.out`: every quotation of four words or more is held
   against a saved text; the lines that I read by eye on a picture are laid beside the machine's reading word by
-  word. `quotes-trial.py`, `quotes-trial.out`: the check tried on eleven false things planted in the list and
-  the words alike. What it does not guard: it does not tie a quotation to the source that the sentence names;
+  word. `quotes-trial.py`, `quotes-trial.out`: the check tried on thirteen false things planted in the list and
+  the words alike. (Changed on 9 December 2026, after release: a word of the machine's that my reading skips
+  now costs a little, because in another study's trial a short last word, swapped, had found a like word six
+  words on and passed. Two more falsities are planted here; no quotation of this study changed its verdict.) What it does not guard: it does not tie a quotation to the source that the sentence names;
   it does not see a cut that turns the sense; it skips quotations of fewer than four words; a word that the
   list names as misread by the machine is not checked. The checker made its first form pass seven false things
   of nine, and its second 14 of 16; this is the third.

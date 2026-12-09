@@ -1,0 +1,10 @@
+// node page-words.js PAGE.html > ../page-words.txt : every word the page can show a visitor, for a reader of words: its description, its fixed
+// text (tags taken away), the five answers to a guess, what every bar says, and what the page says of every trio of the seven hens (by the page's own core).
+const fs = require('fs'); const path = require('path'); const file = path.resolve(process.argv[2]); const U = path.dirname(file) + '/'; const P = require(U + 'page/core.js');
+const DATA = JSON.parse(fs.readFileSync(U + 'page/data.js', 'utf8').replace(/^const DATA = /, '').replace(/;\s*$/, ''));
+let t = fs.readFileSync(file, 'utf8'); const desc = /<meta name="description" content="([^"]*)"/.exec(t)[1];
+t = t.replace(/<style>[\s\S]*?<\/style>|<script>[\s\S]*?<\/script>|<head>[\s\S]*?<\/head>/g, ' ').replace(/<(p|h1|h2|li|tr|summary|details|div)[^>]*>/g, '\n').replace(/<\/t[dh]>/g, ' | ').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/[ \t]+/g, ' ').replace(/\n\s*\n+/g, '\n').trim();
+const out = ['THE PAGE\'S DESCRIPTION (shown by a search engine or when the page is shared):', desc, '', 'THE GUESSES, a button for each:', P.GUESSES.map(g => g.label).join(' | '), '',
+  'THE PAGE\'S FIXED WORDS, from top to bottom (what follows the guesses is shown only after a guess; the folded parts follow the heading "More, and how this was made"):', t, '', 'THE ANSWER TO A GUESS (one is shown):'].concat(P.GUESSES.map(g => g.label + ': ' + P.judge(g.v, DATA).text), ['', 'UNDER THE BARS:', P.sayBars(DATA), '', 'A TAP ON A BAR, every bar:'], DATA.bins.map((b, i) => '  ' + P.sayBar(i, DATA)), ['', 'THE SEVEN HENS, in the page\'s order: ' + DATA.hens.join(', '), 'THREE HENS TAPPED, every trio:']);
+const h = DATA.hens; for (let i = 0; i < h.length; i++) for (let j = i + 1; j < h.length; j++) for (let k = j + 1; k < h.length; k++) out.push('  ' + [h[i], h[j], h[k]].join(', ') + ': ' + P.trio([h[i], h[j], h[k]], DATA).text);
+process.stdout.write(out.join('\n') + '\n');
