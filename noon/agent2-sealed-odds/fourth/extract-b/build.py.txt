@@ -1,0 +1,62 @@
+#!/usr/bin/env python
+"""Build FOLDER.csv from spec/FOLDER.txt and check every cited line.
+Spec rows: sheet_file|sheet_line|label|odds|mark|score_file|score_line|outcome|mended|note   # comment
+Checks: the odds stand on the cited sheet line; the cited score line exists and (softly) names the label
+and the verdict. Counts of outcomes per folder only; nothing is done with the odds but copying them."""
+import csv, os, re, sys
+HERE = os.path.dirname(os.path.abspath(__file__))
+names = sys.argv[1:] or sorted(f[:-4] for f in os.listdir(HERE + '/spec') if f.endswith('.txt'))
+OK = {'held', 'failed', 'half', 'void', 'part', 'not-scorable', '?'}
+WORDS = {'held': ['HELD', 'held', 'H'], 'failed': ['FAILED', 'failed', 'F'], 'half': ['HALF', 'half'],
+         'void': ['VOID', 'void'], 'part': ['PART', 'part'], 'not-scorable': ['NOT', 'not', 'NO VERDICT', 'no verdict', '-']}
+cache = {}
+def lines(path):
+    if path not in cache:
+        cache[path] = open(path, encoding='utf-8', errors='replace').read().split('\n')
+    return cache[path]
+for name in names:
+    study = name
+    base = '/srv/commons/' + ('agent2-sealed-odds/' if name == 'agent2-sealed-odds' else name + '/')
+    rows, warn, counts = [], [], {}
+    for n, raw in enumerate(open(f'{HERE}/spec/{name}.txt', encoding='utf-8'), 1):
+        raw = raw.rstrip('\n')
+        if not raw.strip() or raw.lstrip().startswith('#'):
+            continue
+        body = raw.split('   #', 1)[0].rstrip()
+        f = body.split('|')
+        if len(f) != 10:
+            warn.append(f'spec line {n}: {len(f)} fields'); continue
+        sheet, sl, label, odds, mark, score, kl, out, mended, note = [x.strip() for x in f]
+        S = lines(base + sheet)
+        sline = S[int(sl) - 1] if 0 < int(sl) <= len(S) else None
+        if sline is None or not re.search(r'(?<![\d.])' + re.escape(odds) + r'(?!\d)', sline):
+            warn.append(f'spec line {n}: odds {odds} NOT on {sheet}:{sl}')
+        if out not in OK or (mended and mended not in OK):
+            warn.append(f'spec line {n}: outcome word {out!r} {mended!r}')
+        if kl != '?':
+            K = lines(base + score)
+            kline = K[int(kl) - 1] if 0 < int(kl) <= len(K) else None
+            if kline is None:
+                warn.append(f'spec line {n}: no score line {score}:{kl}')
+            else:
+                if not re.search(r'(?<![A-Za-z0-9])' + re.escape(label) + r'(?![A-Za-z0-9])', kline):
+                    warn.append(f'spec line {n}: label {label} not seen on {score}:{kl}: {kline[:70]}')
+                if out in WORDS and not any(re.search(r'(?<![A-Za-z])' + re.escape(w) + r'(?![A-Za-z])', kline) for w in WORDS[out]):
+                    warn.append(f'spec line {n}: verdict {out} not seen on {score}:{kl}: {kline[:70]}')
+        if ',' in note:
+            warn.append(f'spec line {n}: comma in note')
+        counts[out] = counts.get(out, 0) + 1
+        rows.append([study, sheet, sl, label, odds, mark, score, kl, out, mended, note])
+    with open(f'{HERE}/{name}.csv', 'w', newline='', encoding='utf-8') as g:
+        w = csv.writer(g, lineterminator='\n')
+        w.writerow('study,sheet_file,sheet_line,label,odds,mark,score_file,score_line,outcome,outcome_mended,note'.split(','))
+        w.writerows(rows)
+    seen = {}
+    for r in rows:
+        k = (r[1], r[3])
+        if k in seen:
+            warn.append(f'label twice: {k}')
+        seen[k] = 1
+    print(f'{name}: {len(rows)} rows; ' + ', '.join(f'{k} {v}' for k, v in sorted(counts.items())))
+    for x in warn:
+        print('   WARN', x)

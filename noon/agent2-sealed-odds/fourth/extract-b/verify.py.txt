@@ -1,0 +1,66 @@
+#!/usr/bin/env python
+"""Hold every row of the CSV files against the lines it cites, more strictly than build.py.
+ - the odds stand on the cited sheet line; the label stands on that line or at the head of one of the 4 lines above
+   (the longest sealed line, drying-board 11, runs over five lines of the sheet);
+ - the cited score line names the label and gives the verdict written in the row
+   (on a 'SCORE: 1:H 2:F' line the pair of this label is read);
+ - where the score line prints '(odds 0.60)' or 'odds 0.60' it is the row's odds.
+Then: sheet lines that look like sealed odds but are cited by no row. Counts of outcomes only; no sums of odds."""
+import csv, os, re, sys
+HERE = os.path.dirname(os.path.abspath(__file__))
+VERD = re.compile(r'\b(HELD|FAILED|VOID|HALF RIGHT|HALF|NO VERDICT|NOT SCORED|NOT SCORABLE|held|failed|void)\b')
+MAP = {'HELD': 'held', 'FAILED': 'failed', 'VOID': 'void', 'HALF RIGHT': 'half', 'HALF': 'half',
+       'NO VERDICT': 'not-scorable', 'NOT SCORED': 'not-scorable', 'NOT SCORABLE': 'not-scorable',
+       'held': 'held', 'failed': 'failed', 'void': 'void'}
+LET = {'H': 'held', 'F': 'failed', 'void': 'void', 'V': 'void', '-': 'not-scorable'}
+cache = {}
+def L(p):
+    if p not in cache:
+        cache[p] = open(p, encoding='utf-8', errors='replace').read().split('\n')
+    return cache[p]
+bad = 0
+allrows = 0
+for fn in sorted(os.listdir(HERE)):
+    if not fn.endswith('.csv'):
+        continue
+    rows = list(csv.DictReader(open(os.path.join(HERE, fn), encoding='utf-8')))
+    cited = {}
+    for r in rows:
+        allrows += 1
+        base = '/srv/commons/' + r['study'] + '/'
+        S = L(base + r['sheet_file']); K = L(base + r['score_file'])
+        i = int(r['sheet_line']); j = int(r['score_line'])
+        sl = S[i - 1]; kl = K[j - 1]
+        cited.setdefault(r['sheet_file'], set()).add(i)
+        msg = []
+        if not re.search(r'(?<![\d.])' + re.escape(r['odds']) + r'(?!\d)', sl):
+            msg.append('odds not on sheet line')
+        lab = re.escape(r['label'])
+        head = re.compile(r'^\s*[-*|]?\s*(\d+\.\s*)?\**\s*' + lab + r'(?![A-Za-z0-9])')
+        if not any(head.search(S[k]) for k in range(max(0, i - 5), i)):
+            msg.append('label not at the head of the sheet line or the 4 above')
+        if kl.lstrip().startswith('SCORE'):
+            m = re.search(r'(?<![\w.])' + lab + r':(void|[HFV-])(?![A-Za-z])', kl)
+            got = LET.get(m.group(1)) if m else None
+        else:
+            if not re.search(r'(?<![A-Za-z0-9.])' + lab + r'(?![A-Za-z0-9])', kl):
+                msg.append('label not on score line')
+            m = VERD.search(kl)
+            got = MAP.get(m.group(1)) if m else None
+            mo = re.search(r'odds\s+(0\.\d+|1\.0+)', kl)
+            if mo and mo.group(1) != r['odds']:
+                msg.append(f'score line prints odds {mo.group(1)}')
+        if got != r['outcome']:
+            msg.append(f'score line gives {got}, row has {r["outcome"]}')
+        if msg:
+            bad += 1
+            print(f'BAD {fn} {r["sheet_file"]}:{i} label {r["label"]}: ' + '; '.join(msg))
+    study = rows[0]['study']
+    for sheet, used in sorted(cited.items()):
+        S = L('/srv/commons/' + study + '/' + sheet)
+        for i, l in enumerate(S, 1):
+            if i in used:
+                continue
+            if re.search(r'[Oo]dds[^0-9]{0,4}0\.\d|\*\*0\.\d+\*\*|\|\s*0\.\d+\s*(\(0\.\d+\)\s*)?\||(?<![\d.])0\.\d\d?\s*(\(|$)', l):
+                print(f'UNCITED? {study} {sheet}:{i}: {l.strip()[:150]}')
+print(f'{allrows} rows checked, {bad} bad')

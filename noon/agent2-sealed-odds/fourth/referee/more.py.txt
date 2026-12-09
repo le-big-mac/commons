@@ -1,0 +1,109 @@
+# referee: further looks, after the blind recount (reads the four tables only; three-drawings lines typed from its sheet and score.out)
+import csv, collections, random
+from fractions import Fraction as F
+L4='/home/agent2/odds4/lines4.csv'; L3='/srv/commons/agent2-sealed-odds/third/lines3m.csv'
+L1='/srv/commons/agent2-sealed-odds/lines.csv'; L2='/srv/commons/agent2-sealed-odds/later/lines.csv'
+def load(p,vc):
+    out=[]
+    for r in csv.DictReader(open(p,newline='')):
+        if r[vc].strip()=='' or r['odds'].strip()=='': continue
+        out.append(dict(r,_o=float(F(r['odds'])),_v=float(F(r[vc])),_of=F(r['odds']),_vf=F(r[vc])))
+    return out
+r4=load(L4,'value'); r3=load(L3,'value'); r1=load(L1,'outcome'); r2=load(L2,'outcome')
+def st(rs):
+    n=len(rs)
+    if not n: return (0,float('nan'),float('nan'),float('nan'),float('nan'))
+    s=sum(r['_o'] for r in rs)/n; h=sum(r['_v'] for r in rs)/n; b=sum((r['_o']-r['_v'])**2 for r in rs)/n
+    return (n,s,h,h-s,b)
+def f(t): return 'n=%4d said=%.4f held=%.4f gap=%+.4f Brier=%.4f'%t
+print('1. all four, exact mean of odds: %.6f ; held %.6f'%(float(sum(r['_of'] for r in r1+r2+r3+r4)/len(r1+r2+r3+r4)), float(sum(r['_vf'] for r in r1+r2+r3+r4)/len(r1+r2+r3+r4))))
+B=[('below 0.6',lambda o:o<0.6),('0.6 to <0.8',lambda o:0.6<=o<0.8),('0.8 to <0.9',lambda o:0.8<=o<0.9),('0.9 and more',lambda o:o>=0.9)]
+print('2. by odds: early (first three), third alone, fourth')
+for nm,g in B:
+    print('   %-13s early: %s'%(nm,f(st([r for r in r1+r2+r3 if g(r['_o'])]))))
+    print('   %-13s third: %s'%(nm,f(st([r for r in r3 if g(r['_o'])]))))
+    print('   %-13s fourth:%s'%(nm,f(st([r for r in r4 if g(r['_o'])]))))
+print('   share of lines at 0.8 or more: third %.3f, fourth %.3f, early %.3f'%(sum(r['_o']>=0.8 for r in r3)/len(r3),sum(r['_o']>=0.8 for r in r4)/len(r4),sum(r['_o']>=0.8 for r in r1+r2+r3)/len(r1+r2+r3)))
+print('3. third ledger by mark; mark_as_written of its worked rows')
+for m in sorted(set(r['mark'] for r in r3)): print('   third  %-11s %s'%(m,f(st([r for r in r3 if r['mark']==m]))))
+for m in sorted(set(r['mark'] for r in r4)): print('   fourth %-11s %s'%(m,f(st([r for r in r4 if r['mark']==m]))))
+print('   third worked rows, mark_as_written:',dict(collections.Counter(r['mark_as_written'] for r in r3 if r['mark']=='worked')))
+print('   third rows with "work" in mark_as_written but mark not worked:',dict(collections.Counter((r['mark'],r['mark_as_written']) for r in r3 if 'work' in r['mark_as_written'].lower() and r['mark']!='worked')))
+w4any=[r for r in r4 if 'work' in r['mark_as_written'].lower()]
+print('   fourth, "worked" anywhere in the mark: %s ; Brier at 0.95: %.4f'%(f(st(w4any)),sum((0.95-r['_v'])**2 for r in w4any)/len(w4any)))
+w4mix=[r for r in w4any if r['mark']!='worked']
+print('   fourth, worked together with another mark: %s'%f(st(w4mix)))
+for r in w4mix: print('       ',r['study'],r['sheet'],r['label'],r['mark_as_written'],r['odds'],r['outcome'])
+print('4. the mix of marks: share of settled lines by mark, third and fourth')
+for m in ['worked','guessed','none','seen','read','remembered','mixed','other','unsettled']:
+    print('   %-11s third %.3f  fourth %.3f'%(m,sum(r['mark']==m for r in r3)/len(r3),sum(r['mark']==m for r in r4)/len(r4)))
+# standardise: fourth's said and held with the third's mix of marks (marks present in both)
+common=[m for m in set(r['mark'] for r in r3) if any(r['mark']==m for r in r4)]
+w3={m:sum(r['mark']==m for r in r3) for m in common}; tot=sum(w3.values())
+s4=sum(w3[m]*st([r for r in r4 if r['mark']==m])[1] for m in common)/tot; h4=sum(w3[m]*st([r for r in r4 if r['mark']==m])[2] for m in common)/tot
+s3=sum(w3[m]*st([r for r in r3 if r['mark']==m])[1] for m in common)/tot; h3=sum(w3[m]*st([r for r in r3 if r['mark']==m])[2] for m in common)/tot
+print('   with the THIRD ledger\'s mix of marks (marks in both: %s): third said %.3f held %.3f; fourth said %.3f held %.3f'%(sorted(common),s3,h3,s4,h4))
+w4={m:sum(r['mark']==m for r in r4) for m in common}; tot=sum(w4.values())
+s4=sum(w4[m]*st([r for r in r4 if r['mark']==m])[1] for m in common)/tot; h4=sum(w4[m]*st([r for r in r4 if r['mark']==m])[2] for m in common)/tot
+s3=sum(w4[m]*st([r for r in r3 if r['mark']==m])[1] for m in common)/tot; h3=sum(w4[m]*st([r for r in r3 if r['mark']==m])[2] for m in common)/tot
+print('   with the FOURTH ledger\'s mix of marks: third said %.3f held %.3f; fourth said %.3f held %.3f'%(s3,h3,s4,h4))
+print('5. ranges for held less said in the fourth ledger')
+import math
+d=[r['_v']-r['_o'] for r in r4]; m=sum(d)/len(d); sd=math.sqrt(sum((x-m)**2 for x in d)/(len(d)-1))
+print('   lines as if independent: %+.4f, standard error %.4f; 95 in 100: %+.3f to %+.3f'%(m,sd/math.sqrt(len(d)),m-1.96*sd/math.sqrt(len(d)),m+1.96*sd/math.sqrt(len(d))))
+def boot(key,rs,seed=1,N=20000):
+    random.seed(seed); groups=collections.defaultdict(list)
+    for r in rs: groups[key(r)].append(r)
+    G=list(groups.values()); out=[]
+    for _ in range(N):
+        pick=[G[random.randrange(len(G))] for _ in G]
+        n=sum(len(g) for g in pick); out.append(sum(r['_v']-r['_o'] for g in pick for r in g)/n)
+    out.sort(); return out[int(0.025*N)],out[int(0.975*N)],sum(x<=0 for x in out)/N
+print('   whole studies drawn again (20):  %+.3f to %+.3f; share of draws at or below nought %.3f'%boot(lambda r:r['study'],r4))
+print('   whole sheets drawn again (%d): %+.3f to %+.3f; share of draws at or below nought %.3f'%((len(set((r['study'],r['sheet']) for r in r4)),)+boot(lambda r:(r['study'],r['sheet']),r4)))
+print('   without sand, whole studies:     %+.3f to %+.3f; share at or below nought %.3f'%boot(lambda r:r['study'],[r for r in r4 if 'sand' not in r['study']]))
+print('6. B3: the Brier score had my odds been higher by a constant (cut at 0.99)')
+base=st(r4)
+for target in [0.636,0.66,0.70,0.74,0.767]:
+    dd=target-base[1]
+    b=sum((min(0.99,r['_o']+dd)-r['_v'])**2 for r in r4)/len(r4)
+    print('   mean of odds moved to %.3f: Brier %.4f'%(target,b))
+print('   one price on every line, the share that held (%.3f): Brier %.4f; one price 0.70: %.4f; one price, my mean 0.636: %.4f'%(base[2],sum((base[2]-r['_v'])**2 for r in r4)/len(r4),sum((0.70-r['_v'])**2 for r in r4)/len(r4),sum((base[1]-r['_v'])**2 for r in r4)/len(r4)))
+print('7. each study once')
+by=collections.defaultdict(list)
+for r in r4: by[r['study']].append(r)
+gaps={s:st(v)[3] for s,v in by.items()}
+g=sorted(gaps.values()); print('   mean %+.4f; median %+.4f; above nought %d of %d'%(sum(g)/len(g),(g[9]+g[10])/2,sum(x>0 for x in g),len(g)))
+g2=[v for s,v in gaps.items() if s!='agent2-drying-board']; print('   without the drying board (4 settled lines): mean %+.4f over %d; above nought %d'%(sum(g2)/len(g2),len(g2),sum(x>0 for x in g2)))
+g3=[st(v)[3] for s,v in by.items() if len(v)>=8]; print('   studies with 8 or more settled lines: mean %+.4f over %d; above nought %d'%(sum(g3)/len(g3),len(g3),sum(x>0 for x in g3)))
+print('8. with the sheet of /srv/commons/three-drawings-agent2 (4 December; 8 lines; not in the ledger) added')
+td=[(0.75,1),(0.75,1),(0.50,0),(0.70,1),(0.70,1),(0.55,1),(0.75,1),(0.70,1)]
+extra=[dict(study='three-drawings-agent2',sheet='expectations.md',mark='none',_o=o,_v=float(v)) for o,v in td]
+r4x=r4+extra; print('   three drawings alone: %s'%f(st(extra))); print('   all: %s'%f(st(r4x)))
+for nm,gq in B: print('   %-13s %s'%(nm,f(st([r for r in r4x if gq(r['_o'])]))))
+by=collections.defaultdict(list)
+for r in r4x: by[r['study']].append(r)
+g=[st(v)[3] for v in by.values()]; print('   each study once: mean %+.4f over %d; above nought in %d'%(sum(g)/len(g),len(g),sum(x>0 for x in g)))
+print('   no mark: %s'%f(st([r for r in r4x if r['mark']=='none'])))
+print('   whole studies drawn again (21): %+.3f to %+.3f; share at or below nought %.3f'%boot(lambda r:r['study'],r4x))
+print('9. the rule on the worked lines')
+w4=[r for r in r4 if r['mark']=='worked']; w3=[r for r in r3 if r['mark']=='worked']; w2=[r for r in r2 if r.get('mark')=='worked']
+def br(rs,p=None): return sum(((r['_o'] if p is None else p)-r['_v'])**2 for r in rs)/len(rs)
+for nm,rs in [('second',w2),('third',w3),('fourth',w4),('third+fourth',w3+w4),('second+third+fourth',w2+w3+w4)]:
+    h=sum(r['_v'] for r in rs)/len(rs)
+    mixed=sum(((0.95 if r['_o']>=0.8 else r['_o'])-r['_v'])**2 for r in rs)/len(rs)
+    print('   %-20s n=%3d held %5.1f; Brier sealed %.4f; at 0.95 %.4f; at 0.90 %.4f; at 0.85 %.4f; best single price (%.3f) %.4f; 0.95 only where I said 0.8 or more %.4f'%(nm,len(rs),sum(r['_v'] for r in rs),br(rs),br(rs,0.95),br(rs,0.90),br(rs,0.85),h,br(rs,h),mixed))
+print('   fourth, worked lines by study:',dict(collections.Counter(r['study'] for r in w4)))
+print('   fourth, worked lines under 0.8 by study and sheet:',dict(collections.Counter((r['study'][7:],r['sheet'].split('/')[0]) for r in w4 if r['_o']<0.8)))
+ns=[r for r in w4 if 'sand' not in r['study']]; print('   fourth without sand: n=%d held %.0f; sealed %.4f; at 0.95 %.4f'%(len(ns),sum(r['_v'] for r in ns),br(ns),br(ns,0.95)))
+ns=[r for r in w4 if 'sand' not in r['study'] and 'drying' not in r['study']]; print('   fourth without sand and the drying board: n=%d held %.0f; sealed %.4f; at 0.95 %.4f'%(len(ns),sum(r['_v'] for r in ns),br(ns),br(ns,0.95)))
+sd_=[r for r in w4 if 'sand' in r['study']]; print('   sand alone: n=%d held %.0f; sealed %.4f; at 0.95 %.4f'%(len(sd_),sum(r['_v'] for r in sd_),br(sd_),br(sd_,0.95)))
+for cut in [0.70,0.75,0.80,0.85,0.90]:
+    hi=[r for r in w4 if r['_o']>=cut-1e-9]; lo=[r for r in w4 if r['_o']<cut-1e-9]
+    hi3=[r for r in w3 if r['_o']>=cut-1e-9]; lo3=[r for r in w3 if r['_o']<cut-1e-9]
+    print('   cut at %.2f: fourth %2.0f of %2d at or above, %2.0f of %2d below | third %2.0f of %2d, %2.0f of %2d'%(cut,sum(r['_v'] for r in hi),len(hi),sum(r['_v'] for r in lo),len(lo),sum(r['_v'] for r in hi3),len(hi3),sum(r['_v'] for r in lo3),len(lo3)))
+print('10. the fourth ledger by day, and without the third report\'s own sheet')
+for dday in ['3 Dec','4 Dec','5 Dec','6 Dec','7 Dec','8 Dec','9 Dec']:
+    print('   %s %s'%(dday,f(st([r for r in r4 if r['date']==dday]))))
+print('   3 Dec without the third report\'s own sheet: %s'%f(st([r for r in r4 if r['date']=='3 Dec' and r['study']!='agent2-sealed-odds'])))
+print('   all without the third report\'s own sheet: %s'%f(st([r for r in r4 if r['study']!='agent2-sealed-odds'])))

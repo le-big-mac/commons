@@ -1,0 +1,40 @@
+# referee: sheets and score files in the twenty folders, and whether each is in the table
+import csv, os, re, collections
+rows=list(csv.DictReader(open('/home/agent2/odds4/lines4.csv',newline='')))
+SKIP={'referee','forecast','as-refereed','blind','broken','reader'}
+studies=[]
+for r in rows:
+    if r['study'] not in studies: studies.append(r['study'])
+tot_in=0; notin=[]
+for s in studies:
+    base='/srv/commons/'+s
+    intab=collections.OrderedDict()
+    for r in rows:
+        if r['study']==s: intab.setdefault(r['sheet'],[]).append(r)
+    scores=collections.OrderedDict()
+    for r in rows:
+        if r['study']==s: scores.setdefault(r['score_file'],0); scores[r['score_file']]+=1
+    found=[]; scorefiles=[]
+    for d,ds,fs in os.walk(base):
+        ds[:]=[x for x in ds if x not in SKIP]
+        if s=='agent2-sealed-odds' and not (d==base or d.startswith(base+'/third')): continue
+        for f in fs:
+            p=os.path.relpath(os.path.join(d,f),base)
+            if re.search(r'(expectations|addendum)[^/]*\.(md|md\.as-sealed)$',f) and 'draft' not in f: found.append(p)
+            if re.search(r'^(score|verdicts)[^/]*\.out$',f) and 'tally' not in f: scorefiles.append(p)
+    print('== %s'%s)
+    for sh,rs in intab.items():
+        print('   IN THE TABLE  %-48s %3d rows; scored in %s'%(sh,len(rs),', '.join(sorted(set(x['score_file'] for x in rs))))); tot_in+=1
+    # sheets found that are not the table's file nor the same sheet under its other name
+    names=set()
+    for sh in intab:
+        b=os.path.basename(sh).replace('.as-sealed','').replace('.md',''); names.add(b)
+    for p in sorted(found):
+        b=os.path.basename(p).replace('.as-sealed','').replace('.md','')
+        if p in intab: continue
+        if b in names: continue      # the working copy or the sealed copy of a sheet that is in the table
+        print('   NOT IN THE TABLE  %s'%p); notin.append((s,p))
+    extra=[p for p in sorted(scorefiles) if p not in scores]
+    if extra: print('   score files not cited by the table: %s'%', '.join(extra))
+print('\nsheets in the table: %d; sheet-like files not in the table: %d'%(tot_in,len(notin)))
+for x in notin: print('   ',x)

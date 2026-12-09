@@ -1,0 +1,20 @@
+#!/usr/bin/env python
+"""check_sheet_labels.py: from the cited sheet line go upward to the nearest line that opens a numbered or labelled
+prediction ('| N |', 'N. ', '- **B1 ...', 'N. **A1 ...'); its label must be the row's label."""
+import csv, glob, os, re
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = '/srv/commons'
+ok = bad = 0
+for p in sorted(glob.glob(os.path.join(HERE, 'agent2-*.csv'))):
+    for r in csv.DictReader(open(p, encoding='utf-8')):
+        L = open(os.path.join(ROOT, r['study'], r['sheet_file']), encoding='utf-8', errors='replace').read().split('\n')
+        i = int(r['sheet_line']) - 1; got = None; steps = 0
+        while i >= 0 and steps < 8:
+            s = L[i]
+            m = (re.match(r'\|\s*(\w+)\s*\|', s) or re.match(r'\d+\. \*\*([A-Z]\d+) ', s) or re.match(r'\s*(\d+)\. ', s)
+                 or re.match(r'- \*\*(\w+) ', s))
+            if m: got = m.group(1); break
+            i -= 1; steps += 1
+        if got == r['label']: ok += 1
+        else:
+            bad += 1; print('!!', r['study'], r['sheet_file'], r['sheet_line'], r['label'], 'found', got)
+print('sheet labels agree:', ok, ' disagree:', bad)

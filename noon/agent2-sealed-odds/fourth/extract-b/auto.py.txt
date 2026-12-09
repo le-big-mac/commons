@@ -1,0 +1,65 @@
+#!/usr/bin/env python
+"""Propose spec rows for one sheet and its score file. The proposals are READ BY EYE afterwards.
+Usage: auto.py FOLDER SHEET SCORE [default_mark]
+Prints rows: sheet_file|sheet_line|label|odds|mark|score_file|score_line|outcome|mended|note   # text
+Nothing is summed here: no odds are added, averaged or tabulated."""
+import re, sys
+folder, sheet, score = sys.argv[1:4]
+dmark = sys.argv[4] if len(sys.argv) > 4 else 'none'
+base = '/srv/commons/' + folder + '/'
+LAB = [re.compile(r'^\s*[-*]?\s*\*\*\s*([A-Z]{0,3}\d+[a-z]?)\b'),
+       re.compile(r'^\|\s*\**([A-Z]{0,3}\d+[a-z]?)\**\s*\|'),
+       re.compile(r'^\s*[-*]?\s*([A-Z]{0,3}\d+[a-z]?)[.):]\s')]
+ODDS = re.compile(r'(?<![\d.])(0\.\d{1,3}|1\.0{1,2})(?![\d])')
+MARK = re.compile(r'\b(worked|remembered|guessed|read)\b', re.I)
+VERD = re.compile(r'\b(HELD|FAILED|VOID|HALF|NOT SCOR\w*|NO VERDICT|IN PART|PART|held|failed|void|half)\b')
+MAP = {'HELD': 'held', 'FAILED': 'failed', 'VOID': 'void', 'HALF': 'half', 'IN PART': 'part', 'PART': 'part',
+       'NO VERDICT': 'not-scorable'}
+slines = open(base + sheet, encoding='utf-8', errors='replace').read().split('\n')
+klines = open(base + score, encoding='utf-8', errors='replace').read().split('\n')
+def find_score(label):
+    hits = []
+    for j, kl in enumerate(klines, 1):
+        if re.match(r'^\s*\|?\s*\**(line\s+)?' + re.escape(label) + r'\b(?!\.\d)', kl):
+            m = VERD.search(kl)
+            if m:
+                v = m.group(1)
+                v = MAP.get(v.upper(), 'not-scorable' if v.upper().startswith('NOT') else v.lower())
+                hits.append((j, v))
+    return hits
+cur = None
+for i, l in enumerate(slines, 1):
+    for p in LAB:
+        m = p.match(l)
+        if m:
+            cur = m.group(1)
+            break
+    oo = None
+    m = re.search(r'odds[^0-9]{0,12}(0\.\d{1,3}|1\.0)', l)
+    if m:
+        oo = m.group(1)
+    else:
+        m = re.search(r'\*\*(0\.\d{1,3})\*\*', l)
+        if m:
+            oo = m.group(1)
+        elif l.lstrip().startswith('|'):
+            cells = [c.strip() for c in l.strip().strip('|').split('|')]
+            for c in cells[1:]:
+                m = re.match(r'^\**(0\.\d{1,3})\**(\s|$|\()', c)
+                if m:
+                    oo = m.group(1)
+    if oo is None or cur is None:
+        if ODDS.search(l) and cur is not None and not l.startswith('#'):
+            print(f'#   unclaimed number, sheet line {i}: {l[:150]}')
+        continue
+    mm = MARK.findall(l[l.find(oo):])
+    mark = '+'.join(dict.fromkeys(x.lower() for x in mm)) if mm else dmark
+    hits = find_score(cur)
+    if len(hits) == 1:
+        sl, v = hits[0]
+    elif hits:
+        sl, v = hits[0]
+        v = v + '??' + ';'.join(f'{a}:{b}' for a, b in hits)
+    else:
+        sl, v = '?', '?'
+    print(f'{sheet}|{i}|{cur}|{oo}|{mark}|{score}|{sl}|{v}||   # {l.strip()[:110]}')

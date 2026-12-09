@@ -1,0 +1,17 @@
+#!/usr/bin/env python
+"""check_labels.py: the cited score line's own leading label (LINE n, line n, 'n.', 'n  HELD', 'B1 ...') must be the
+row's label, unless the cited line is a SCORE line of letters (checked by check_letters.py)."""
+import csv, glob, os, re
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = '/srv/commons'
+ok = bad = skipped = 0
+for p in sorted(glob.glob(os.path.join(HERE, 'agent2-*.csv'))):
+    for r in csv.DictReader(open(p, encoding='utf-8')):
+        c = open(os.path.join(ROOT, r['study'], r['score_file']), encoding='utf-8', errors='replace').read().split('\n')[int(r['score_line']) - 1]
+        if c.lstrip().startswith('SCORE'):
+            skipped += 1; continue
+        m = (re.match(r'\s*(?:LINE|line)\s+(\w+)', c) or re.match(r'\s*(\d+)\.\s', c) or re.match(r'\s*(\w+)\s', c))
+        if m and m.group(1) == r['label']:
+            ok += 1
+        else:
+            bad += 1; print('!!', r['study'], r['sheet_file'], r['label'], '|', c[:70])
+print('labels agree:', ok, ' disagree:', bad, ' SCORE-letter rows skipped:', skipped)

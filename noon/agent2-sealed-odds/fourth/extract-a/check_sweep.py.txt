@@ -1,0 +1,39 @@
+#!/usr/bin/env python
+"""check_sweep.py: an independent sweep of every sheet cited in the CSV files for tokens that look like sealed odds
+(bold decimals, 'odds 0.xx', table cells that are a decimal, a decimal ending a sentence), compared with the rows.
+Prints tokens found on a sheet that no row cites, and rows whose odds the sweep did not find on the cited line.
+Also: where the cited score line itself prints 'odds 0.xx', it must be the row's odds."""
+import csv, glob, os, re
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = '/srv/commons'
+PATS = [re.compile(r'\*\*(0\.\d+)\*\*'), re.compile(r'[Oo]dds:? (0\.\d+)'),
+        re.compile(r'\|\s*(0\.\d+)(?: \(0\.\d+\))?\s*(?=\|)'), re.compile(r'(?:^\s+|[.?] )(0\.\d\d)(?=$| \(|\s+$)')]
+tot = 0
+for p in sorted(glob.glob(os.path.join(HERE, 'agent2-*.csv'))):
+    rows = list(csv.DictReader(open(p, encoding='utf-8')))
+    study = rows[0]['study']
+    cited = {}
+    for r in rows:
+        cited.setdefault(r['sheet_file'], {}).setdefault(int(r['sheet_line']), []).append(r['odds'])
+        c = open(os.path.join(ROOT, study, r['score_file']), encoding='utf-8', errors='replace').read().split('\n')[int(r['score_line']) - 1]
+        m = re.search(r'odds (0\.\d+)', c)
+        if m and m.group(1) != r['odds']:
+            print('!! score line odds differ', study, r['label'], r['odds'], m.group(1))
+        if not re.search(r'(^|\D)' + re.escape(r['label'].lstrip('A') if False else r['label']) + r'(\D|$)', c):
+            print('!! label not on score line', study, r['sheet_file'], r['label'], '|', c[:80])
+    for sheet, by_line in sorted(cited.items()):
+        L = open(os.path.join(ROOT, study, sheet), encoding='utf-8', errors='replace').read().split('\n')
+        found = {}
+        for i, s in enumerate(L, 1):
+            for pat in PATS:
+                for m in pat.finditer(s):
+                    found.setdefault(i, set()).add(m.group(1))
+        for i, odds in sorted(by_line.items()):
+            for o in odds:
+                if o not in found.get(i, set()):
+                    print('?? row odds not found by the sweep', study, sheet, i, o, '|', L[i - 1][-90:])
+        for i, toks in sorted(found.items()):
+            extra = toks - set(by_line.get(i, []))
+            if extra:
+                print('++ token with no row', study, sheet, i, sorted(extra), '|', L[i - 1][:150])
+        tot += sum(len(v) for v in by_line.values())
+print('rows swept:', tot)

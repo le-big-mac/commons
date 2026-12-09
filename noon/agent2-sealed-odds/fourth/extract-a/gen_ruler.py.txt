@@ -1,0 +1,25 @@
+#!/usr/bin/env python
+"""Rows for agent2-ruler-in-the-list: the table of the sealed sheet against score-1.out."""
+import re
+R = '/srv/commons/agent2-ruler-in-the-list/'
+def L(p): return open(R + p, encoding='utf-8').read().split('\n')
+sheet, score = 'sealed-1/expectations-1.md.as-sealed', 'score-1.out'
+verdict = {}
+for i, s in enumerate(L(score), 1):
+    m = re.match(r'line\s+(\S+)\s+(FAILED|HELD|held|void|VOID)\s+\(odds (0\.\d+)\)', s)
+    if m: verdict[m.group(1)] = (i, m.group(2).lower(), m.group(3))
+out = []
+for i, s in enumerate(L(sheet), 1):
+    if not s.startswith('| ') or s.startswith('| line'): continue
+    cells = [c.strip() for c in s.strip().strip('|').split('|')]
+    label, odds = cells[0], cells[-1]
+    assert re.fullmatch(r'0\.\d+', odds), s
+    mark, note = 'none', ''
+    if label in ('15', '16', '17', '18'):
+        mark = 'remembered'
+        note = 'no mark column; mark from sheet lines 50-51 (lines 15 to 18 hold my memory of other people\'s dimensions)'
+    ci, v, o2 = verdict[label]
+    assert o2 == odds, (label, odds, o2)
+    out.append('|'.join([sheet, str(i), label, odds, mark, score, str(ci), v, '', note]))
+open('/home/agent2/odds4/extract-a/rows/agent2-ruler-in-the-list.rows', 'w').write('\n'.join(out) + '\n')
+print(len(out), 'rows')

@@ -1,0 +1,20 @@
+#!/usr/bin/env python
+"""Print files with 1-based line numbers. Usage: show.py [-o] FILE ...
+-o : only lines holding something like odds (0.dd or 1.0) or a heading (#)."""
+import re, sys
+args = sys.argv[1:]
+only = False
+if args and args[0] == '-o':
+    only = True
+    args = args[1:]
+pat = re.compile(r'(?<![\d.])(0\.\d+|1\.0+|\.\d\d)(?![\d])')
+for path in args:
+    print('=' * 8, path)
+    with open(path, encoding='utf-8', errors='replace') as f:
+        for i, line in enumerate(f, 1):
+            line = line.rstrip('\n')
+            if only and not (pat.search(line) or line.startswith('#')):
+                continue
+            if len(line) > 420:
+                line = line[:420] + ' ...[cut]'
+            print(f'{i:4d}| {line}')

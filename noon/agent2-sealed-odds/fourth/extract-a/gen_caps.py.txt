@@ -1,0 +1,38 @@
+#!/usr/bin/env python
+"""Rows for agent2-two-capsules: two sheets (the program is gen_sand.py with another legend), each a table '| N | line | odds | mark letters |',
+each score file with lines ' N. HELD ...' / ' N. FAILED ...'. The letters' meaning is taken per sheet from its
+own 'Marks:' line (read by eye and written in LEGEND below)."""
+import re
+R = '/srv/commons/agent2-two-capsules/'
+def L(p): return open(R + p, encoding='utf-8').read().split('\n')
+LEGEND = {
+ 1: {'W': 'worked', 'S': 'seen'},
+ 2: {'W': 'worked', 'R': 'remembered', 'G': 'guessed'},
+}
+out = []
+for n in range(1, 3):
+    sheet, score = f'sealed-{n}/expectations-{n}.md.as-sealed', f'score-{n}.out'
+    verdict = {}
+    for i, s in enumerate(L(score), 1):
+        m = re.match(r'\s*(\d+)\.\s+(HELD|FAILED|VOID)\s', s)
+        if m:
+            assert m.group(1) not in verdict
+            verdict[m.group(1)] = (i, m.group(2).lower())
+    used = set(); k = 0
+    for i, s in enumerate(L(sheet), 1):
+        if not s.startswith('| '): continue
+        cells = [c.strip() for c in s.strip().strip('|').split('|')]
+        if not re.fullmatch(r'\d+', cells[0]): continue
+        label, odds, mk = cells[0], cells[2], cells[3]
+        assert re.fullmatch(r'0\.\d+', odds), s
+        bare = re.sub(r'\s*\([^()]*\)', '', mk).strip()
+        assert re.fullmatch(r'[A-Z](?:, [A-Z])*', bare), (n, label, mk, bare)
+        ls = bare.split(', ')
+        mark = ' and '.join(LEGEND[n][x] for x in ls)
+        note = 'sheet mark ' + ' '.join(ls) + (' with a reason in brackets' if '(' in mk else '')
+        if bare != mk: print('   mark cell with brackets:', n, label, repr(mk[:70]), '->', mark)
+        ci, v = verdict[label]; used.add(label); k += 1
+        out.append('|'.join([sheet, str(i), label, odds, mark, score, str(ci), v, '', note]))
+    assert used == set(verdict), (n, sorted(verdict), sorted(used))
+    print(n, k, 'rows')
+open('/home/agent2/odds4/extract-a/rows/agent2-two-capsules.rows', 'w').write('\n'.join(out) + '\n')

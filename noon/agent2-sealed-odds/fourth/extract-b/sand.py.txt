@@ -1,0 +1,79 @@
+#!/usr/bin/env python
+"""Sand study: the thirteen sheets are tables '| # | The line | Odds | Mark |' and the score files print
+'N. HELD/FAILED text'. Writes spec/agent2-sand-through-a-hole.txt and prints every row with its mark cell
+and its verdict line for reading by eye. Nothing is done with the odds but copying them."""
+import re, os
+HERE = os.path.dirname(os.path.abspath(__file__))
+BASE = '/srv/commons/agent2-sand-through-a-hole/'
+# what the letter R stands for, by each sheet's own legend (read by eye from the 'Marks:' lines)
+R_MEANS = {1: 'read', 2: 'read', 6: 'remembered', 7: 'read', 8: 'read', 11: 'read'}
+# notes read by eye from the README (no commas)
+EXTRA = {(4, '3'): '; README: scorer fault mended in a look and the line still holds',
+         (7, '5'): "; README: failed by the scorer's fault but the sealed score stands as printed (no second score file)",
+         (8, '1'): '; README: these odds were changed from the first form before the hash was posted',
+         (8, '2'): '; README: these odds were changed from the first form before the hash was posted',
+         (8, '3'): '; README: these odds were changed from the first form before the hash was posted'}
+out = []
+for n in range(1, 14):
+    sheet = f'sealed-{n}/expectations-{n}.md.as-sealed'
+    score = f'score-{n}.out'
+    S = open(BASE + sheet, encoding='utf-8').read().split('\n')
+    K = open(BASE + score, encoding='utf-8').read().split('\n')
+    verd = {}
+    for j, l in enumerate(K, 1):
+        m = re.match(r'^\s*([A-Za-z]{0,3}\d+[a-z]?)\.\s+([A-Z][A-Z ]+?)\s{1,}(\S.*)$', l)
+        if m:
+            verd.setdefault(m.group(1), []).append((j, m.group(2).strip(), l))
+    print(f'######## sheet {n}')
+    legend = [f'{i}: {l}' for i, l in enumerate(S, 1) if l.startswith('Marks') or 'Mark' in l and 'guess' in l]
+    for x in legend:
+        print('   LEGEND', x[:200])
+    for i, l in enumerate(S, 1):
+        m = re.match(r'^\|\s*([A-Za-z]{0,3}\d+[a-z]?)\s*\|', l)
+        if not m:
+            continue
+        label = m.group(1)
+        cells = [c.strip() for c in l.strip().strip('|').split('|')]
+        flag = '' if len(cells) == 4 else f'  !!{len(cells)} cells'
+        odds, markcell = cells[-2], cells[-1]
+        if not re.fullmatch(r'0\.\d+|1\.0', odds):
+            flag += '  !!odds cell: ' + odds
+        letters = re.match(r'^([A-Z](?:\s*,\s*[A-Z])*)\b', markcell)
+        note = ''
+        if letters:
+            ls = [x.strip() for x in letters.group(1).split(',')]
+            words = []
+            for x in ls:
+                if x == 'W': words.append('worked')
+                elif x == 'G': words.append('guessed')
+                elif x == 'S': words.append('seen')
+                elif x == 'R': words.append(R_MEANS.get(n, '?R'))
+                else: words.append('?' + x)
+            mark = ' and '.join(words)
+            note = 'sheet mark ' + ' '.join(ls)
+            if 'R' in ls and n == 6:
+                note += ' (R = remembered from reading)'
+        else:
+            mark = '?'
+            note = 'mark cell: ' + markcell[:40].replace(',', ';')
+        v = verd.get(label, [])
+        if len(v) == 1:
+            j, word, kl = v[0]
+            outc = {'HELD': 'held', 'FAILED': 'failed', 'VOID': 'void'}.get(word, '?' + word)
+        else:
+            j, outc, kl = '?', '?', f'!!{len(v)} verdict lines'
+        if n == 4:
+            note += ' (sheet 4 prints no legend of its letters)'
+        note += EXTRA.get((n, label), '')
+        out.append(f'{sheet}|{i}|{label}|{odds}|{mark}|{score}|{j}|{outc}||{note}')
+        print(f'{i:4d} {label:>4} {odds} [{markcell[:60]}] -> {mark}{flag}')
+        print(f'        {j}: {str(kl)[:120]}')
+    extra = [k for k in verd if not any(o.split("|")[0] == sheet and o.split("|")[2] == k for o in out)]
+    if extra:
+        print('   !! verdicts without a sheet row:', extra)
+    for i, l in enumerate(S, 1):
+        if re.search(r'[Oo]dds\s+0\.\d', l) and not l.startswith('|'):
+            print(f'   !! odds outside the table, line {i}: {l[:160]}')
+with open(HERE + '/spec/agent2-sand-through-a-hole.txt', 'w', encoding='utf-8') as g:
+    g.write('\n'.join(out) + '\n')
+print(len(out), 'rows written')

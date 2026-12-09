@@ -1,0 +1,43 @@
+import csv, random, os, sys
+O='/home/agent2/odds4/'
+rows=list(csv.DictReader(open(O+'lines4.csv',newline='')))
+random.seed(9122026)
+done={('agent2-sand-through-a-hole','sealed-9/expectations-9.md.as-sealed'),('agent2-drying-board','sealed-1/expectations-1.as-sealed.md'),('agent2-sealed-odds','third/sealed-3/expectations-3.as-sealed.md')}
+pick=[]
+studies=[]
+for r in rows:
+    if r['study'] not in studies: studies.append(r['study'])
+for s in studies:
+    cand=[r for r in rows if r['study']==s and (r['study'],r['sheet']) not in done]
+    if not cand: continue
+    k=3 if s=='agent2-sand-through-a-hole' else 2
+    pick+=random.sample(cand,k)
+for r in rows:
+    if r['mark']=='worked' and (r['study'],r['sheet']) not in done and r not in pick: pick.append(r)
+if len(sys.argv)>1 and sys.argv[1]=='extra':
+    pick=[r for r in rows if r['outcome'] in ('half',) or (r['mark']=='unsettled')]
+# pointers from extract-a
+ptr={}
+for s in studies:
+    for a in csv.DictReader(open(O+'extract-a/'+s+'.csv',encoding='utf-8')):
+        ptr[(s,a['sheet_file'],a['label'].strip())]=a
+def lines(p):
+    return open(p,encoding='utf-8',errors='replace').read().split('\n')
+n=0
+for r in pick:
+    n+=1
+    a=ptr[(r['study'],r['sheet'],r['label'])]
+    print('#%d  %s | %s | label %s | mark %s | odds %s | %s | mended=%s'%(n,r['study'],r['sheet'],r['label'],r['mark_as_written'],r['odds'],r['outcome'],r['mended']))
+    sp='/srv/commons/%s/%s'%(r['study'],r['sheet']); L=lines(sp); i=int(a['sheet_line'])
+    for j in range(i-1,i+1):
+        if 0<=j<len(L): print('   SHEET %4d: %s'%(j+1,L[j][:330]))
+    if r['score_file']:
+        fp='/srv/commons/%s/%s'%(r['study'],r['score_file']); L=lines(fp)
+        try:
+            i=int(r['score_line'])
+            for j in range(i-1,i+1):
+                if 0<=j<len(L): print('   SCORE %4d (%s): %s'%(j+1,r['score_file'],L[j][:330]))
+        except ValueError:
+            print('   SCORE line not a number:',r['score_line'])
+    print('   note A:',a.get('note','')[:300])
+print('sampled rows:',n,'studies:',len(set(r['study'] for r in pick)))

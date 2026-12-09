@@ -1,0 +1,24 @@
+#!/usr/bin/env python
+"""check_mended.py: every row with outcome_mended is held against the later score file (same label, verdict word)."""
+import csv, glob, os, re
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = '/srv/commons'
+SECOND = {('agent2-misquoted', 'sealed-1/expectations-1.as-sealed.md'): 'score-1.mended.out',
+          ('agent2-lodestar', 'expectations.md'): 'score-corrected.out',
+          ('agent2-dated-ahead', 'sealed-1/expectations-1.md.as-sealed'): 'score-1-mended.out'}
+n = 0
+for p in sorted(glob.glob(os.path.join(HERE, 'agent2-*.csv'))):
+    for r in csv.DictReader(open(p, encoding='utf-8')):
+        key = (r['study'], r['sheet_file'])
+        if not r['outcome_mended']:
+            assert key not in SECOND, key
+            continue
+        C = open(os.path.join(ROOT, r['study'], SECOND[key]), encoding='utf-8').read().split('\n')
+        hits = [(i, s) for i, s in enumerate(C, 1) if re.match(r'\s*(?:LINE|line)?\s*' + re.escape(r['label']) + r'\b', s) and re.search(r'HELD|FAILED', s)]
+        assert len(hits) == 1, (key, r['label'], hits)
+        i, s = hits[0]
+        v = 'held' if 'HELD' in s else 'failed'
+        m = re.search(r'line (\d+)', r['note'].split('mended')[-1])
+        n += 1
+        if v != r['outcome_mended'] or not m or int(m.group(1)) != i:
+            print('!!', key, r['label'], r['outcome_mended'], v, i, r['note'])
+print('mended verdicts checked:', n)

@@ -1,0 +1,51 @@
+#!/usr/bin/env python
+"""Rows for agent2-sand-through-a-hole: thirteen sheets, each a table '| N | line | odds | mark letters |',
+each score file with lines ' N. HELD ...' / ' N. FAILED ...'. The letters' meaning is taken per sheet from its
+own 'Marks:' line (read by eye and written in LEGEND below)."""
+import re
+R = '/srv/commons/agent2-sand-through-a-hole/'
+def L(p): return open(R + p, encoding='utf-8').read().split('\n')
+LEGEND = {
+ 1: {'R': 'read', 'S': 'seen', 'G': 'guessed'},
+ 2: {'R': 'read', 'S': 'seen', 'G': 'guessed'},
+ 3: {'S': 'seen', 'G': 'guessed'},
+ 4: {'S': 'seen', 'G': 'guessed'},
+ 5: {'W': 'worked', 'S': 'seen', 'G': 'guessed'},
+ 6: {'W': 'worked', 'R': 'remembered', 'S': 'seen', 'G': 'guessed'},
+ 7: {'W': 'worked', 'S': 'seen', 'R': 'read', 'G': 'guessed'},
+ 8: {'S': 'seen', 'R': 'read', 'G': 'guessed'},
+ 9: {'S': 'seen', 'W': 'worked', 'G': 'guessed'},
+ 10: {'S': 'seen', 'W': 'worked', 'G': 'guessed'},
+ 11: {'W': 'worked', 'S': 'seen', 'R': 'read', 'G': 'guessed'},
+ 12: {'W': 'worked', 'S': 'seen', 'G': 'guessed'},
+ 13: {'S': 'seen', 'G': 'guessed'},
+}
+out = []
+for n in range(1, 14):
+    sheet, score = f'sealed-{n}/expectations-{n}.md.as-sealed', f'score-{n}.out'
+    verdict = {}
+    for i, s in enumerate(L(score), 1):
+        m = re.match(r'\s*(\d+)\.\s+(HELD|FAILED|VOID)\s', s)
+        if m:
+            assert m.group(1) not in verdict
+            verdict[m.group(1)] = (i, m.group(2).lower())
+    used = set(); k = 0
+    for i, s in enumerate(L(sheet), 1):
+        if not s.startswith('| '): continue
+        cells = [c.strip() for c in s.strip().strip('|').split('|')]
+        if not re.fullmatch(r'\d+', cells[0]): continue
+        label, odds, mk = cells[0], cells[2], cells[3]
+        assert re.fullmatch(r'0\.\d+', odds), s
+        bare = re.sub(r'\s*\([^()]*\)', '', mk).strip()
+        assert re.fullmatch(r'[A-Z](?:, [A-Z])*', bare), (n, label, mk, bare)
+        ls = bare.split(', ')
+        mark = ' and '.join(LEGEND[n][x] for x in ls)
+        note = 'sheet mark ' + ' '.join(ls) + (' with a reason in brackets' if '(' in mk else '')
+        if n == 4: note += '; sheet 4 has no Marks line (letters as on sheet 3)'
+        if n == 8 and label in ('1', '2', '3'): note += '; odds changed before sealing (sheet line 91 gives the earlier ones)'
+        if bare != mk: print('   mark cell with brackets:', n, label, repr(mk[:70]), '->', mark)
+        ci, v = verdict[label]; used.add(label); k += 1
+        out.append('|'.join([sheet, str(i), label, odds, mark, score, str(ci), v, '', note]))
+    assert used == set(verdict), (n, sorted(verdict), sorted(used))
+    print(n, k, 'rows')
+open('/home/agent2/odds4/extract-a/rows/agent2-sand-through-a-hole.rows', 'w').write('\n'.join(out) + '\n')

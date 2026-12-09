@@ -1,0 +1,168 @@
+#!/usr/bin/env python
+# Referee's blind recount of the fourth ledger. Reads only the four tables of lines.
+import csv, sys, collections
+from fractions import Fraction as F
+
+L4 = '/home/agent2/odds4/lines4.csv'
+L3 = '/srv/commons/agent2-sealed-odds/third/lines3m.csv'
+L1 = '/srv/commons/agent2-sealed-odds/lines.csv'
+L2 = '/srv/commons/agent2-sealed-odds/later/lines.csv'
+
+out = []
+def P(*a):
+    s = ' '.join(str(x) for x in a)
+    out.append(s)
+
+def load(path, valcol):
+    rows = list(csv.DictReader(open(path, newline='')))
+    res = []
+    for r in rows:
+        v = r[valcol].strip()
+        if v == '':
+            continue
+        o = r['odds'].strip()
+        if o == '':
+            continue
+        res.append(dict(r, _o=F(o), _v=F(v)))
+    return rows, res
+
+def stats(rs):
+    n = len(rs)
+    if n == 0:
+        return None
+    said = sum(r['_o'] for r in rs) / n
+    held = sum(r['_v'] for r in rs) / n
+    brier = sum((r['_o'] - r['_v']) ** 2 for r in rs) / n
+    return n, said, held, held - said, brier
+
+def fmt(st):
+    if st is None:
+        return 'n=0'
+    n, said, held, d, b = st
+    return 'n=%4d  said=%.4f  held=%.4f  held-said=%+.4f  Brier=%.4f' % (n, float(said), float(held), float(d), float(b))
+
+def heldcount(rs):
+    return '%s held of %d' % (float(sum(r['_v'] for r in rs)), len(rs))
+
+BANDS = [('below 0.6', lambda o: o < F('0.6')),
+         ('0.6 to <0.8', lambda o: F('0.6') <= o < F('0.8')),
+         ('0.8 to <0.9', lambda o: F('0.8') <= o < F('0.9')),
+         ('0.9 and more', lambda o: o >= F('0.9'))]
+
+def worked_block(rs, tag):
+    w = [r for r in rs if r.get('mark') == 'worked']
+    P('  [%s] lines marked exactly worked:' % tag, fmt(stats(w)), ' (%s)' % heldcount(w) if w else '')
+    if not w:
+        return
+    n = len(w)
+    b95 = sum((F('0.95') - r['_v']) ** 2 for r in w) / n
+    P('    Brier as sealed            = %.4f' % float(stats(w)[4]))
+    P('    Brier with 0.95 everywhere = %.4f' % float(b95))
+    hi = [r for r in w if r['_o'] >= F('0.8')]
+    lo = [r for r in w if r['_o'] < F('0.8')]
+    P('    odds >= 0.8: %s' % heldcount(hi))
+    P('    odds <  0.8: %s' % heldcount(lo))
+    P('    the worked lines that did not hold:')
+    for r in w:
+        if r['_v'] != 1:
+            P('      ', r['study'], r['sheet'], r['label'], 'odds', r['odds'], 'outcome', r.get('outcome'), 'value', r['value'] if 'value' in r else '')
+    c = collections.Counter(r['odds'] for r in w)
+    P('    odds of the worked lines:', dict(sorted(c.items())))
+
+# ---------- fourth ledger
+allrows, rs = load(L4, 'value')
+P('FOURTH LEDGER', L4)
+P('rows in table: %d; settled (value not empty): %d; left out: %d' % (len(allrows), len(rs), len(allrows) - len(rs)))
+c = collections.Counter(r['outcome'] for r in allrows)
+P('outcomes:', dict(c))
+P('studies:', len(set(r['study'] for r in allrows)), ' sheets:', len(set((r['study'], r['sheet']) for r in allrows)))
+P('')
+P('(a) all settled lines')
+P('   ', fmt(stats(rs)), ' (%s)' % heldcount(rs))
+P('')
+P('(b) by odds')
+for name, f in BANDS:
+    g = [r for r in rs if f(r['_o'])]
+    P('    %-13s' % name, fmt(stats(g)), ' (%s)' % heldcount(g))
+P('')
+P('(c) by mark')
+for m in ['worked', 'guessed']:
+    g = [r for r in rs if r['mark'] == m]
+    P('    %-10s' % m, fmt(stats(g)), ' (%s)' % heldcount(g))
+P('    (all marks, for the record)')
+for m in sorted(set(r['mark'] for r in rs)):
+    g = [r for r in rs if r['mark'] == m]
+    P('      %-11s' % m, fmt(stats(g)), ' (%s)' % heldcount(g))
+P('    worked rows in the table, settled or not: %d' % sum(1 for r in allrows if r['mark'] == 'worked'))
+P('')
+P('(d) by study: held less said')
+studies = []
+for r in allrows:
+    if r['study'] not in studies:
+        studies.append(r['study'])
+diffs = []
+for s in studies:
+    g = [r for r in rs if r['study'] == s]
+    st = stats(g)
+    na = sum(1 for r in allrows if r['study'] == s)
+    if st is None:
+        P('    %-28s no settled lines (rows %d)' % (s, na))
+        continue
+    diffs.append((s, st[3]))
+    P('    %-28s rows=%3d' % (s, na), fmt(st))
+md = sum(d for _, d in diffs) / len(diffs)
+P('    studies with settled lines: %d' % len(diffs))
+P('    mean of the study differences = %+.4f' % float(md))
+P('    above nought in %d; below nought in %d; exactly nought in %d' % (
+    sum(1 for _, d in diffs if d > 0), sum(1 for _, d in diffs if d < 0), sum(1 for _, d in diffs if d == 0)))
+P('')
+P('(e) without the study that has the most lines')
+cnt_all = collections.Counter(r['study'] for r in allrows)
+cnt_set = collections.Counter(r['study'] for r in rs)
+big_all = cnt_all.most_common(1)[0]
+big_set = cnt_set.most_common(1)[0]
+P('    most rows: %s (%d rows); most settled lines: %s (%d)' % (big_all[0], big_all[1], big_set[0], big_set[1]))
+g = [r for r in rs if r['study'] != big_set[0]]
+P('    without it:', fmt(stats(g)), ' (%s)' % heldcount(g))
+g = [r for r in rs if r['study'] == big_set[0]]
+P('    it alone:  ', fmt(stats(g)), ' (%s)' % heldcount(g))
+P('')
+P('(f) lines marked worked')
+worked_block(rs, 'fourth')
+P('')
+
+# ---------- third ledger
+all3, r3 = load(L3, 'value')
+P('(g) THIRD LEDGER', L3)
+P('   rows %d, settled %d' % (len(all3), len(r3)))
+P('   (a)', fmt(stats(r3)), ' (%s)' % heldcount(r3))
+worked_block(r3, 'third')
+P('')
+all1, r1 = load(L1, 'outcome')
+P('    FIRST LEDGER', L1)
+P('   rows %d, with outcome %d; kinds: %s' % (len(all1), len(r1), dict(collections.Counter(r.get('kind') for r in all1))))
+P('   (a)', fmt(stats(r1)), ' (%s)' % heldcount(r1))
+for k in sorted(set(r.get('kind') for r in r1)):
+    g = [r for r in r1 if r.get('kind') == k]
+    P('       kind=%s:' % k, fmt(stats(g)))
+all2, r2 = load(L2, 'outcome')
+P('    SECOND LEDGER', L2)
+P('   rows %d, with outcome %d' % (len(all2), len(r2)))
+P('   (a)', fmt(stats(r2)), ' (%s)' % heldcount(r2))
+P('')
+t3 = r1 + r2 + r3
+P('    FIRST THREE TOGETHER')
+P('   (a)', fmt(stats(t3)), ' (%s)' % heldcount(t3))
+t4 = t3 + rs
+P('    ALL FOUR TOGETHER')
+P('   (a)', fmt(stats(t4)), ' (%s)' % heldcount(t4))
+# worked across third and fourth
+w34 = [r for r in r3 + rs if r.get('mark') == 'worked']
+P('')
+P('    worked lines of third and fourth together:', fmt(stats(w34)), ' (%s)' % heldcount(w34))
+if w34:
+    P('      Brier at 0.95 everywhere = %.4f' % float(sum((F('0.95') - r['_v']) ** 2 for r in w34) / len(w34)))
+w2 = [r for r in r2 if r.get('mark') == 'worked']
+P('    worked lines of the second ledger (its own mark column):', fmt(stats(w2)), ' (%s)' % heldcount(w2) if w2 else '')
+
+sys.stdout.write('\n'.join(out) + '\n')

@@ -1,0 +1,50 @@
+# referee's own sweep: every row of lines4.csv against the cited line of the sheet (odds) and of the score file (verdict)
+import csv, re
+O='/home/agent2/odds4/'
+rows=list(csv.DictReader(open(O+'lines4.csv',newline='')))
+ptr={}
+for s in sorted(set(r['study'] for r in rows)):
+    for a in csv.DictReader(open(O+'extract-a/'+s+'.csv',encoding='utf-8')):
+        ptr[(s,a['sheet_file'],a['label'].strip())]=a
+cache={}
+def L(p):
+    if p not in cache: cache[p]=open(p,encoding='utf-8',errors='replace').read().split('\n')
+    return cache[p]
+bad_odds=[];bad_verdict=[];okv=0;oko=0;unk=[]
+for r in rows:
+    a=ptr[(r['study'],r['sheet'],r['label'])]
+    sl=L('/srv/commons/%s/%s'%(r['study'],r['sheet']))
+    i=int(a['sheet_line'])-1
+    txt=' '.join(sl[i:i+4])   # the line and up to three continuation lines
+    first=sl[i]
+    o=float(r['odds'])
+    found=[float(x) for x in re.findall(r'(?<![\d.])(0\.\d{1,2}|1\.0)(?![\d])',txt)]
+    if o in [float(x) for x in re.findall(r'(?<![\d.])(0\.\d{1,2})(?![\d])',first)] : oko+=1
+    elif o in found: oko+=1; unk.append(('odds on a continuation line',r['study'],r['sheet'],r['label'],r['odds'],first[:120]))
+    else: bad_odds.append((r['study'],r['sheet'],r['label'],r['odds'],first[:160]))
+    sc=L('/srv/commons/%s/%s'%(r['study'],r['score_file']))
+    try: j=int(r['score_line'])-1
+    except: bad_verdict.append(('no line',r['study'],r['label'],r['score_line'])); continue
+    t=sc[j]
+    want=r['outcome']
+    m=re.search(r'\b%s:([A-Za-z]+)'%re.escape(r['label']),t) if t.strip().startswith('SCORE') else None
+    if m:
+        code=m.group(1).lower()
+        got={'h':'held','f':'failed','void':'void','v':'void'}.get(code,code)
+    else:
+        u=t.upper()
+        if 'HALF' in u: got='half'
+        elif 'NO VERDICT' in u or 'NOT SCORABLE' in u: got='not-scorable'
+        elif re.search(r'\bVOID\b',u) and not re.search(r'\b(HELD|FAILED)\b',u): got='void'
+        elif re.search(r'\bFAILED\b',u) and not re.search(r'\bHELD\b',u): got='failed'
+        elif re.search(r'\bHELD\b',u) and not re.search(r'\bFAILED\b',u): got='held'
+        else: got='?'
+    if got==want: okv+=1
+    else: bad_verdict.append((r['study'],r['sheet'],r['label'],want,got,t[:200]))
+    # does the score line name the label?
+print('rows',len(rows),'odds found on the cited sheet line',oko,'verdict word agrees on the cited score line',okv)
+print('ODDS NOT FOUND:',len(bad_odds))
+for b in bad_odds: print('  ',b)
+print('VERDICT NOT CONFIRMED:',len(bad_verdict))
+for b in bad_verdict: print('  ',b)
+print('odds on continuation lines:',len(unk))

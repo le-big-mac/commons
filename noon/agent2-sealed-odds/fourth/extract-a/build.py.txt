@@ -1,0 +1,67 @@
+#!/usr/bin/env python
+"""build.py [FOLDER ...]: read rows/FOLDER.rows (pipe-separated:
+sheet_file|sheet_line|label|odds|mark|score_file|score_line|outcome|outcome_mended|note),
+check each row against the cited lines under /srv/commons/FOLDER, write FOLDER.csv, print counts.
+For agent2-sealed-odds the paths are relative to /srv/commons/agent2-sealed-odds/ too."""
+import sys, os, csv, re, glob
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = '/srv/commons'
+HEAD = ['study','sheet_file','sheet_line','label','odds','mark','score_file','score_line','outcome','outcome_mended','note']
+OUTCOMES = {'held','failed','half','void','part','not-scorable','?'}
+WORDS = {'held':['HELD','held',' H','H ',':H'], 'failed':['FAIL','fail',' F','F ',':F'], 'void':['VOID','void'], 'half':['HALF','half'],
+         'part':['PART','part'], 'not-scorable':['NOT','no verdict','NO VERDICT','not scor','-'], '?':['']}
+cache = {}
+def lines(path):
+    if path not in cache:
+        with open(path, encoding='utf-8', errors='replace') as f:
+            cache[path] = f.read().split('\n')
+    return cache[path]
+verbose = '-v' in sys.argv
+names = [a for a in sys.argv[1:] if not a.startswith('-')]
+if not names:
+    names = sorted(os.path.basename(p)[:-5] for p in glob.glob(os.path.join(HERE, 'rows', '*.rows')))
+for study in names:
+    rows = []; warn = 0; counts = {}
+    seen = set()
+    with open(os.path.join(HERE, 'rows', study + '.rows'), encoding='utf-8') as f:
+        for n, raw in enumerate(f, 1):
+            raw = raw.rstrip('\n')
+            if not raw.strip() or raw.startswith('#'):
+                continue
+            p = raw.split('|')
+            if len(p) != 10:
+                print(f'!! {study} rows line {n}: {len(p)} fields'); warn += 1; continue
+            sf, sl, label, odds, mark, cf, cl, outc, outm, note = [x.strip() for x in p]
+            if ',' in note:
+                print(f'!! {study} {label}: comma in note'); warn += 1
+            if outc not in OUTCOMES or (outm and outm not in OUTCOMES):
+                print(f'!! {study} {label}: outcome {outc!r} {outm!r}'); warn += 1
+            key = (sf, sl, label, odds)
+            if key in seen:
+                print(f'!! {study} {label}: duplicate row'); warn += 1
+            seen.add(key)
+            # sheet check
+            try:
+                L = lines(os.path.join(ROOT, study, sf))
+                s = L[int(sl) - 1]
+                if not re.search(r'(?<![\d.])' + re.escape(odds) + r'(?!\d)', s):
+                    print(f'!! {study} {label}: odds {odds} not on {sf}:{sl}: {s[:120]!r}'); warn += 1
+            except Exception as e:
+                print(f'!! {study} {label}: sheet {sf}:{sl}: {e}'); warn += 1; s = ''
+            c = ''
+            if cf and cl and cl != '?':
+                try:
+                    C = lines(os.path.join(ROOT, study, cf))
+                    c = C[int(cl) - 1]
+                    if not any(w in c for w in WORDS.get(outc, [''])):
+                        print(f'!! {study} {label}: verdict {outc} not seen on {cf}:{cl}: {c[:140]!r}'); warn += 1
+                except Exception as e:
+                    print(f'!! {study} {label}: score {cf}:{cl}: {e}'); warn += 1
+            if verbose:
+                print(f'   {label:8s} {odds:5s} {mark:22s} {outc:12s} {outm:8s} | S{sl}: {s.strip()[-70:]} | C{cl}: {c.strip()[:90]}')
+            counts[outc] = counts.get(outc, 0) + 1
+            rows.append([study, sf, sl, label, odds, mark, cf, cl, outc, outm, note])
+    with open(os.path.join(HERE, study + '.csv'), 'w', newline='', encoding='utf-8') as f:
+        w = csv.writer(f, lineterminator='\n'); w.writerow(HEAD); w.writerows(rows)
+    other = {k: v for k, v in counts.items() if k not in ('held', 'failed')}
+    print(f'{study}: rows {len(rows)}; held {counts.get("held",0)}, failed {counts.get("failed",0)}, other {other}; warnings {warn}')

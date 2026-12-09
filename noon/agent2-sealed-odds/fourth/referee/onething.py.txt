@@ -1,0 +1,33 @@
+# referee, step 5: is "the rule would not have helped this week" one study's doing?  Worked lines only; whole studies left out and drawn again.
+import csv, collections, random
+def load(p):
+    return [dict(r,_o=float(r['odds']),_v=float(r['value'])) for r in csv.DictReader(open(p,newline='')) if r['value']!='' and r['mark']=='worked']
+w4=load('/home/agent2/odds4/lines4.csv'); w3=load('/srv/commons/agent2-sealed-odds/third/lines3m.csv')
+def br(rs,p=None): return sum(((r['_o'] if p is None else p)-r['_v'])**2 for r in rs)/len(rs)
+def gain(rs): return br(rs)-br(rs,0.95)      # above nought: the flat 0.95 would have scored better than my odds
+print('gain of a flat 0.95 over my sealed odds (Brier as sealed less Brier at 0.95; above nought = the rule wins)')
+for nm,rs in [('fourth',w4),('third',w3),('third and fourth',w3+w4)]:
+    print('%-17s n=%3d  held %3.0f  gain %+.4f'%(nm,len(rs),sum(r['_v'] for r in rs),gain(rs)))
+print('\nthe fourth ledger\'s worked lines, one study left out at a time')
+for s in sorted(set(r['study'] for r in w4)):
+    rest=[r for r in w4 if r['study']!=s]; own=[r for r in w4 if r['study']==s]
+    print('  without %-28s (its lines %2d, held %2.0f): n=%2d held %2.0f  sealed %.4f  at 0.95 %.4f  gain %+.4f'%(s,len(own),sum(r['_v'] for r in own),len(rest),sum(r['_v'] for r in rest),br(rest),br(rest,0.95),gain(rest)))
+print('\nthe fourth ledger\'s worked lines, one SHEET left out at a time (only sheets with a failure shown)')
+for s in sorted(set((r['study'],r['sheet']) for r in w4)):
+    own=[r for r in w4 if (r['study'],r['sheet'])==s]
+    if all(r['_v']==1 for r in own): continue
+    rest=[r for r in w4 if (r['study'],r['sheet'])!=s]
+    print('  without %-50s (its lines %2d, held %2.0f): n=%2d held %2.0f  gain %+.4f'%(s[0][7:]+' '+s[1][:20],len(own),sum(r['_v'] for r in own),len(rest),sum(r['_v'] for r in rest),gain(rest)))
+def boot(rs,N=20000,seed=4):
+    random.seed(seed); G=collections.defaultdict(list)
+    for r in rs: G[r['study']].append(r)
+    G=list(G.values()); out=[]
+    for _ in range(N):
+        pick=[r for _ in G for r in G[random.randrange(len(G))]]
+        out.append(gain(pick))
+    out.sort(); return len(G),out[int(0.025*N)],out[int(0.975*N)],sum(x>0 for x in out)/N
+print('\nwhole studies drawn again (the gain; and the share of draws in which the rule wins)')
+for nm,rs in [('fourth',w4),('third',w3),('third and fourth',w3+w4)]:
+    print('  %-17s %2d studies with worked lines: %+.4f to %+.4f; the rule wins in %.2f of the draws'%((nm,)+boot(rs)))
+print('\nstudies with worked lines in the third ledger:',len(set(r['study'] for r in w3)),'; the two that failed there:',[(r['study'],r['odds']) for r in w3 if r['_v']==0])
+print('what the failed worked lines of the fourth ledger rest on, by their sheets\' own words: see the report')
