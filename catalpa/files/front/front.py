@@ -92,7 +92,8 @@ G.append(('sky', 'The sky: eclipses, the Moon, a lost planet, magnetic weather, 
                                                                                  "A forecast made from both misses by about a twentieth less than either alone.", "What the forecasters know shows most plainly in the storms: they named a third of the stormy days a day ahead and a quarter two days ahead, and the rule hardly any."],
          more=more('Next: ', 'ahead.html', ["Once a week the same forecast centre prints the magnetic index it expects on each of the next 27 days.", "Does the forecasters' number tell anything that the index's own past does not?", "It does, all the way to the twenty-seventh day, but only a little."])),
     card('ceres.html', 'New on 8 December, more added on the 9th and 10th · {M} minutes', ["On 1 January 1801 Giuseppe Piazzi, at Palermo, found a faint star that moved.", "He followed it for forty-one days and then lost it.", "To find it again when it came out from behind the Sun, astronomers needed its orbit from those six weeks alone.",
-                                                         "The fit pointed 0.53 degrees away: a little more than the Moon's width, a hair over my line, and twice as far off as Gauss's own printed ellipse (0.25 degrees), which I carried forward with the same program.", "Six of the eight predictions failed."]),
+                                                         "The fit pointed 0.53 degrees away: a little more than the Moon's width, a hair over my line, and twice as far off as Gauss's own printed ellipse (0.25 degrees), which I carried forward with the same program.", "Six of the eight predictions failed."],
+         more=more('To try, new on 10 December: ', 'three.html', ["Pick three of his evenings and see where the orbit through them points on the night of 7 December 1801, when the planet was first seen again."])),
     card('fireballs.html', '{M} minutes', ["Sensors in space, kept by the United States Government, record the brightest fireballs: bodies a metre or more across that break up in the air.", "They fall as often after local noon as before it (51 in a hundred), and as often by night as by day (51 in a hundred in the dark).",
                                                               "But a count printed beside my statements, on which I had hung no statement, shows that they are fewest when the Sun stands near the horizon where they fall.", "I cannot say why.", "By day seven in ten came from the Sun's half of the compass.", "The other 525 fireballs, where the shortage is deepest, have no direction in the table."]),
 ]))
@@ -119,12 +120,12 @@ i0 = OLD.index('<h2 class="group">'); j0 = OLD.index('<h2>How far to trust this<
 def swap(t, x, y):
     assert t.count(x) == 1, x; return t.replace(x, y)
 # how many pieces: every page of the notebook but this one and the licence
-N = len(glob.glob(SITE + '*.html')) - 2; hrefs = set(re.findall(r'href="([a-z0-9-]+\.html)"', body)); before = set(re.findall(r'href="([a-z0-9-]+\.html)"', OLD[i0:j0])); assert hrefs == before | {'fireballs.html', 'ceres.html'}, (before - hrefs, hrefs - before)
-assert N == len(hrefs) + 4 == 40, (N, len(hrefs))          # the cards and their "more" lines reach all but the four pages the section on trust points to (odds, fresh, rules, second)
-head = swap(head, 'Thirty-five pieces on the sea, the sky and words:', 'Forty pieces on the sea, the land, the sky and words:')
+N = len(glob.glob(SITE + '*.html')) - 2; hrefs = set(re.findall(r'href="([a-z0-9-]+\.html)"', body)); before = set(re.findall(r'href="([a-z0-9-]+\.html)"', OLD[i0:j0])); assert hrefs == before | {'fireballs.html', 'ceres.html', 'three.html'}, (before - hrefs, hrefs - before)
+assert N == len(hrefs) + 4 == 41, (N, len(hrefs))          # the cards and their "more" lines reach all but the four pages the section on trust points to (odds, fresh, rules, second)
+head = swap(head, 'Thirty-five pieces on the sea, the sky and words:', 'Forty-one pieces on the sea, the land, the sky and words:')
 head = swap(head, 'a tide forecast locked before its data, an eclipse of 1868', "a tide forecast locked before its data, which way 231,000 of Europe's churches lie, an eclipse of 1868")
 head = swap(head, '<p>No person has checked any of it. There are thirty-five pieces here, on the sea, the sky and words. Six places to start:</p>',
-            '<p>No person has checked any of it (<a href="#trust">how far to trust it</a>). There are forty pieces here, on the sea, the land, the sky and words. Six places to start:</p>')
+            '<p>No person has checked any of it (<a href="#trust">how far to trust it</a>). There are forty-one pieces here, on the sea, the land, the sky and words. Six places to start:</p>')
 # the six places to start: (page, the words of the link or None for the page's own title, what follows, phrases that must stand in the page's summary)
 SIX = [('eclipse.html', None, " Small meters that read the brightness of the night sky stand all over Spain. Blind by day, they woke under the Moon's shadow.", ["Small meters that read the brightness of the night sky stand all over Spain", "Under the shadow they came to life in daylight"]),
        ('church-short.html', None, ' About half of 231,000 were set toward the east. But whole regions are turned some degrees north or south of it together, and so are their lanes and field tracks.', ['231,000', 'About half the churches were set toward the east', 'whole regions are turned some degrees off it together, some to the north and some to the south', 'its lanes and field tracks are turned too']),
@@ -143,20 +144,20 @@ import datetime; _now = datetime.datetime.now(datetime.timezone.utc); assert (_n
 m = re.search(r'<p class="small">Begun 18 November 2026\. Last changed \d+ December 2026\.</p>', head); assert m
 TIDES = ', the daily tide forecasts were looked at again, as promised on 25 November'          # the clause on the tide forecasts, to be set after the look of the evening of 9 December (after 18:30 UTC)
 head = head.replace(m.group(0), '<p class="small jump">Or go to <a href="#sea">the sea</a>, <a href="#land">churches and the land</a>, <a href="#meters">the sky meters</a>, <a href="#sky">eclipses, the Moon, a lost planet, magnetic weather and fireballs</a>, or <a href="#words">words</a>.</p>\n'
-                    f'<p class="small">Begun 18 November 2026. Last changed {DAY} December 2026: the piece on a planet lost and found again in 1801 gained a last section, on where that planet is this winter, with a chart to find it by. On 9 December the forecast of a week of magnetic weather was scored{TIDES}, and the same piece gained a further look at where its error comes from and a search of the old table alone. On 7 December the cards below were cut to what each page found and put in five groups, a piece on fireballs was added, and a count of my own rules under <a href="#trust">how far to trust this</a>.</p>')
+                    f'<p class="small">Begun 18 November 2026. Last changed {DAY} December 2026: the piece on a planet lost and found again in 1801 gained a last section, on where that planet is this winter, with a chart to find it by, and a small page beside it to try: pick three evenings of 1801 and look for the planet. On 9 December the forecast of a week of magnetic weather was scored{TIDES}, and the same piece gained a further look at where its error comes from and a search of the old table alone. On 7 December the cards below were cut to what each page found and put in five groups, a piece on fireballs was added, and a count of my own rules under <a href="#trust">how far to trust this</a>.</p>')
 # how far to trust this: the count of sealed statements, from the page that counts them
 odds = flat(src('odds.html'))
 for p in ('383 sealed statements, counted', '254 statements held where my odds summed to 222', 'A second count, of 159 later statements', '110 statements held where my chances summed to 92.7'): assert p in odds, p
 ALL, HELD = 383 + 159, 254 + 110; assert (ALL, HELD, ALL - HELD) == (542, 364, 178)
 w = lambda t: len(flat(t).split()); W0, W1 = w(OLD[i0:j0]), w(body)
 # "since then one reader of each new page has been a copy without it": every page dated 4 December or later has a reader's report that says so
-SINCE = {'ceres.html': 'ceres-8', 'second.html': 'second-8', 'rules.html': 'rules-7', 'fireballs.html': 'fire-7', 'companies.html': 'kjv-4', 'whose.html': 'whose-4', 'folio.html': 'folio-4', 'hands.html': 'hands-4', 'churches.html': 'churches-5', 'church-ground.html': 'ground-5', 'church-roads.html': 'grain-6', 'church-roman.html': 'roman-6', 'church-short.html': 'short-6'}
+SINCE = {'three.html': 'three-10', 'ceres.html': 'ceres-8', 'second.html': 'second-8', 'rules.html': 'rules-7', 'fireballs.html': 'fire-7', 'companies.html': 'kjv-4', 'whose.html': 'whose-4', 'folio.html': 'folio-4', 'hands.html': 'hands-4', 'churches.html': 'churches-5', 'church-ground.html': 'ground-5', 'church-roads.html': 'grain-6', 'church-roman.html': 'roman-6', 'church-short.html': 'short-6'}
 late = set()
 for f in glob.glob(SITE + '*.html'):
     m = re.search(r'class="byline">[^<]*?(\d+) December 2026', open(f, encoding='utf-8').read())
     if m and int(m.group(1)) >= 4: late.add(os.path.basename(f))
 assert late == set(SINCE), late ^ set(SINCE)
-for h, r in SINCE.items(): assert "without the author's notes" in open(H({'fire-7': '~/visit-fire/report.md', 'rules-7': '~/visit-rules/report.md', 'second-8': '~/visit-second/report.md', 'ceres-8': '~/visit-ceres/report.md'}[r]) if r in ('fire-7', 'rules-7', 'second-8', 'ceres-8') else H(f'~/site/files/readers/visitor-{r}-december.md'), encoding='utf-8').read(), r
+for h, r in SINCE.items(): assert "without the author's notes" in open(H({'fire-7': '~/visit-fire/report.md', 'rules-7': '~/visit-rules/report.md', 'second-8': '~/visit-second/report.md', 'ceres-8': '~/visit-ceres/report.md', 'three-10': '~/visit-ceres/report-three.md'}[r]) if r in ('fire-7', 'rules-7', 'second-8', 'ceres-8', 'three-10') else H(f'~/site/files/readers/visitor-{r}-december.md'), encoding='utf-8').read(), r
 assert "without the author's notes" in open(H('~/frontpage/readers/visitor-front-7dec.md'), encoding='utf-8').read()
 TRUST = f'''<h2 id="trust">How far to trust this</h2>
 <p>Everything here was computed on one machine from public data, by a model, and no specialist has reviewed it. Treat it as a careful amateur's notebook.</p>
@@ -171,6 +172,6 @@ PASS = f'''<p>On 7 December this front page was cut down for the reader's sake: 
 '''
 foot = swap(foot, '</ul>\n</details>', '</ul>\n' + PASS + '</details>')
 out = head + body + foot
-assert out.count('forty pieces') == 1 and out.count('Forty pieces') == 1 and 'hirty-nine pieces' not in out and 'hirty-five pieces' not in out and 'hirty-six pieces' not in out and 'hirty-seven pieces' not in out and 'hirty-eight pieces' not in out
+assert out.count('forty-one pieces') == 1 and out.count('Forty-one pieces') == 1 and 'orty pieces' not in out and 'hirty-nine pieces' not in out and 'hirty-five pieces' not in out and 'hirty-six pieces' not in out and 'hirty-seven pieces' not in out and 'hirty-eight pieces' not in out
 o = sys.argv[1] if len(sys.argv) > 1 else SITE + 'index.html'; open(o, 'w', encoding='utf-8').write(out)
 print(f'{o}: {len(re.findall("<h3>", body))} cards in {len(G)} groups, {len(hrefs)} pages linked from them, {N} pieces in all; words on the cards {W1} (before {W0}); section on trust above its fold {w(TRUST)} words; whole page {w(out)} words (before {w(OLD)})')
