@@ -25,6 +25,11 @@ $PY doc_marks.py $D/table-s1/table-s1.doc real-bees.json $D/paper-marks.again.js
 $PY paper_count.py real-bees.json paper-marks.json > $D/paper-count.again.out; cmp $D/paper-count.again.out paper-count.out
 nice -n 15 $PY paper_model.py paper-count.out > $D/paper-model.again.out; cmp $D/paper-model.again.out paper-model.out
 ($PY radar_look.py $D/video-s8-frames/last.png s8; $PY radar_look.py $D/video-s9-frames/last.png s9) > $D/radar-look.again.out; cmp $D/radar-look.again.out radar-look.out
+step "four trips as the radar saw them (added 10 December): the tracks taken off the four videos, the clock and the trips, made again, are the same"
+mkdir -p $D/radar-again
+for v in s8 s9 s10 s11; do nice -n 15 $PY radar_track.py $D/video-$v/video-$v.mp4 $v $D/radar-again/track-$v.json $D/radar-again/sheet-$v.png > $D/radar-again/track-$v.out; cmp $D/radar-again/track-$v.json $D/radar/track-$v.json; done
+$PY radar_clock.py radar-read-by-eye.tsv $D/radar-again $D/radar-again/clock.json > $D/radar-clock.again.out; cmp $D/radar-clock.again.out radar-clock.out
+$PY radar_trips.py $D/radar-again real-bees.json $D/radar-trips.again.json > $D/radar-trips.again.out; cmp $D/radar-trips.again.out radar-trips.out; cmp $D/radar-trips.again.json radar-trips.json
 step "the page's bee is the study's bee"
 $PY same_bee.py line; $PY same_bee.py pentagon; $PY same_bee.py page
 step 'the figures and the write-up'
@@ -34,7 +39,7 @@ step 'the page'
 step "the page's test"
 node page/shot-bee.js bee.html > page/shot-bee.out || true; tail -1 page/shot-bee.out; grep -q 'assertions, 0 failed' page/shot-bee.out
 step 'the test on broken copies of the page'
-nice -n 15 $PY page/broken-copies.py 4 > page/broken-copies.out || true; tail -1 page/broken-copies.out; grep -q 'faults and 2 controls' page/broken-copies.out; ! grep -q 'NOT CAUGHT\|DOES NOT PASS' page/broken-copies.out
+nice -n 15 $PY page/broken-copies.py 6 > page/broken-copies.out || true; tail -1 page/broken-copies.out; grep -q 'faults and 2 controls' page/broken-copies.out; ! grep -q 'NOT CAUGHT\|DOES NOT PASS' page/broken-copies.out
 step 'what goes to the commons'
 $PY publish-bee.py $1
 step FINISHED

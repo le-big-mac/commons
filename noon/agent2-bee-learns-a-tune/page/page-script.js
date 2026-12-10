@@ -23,6 +23,20 @@
     timers.push(setTimeout(() => { if (done) done(); else stop(); }, 1000 * at[at.length - 1] + 700));
   }
   function playAll(k) { if (k >= trips.length) { stop(); return; } playTrip(k, () => playAll(k + 1)); }
+  // ---- a trip as the radar saw it (real bee 3's trips 22 to 25): her own path in the field, each fix at its own time, RADAR_SPEED times as fast;
+  // the nest's bell at her first fix and her last, a flower's bell where the data has one (the rule is the study's, not the page's)
+  const radarOf = k => (who === 'real ' + DATA.radar.bee && DATA.radar.trips[k + 1]) || null;
+  const offerStop = () => { const a = $('all'), ts = $('trip-say'); a.textContent = 'Stop'; if (ts.getBoundingClientRect().bottom > window.innerHeight) ts.scrollIntoView({ block: 'end' }); };          // as playTrip does: the third button stops; the picture and its words come onto the screen
+  function playRadar(k) {
+    const r = radarOf(k); if (!r) return; stop(); show(k); const X = xy(), g = $('legs'), sp = BEE.RADAR_SPEED, q = p => (cx + sc * p[1]).toFixed(1) + ',' + (cy - sc * p[2]).toFixed(1);
+    if (!ctx) { const AC = window.AudioContext || window.webkitAudioContext; if (AC) ctx = new AC(); } if (ctx && ctx.state === 'suspended') ctx.resume();
+    g.setAttribute('class', 'dim'); const line = el('polyline', { id: 'track', class: 'track', points: q(r.points[0]), 'data-n': 1, 'data-bells': '' }); g.appendChild(line);
+    document.body.setAttribute('data-playing', '1'); document.body.setAttribute('data-rung', '0'); document.body.setAttribute('data-radar', k + 1); $('trip-say').textContent = BEE.sayRadar(k + 1, r); playing = true; offerStop();
+    const bellAt = (place, at, n) => { ring(place, at / sp + 0.05); timers.push(setTimeout(() => { const m = $('mark'); m.setAttribute('cx', X[place][0]); m.setAttribute('cy', X[place][1]); m.setAttribute('visibility', 'visible'); document.body.setAttribute('data-rung', n); line.setAttribute('data-bells', line.getAttribute('data-bells') + place); }, 1000 * at / sp + 50)); };
+    r.points.forEach((p, i) => { if (i) timers.push(setTimeout(() => { line.setAttribute('points', line.getAttribute('points') + ' ' + q(p)); line.setAttribute('data-n', i + 1); }, 1000 * p[0] / sp + 50)); });
+    bellAt(0, 0, 1); r.bells.forEach((b, i) => bellAt(b[1], b[0], i + 2)); bellAt(0, r.seconds, r.bells.length + 2);
+    timers.push(setTimeout(() => stop(), 1000 * r.seconds / sp + 700));
+  }
   // ---- the field: the nest and the five flowers; the chosen trip as lines from place to place
   const W = 350, H = 256, sc = 1.6, cx = W / 2, cy = 92;
   const xy = () => P.map(p => [cx + sc * p[0], cy - sc * p[1]]);
@@ -34,7 +48,7 @@
     svg.appendChild(el('circle', { id: 'mark', cx: 0, cy: 0, r: 15, class: 'mark', visibility: 'hidden' }));
   }
   function drawTrip(t) {
-    const g = $('legs'), X = xy(); while (g.firstChild) g.removeChild(g.firstChild); const n = t.route.length - 1;
+    const g = $('legs'), X = xy(); while (g.firstChild) g.removeChild(g.firstChild); g.removeAttribute('class'); const n = t.route.length - 1;
     for (let k = 0; k < n; k++) { const a = t.route[k], b = t.route[k + 1];
       if (a === b) { g.appendChild(el('circle', { cx: X[a][0] + 13, cy: X[a][1] - 13, r: 8, class: 'loop' })); continue; }
       g.appendChild(el('line', { x1: X[a][0], y1: X[a][1], x2: X[b][0], y2: X[b][1], class: 'leg' + (BEE.isShortest(t, S) ? ' best' : '') + (isModel() ? ' model' : ''), 'data-leg': a + '-' + b })); }
@@ -53,7 +67,7 @@
   function show(k) {
     cur = k; const t = trips[k]; drawTrip(t); $('trip-say').textContent = BEE.say(t, k + 1, trips.length, S, isModel()); const bar = document.querySelector('#strip rect.bar[data-k="' + k + '"]'), hb = +bar.getAttribute('height');
     $('here').setAttribute('x', 2 + k * (350 - 4) / Math.max(trips.length, 20)); $('here').setAttribute('y', +bar.getAttribute('y') - 3); $('here').setAttribute('height', hb + 5);
-    document.body.setAttribute('data-trip', k + 1); $('prev').disabled = k === 0; $('next').disabled = k === trips.length - 1;
+    document.body.setAttribute('data-trip', k + 1); document.body.removeAttribute('data-radar'); $('prev').disabled = k === 0; $('next').disabled = k === trips.length - 1; $('radar-line').hidden = !radarOf(k);
   }
   // ---- which bee
   function choose(w) {
@@ -67,7 +81,7 @@
   DATA.order.forEach(k => { const b = document.createElement('button'); b.type = 'button'; b.textContent = k; b.setAttribute('data-who', 'real ' + k); b.setAttribute('aria-label', 'Real bee ' + k); b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', () => choose('real ' + k)); $('bees').appendChild(b); });
   { const b = document.createElement('button'); b.type = 'button'; b.id = 'model'; b.textContent = 'a model bee (my rebuild)'; b.setAttribute('data-who', 'model'); b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', () => choose('model')); $('bees').appendChild(b); }
   $('first').addEventListener('click', () => { stop(); playTrip(0); }); $('last').addEventListener('click', () => { stop(); playTrip(trips.length - 1); });
-  $('all').addEventListener('click', () => { if (playing) stop(); else playAll(0); });
+  $('all').addEventListener('click', () => { if (playing) stop(); else playAll(0); }); $('radar').addEventListener('click', () => playRadar(cur));
   $('prev').addEventListener('click', () => { stop(); if (cur > 0) playTrip(cur - 1); }); $('next').addEventListener('click', () => { stop(); if (cur < trips.length - 1) playTrip(cur + 1); });
   field(); choose('real 3'); document.body.setAttribute('data-settled', '1');
 })();

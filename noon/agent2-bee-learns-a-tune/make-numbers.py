@@ -175,6 +175,28 @@ assert float(N['C_WORST']) <= 0.08 and N['C_LAST_5'] == '0.61' and int(N['PAGE_F
 # words that lean on figures
 assert N['M_FIRST'] == N['REAL_FIRST_EXACT_MEDIAN'] == '19' and N['REAL_FIRST_EXACT_HI'] == '28' and int(N['M_FOUND']) < 500 and float(N['R5_A']) < 0.3 and float(N['R5_B']) < 0.3 and N['R5_FIG'] == '0.61' and N['R8_FIG'] == '0.36'
 assert 30 <= int(N['M_BY_REAL_SLOWEST']) <= 33, 'about three model bees in ten by the slowest real bee\'s trip'
+# ---- added 10 December 2026 (section 13): four trips of bee 3 as the radar saw them (radar_trips.py); the page plays them
+RT = json.load(open(U + 'radar-trips.json', encoding='utf-8')); RTO = open(U + 'radar-trips.out', encoding='utf-8').read(); RF = dict(re.findall(r'(?m)^FIG (\S+) (.+)$', RTO)); RCO = open(U + 'radar-clock.out', encoding='utf-8').read(); RCF = dict(re.findall(r'(?m)^FIG (\S+) (.+)$', RCO))
+for k_, v_ in RF.items(): N['RT_' + k_.upper()] = v_
+for k_, v_ in RCF.items(): N['RC_' + k_.upper()] = v_
+rt = [l.split(' | ')[1:] for l in re.findall(r'(?m)^RT \| .+$', RTO)]; assert len(rt) == 4 and all(len(r) == 10 for r in rt); T['RT'] = '\n'.join('| %s | %s | %s | %s | %s | %s | %s | %s | %s | %s |' % tuple(r) for r in rt)
+_clock = lambda s_: ('%d min %d s' % divmod(int(round(float(s_))), 60)) if float(s_) >= 60 else '%d s' % round(float(s_))
+for t_ in ('22', '23', '24', '25'): N['RT%s_CLOCK' % t_] = _clock(RF['trip%s_seconds' % t_]); N['RT%s_PLAYED' % t_] = '%.0f' % (float(RF['trip%s_seconds' % t_]) / 15)
+N['RADAR_SPEED'] = re.search(r'const RADAR_SPEED = (\d+);', open(U + 'page/core.js', encoding='utf-8').read()).group(1); assert N['RADAR_SPEED'] == '15'
+N['RT_SECONDS_LO'], N['RT_SECONDS_HI'] = _clock(min(float(RF['trip%d_seconds' % t_]) for t_ in (22, 23, 24, 25))), _clock(max(float(RF['trip%d_seconds' % t_]) for t_ in (22, 23, 24, 25)))
+N['RT_MOVING_LO'], N['RT_MOVING_HI'] = str(min(int(RF['trip%d_moving' % t_]) for t_ in (22, 23, 24, 25))), str(max(int(RF['trip%d_moving' % t_]) for t_ in (22, 23, 24, 25)))
+N['RT_STARTS_LO'], N['RT_STARTS_HI'] = str(min(int(RF['trip%d_starts' % t_]) for t_ in (22, 23, 24, 25))), str(max(int(RF['trip%d_starts' % t_]) for t_ in (22, 23, 24, 25))); N['RT_ENDS_LO'], N['RT_ENDS_HI'] = str(min(int(RF['trip%d_ends' % t_]) for t_ in (22, 23, 24, 25))), str(max(int(RF['trip%d_ends' % t_]) for t_ in (22, 23, 24, 25)))
+N['RT_LENGTH_LO'], N['RT_LENGTH_HI'] = str(min(int(RF['trip%d_length' % t_]) for t_ in (22, 23, 24, 25))), str(max(int(RF['trip%d_length' % t_]) for t_ in (22, 23, 24, 25)))
+N['RC_TURN_LO'], N['RC_TURN_HI'] = min(RCF['s%d_turn' % v_] for v_ in (8, 9, 10, 11)), max(RCF['s%d_turn' % v_] for v_ in (8, 9, 10, 11)); N['RC_CLOCK_OFF_HI'] = max(RCF['s%d_clock_off' % v_] for v_ in (8, 9, 10, 11))
+# words that lean on these: every trip's bells are the cameras' list at 6 and at 8 m, three of four at 10 m; trip 22 rings no flower 5; the reader of the numbers made no mistake against the eye and no number falls;
+# the trips are bee 3's last four in the pentagon and each is marked as tracked by radar in the paper's list; "most of a trip is sitting": on the move for less than a third of each
+assert all(RF['trip%d_bells' % t_] == RF['trip%d_cameras' % t_] == [x['seq'] for x in J['bees']['3'] if x['bout'] == t_][0] for t_ in (22, 23, 24, 25)) and RF['trip22_bells'] == '4321' and (RF['trips_whose_bells_are_the_cameras_at_6_m'], RF['trips_whose_bells_are_the_cameras_at_8_m'], RF['trips_whose_bells_are_the_cameras_at_10_m']) == ('4', '4', '3')
+assert RCF['clock_digits_read_otherwise'] == '0' and all(RCF['s%d_falls' % v_] == '0' for v_ in (8, 9, 10, 11)) and float(N['RC_CLOCK_OFF_HI']) <= 1.0 and N['BEE3_BOUTS'] == '25' and RT['bee'] == '3' and sorted(RT['trips']) == ['22', '23', '24', '25']
+assert 2 * int(RF['trip25_near']) > int(RF['trip25_seconds']), 'most of trip 25 within 8 m of a flower'
+assert all(3 * int(RF['trip%d_moving' % t_]) < int(RF['trip%d_seconds' % t_]) for t_ in (22, 23, 24, 25)) and int(RF['cover_lo']) >= 95 and float(RF['rings_worst_fit_m']) <= 2.0 and all(float(RF['trip%d_ends' % t_]) <= 20 for t_ in (22, 23, 24, 25))
+assert [t_ for t_ in (22, 23, 24, 25) if int(RF['trip%d_fixes_after_its_end' % t_]) > 0] == [23] and int(RF['trip22_ends']) > 15 and all(int(RF['trip%d_ends' % t_]) <= 15 for t_ in (23, 24, 25))
+QR = re.sub(r'\s+', ' ', open(DD + 'paper-2012.txt', encoding='utf-8').read())
+for q_ in ('Video S8. Individual 3 on foraging bout 22.', 'Video S9. Individual 3 on foraging bout 23.', 'Video S10. Individual 3 on foraging bout 24.', 'Video S11. Individual 3 on foraging bout 25.', 'Overall, the bees travelled 458.10±29.14 m ( n = 5 bees)'): assert q_ in QR, q_
 json.dump({'N': N, 'T': T}, open(U + 'numbers.json', 'w', encoding='utf-8'), indent=1, sort_keys=True)
-open(U + 'page/data.js', 'w', encoding='utf-8').write('const DATA = ' + json.dumps({'real': real, 'order': sorted(real)}, ensure_ascii=False) + ';\n')
+open(U + 'page/data.js', 'w', encoding='utf-8').write('const DATA = ' + json.dumps({'real': real, 'order': sorted(real), 'radar': {'bee': RT['bee'], 'trips': {k_: {'seconds': v_['seconds'], 'points': v_['points'], 'bells': v_['bells']} for k_, v_ in RT['trips'].items()}}}, ensure_ascii=False) + ';\n')
 print('numbers.json: %d figures, %d tables; page/data.js: %d real bees, %d trips' % (len(N), len(T), len(real), sum(len(v) for v in real.values())))

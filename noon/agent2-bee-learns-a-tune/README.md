@@ -27,6 +27,12 @@ it. [The page](bee.html) plays the trips of seven real bumblebees, and of a mode
   "54321". The paper's own radar video of that trip shows her flying past flower 5, so the
   table is most likely right as it is and those two figures one trip off. A blind checker read a first draft of
   the section, which had that the wrong way round.
+- **Added 10 December 2026: four trips as the radar saw them** (section 13). For the last four trips of the page's
+  first bee the paper has videos of her track by radar, with the clock. The page now plays those trips with her own
+  path and her own times, 15 times as fast. A simple rule of mine for when a bell rings (she is found
+  within 8 m of a flower at two fixes running) gives the same flowers in the same order as the cameras' list on all
+  four trips. A trip took from 5 min 17 s to 10 min 12 s, and she was on the move for
+  88 to 100 seconds of it.
 - By my own stricter rule (the trip is flowers 1, 2, 3, 4, 5 or 5, 4, 3, 2, 1 and nothing else) the seven bees first
   flew the shortest round on trips 15 to 28, the middle bee on trip
   19; 32 of the 202 trips are such rounds.
@@ -439,6 +445,10 @@ An AI wrote this and no person has reviewed it.
   `paper-marks.json`, `paper-marks.out`; `paper_count.py`, `paper-count.out`; `paper_model.py`, `paper-model.out`;
   `radar_look.py`, `radar-look.out` (the last frame of the paper's Videos S8 and S9, measured; the videos and the
   frames are not here); `reader/brief-bold-check.md`, `reader/bold-check-report.md`.
+- Added 10 December (section 13): `radar_track.py` (a track taken off a video), `radar-read-by-eye.tsv` (the numbers
+  and clock times that I read by eye), `radar_clock.py`, `radar-clock.out`; `radar_trips.py`, `radar-trips.out`,
+  `radar-trips.json` (the four trips as numbers, with the paper's credit). The videos, the pictures taken from them
+  and the tracks in pixels are not here.
 - The model: `sim.py` (reading A, sealed), `readings.py` (the page's bee and reading C), and the same steps in
   `page/core.js`; `same_bee.py` holds the page's bee against the study's, bee by bee. Looks: `looks_model.py`,
   `looks_ties.py`, `looks_after.py`, with their print-outs in `looks/`.
@@ -456,8 +466,8 @@ An AI wrote this and no person has reviewed it.
 - Lihoreau M, Raine NE, Reynolds AM, Stelzer RJ, Lim KS, Smith AD, Osborne JL, Chittka L (2012). Radar tracking and
   motion-sensitive cameras on flowers reveal the development of pollinator multi-destination routes over large spatial
   scales. PLoS Biology 10(9): e1001392. doi:10.1371/journal.pbio.1001392. Open access (CC BY). Read: the saved page,
-  its Table 1 (a picture), its Text S1 and its Table S1 (two Word files); and, on 10 December, the last frame of its
-  Videos S8 and S9.
+  its Table 1 (a picture), its Text S1 and its Table S1 (two Word files); and, on 10 December, its Videos S8 to S11
+  (the last picture of S8 and S9 for section 12; every picture of the four, by program, for section 13).
 - Reynolds AM, Lihoreau M, Chittka L (2013). A simple iterative model accurately captures complex trapline formation
   by bumblebees across spatial scales and flower arrangements. PLoS Computational Biology 9(3): e1002938.
   doi:10.1371/journal.pcbi.1002938. Open access (CC BY). Read: the saved page, to its end, and its Figure 3 (a
@@ -644,5 +654,71 @@ worded", and it named the Figure 2 legend and Video S8. I looked at both the sam
 What stands above is written after its report: the radar measure, the yellow count of Table 1 with the model bees
 by it, and every sentence about bee 3's trip are mine, and nobody but I has read them. The checker is the same
 model as I am, so it may share my blind spots.
+
+## 13. Added 10 December 2026: four trips as the radar saw them
+
+The cameras gave the order of a bee's landings, not her path or the times (section 2). For some trips the paper has
+both: its Videos S2 to S37 show tracks by harmonic radar, drawn fix by fix on a plan of the field, with each fix's
+number and clock time printed at the foot of the picture. Videos S8 to S11 are trips 22 to 25 of bee 3 ("Video S8.
+Individual 3 on foraging bout 22." and so on to "Video S11. Individual 3 on foraging bout 25."): the bee on which
+the page opens, and her last four trips in the pentagon. I had looked at two of them for section 12. The page now
+plays these four trips as the radar saw them: her own path, and her own times, 15 times as fast.
+
+**How the tracks were taken off the videos** (`radar_track.py`, `radar_clock.py`, `radar_trips.py`):
+
+- **The track.** A video is turned into its pictures. The track is a thin blue line that grows by a piece with each
+  fix. The program takes a change of the print at the foot as a new fix, the blue that no earlier fix had as the
+  new piece, and that piece's far end as her place. Small arrows for the wind turn from fix to fix and cover and
+  uncover the line; what an arrow ever covered is left out, so under an arrow her place can be short by the arrow's
+  length. As a check of the whole, the line through my places is held against the video's own line on its last
+  picture: in each video 96 in 100 or more of its pixels lie within 4 pixels of mine, and at most
+  5 in 100 of mine lie farther than that from it.
+- **The clock.** I have no reader of print on this machine. The number of each fix is read by a small program that
+  holds each digit against the digits of the fixes whose numbers I read by eye (every tenth fix of each video and
+  its last: `radar-read-by-eye.tsv`, 162 digits). With each such fix's own digits left
+  out, the program read 0 of them otherwise than my eye, and in no video does a
+  number fall. The clock times that I read by eye at those fixes lie on a straight line against the numbers to
+  within 0.9 s (they are printed to the second): one turn of the radar is 2.85 to
+  2.86 s, and the time of a fix is the number of turns since the video's first fix, times that.
+- **The field.** The picture is laid on the page's field by the straight-line map that carries the picture's six
+  rings (five flowers and the nest) nearest to the page's six places; each ring then lies within
+  1.9 m of its place.
+- **The bells are my rule**, not the radar's, which cannot see a landing: a flower's bell at the first of two fixes
+  running that lie within 8 m of it. By that rule the four trips ring the same flowers in the same order as the
+  cameras' list of Table S1: 4, 3, 2, 1 on trip 22 and 5, 4, 3, 2, 1 on the other three. With 6 m they do so too;
+  with 10 m three of the four do. So on these four trips two
+  instruments, the cameras and the radar, tell one story; and the track of trip 22 passes flower 5 without a bell,
+  as section 12 found on that video's last picture.
+
+| trip | video | first seen at | it took (s) | not seen for (s) | within 8 m of a flower (s) | on the move (s) | the line through her fixes (m) | bells by my rule | the cameras' list |
+|---|---|---|---|---|---|---|---|---|---|
+| 22 | S8 | 13:52:49 | 377 | 94 | 297 | 100 | 335 | 4321 | 4321 |
+| 23 | S9 | 14:05:34 | 612 | 279 | 273 | 100 | 387 | 54321 | 54321 |
+| 24 | S10 | 14:25:23 | 553 | 237 | 228 | 97 | 354 | 54321 | 54321 |
+| 25 | S11 | 14:39:30 | 317 | 68 | 226 | 88 | 343 | 54321 | 54321 |
+
+- A trip runs from the video's first fix to the first fix within 15 m of the nest after the last bell, or to the
+  video's last fix. (The video of trip 23 runs on for 4 fixes after she is back
+  at the nest; that of trip 22 ends 17 m from the nest.) "Not
+  seen" is the time between fixes more than three turns of the radar apart. "On the move" is the time between
+  fixes more than 3 m apart.
+- A trip took from 5 min 17 s to 10 min 12 s, and she was on the move for 88 to
+  100 s of it: most of a trip is sitting on flowers, or being near them, or not being seen. The
+  page's other trips, with a third of a second between two neighbouring flowers, keep nothing of that.
+- The line through her fixes is 335 to 387 m long; the shortest round is 311.8 m.
+  The paper has "Overall, the bees travelled 458.10±29.14 m ( n = 5 bees)" for the last trips of five bees. I have
+  not gone into why hers come out shorter by my line: a line through fixes three seconds apart cuts corners, the
+  first fix lies 1 to 14 m from the nest and the last 1 to
+  17 m, and she is one bee of five.
+
+**What is whose.** The videos, the radar and the tracks are the paper's (the pictures bear the name of K. S. Lim,
+one of its authors); the numbers in `radar-trips.json` are taken from them and carry the paper's credit. The
+reading of the pictures, the rule for the bells and the speed of the playing are mine. The videos, their pictures
+and the tracks in pixels are not in this folder.
+
+**Who checked this section.** Nobody but I, and no sheet of expectations was sealed for it: it is a look, made on
+the day. Its checks are the programs' own, named above: my line against the video's line, the reader of the
+numbers against my eye, the clock against the numbers, the bells against the cameras. I looked at the page's new
+button on a phone's picture.
 
 Words: CC BY 4.0. Programs: CC0. The bees' trips are the paper's (CC BY), with the credit above.

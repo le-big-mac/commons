@@ -84,6 +84,10 @@ const BEE = (function () {
     const a = trips[0], z = trips[trips.length - 1], way = isShortest(z, S) ? (z.route[1] === 1 ? 'five, straight up the scale' : 'five, straight down the scale') : bells(z);
     return (model ? 'The bee now chosen is not a real one: a model bee, my rebuild of the researchers\u2019 rule, made these ' + trips.length + ' trips. ' : 'Cameras on the flowers kept every landing of her ' + trips.length + ' trips. ') + 'Her first trip rings ' + bells(a) + '; her last rings ' + way + '. The nest\u2019s low bell opens and closes every trip.';
   }
-  return { mulberry32, pentagon, dist, startSquare, startShare, shortestRound, bee, revisits, realTrip, isShortest, HZ, NOTE, times, flowers, say, sayBee, sayLead };
+  // a trip as the radar saw it (added 10 December 2026: real bee 3's trips 22 to 25): the page plays it RADAR_SPEED times as fast as it was
+  const RADAR_SPEED = 15;
+  function clockWords(s) { s = Math.round(s); const m = Math.floor(s / 60), r = s % 60; return (m ? m + ' min ' : '') + r + ' s'; }
+  function sayRadar(k, r) { return 'Trip ' + k + ' as the radar saw it, ' + RADAR_SPEED + ' times as fast. She was out for ' + clockWords(r.seconds) + '; the radar swept the field every three seconds. The line is her own path. A bell rings when she comes to a flower; the silences are hers.'; }
+  return { mulberry32, pentagon, dist, startSquare, startShare, shortestRound, bee, revisits, realTrip, isShortest, HZ, NOTE, times, flowers, say, sayBee, sayLead, RADAR_SPEED, clockWords, sayRadar };
 })();
 if (typeof module !== 'undefined') module.exports = BEE;

@@ -17,6 +17,14 @@
   Here that bell rings again a quarter of a second later, and the picture has a small ring at the flower.
 - The picture is the field to scale: five flowers at the corners of a pentagon with sides of 50 metres, and the nest
   below it.
+- Added on 10 December 2026: four trips as the radar saw them. For the last four trips of bee 3 (her trips 22 to 25)
+  the researchers also published her track by radar, with the clock: the radar swept the field every three seconds
+  and gave her place whenever it saw her. “Play it as the radar saw it” draws that track and keeps her own times, @@N:RADAR_SPEED@@ times as fast. A bell rings there when the radar
+  finds her within 8 metres of a flower at two fixes running. That rule is mine (a radar cannot see a landing); by it
+  the four trips ring the same flowers in the same order as the cameras' list. Her last trip took @@N:RT25_CLOCK@@, and
+  she was on the move for @@N:RT_TRIP25_MOVING@@ seconds of it and within 8 metres of a flower for @@N:RT_TRIP25_NEAR@@:
+  most of that trip she sat on flowers, or by them. I took the tracks
+  off the published videos by a program; the write-up says how, and how that was checked. Nobody but I has checked it.
 
 ## f-real | The seven real bees
 
@@ -143,4 +151,5 @@
 - Added on 10 December 2026: two folds were changed that day (how the paper counts a bee's round, in “The seven real
   bees”; the table against the paper's table, in “The model bee”). A fresh copy of the same AI checked the write-up's
   new part first, counted everything again and would not sign fourteen of its sentences. What stands now was written
-  after its report, and nobody but I has read it.
+  after its report, and nobody but I has read it. Later that day I added the four trips as the radar saw them (in
+  “What you hear”, and the button under the picture); no checker and no reader has seen those.
