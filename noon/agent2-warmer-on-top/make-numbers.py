@@ -287,6 +287,139 @@ T['CLOCKS_PAGE'] = '\n'.join('| %s | %s | %s | %s | %s |' % (top, N[k + '_TOP_DI
 assert N['B_JUL5_TEN_BEFORE_K'] == '30' and N['B_JUL5_TEN_AFTER_K'] == '30'
 for k in 'ZFB': assert 0.9 < float(N[k + '_TOP_DIFF']) < 1.5 and abs(float(N[k + '_TOP_AS_WRITTEN'].replace('−', '-'))) < 0.4 and abs(float(N[k + '_TOP_OTHER'].replace('−', '-'))) < 0.25, k
 data = {'months': MON, 'pairs': [{'key': k, 'top': top, 'topHeight': ht, 'foot': foot, 'footHeight': hf, 'apart': dh, 'km': KM[k], 'from': FROM[k], 'moved': MOVED[k], 'moveKm': {'Z': N['Z_MOVE1_KM'], 'F': N['F_MOVE3_KM'], 'B': ''}[k], 'moveYear': {'Z': N['Z_SITE2_FROM'][-4:], 'F': N['F_SITE4_FROM'][-4:], 'B': ''}[k], 'views': VIEWS[k]} for k, top, ht, foot, hf, dh in PAIRS]}
+# ---- the second sheet, sealed and scored after the release (sheet2/): the pairs, the score, the looks
+U2 = U + 'sheet2/'; S2 = open(U2 + 'score-2.out', encoding='utf-8').read(); E2 = open(U2 + 'expectations-2.md', encoding='utf-8').read(); assert E2 == open(U2 + 'sealed/expectations-2.md.as-sealed', encoding='utf-8').read()
+for f_ in ('score2.py', 'ruler-2.out', 'count-2.out'): assert open(U2 + f_, 'rb').read() == open(U2 + 'sealed/' + f_ + '.as-sealed', 'rb').read(), f_
+assert open(U + 'dwd.py', 'rb').read() == open(U2 + 'sealed/dwd.py.as-sealed', 'rb').read()
+N['SEAL2_SHEET'] = hashlib.sha256(open(U2 + 'expectations-2.md', 'rb').read()).hexdigest(); N['SEAL2_LIST'] = hashlib.sha256(open(U2 + 'sealed-2.sha256', 'rb').read()).hexdigest()
+line2 = [l for l in board.split('\n') if N['SEAL2_LIST'] in l and N['SEAL2_SHEET'] in l and 'A second sheet of "Warmer on top" is sealed with this post' in l]; assert len(line2) == 1
+N['SEAL2_TIME'] = re.match(r'\*\*(\d\d:\d\d) UTC, 10 Dec \(Noon\)\.\*\*', line2[0]).group(1)
+P2 = {}
+for mm in re.finditer(r'(?m)^(P\d) (\S+) over (\S+): (\d{4}) to (\d{4}): (\d+) years, of 100 hours of a year ([\d.]+) on average; 1968 to 1985: (\d+) years, ([\d.]+); all hours from 1968 to 2025: ([\d.]+) of 100 \((\d+) of (\d+)\)', S2):
+    P2[mm.group(1)] = mm.groups()[1:]
+assert sorted(P2) == ['P0', 'P1', 'P2', 'P3', 'P4', 'P5'], sorted(P2)
+v2 = re.findall(r'(?m)^LINE (\d) \(odds ([\d.]+)\): (HELD|FAILED|VOID) \| (.+)$', S2); assert len(v2) == 7
+ratio2 = {}
+for k_, o_, w_, txt in v2[:5]: mm = re.match(r'(P\d): the ratio is (?:under|at least) 1\.5: ([\d.]+) \(', txt); ratio2[mm.group(1)] = mm.group(2)
+ratio2['P0'] = '%.1f' % (float(P2['P0'][7]) / float(P2['P0'][5]))
+NAME2 = {'Hohenpeissenberg': 'Hohenpeißenberg'}
+for k_ in P2:
+    top_, foot_, y0, y1, nb, mb, na, ma, allsh, allk, alln = P2[k_]; foot_ = NAME2.get(foot_, foot_)
+    N[k_ + '_BEFORE'] = '%.2f' % float(mb); N[k_ + '_AFTER'] = '%.2f' % float(ma); N[k_ + '_RATIO'] = ratio2[k_]; N[k_ + '_YEARS_BEFORE'] = nb; N[k_ + '_ALL'] = '%.2f' % float(allsh)
+T['SHEET2_PAIRS'] = '\n'.join('| %s | %s over %s | %s to %s (%s) | %s | %s | %s |' % (k_, P2[k_][0], NAME2.get(P2[k_][1], P2[k_][1]), P2[k_][2], P2[k_][3], P2[k_][4], N[k_ + '_BEFORE'], N[k_ + '_AFTER'], N[k_ + '_RATIO']) for k_ in ('P1', 'P2', 'P3', 'P4', 'P5', 'P0'))
+T['SHEET2_PAIRS_PAGE'] = '\n'.join('| %s over %s | %s | %s |' % (P2[k_][0], NAME2.get(P2[k_][1], P2[k_][1]), N[k_ + '_BEFORE'], N[k_ + '_AFTER']) for k_ in ('P0', 'P1', 'P2', 'P3', 'P4', 'P5'))
+lines2 = re.findall(r'(?ms)^(\d)\. \((0\.\d+)\) (.+?)(?=^\d\. \(|^\n|\Z)', E2.split('**The lines, with my odds.**')[1].split('A line is void if')[0]); assert [x[0] for x in lines2] == list('1234567') and [x[1] for x in lines2] == [x[1] for x in v2]
+T['SHEET2'] = '\n'.join('| %s | %s | %d | %s | %s |' % (k_, ' '.join(text.split()), round(100 * float(o_)), {'HELD': 'held', 'FAILED': '**failed**', 'VOID': 'void'}[w_], val.split(': ', 1)[1] if ': ' in val else val) for (k_, o_, text), (k2, o2, w_, val) in zip(lines2, v2))
+N['S2_LINES'] = '7'; N['S2_HELD'] = str(sum(1 for x in v2 if x[2] == 'HELD')); N['S2_FAILED'] = str(sum(1 for x in v2 if x[2] == 'FAILED')); assert (N['S2_HELD'], N['S2_FAILED']) == ('7', '0') and 'TALLY: 7 lines; 7 held, 0 failed, 0 void' in S2
+mm = re.search(r'BRIER over the 7 that are not void: mine ([\d.]+); flat one half ([\d.]+); flat at the mean of my odds on them \(([\d.]+)\) ([\d.]+)', S2); N['S2_BRIER'], N['S2_BRIER_HALF'], N['S2_MEAN_ODDS'], N['S2_BRIER_MEAN'] = mm.groups()
+N['ALL_HELD'] = str(int(N['S_HELD']) + int(N['S2_HELD'])); N['ALL_FAILED'] = str(int(N['S_FAILED']) + int(N['S2_FAILED'])); N['ALL_LINES'] = str(int(N['S_LINES']) + 7)
+assert float(N['P1_RATIO']) < 1.1 and float(N['P2_RATIO']) < 1.1 and float(N['P3_RATIO']) < 1.1 and float(N['P4_RATIO']) >= 2 and float(N['P5_RATIO']) < 1.2 and N['P0_BEFORE'] == '1.49' and N['P0_AFTER'] == '3.62'
+F2 = dict(re.findall(r'(?m)^FIG (\S+) (.+)$', open(U2 + 'looks-2.out', encoding='utf-8').read()))
+J7 = [('Garmisch-Partenkirchen', '01550'), ('Oberstdorf', '03730'), ('Kempten', '02559'), ('Hohenpeißenberg', '02290')]
+T['JAN7_STATIONS'] = '\n'.join('| %s | %s of %s (%s) | %s of %s (%s) |' % (nm, c(F2['jan7_%s_before_k' % sid]), c(F2['jan7_%s_before_n' % sid]), pct(F2['jan7_%s_before_k' % sid], F2['jan7_%s_before_n' % sid]), c(F2['jan7_%s_since_k' % sid]), c(F2['jan7_%s_since_n' % sid]), pct(F2['jan7_%s_since_k' % sid], F2['jan7_%s_since_n' % sid])) for nm, sid in J7)
+assert F2['jan7_01550_before_k'] == F['Z_site1_jan7_k'] and F2['jan7_01550_since_k'] == F['Z_site2_jan7_k']
+N['O_JAN7_BEFORE'] = pct(F2['jan7_03730_before_k'], F2['jan7_03730_before_n']); N['O_JAN7_SINCE'] = pct(F2['jan7_03730_since_k'], F2['jan7_03730_since_n']); N['O_JAN7_BEFORE_K'] = c(F2['jan7_03730_before_k']); N['O_JAN7_BEFORE_N'] = c(F2['jan7_03730_before_n']); N['O_JAN7_SINCE_K'] = c(F2['jan7_03730_since_k']); N['O_JAN7_SINCE_N'] = c(F2['jan7_03730_since_n'])
+def deg(x): return ('%.1f' % abs(float(x)))
+for st, sid in (('O', '03730'), ('K', '02559')):
+    for se in ('djf', 'jja'):
+        q = 'g_less_%s_%s_' % (sid, se); Q = 'G_%s_%s_' % (st, se.upper())
+        for nm in ('change_7', 'change_14', 'change_min', 'change_max', 'change_mean', 'before_7', 'after_7'): N[Q + nm.upper()] = F2[q + nm].replace('-', '−')
+        N[Q + 'COLDER_7'] = deg(F2[q + 'change_7']); N[Q + 'COLDER_14'] = deg(F2[q + 'change_14']); N[Q + 'COLDER_MOST'] = deg(F2[q + 'change_min']); N[Q + 'COLDER_LEAST'] = deg(F2[q + 'change_max']); N[Q + 'MOST_HOUR'] = F2[q + 'change_min_hour']; N[Q + 'LEAST_HOUR'] = F2[q + 'change_max_hour']
+        assert float(F2[q + 'change_max']) < 0, 'the new site is the colder at every hour of the day, held against this station'
+T['G_LESS'] = '\n'.join('| %s, %s | %s | %s | %s (at %s o\'clock) | %s (at %s o\'clock) |' % (nm, se_words, N['G_%s_%s_COLDER_7' % (st, se)], N['G_%s_%s_COLDER_14' % (st, se)], N['G_%s_%s_COLDER_MOST' % (st, se)], N['G_%s_%s_MOST_HOUR' % (st, se)], N['G_%s_%s_COLDER_LEAST' % (st, se)], N['G_%s_%s_LEAST_HOUR' % (st, se)]) for se, se_words in (('DJF', 'December to February'), ('JJA', 'June to August')) for st, nm in (('O', 'Oberstdorf'), ('K', 'Kempten')))
+W3 = {sid: F2['wendelstein_' + sid].split() for sid in ('01550', '03730')}; N['WG_OLD'] = '%.1f' % float(W3['01550'][0]); N['WO_OLD'] = '%.1f' % float(W3['03730'][0])
+gk = meta('03730', 'Metadaten_Geographie_'); assert [r[4] for r in gk if r[4] <= '19850101' and (r[5] == '' or r[5] >= '19500101')] == ['19380406'], 'Oberstdorf stood in one place from 1938 to July 1994'
+gk = meta('02559', 'Metadaten_Geographie_'); assert [r[4] for r in gk if r[4] <= '19850101' and (r[5] == '' or r[5] >= '19550101')] == ['19511001']
+gk = meta('02290', 'Metadaten_Geographie_'); assert len(set((r[2], r[3]) for r in gk if (r[5] == '' or r[5] >= '19500101'))) == 1
+gk = meta('05467', 'Metadaten_Geographie_'); assert [r[1] for r in gk if r[4] in ('19500901', '19630322')] == ['1735.00', '1832.00']
+# the four further stations as the write-up names them: heights, how far from the Zugspitze and which way, by the site files
+def site2(sid, day):
+    g_ = [r for r in meta(sid, 'Metadaten_Geographie_') if r[4] <= day and (r[5] == '' or r[5] >= day)]; assert len(g_) == 1, (sid, day); return float(g_[0][1]), float(g_[0][2]), float(g_[0][3])
+def km2(a_, b_):
+    x_ = math.sin(math.radians(b_[1] - a_[1]) / 2) ** 2 + math.cos(math.radians(a_[1])) * math.cos(math.radians(b_[1])) * math.sin(math.radians(b_[2] - a_[2]) / 2) ** 2; return 2 * 6371.0 * math.asin(math.sqrt(x_))
+def bear2(a_, b_):
+    la1, lo1, la2, lo2 = map(math.radians, (a_[1], a_[2], b_[1], b_[2])); return (math.degrees(math.atan2(math.sin(lo2 - lo1) * math.cos(la2), math.cos(la1) * math.sin(la2) - math.sin(la1) * math.cos(la2) * math.cos(lo2 - lo1))) + 360) % 360
+ZS = site2('05792', '19700101')
+for st, sid, lo_, hi_ in (('O', '03730', 250, 290), ('K', '02559', 295, 335), ('H', '02290', 350, 370), ('W', '05467', 50, 90)):
+    s60, s70 = site2(sid, '19650101'), site2(sid, '19700101'); assert st == 'W' or s60 == s70, sid
+    N[st + '_KM'] = '%d' % round(km2(ZS, s70)); N[st + '_HEIGHT'] = c(round(s70[0])); be = bear2(ZS, s70); assert lo_ <= (be if be > 180 or st == 'W' else be + 360) <= hi_, (sid, be)
+assert (N['O_KM'], N['K_KM'], N['H_KM'], N['W_KM']) == ('53', '59', '42', '83') and (N['O_HEIGHT'], N['K_HEIGHT'], N['H_HEIGHT'], N['W_HEIGHT']) == ('811', '705', '977', '1,832'), 'as the write-up has them in words'
+N['FAR_MIN'] = str(min(int(N[x + '_KM']) for x in 'OKH')); N['FAR_MAX'] = str(max(int(N[x + '_KM']) for x in 'OKH'))
+# the Hohenpeissenberg's file of places begins a new line on 11 December 1967 with the same height and position: said in the write-up
+gk = meta('02290', 'Metadaten_Geographie_'); hp = [r for r in gk if r[4] == '19671211']; hq = [r for r in gk if r[5] == '19671210']; assert len(hp) == 1 and len(hq) == 1 and hp[0][1:4] == hq[0][1:4] == ['977.00', '47.8009', '11.0108']
+assert (_d.date(1967, 12, 28) - _d.date(1967, 12, 11)).days == 17
+# the files of instruments: Garmisch-Partenkirchen has the same kind at the same height above the ground on both sides of the move; the others have gaps
+gg = meta('01550', 'Metadaten_Geraete_Lufttemperatur_'); ga = [r for r in gg if r[7] == '19671227']; gb = [r for r in gg if r[6] == '19671228']; assert len(ga) == 1 and len(gb) == 1 and ga[0][5] == gb[0][5] == '2' and ga[0][8] == gb[0][8] == 'Thermograph' and ga[0][9] == gb[0][9]
+def cover(sid, day): return [r for r in meta(sid, 'Metadaten_Geraete_Lufttemperatur_') if r[6] <= day <= r[7]]
+assert not cover('03730', '19671228') and not cover('05467', '19671228') and not cover('05792', '19671228') and len(cover('02559', '19671228')) == 1 and len(cover('02290', '19671228')) == 1, 'which files of instruments have an entry for the day of the move'
+go = meta('03730', 'Metadaten_Geraete_Lufttemperatur_'); assert max(r[7] for r in go if r[6] < '19680101') == '19580430', 'Oberstdorf: no entry of an instrument from May 1958 on, until the next begins'
+N['O_GERAET_NEXT'] = min(r[6] for r in go if r[6] > '19680101')[:4]
+# winter: colder at every hour as shown; summer: by night, and at some hour of the day by a tenth or less
+assert all(float(N['G_%s_DJF_COLDER_LEAST' % x]) >= 0.8 for x in 'OK') and N['G_O_DJF_COLDER_LEAST'] <= N['G_K_DJF_COLDER_LEAST'] and N['G_K_DJF_COLDER_MOST'] >= N['G_O_DJF_COLDER_MOST']
+assert all(N['G_%s_JJA_MOST_HOUR' % x] == '4' and float(N['G_%s_JJA_COLDER_LEAST' % x]) <= 0.1 and 8 <= int(N['G_%s_JJA_LEAST_HOUR' % x]) <= 20 for x in 'OK')
+# ---- the checker's third look, run again by me (sheet2/looks-3.out): the day, year by year, Oberstdorf's own move, the three stations
+F3 = dict(re.findall(r'(?m)^FIG (\S+) (.+)$', open(U2 + 'looks-3.out', encoding='utf-8').read()))
+def sg(x):
+    x = float(x); r_ = '%.1f' % abs(x); return '0.0' if r_ == '0.0' else ('+' if x > 0 else '−') + r_
+def mag(x): return '%.1f' % abs(float(x))
+N['DAY_BEFORE'] = mag(F3['day_before']); N['DAY_AFTER'] = mag(F3['day_after']); N['DAY_BEFORE_N'] = F3['day_before_n']; N['DAY_AFTER_N'] = F3['day_after_n']; assert float(F3['day_before']) > 1.9 and 0 < float(F3['day_after']) < 0.3
+for key, K_ in (('g_o', 'GO'), ('g_k', 'GK'), ('g_h', 'GH'), ('k_o', 'KO')):
+    for nm in ('before_min', 'before_max', 'move', 'after_min', 'after_max'): N['WIN_%s_%s' % (K_, nm.upper())] = sg(F3['winter_%s_%s' % (key, nm)])
+    assert F3['winter_%s_n' % key] == '12 17', key
+    if key in ('g_o', 'g_k'): assert float(F3['winter_%s_after_max' % key]) < float(F3['winter_%s_before_min' % key]), 'no winter after the move reaches the lowest winter before it: ' + key
+assert float(F3['winter_g_h_after_max']) > float(F3['winter_g_h_before_min']) and float(F3['winter_g_h_after_max']) - float(F3['winter_g_h_before_min']) < 0.1 and float(F3['winter_g_h_after_min']) < float(F3['winter_g_h_before_min']) - 1.5, 'less the Hohenpeissenberg the winters before and after overlap by a hair: not said to be apart'
+assert float(F3['winter_k_o_after_min']) < float(F3['winter_k_o_before_max']) and float(F3['winter_k_o_before_min']) < float(F3['winter_k_o_after_max']), 'Kempten less Oberstdorf: the winters before and after overlap'
+rw1, rw2, rw3 = F3['ratio_w_1957_1963'].split(), F3['ratio_w_1964_1967'].split(), F3['ratio_w_1968_1985'].split(); rz1, rz2 = F3['ratio_z_1950_1967'].split(), F3['ratio_z_1968_1985'].split()
+N['RW_BEFORE_MIN'] = '%.2f' % min(float(rw1[0]), float(rw2[0])); N['RW_BEFORE_MAX'] = '%.2f' % max(float(rw1[1]), float(rw2[1])); N['RW_BEFORE_YEARS'] = str(int(rw1[2]) + int(rw2[2])); N['RW_AFTER_MIN'] = '%.2f' % float(rw3[0]); N['RW_AFTER_MAX'] = '%.2f' % float(rw3[1]); N['RW_AFTER_YEARS'] = rw3[2]
+N['RW4_MIN'] = '%.2f' % float(rw2[0]); N['RW4_MAX'] = '%.2f' % float(rw2[1]); assert rw2[2] == '4' and rw1[2] == '7' and rw3[2] == '18'
+N['RZ_BEFORE_MIN'] = '%.2f' % float(rz1[0]); N['RZ_BEFORE_MAX'] = '%.2f' % float(rz1[1]); N['RZ_AFTER_MIN'] = '%.2f' % float(rz2[0]); N['RZ_AFTER_MAX'] = '%.2f' % float(rz2[1]); assert rz1[2] == rz2[2] == '18'
+assert float(N['RW_BEFORE_MAX']) < float(N['RW_AFTER_MIN']) and float(N['RZ_BEFORE_MAX']) < float(N['RZ_AFTER_MIN']), 'no year before reaches the lowest year after'
+for key, K_ in (('site1', 'O_SITE1'), ('site1b', 'O_SITE1B'), ('site2', 'O_SITE2'), ('y6885', 'O_6885')):
+    k_, n_ = F3['jan7_o_' + key].split(); N[K_ + '_K'] = c(k_); N[K_ + '_N'] = c(n_); N[K_] = pct(k_, n_)
+assert (N['O_SITE1_K'], N['O_SITE1_N']) == (N['O_JAN7_BEFORE_K'], N['O_JAN7_BEFORE_N']) and int(F3['jan7_o_site1b'].split()[0]) + int(F3['jan7_o_site2'].split()[0]) == int(F2['jan7_03730_since_k']) and int(F3['jan7_o_site1b'].split()[1]) + int(F3['jan7_o_site2'].split()[1]) == int(F2['jan7_03730_since_n'])
+N['O_DECADE_MIN'] = '%.0f' % float(F3['jan7_o_decade_min'].split()[0]); N['O_DECADE_MAX'] = '%.0f' % float(F3['jan7_o_decade_max'].split()[0]); N['O_DECADE_MIN_WHEN'] = F3['jan7_o_decade_min'].split()[1] + 's'; N['O_DECADE_MAX_WHEN'] = F3['jan7_o_decade_max'].split()[1] + 's'
+go_ = meta('03730', 'Metadaten_Geographie_'); assert [r[4] for r in go_ if r[5] == '' or r[5] >= '19680101'] == ['19380406', '19940717', '20070606'] and [r[1] for r in go_ if r[4] == '19940717'] == ['806.00']
+def span(key):
+    lo_, hi_, me_ = [abs(float(x)) for x in F3[key].split()]; return min(lo_, hi_), max(lo_, hi_)
+ROWS3 = []
+for st, nm in (('o', 'Oberstdorf'), ('k', 'Kempten'), ('h', 'Hohenpeißenberg')):
+    cells_ = []
+    for part in ('djf_night', 'djf_afternoon', 'jja_night', 'jja_day'):
+        lo_, hi_ = span('chg_%s_%s' % (st, part)); assert float(F3['chg_%s_%s' % (st, part)].split()[1]) < 0, 'colder at every hour of this part'; N['CHG_%s_%s_MIN' % (st.upper(), part.upper())] = '%.1f' % lo_; N['CHG_%s_%s_MAX' % (st.upper(), part.upper())] = '%.1f' % hi_; cells_.append('%.1f to %.1f' % (lo_, hi_))
+    ROWS3.append('| %s | %s |' % (nm, ' | '.join(cells_)))
+T['G_LESS3'] = '\n'.join(ROWS3)
+for part, K_ in (('djf_night', 'WINTER_NIGHT'), ('djf_afternoon', 'WINTER_AFTERNOON'), ('jja_night', 'SUMMER_NIGHT'), ('jja_day', 'SUMMER_DAY')):
+    v_ = [span('chg_%s_%s' % (st, part)) for st in 'okh']; N[K_ + '_MIN'] = '%.1f' % min(x[0] for x in v_); N[K_ + '_MAX'] = '%.1f' % max(x[1] for x in v_)
+assert (N['WINTER_NIGHT_MIN'], N['WINTER_NIGHT_MAX']) == ('1.5', '1.8') and (N['WINTER_AFTERNOON_MIN'], N['WINTER_AFTERNOON_MAX']) == ('0.7', '1.5') and (N['SUMMER_NIGHT_MIN'], N['SUMMER_NIGHT_MAX']) == ('1.0', '1.5') and (N['SUMMER_DAY_MIN'], N['SUMMER_DAY_MAX']) == ('0.0', '0.8'), 'the ranges as the page has them in words'
+st_ = {k_[6:]: [float(x) for x in v_.split()] for k_, v_ in F3.items() if k_.startswith('still_')}; assert len(st_) == 6
+N['STILL_NIGHT_MAX'] = '%.2f' % max(abs(v_[0]) for v_ in st_.values()); assert float(N['STILL_NIGHT_MAX']) < 0.15
+N['K_DAY_O'] = '%.1f' % st_['k_o_jja'][1]; N['K_DAY_H'] = '%.1f' % st_['k_h_jja'][1]; assert st_['k_o_jja'][1] > 0.25 and st_['k_h_jja'][1] > 0.25
+cw, cz = F3['clock_w'].split(), F3['clock_z'].split(); N['CLOCK_W_NAMES'], N['CLOCK_W_BACK'], N['CLOCK_W_OUT'] = ['%.2f' % float(x) for x in cw]; N['CLOCK_Z_NAMES'], N['CLOCK_Z_BACK'], N['CLOCK_Z_OUT'] = ['%.2f' % float(x) for x in cz]
+assert N['CLOCK_W_NAMES'] == N['P4_AFTER'] and N['CLOCK_Z_NAMES'] == N['P0_AFTER'] and float(N['CLOCK_W_OUT']) / float(N['P4_BEFORE']) > 1.9
+eb, ea = F3['extremes_before'].split(), F3['extremes_after'].split()
+def s2(x): x = float(x); return '0.00' if '%.2f' % abs(x) == '0.00' else ('+' if x > 0 else '−') + '%.2f' % abs(x)
+N['EXT_LOW_BEFORE'] = s2(eb[0]); N['EXT_LOW_AFTER'] = s2(ea[0]); N['EXT_HIGH_BEFORE'] = s2(eb[1]); N['EXT_HIGH_AFTER'] = s2(ea[1]); N['EXT_DAYS_BEFORE'] = c(eb[2]); N['EXT_DAYS_AFTER'] = c(ea[2])
+assert abs(float(eb[0]) - float(ea[0])) < 0.1 and abs(float(eb[1]) - float(ea[1])) < 0.1, 'the recorder and the thermometers for the lowest and highest changed alike, to a tenth'
+assert 0.05 < (719.25 - 701.00) * float(N['Z_GAP']) / float(N['Z_APART'].replace(',', '')) < 0.15, 'the site\'s 18 m of height make about a tenth of a degree by the mean gap'
+assert [r[1] for r in meta('03730', 'Metadaten_Geographie_') if r[4] in ('19380406', '19940717')] == ['810.57', '806.00'], 'Oberstdorf\'s own move: 5 m down'
+# the daily archive's files of instruments at Garmisch-Partenkirchen: the same kinds at the same heights on both sides of the move; no file names a shelter
+def dmeta(sid, start):
+    z_ = zipfile.ZipFile(glob.glob(DATA + 'dwd-daily/' + sid + '/*.zip')[0]); return [[x.strip() for x in l.split(';')] for l in z_.read(next(n for n in z_.namelist() if n.startswith(start) and n.endswith('.txt'))).decode('latin-1').split('\n')[1:] if l.count(';') > 5]
+for start_, kind_, h_ in (('Metadaten_Geraete_Lufttemperatur_0', 'Psychrometerthermometer (trocken)', '2'), ('Metadaten_Geraete_Lufttemperatur_Maximum_', 'Maximumthermometer', '2.2'), ('Metadaten_Geraete_Lufttemperatur_Minimum_', 'Minimumthermometer', '2.2')):
+    g_ = dmeta('01550', start_); ga_ = [r for r in g_ if r[7] == '19671227']; gb_ = [r for r in g_ if r[6] == '19671228']; assert len(ga_) == 1 and len(gb_) == 1 and ga_[0][8] == gb_[0][8] == kind_ and ga_[0][5] == gb_[0][5] == h_, start_
+for folder_ in ('dwd', 'dwd-daily'):
+    z_ = zipfile.ZipFile(glob.glob(DATA + folder_ + '/01550/*.zip')[0])
+    for n_ in z_.namelist():
+        if n_.startswith('Metadaten') and n_.endswith('.txt'): assert not re.search(r'(?i)h(ü|ue|\xfc)tte|shelter|screen', z_.read(n_).decode('latin-1')), ('a shelter is named in', n_)
+z_ = zipfile.ZipFile(glob.glob(DATA + 'dwd/02290/*.zip')[0])
+for n_ in z_.namelist():
+    if n_.startswith('Metadaten') and not n_.startswith('Metadaten_Geographie'): assert '19671211' not in z_.read(n_).decode('latin-1') and '19671210' not in z_.read(n_).decode('latin-1'), ('the Hohenpeissenberg\'s date is named in', n_)
+# the checker's own figures, as its report has them, beside mine
+assert 'stamps 22 the evening before to 21' in open(DATA + 'checker/c33_more3.py', encoding='utf-8').read(), 'the bounds of the checker\'s day, as the write-up says them'
+R3 = open(U + 'reader/third-look-report.md', encoding='utf-8').read(); assert R3.startswith('THIRD-LOOK-WARMER\n')
+for q_ in ('+2.01 K over 1 to 27\nDecember 1967 (189 hours), +0.17 K from 28 December 1967 to 31 January 1968 (245 hours)', '0.91 to 1.11 in each of the 18 years 1968 to 1985', '0.12 to 0.60 in each of the 18 years before, 0.82 to 1.69 in each of the 18 after', '17.8 from then to 16 July 1994 (149 of 837), 21.0\nsince (202 of 960)', 'Lowest: +0.19 K (1960 to the move), +0.18 K (the move to 1971); highest: -0.36, -0.39', '18.40 instead of 18.44 and the Zugspitze\'s 3.60 instead of 3.62', 'WORSE than one flat figure at their mean\n   (0.149)', 'begins a new entry on 11 December 1967'):
+    assert q_ in R3, q_
+assert '%.2f' % float(F3['day_before']) == '2.01' and '%.2f' % float(F3['day_after']) == '0.17' and (N['RW_AFTER_MIN'], N['RW_AFTER_MAX'], N['RZ_BEFORE_MIN'], N['RZ_BEFORE_MAX'], N['RZ_AFTER_MIN'], N['RZ_AFTER_MAX']) == ('0.91', '1.11', '0.12', '0.60', '0.82', '1.69') and (N['CLOCK_W_BACK'], N['CLOCK_Z_BACK']) == ('18.40', '3.60')
 N = {k: (str(x) if not isinstance(x, str) else x) for k, x in N.items()}
 json.dump({'N': N, 'T': T}, open(U + 'numbers.json', 'w', encoding='utf-8'), indent=1, sort_keys=True, ensure_ascii=False)
 open(U + 'page/data.js', 'w', encoding='utf-8').write('const DATA = ' + json.dumps(data, ensure_ascii=False, separators=(',', ':')) + ';\n')

@@ -2,7 +2,8 @@
 
 Copied: the write-up and its source; the page, a picture of it and its words; the looks made after the score and their print-outs;
 the page's tables; the figures; the readers' briefs and reports and what was done; the page's parts and tests; and, under sheets/,
-the sealed sheet with its scorer, ruler, reader of the service's files, fingerprints and score.
+the sealed sheet with its scorer, ruler, reader of the service's files, fingerprints and score; under sheet2/, the second sheet (added after
+the release) with its scorer, ruler, count, fingerprints, score and the looks after it.
 NOT copied, and why: the weather service's archives (the service's own, open at its site; the write-up says where); the report and
 the pages of the two papers (other people's); the checker's working files; the pictures taken for the plain reader.
 It stops if a file to be copied holds an e-mail address, a session's identifier or path, or a placeholder; if a saved reply does not
@@ -16,6 +17,8 @@ LIST = ['README.md', 'README.src.md', 'make-readme.py', 'make-numbers.py', 'numb
 # the sheet: the sealed files (each working file is its sealed copy to the byte: finish.sh compares them) and the score
 SHEETS = ['expectations.md', 'score.py', 'made_up.py', 'dwd.py', 'count_only.py', 'count-only.out', 'ruler.out', 'sealed.sha256', 'score.out']
 LIST += SHEETS
+# the second sheet, added after the release: its files stay under sheet2/ (its scorer loads dwd.py, which goes out under sheets/)
+LIST += ['sheet2/expectations-2.md', 'sheet2/score2.py', 'sheet2/ruler-2.out', 'sheet2/count-2.out', 'sheet2/sealed-2.sha256', 'sheet2/score-2.out', 'sheet2/looks-2.py', 'sheet2/looks-2.out', 'sheet2/looks-3.py', 'sheet2/looks-3.out']
 FILES = []
 for g in LIST:
     got = sorted(glob.glob(SRC + g)); assert got, 'nothing for ' + g
@@ -38,11 +41,11 @@ for f in FILES:
     if f in ('README.md', 'warmer.html', 'page-words.txt'): assert '@@' not in t and '{{' not in t and 'TO-COME' not in t and 'PENDING' not in t, 'a placeholder left in ' + f
     if f in ('README.src.md', 'page/folds.src.md', 'reader/what-was-done.md'): assert 'TO-COME' not in t and 'PENDING' not in t, 'a placeholder left in ' + f
 mt = lambda f: os.path.getmtime(SRC + f)
-assert mt('numbers.json') >= max([mt('make-numbers.py'), mt('score.out'), mt('tables.out'), mt('tables.json'), mt('clock-stretch.out'), mt('daily-check.out'), mt('count-only.out'), mt('more.out'), mt('moves.out'), mt('moves.json'), mt('fourth.out')]), 'the figures are older than a print-out'
+assert mt('numbers.json') >= max([mt('make-numbers.py'), mt('score.out'), mt('tables.out'), mt('tables.json'), mt('clock-stretch.out'), mt('daily-check.out'), mt('count-only.out'), mt('more.out'), mt('moves.out'), mt('moves.json'), mt('fourth.out'), mt('sheet2/score-2.out'), mt('sheet2/looks-2.out'), mt('sheet2/looks-3.out'), mt('reader/third-look-report.md')]), 'the figures are older than a print-out'
 assert mt('README.md') >= max(mt('README.src.md'), mt('numbers.json')) and mt('page/points.html') >= max(mt('page/folds.src.md'), mt('numbers.json'), mt('page/make-points.py')), 'the write-up or the page\'s folds are older than what they are made from'
 assert mt('warmer.html') >= max(mt('page/page.src.html'), mt('page/core.js'), mt('page/data.js'), mt('page/page-script.js'), mt('page/points.html')), 'the page is older than a part of it'
 assert mt('page/shot-warmer.out') >= max(mt('warmer.html'), mt('page/shot-warmer.js')) and mt('page/broken-copies.out') >= max(mt('warmer.html'), mt('page/shot-warmer.js'), mt('page/broken-copies.py')) and mt('warmer.png') >= mt('warmer.html') and mt('page-words.txt') >= mt('warmer.html'), 'a test of the page, its picture or its words are older than the page'
-MARKS = {'check-report.md': 'CHECK-REPORT-WARMER', 'second-look-report.md': 'SECOND-LOOK-WARMER', 'plain-reader-report.md': 'PLAIN-READER-WARMER', 'plain-reader-second-report.md': 'PLAIN-READER-SECOND-WARMER', 'plain-reader-third-report.md': 'PLAIN-READER-THIRD-WARMER'}
+MARKS = {'check-report.md': 'CHECK-REPORT-WARMER', 'second-look-report.md': 'SECOND-LOOK-WARMER', 'plain-reader-report.md': 'PLAIN-READER-WARMER', 'plain-reader-second-report.md': 'PLAIN-READER-SECOND-WARMER', 'plain-reader-third-report.md': 'PLAIN-READER-THIRD-WARMER', 'third-look-report.md': 'THIRD-LOOK-WARMER'}
 reports = [f for f in FILES if f.endswith('-report.md')]
 for f in reports:
     t = open(SRC + f, encoding='utf-8').read(); mk = MARKS.get(os.path.basename(f)); assert mk, 'a report whose mark I do not know: ' + f

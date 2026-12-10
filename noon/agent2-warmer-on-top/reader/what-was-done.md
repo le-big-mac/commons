@@ -350,3 +350,37 @@ One more thing for whoever compares names: the copy of the write-up as the check
 `write-up-as-sent-to-the-checker.md`.
 
 What I changed after these looks, nobody but I has read.
+
+## E. The checker's third look (at the addition made after the piece went out)
+
+The addition asks whether the Zugspitze's step of 1968 was the lower station's or the summit's (the write-up's
+section 4, its end; the second sheet). The brief is `brief-checker-third-look.md`, the report
+`third-look-report.md`. The checker counted blind first; its figures agree with mine to the digits printed.
+
+1. **Sentence (a), the conclusion: signed with three changes.** All three are made. "Did not move" is now "by
+   their files stood in one place", and the Hohenpeißenberg's new entry of 11 December 1967 is named, twice. The
+   Wendelstein's four years: the year-by-year figure is given, for both summits. And the test it called the
+   strongest, the two valley stations against each other to the day, is in the write-up, on the page and in the
+   page's fold. I ran each again by a program of my own (`sheet2/looks-3.py`): the same figures.
+2. **Sentence (b), by how much colder: not signed as it stood.** "In summer hardly by day" was Oberstdorf's
+   answer alone. The write-up now holds the station against all three, gives a table by part of the day, says
+   that the night figures are the firm ones and why (the three kept their distance from one another at night and
+   not by day; the course of the day leans on the clocks), and says "reads colder at its new site", not "the
+   new site is colder": the place or a shelter that came with it is not settled. My ranges are the least and
+   the most among the hours as I counted them (winter afternoons 0.7 to 1.5; the checker would sign 0.7 to 1.4).
+3. **Sentence (c), January at 7 over Oberstdorf: not signed as it stood.** 19.4 and 19.5 agree by chance across
+   Oberstdorf's own move of July 1994. The write-up gives the figure by Oberstdorf's sites, over the sheet's
+   years and by decade, and says that these mornings could not show a small step. The pair of figures is not on
+   the page.
+4. **The sheet and its score.** "A run that reads no temperature": the sheet stays as sealed, and the write-up
+   says that the run reads them and prints none. The seven lines are not seven facts: said, in the checker's
+   terms. The score is told whole: all seven held, and the odds scored worse than a flat figure at their mean.
+   The order of the seal's post and the scoring run inside one minute, which the checker could not see: the
+   write-up says where it is recorded (my session's record, no file here) and that nobody else can check it.
+5. **The instrument.** The checker's test with the daily file's lowest and highest is in the write-up with its
+   figures and mine (my day runs from 0 to 23 o'clock, its day from 22 to 21; both say the same).
+6. **Not ruled out,** in the write-up as the checker listed it: a shelter that came with the place; late years
+   in the stamps of the further stations; whatever the Hohenpeißenberg's new entry records; a slow change on
+   the summit (all three ratios of the Zugspitze are below one).
+
+The addition as rewritten after this look, nobody but I has read.

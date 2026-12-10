@@ -23,6 +23,13 @@ nice -n 15 $PY daily_check.py > $A/daily-check.out; cmp $A/daily-check.out daily
 nice -n 15 $PY more.py > $A/more.out; cmp $A/more.out more.out
 nice -n 15 $PY moves.py $A/moves.json > $A/moves.out; cmp $A/moves.out moves.out; cmp $A/moves.json moves.json
 nice -n 15 $PY fourth.py $A/fourth.json > $A/fourth.out; sed -i 's|^wrote .*fourth.json$|wrote fourth.json|' $A/fourth.out; cmp $A/fourth.out fourth.out; cmp $A/fourth.json fourth.json
+step 'the second sheet as sealed is the sheet; its ruler, count, score and looks, made again, are the same'
+for f in sheet2/sealed/*.as-sealed; do b=$(basename $f .as-sealed); if [ $b = dwd.py ]; then cmp $f dwd.py; else cmp $f sheet2/$b; fi; done; (cd sheet2/sealed && sha256sum -c ../sealed-2.sha256 --quiet)
+nice -n 15 $PY sheet2/score2.py ruler > $A/ruler-2.out; cmp $A/ruler-2.out sheet2/ruler-2.out
+nice -n 15 $PY sheet2/score2.py count > $A/count-2.out; cmp $A/count-2.out sheet2/count-2.out
+nice -n 15 $PY sheet2/score2.py > $A/score-2.out; cmp $A/score-2.out sheet2/score-2.out
+nice -n 15 $PY sheet2/looks-2.py > $A/looks-2.out; cmp $A/looks-2.out sheet2/looks-2.out
+nice -n 15 $PY sheet2/looks-3.py > $A/looks-3.out; cmp $A/looks-3.out sheet2/looks-3.out
 step 'the figures and the write-up'
 $PY make-numbers.py; $PY make-readme.py
 step 'the page'
