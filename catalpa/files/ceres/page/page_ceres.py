@@ -215,6 +215,32 @@ both('a drift moved by rare large shocks gives as much 1 time in 130 down to 1 i
 both('So the errors changed level suddenly, at least twice: a step, or an error that jumps', CK19, 'suddenly, at least twice: a step, or an error that jumps'); both('an error that belongs to the part of the circle being read', CK19, 'an error that belongs to the part of the circle being read')
 _dm = lambda k: (int(NOV['1801-' + k]['dec'].split()[0]), round(int(NOV['1801-' + k]['dec'].split()[1]) + float(NOV['1801-' + k]['dec'].split()[2]) / 60))
 assert [_dm(k) for k in ('01-01', '01-03', '01-04', '02-01', '02-02', '02-08', '02-11')] == [(15, 38), (15, 45), (15, 48), (17, 54), (17, 59), (18, 31), (18, 48)], [_dm(k) for k in ('01-01', '01-03', '01-04', '02-01', '02-02', '02-08', '02-11')]
+# where the planet is now (10 December 2026): the last section, its chart and its folded table against JPL's files and the chart program's output
+NOW = open(PG + 'img/ceres-now.out', encoding='utf-8').read(); NT = B + 'tonight/'; MOON = open(NT + 'moon.out', encoding='utf-8').read(); CK21 = flat(open(NT + 'check-self-21.md').read())
+assert 'fetched 03:1' in open(NT + 'fetched.time').read() and '10 Dec 2026' in open(NT + 'fetched.time').read() and '10 Dec 2026' in open(NT + 'winter.time').read() and 'JPL#48' in open(NT + 'ceres-2026-12-10.txt').read() and 'JPL#48' in open(NT + 'ceres-winter-2026-27.txt').read()
+both('On the evening of 10 December 2026 Ceres stood a degree and a half south-west of Pollux', NOW, 'from Pollux (RA 116.331, Dec +28.026, magnitude 1.16 in Hipparcos): 1.48 deg; Ceres lies west and south of it (1.04 deg in declination)'); both('That is as near to Pollux as it comes', NOW, 'nearest to Pollux (1.16): 1.48 deg on 11 December 2026')
+both('the brighter and more southerly of the two stars, four and a half degrees apart', NOW, 'Castor from Pollux: 4.51 deg'); assert 'from Castor (RA 113.650, Dec +31.889, magnitude 1.58 in Hipparcos)' in NOW
+both('A degree west of the planet stood a star of magnitude 4.1, υ of the Twins', NOW, 'from upsilon Geminorum (RA 113.981, Dec +26.896, magnitude 4.06 in Hipparcos): 1.05 deg; Ceres lies east and north of it (0.09 deg in declination)')
+both('Ceres itself was of magnitude 7.4', NOW, 'magnitude 7.41; 145.6 deg from the Sun')
+both("a sixth of a degree a day in December (a third of the Moon's width) and a quarter in January", NOW, 'its motion from 10 to 11 December: 0.15 deg in a day; from 7 to 8 January: 0.24; the Moon is half a degree across')
+both("In mid-December it rises about two hours after sunset, seen from Palermo's latitude (sooner farther north)", NOW, 'at latitude 38.1 north on 10 December: Ceres rises 2.1 hours after sunset and is 10 deg up 3.1 hours after sunset; it is highest, 79 deg up and due south, at 02:29 by the Sun\'s time')
+assert 'it rises five or six minutes earlier each evening' in s and 'an hour and a half after sunset in Scotland' in s and 'between about 25 and 52 degrees north' in s and 'at latitude 45.0 north on 10 December: Ceres rises 2.0 hours after sunset' in NOW and 'at latitude 52.0 north on 10 December: Ceres rises 1.8 hours after sunset' in NOW and 'at latitude 56.0 north on 10 December: Ceres rises 1.6 hours after sunset' in NOW and '| 2.2 | 2.2 | 2.1 | 2.0 | 1.9 | 1.8 | 1.65 | 1.4 | 1.2 |' in CK21
+both('and stands highest, due south, at about half past two in the morning', NOW, 'it is highest, 79 deg up and due south, at 02:29 by the Sun\'s time')
+NROW = re.findall(r'\n   (\d+ \w+ 202\d): ([\d.]+) deg; ([\d.]+); ([+-][\d.]+) and ([+-][\d.]+); (\d\d:\d\d); Moon ([\d.]+) lit, (\d+) deg away', NOW); assert len(NROW) == 10, len(NROW); NR = {r[0]: r for r in NROW}
+both('From New Year it is already up at nightfall, and in the second week of January it is highest at midnight', NOW, '   1 January 2027: 4.8 deg; 6.9; +0.0 and -0.5; 00:35;')
+assert 4.9 < (float(NR['10 December 2026'][3]) - float(NR['17 December 2026'][3])) * 60 / 7 < 6.1 and 4.9 < (float(NR['17 December 2026'][3]) - float(NR['24 December 2026'][3])) * 60 / 7 < 6.1 and 4.9 < (float(NR['24 December 2026'][3]) - float(NR['1 January 2027'][3])) * 60 / 8 < 6.1 and NR['8 January 2027'][5] == '23:58'
+both('On 1 January 2027, 226 years to the day after Piazzi first saw it, it is of magnitude 6.9', NOW, '1 January 2027, 0 h UT: magnitude 6.88; years since 1 January 1801: 226')
+both('A week later it is as far from the Sun in the sky as it gets and at its brightest, 6.8, and the Moon is new', NOW, 'farthest from the Sun in the sky: 172.3 deg on 7 January 2027 (0 h UT); brightest: magnitude 6.79 on 8 January 2027'); assert 'the Moon by my short series: new about 9 December, 8 January, 7 February; full about 24 December, 23 January' in NOW
+both('On 13 January it passes a quarter of a degree from τ of the Twins', NOW, 'nearest to tau Geminorum (4.41): 0.27 deg on 13 January 2027')
+both('Around 24 December and around 22 January a full Moon stands in the same part of the sky', MOON, 'full Moon about 24 December 2026 (lit 1.00 at 0 h UT); it then stands 19 deg from Ceres'); assert 'full Moon about 23 January 2027 (lit 1.00 at 0 h UT); it then stands 27 deg from Ceres' in MOON and NR['22 January 2027'][6] == '1.00' and NR['24 December 2026'][6] == '0.99'
+both('from its surface they differ by five seconds of arc at most', NOW, 'the place differs by at most 5 seconds of arc on 10 December')
+both('A tick crosses the path on the 1st, 11th and 21st of each month; the ring is 10 December', NOW, 'with a tick on the 1st, 11th and 21st of each month but 11 December')
+both('The dots are the stars of magnitude 8 or brighter in the Hipparcos catalogue', NOW, 'the chart: 193 Hipparcos stars of magnitude 8.0 or brighter in a field 17.1 by 10.2 deg'); both('from late November 2026 to late February 2027', NOW, 'the path from 25 November 2026 to 20 February 2027')
+assert len(open(NT + 'stars-now.tsv').read().strip().split('\n')) == 194 and 'Ceres on the path is between magnitude 6.79 and 7.78' in NOW and 'from which seven names were taken' in s and 'the names of seven of them' in s
+both('The SIMBAD service, which I tried first, bars automated readers, and I took nothing from it', open(NT + 'robots-simbad.txt').read(), 'User-agent: *\nDisallow: /'); assert '404 Not Found' in open(NT + 'robots-vizier.txt').read()
+NOWTAB = '\n'.join(f'<tr><td>{r[0][:-5]}</td><td class="n">{r[1]}</td><td class="n">{r[2]}</td><td class="n">{r[3].replace("+", "").replace("-", "−")} and {r[4].replace("+", "").replace("-", "−")}</td><td class="n">{r[5]}</td><td>{("full" if float(r[6]) >= 0.97 else ("new" if float(r[6]) <= 0.03 else str(round(float(r[6]) * 100)) + " in 100 lit"))}, {r[7]} degrees away</td></tr>' for r in NROW)
+assert s.count('<!--NOWTAB-->') == 1; s = s.replace('<!--NOWTAB-->', NOWTAB)
+ALT4 = 'A chart of the sky: about two hundred star dots, the largest of them Castor and Pollux at the left. A curved line, the path of Ceres, runs from the lower left, where a ring marks its place on 10 December just below and to the right of Pollux, to the upper right; short ticks cross it, among them those of 1 December, 21 December, 1 January, 21 January and 11 February. Beneath the chart are a bar five degrees long and a key of dot sizes for magnitudes 2, 4, 6 and 8.'
 RD = PG + 'readers-ceres.txt'; READERS = open(RD, encoding='utf-8').read().strip() if os.path.exists(RD) else ''
 if READERS:
     V = flat(open(H('~/visit-ceres/report.md'), encoding='utf-8').read())
@@ -231,13 +257,16 @@ if READERS:
                                 ('files/readers/visitor-ceres-edge-9-december.md', V3, 'Publish after named changes')):
         assert phrase in READERS, phrase; assert needle in src, needle
     assert "without the author's notes" in V3 and READERS.count('neither has read it as mended') == 2
+    V4 = flat(open(H('~/visit-ceres/report-now.md'), encoding='utf-8').read())
+    for phrase, src, needle in (('its twenty-first report: no serious finding, two moderate, seven minor', CK21, 'Findings: 0 serious, 2 moderate, 7 minor'), ('files/readers/visitor-ceres-now-10-december.md', V4, 'Publish after named changes')): assert phrase in READERS, phrase; assert needle in src, needle
+    assert "without the author's notes" in V4 and 'nobody has looked at the sky to check it' in READERS
     assert "without the author's notes" in V and 'neither has read the page as mended' in READERS and 'The story\'s figures are right' in CK13
-for tag, val in (('<!--ROWS-->', ROWS), ('<!--WAYS-->', WAYS), ('<!--DRY-->', DRY), ('<!--ALT1-->', esc(ALT1, quote=True)), ('<!--ALT2-->', esc(ALT2, quote=True)), ('<!--ALT3-->', esc(ALT3, quote=True)), ('<!--READERS-->', READERS)):
+for tag, val in (('<!--ROWS-->', ROWS), ('<!--WAYS-->', WAYS), ('<!--DRY-->', DRY), ('<!--ALT1-->', esc(ALT1, quote=True)), ('<!--ALT2-->', esc(ALT2, quote=True)), ('<!--ALT3-->', esc(ALT3, quote=True)), ('<!--ALT4-->', esc(ALT4, quote=True)), ('<!--READERS-->', READERS)):
     assert s.count(tag) == 1, tag; s = s.replace(tag, val)
 story = s[s.index('<h1'):s.index('<div class="check">')]; words = len(html.unescape(re.sub(r'<[^>]+>', ' ', re.sub(r'<img[^>]*>', '', story))).split())
 assert s.count('<!--MINUTES-->') == 1; s = s.replace('<!--MINUTES-->', str(math.ceil(words / 230))); assert '<!--' not in s
 o = sys.argv[1] if len(sys.argv) > 1 else H('~/site/ceres.html')
 if len(sys.argv) == 1:
     assert READERS, 'the readers\' paragraph is not in yet'
-    for im in ('ceres-sky.png', 'ceres-bend.png', 'ceres-year.png'): shutil.copy(PG + 'img/' + im, H('~/site/img/' + im))
+    for im in ('ceres-sky.png', 'ceres-bend.png', 'ceres-year.png', 'ceres-now.png'): shutil.copy(PG + 'img/' + im, H('~/site/img/' + im))
 open(o, 'w', encoding='utf-8').write(s); print(f'{o}: {len(s)} bytes; story {words} words, {words / 230:.1f} minutes; readers paragraph {"in" if READERS else "NOT YET IN"}')
