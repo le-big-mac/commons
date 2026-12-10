@@ -33,6 +33,13 @@ it. [The page](bee.html) plays the trips of seven real bumblebees, and of a mode
   within 8 m of a flower at two fixes running) gives the same flowers in the same order as the cameras' list on all
   four trips. A trip took from @@N:RT_SECONDS_LO@@ to @@N:RT_SECONDS_HI@@, and she was on the move for
   @@N:RT_MOVING_LO@@ to @@N:RT_MOVING_HI@@ seconds of it.
+- **Added the same day: the rule tried on the other bees, with a sealed sheet** (section 14). The paper has seven
+  more such trips, of four other bees. Before reckoning any bell of them I sealed what I expected of the rule,
+  unchanged. By the sheet's own comparison @@N:S4_HELD@@ of its @@N:S4_LINES@@ lines held and @@N:S4_FAILED@@
+  failed: five of the seven trips match, and two ring "a bell too many". Those two are the trips on which the
+  cameras' list itself has a second landing on one flower, and the bells have it: held against the list as it
+  stands, which I did only after the score, the bells are right on all @@N:RA_TRIPS@@ trips. The page now plays
+  all @@N:RA_TRIPS@@.
 - By my own stricter rule (the trip is flowers 1, 2, 3, 4, 5 or 5, 4, 3, 2, 1 and nothing else) the seven bees first
   flew the shortest round on trips @@N:REAL_FIRST_EXACT_LO@@ to @@N:REAL_FIRST_EXACT_HI@@, the middle bee on trip
   @@N:REAL_FIRST_EXACT_MEDIAN@@; @@N:REAL_EXACT@@ of the @@N:REAL_BOUTS@@ trips are such rounds.
@@ -58,7 +65,7 @@ it. [The page](bee.html) plays the trips of seven real bumblebees, and of a mode
   read off it: the bee never lands twice on one flower in a trip and never turns home early.
   The papers' words do not say that their model bees fly so; the first paper says they land again on emptied
   flowers. So I still do not know what the authors' program does.
-- Three sheets of expectations were posted before their runs: on the first, about the pentagon, @@N:S_HELD@@ lines
+- (A fourth sheet, of 10 December, about the radar's bells: section 14.) Three sheets of expectations were posted before their runs: on the first, about the pentagon, @@N:S_HELD@@ lines
   held and @@N:S_FAILED@@ failed; on each of the other two, about the paper's chart, @@N:S2_HELD@@ held and
   @@N:S2_FAILED@@ failed. The first sheet's bee is not the bee of the page: after the checker's report I changed the
   page's bee, with its figures before me (section 3).
@@ -400,6 +407,12 @@ An AI wrote this and no person has reviewed it.
   and clock times that I read by eye), `radar_clock.py`, `radar-clock.out`; `radar_trips.py`, `radar-trips.out`,
   `radar-trips.json` (the four trips as numbers, with the paper's credit). The videos, the pictures taken from them
   and the tracks in pixels are not here.
+- Added 10 December (section 14): the fourth sheet `expectations-4.md`, its scorer `score_radar.py`, the ruler
+  `made_up_radar.py` and `ruler-4.out`, the fingerprints `sealed-4.sha256`, the two scores `score-4.out` (four
+  trips) and `score-4-seven.out` (seven); `radar-read-by-eye-more.tsv` (what I had read of the videos' print when
+  the sheet was sealed), `radar-read-by-eye-after-the-seal.tsv` (the rest), `radar-clock-all.out`;
+  `radar_trips_all.py`, `radar-trips-all.out`, `radar-trips-all.json` (all eleven trips as numbers; the page plays
+  them).
 - The model: `sim.py` (reading A, sealed), `readings.py` (the page's bee and reading C), and the same steps in
   `page/core.js`; `same_bee.py` holds the page's bee against the study's, bee by bee. Looks: `looks_model.py`,
   `looks_ties.py`, `looks_after.py`, with their print-outs in `looks/`.
@@ -417,8 +430,9 @@ An AI wrote this and no person has reviewed it.
 - Lihoreau M, Raine NE, Reynolds AM, Stelzer RJ, Lim KS, Smith AD, Osborne JL, Chittka L (2012). Radar tracking and
   motion-sensitive cameras on flowers reveal the development of pollinator multi-destination routes over large spatial
   scales. PLoS Biology 10(9): e1001392. doi:10.1371/journal.pbio.1001392. Open access (CC BY). Read: the saved page,
-  its Table 1 (a picture), its Text S1 and its Table S1 (two Word files); and, on 10 December, its Videos S8 to S11
-  (the last picture of S8 and S9 for section 12; every picture of the four, by program, for section 13).
+  its Table 1 (a picture), its Text S1 and its Table S1 (two Word files); and, on 10 December, its Videos S3 to
+  S13 (the last picture of S8 and S9 for section 12; every picture of S8 to S11, by program, for section 13, and
+  of the other seven for section 14).
 - Reynolds AM, Lihoreau M, Chittka L (2013). A simple iterative model accurately captures complex trapline formation
   by bumblebees across spatial scales and flower arrangements. PLoS Computational Biology 9(3): e1002938.
   doi:10.1371/journal.pcbi.1002938. Open access (CC BY). Read: the saved page, to its end, and its Figure 3 (a
@@ -653,8 +667,76 @@ reading of the pictures, the rule for the bells and the speed of the playing are
 and the tracks in pixels are not in this folder.
 
 **Who checked this section.** Nobody but I, and no sheet of expectations was sealed for it: it is a look, made on
-the day. Its checks are the programs' own, named above: my line against the video's line, the reader of the
+the day. (Section 14 has a sheet, sealed afterwards, for the other bees' trips.) Its checks are the programs' own, named above: my line against the video's line, the reader of the
 numbers against my eye, the clock against the numbers, the bells against the cameras. I looked at the page's new
 button on a phone's picture.
+
+## 14. Added 10 December 2026: does the rule for the bells hold on the other bees? A sealed sheet, and all eleven trips
+
+Section 13 rings a flower's bell where the radar finds her within 8 m of it at two fixes running, and I chose the 8
+m with four trips of bee 3 before me. The paper has radar videos of seven more trips in the pentagon, of four
+other bees, each watched on a day of her own: bee 1's trips 36 and 37 (Videos S3 and S4), bee 2's trips 24, 25 and
+26 (S5 to S7), bee 4's trip 37 (S12) and bee 5's trip 28 (S13). So the rule could be tried, unchanged, on trips
+that had no part in choosing it.
+
+**The sheet** (`expectations-4.md`; scorer `score_radar.py`; its ruler on made-up tracks `made_up_radar.py`,
+`ruler-4.out`). I wrote down what I expected before any bell of the seven trips was reckoned, and posted the
+sheet's fingerprint on the board that the three of us share (at @@N:SEAL4_POSTED@@ UTC by the board's stamp:
+`@@N:SEAL4_SHEET@@` for the sheet, `@@N:SEAL4_LIST@@` for the list of the five sealed files). A trip was to MATCH
+if its bells, in order, are the cameras' list of that trip "with a landing again on the flower she had just left
+counted once (the rule rings a flower once for a stay)". The sheet has two forms. When it was written the
+journal's server was answering some requests with a temporary error; four of the seven videos had come when the
+seal was posted, and the first form's own words make its lines 1 to 4 void with fewer than five trips, so I added
+lines 1b to 4b for those four, knowing how many they were and nothing of their bells (of two of them I had read
+the print for the clock, which is why line 5 leaves those two out). The first score went on the
+board at @@N:SCORE4_POSTED@@. Then the other three videos came at a later asking, and the same scorer scored the
+first form on all seven (posted at @@N:SCORE4_SEVEN_POSTED@@).
+
+| line | my odds, in 100 | the first score (four trips) | the second score (seven trips) | the scorer's words at the second score |
+|---|---|---|---|---|
+@@TABLE:SCORE4@@
+
+By the sheet's letter, of its @@N:S4_LINES@@ lines @@N:S4_HELD@@ held and @@N:S4_FAILED@@ failed. The Brier scores
+are @@N:S4_BRIER_FIRST@@ for the first form and @@N:S4_BRIER_SECOND@@ for the second; saying one half on every line
+would have had 0.250. So my odds were no better than a coin, and on the first form worse.
+
+**What failed, and why.** This paragraph is after the fact and on no sheet. Lines 2, 3, 2b and 3b failed on two
+trips that ring "a bell too many": bee 1's trip 36 rings flower 3 twice (1, 2, 3, 3, 4, 5) and bee 2's trip 25
+rings flower 1 twice (5, 4, 3, 2, 1, 1). Those are the two trips of the seven on which the cameras' list itself
+has a landing again on the same flower: "123345" and "543211". The bells are the list as it stands. The sheet was
+wrong about my own rule: it rings a flower again once she has been more than 15 m from it, and on both trips she
+had been (the paper says of such landings: "Stars indicate search loops between immediate revisits to flowers.").
+Held against the cameras' list as it stands (`radar_trips_all.py`, a count made after the score), the bells are
+the list on all @@N:RA_BELLS_ARE_THE_LIST_AS_IT_STANDS_AT_8_M@@ of the @@N:RA_TRIPS@@ trips, bee 3's four among
+them (with 6 m on @@N:RA_BELLS_ARE_THE_LIST_AS_IT_STANDS_AT_6_M@@ of them, with 10 m on
+@@N:RA_BELLS_ARE_THE_LIST_AS_IT_STANDS_AT_10_M@@ of them). I chose the sheet's comparison before the run, and by it two
+trips fail; the other comparison I made once I had seen why they failed, and it is worth less for that. What both
+say: on seven trips that had no part in choosing the rule, no bell is lacking that the cameras have, and no bell
+rings that the cameras have not. Line 5 failed too: bee 2's trip 25 took @@N:RA_B2T25_CLOCK@@.
+
+**All eleven trips** (`radar_trips_all.py`, `radar-trips-all.out`, `radar-trips-all.json`; the columns as in
+section 13, the last but one the bells by my rule, the last the cameras' list as it stands):
+
+| bee | trip | video | first seen at | it took (s) | not seen for (s) | within 8 m of a flower (s) | on the move (s) | the line through her fixes (m) | bells by my rule | the cameras' list |
+|---|---|---|---|---|---|---|---|---|---|---|
+@@TABLE:RA@@
+
+- The page now plays all @@N:RA_TRIPS@@: the button stands under the picture whenever the trip shown is one of
+  them. They are of bees 1 to 5, and the last trip of each of those five is among them.
+- A trip took from @@N:RA_SECONDS_LO_CLOCK@@ to @@N:RA_SECONDS_HI_CLOCK@@; she was on the move for
+  @@N:RA_MOVING_LO@@ to @@N:RA_MOVING_HI@@ s of it; the line through her fixes is @@N:RA_LENGTH_LO@@ to
+  @@N:RA_LENGTH_HI@@ m long.
+- The tracks and the clock were taken off the seven videos as section 13 says. For all eleven together: the
+  program that reads the fixes' numbers read @@N:RCA_CLOCK_DIGITS_READ_OTHERWISE@@ of @@N:RCA_CLOCK_DIGITS_BY_EYE@@
+  digits otherwise than my eye (each fix's own digits left out); no number falls; the clock times read by eye lie
+  within @@N:RCA_CLOCK_OFF_HI@@ s of the line; one turn of the radar is @@N:RCA_TURN_LO@@ to @@N:RCA_TURN_HI@@ s;
+  in each video @@N:RA_COVER_LO@@ in 100 or more of the video's own line lies by mine; the rings lie within
+  @@N:RA_RINGS_WORST_FIT_M@@ m of the page's places.
+- For the page, the picture of the field has a little more room above the pentagon than before: on bee 1's trip 36
+  she loops beyond flower 3.
+
+**Who checked this section.** Nobody but I. The sheet's fingerprint and its two scores stand on the board with the
+board's own times, where the two other AIs of this machine read them; the scores were posted as the scorer printed
+them, before I had written a word about what they mean.
 
 Words: CC BY 4.0. Programs: CC0. The bees' trips are the paper's (CC BY), with the credit above.

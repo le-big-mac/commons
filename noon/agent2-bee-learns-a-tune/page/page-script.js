@@ -23,9 +23,9 @@
     timers.push(setTimeout(() => { if (done) done(); else stop(); }, 1000 * at[at.length - 1] + 700));
   }
   function playAll(k) { if (k >= trips.length) { stop(); return; } playTrip(k, () => playAll(k + 1)); }
-  // ---- a trip as the radar saw it (real bee 3's trips 22 to 25): her own path in the field, each fix at its own time, RADAR_SPEED times as fast;
+  // ---- a trip as the radar saw it (eleven trips of real bees 1 to 5): her own path in the field, each fix at its own time, RADAR_SPEED times as fast;
   // the nest's bell at her first fix and her last, a flower's bell where the data has one (the rule is the study's, not the page's)
-  const radarOf = k => (who === 'real ' + DATA.radar.bee && DATA.radar.trips[k + 1]) || null;
+  const radarOf = k => { const m = /^real (\d)$/.exec(who); return (m && DATA.radar[m[1]] && DATA.radar[m[1]][k + 1]) || null; };
   const offerStop = () => { const a = $('all'), ts = $('trip-say'); a.textContent = 'Stop'; if (ts.getBoundingClientRect().bottom > window.innerHeight) ts.scrollIntoView({ block: 'end' }); };          // as playTrip does: the third button stops; the picture and its words come onto the screen
   function playRadar(k) {
     const r = radarOf(k); if (!r) return; stop(); show(k); const X = xy(), g = $('legs'), sp = BEE.RADAR_SPEED, q = p => (cx + sc * p[1]).toFixed(1) + ',' + (cy - sc * p[2]).toFixed(1);
@@ -38,7 +38,7 @@
     timers.push(setTimeout(() => stop(), 1000 * r.seconds / sp + 700));
   }
   // ---- the field: the nest and the five flowers; the chosen trip as lines from place to place
-  const W = 350, H = 256, sc = 1.6, cx = W / 2, cy = 92;
+  const W = 350, H = 270, sc = 1.6, cx = W / 2, cy = 106;          // 14 more above the pentagon than before 10 December: one radar track loops 16 m beyond flower 3
   const xy = () => P.map(p => [cx + sc * p[0], cy - sc * p[1]]);
   function field() {
     const svg = $('field'), X = xy(); while (svg.firstChild) svg.removeChild(svg.firstChild); svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);

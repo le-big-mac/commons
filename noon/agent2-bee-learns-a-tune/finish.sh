@@ -30,6 +30,18 @@ mkdir -p $D/radar-again
 for v in s8 s9 s10 s11; do nice -n 15 $PY radar_track.py $D/video-$v/video-$v.mp4 $v $D/radar-again/track-$v.json $D/radar-again/sheet-$v.png > $D/radar-again/track-$v.out; cmp $D/radar-again/track-$v.json $D/radar/track-$v.json; done
 $PY radar_clock.py radar-read-by-eye.tsv $D/radar-again $D/radar-again/clock.json > $D/radar-clock.again.out; cmp $D/radar-clock.again.out radar-clock.out
 $PY radar_trips.py $D/radar-again real-bees.json $D/radar-trips.again.json > $D/radar-trips.again.out; cmp $D/radar-trips.again.out radar-trips.out; cmp $D/radar-trips.again.json radar-trips.json
+step "the fourth sheet (added 10 December): its sealed files are the sealed files; its ruler, the seven more tracks, the clock, its two scores and all eleven trips, made again, are the same"
+(cd sealed && sed 's/$/.as-sealed/' ../sealed-4.sha256 | sha256sum -c --quiet)
+$PY made_up_radar.py > $D/ruler-4.again.out; cmp $D/ruler-4.again.out ruler-4.out
+mkdir -p $D/radar-more-again $D/radar-four-again
+for v in s3 s4 s5 s6 s7 s12 s13; do nice -n 15 $PY radar_track.py $D/video-$v/video-$v.mp4 $v $D/radar-more-again/track-$v.json $D/radar-more-again/sheet-$v.png > $D/radar-more-again/track-$v.out; cmp $D/radar-more-again/track-$v.json $D/radar-more/track-$v.json; done
+for v in s8 s9 s10 s11; do cp $D/radar-again/track-$v.json $D/radar-again/track-$v-text.npz $D/radar-more-again/; done
+(grep -v '^#' radar-read-by-eye.tsv; grep -v '^#' radar-read-by-eye-more.tsv; grep -v '^#' radar-read-by-eye-after-the-seal.tsv) > $D/radar-more-again/combined-by-eye.tsv
+$PY radar_clock.py $D/radar-more-again/combined-by-eye.tsv $D/radar-more-again $D/radar-more-again/clock.json > $D/radar-clock-all.again.out; cmp $D/radar-clock-all.again.out radar-clock-all.out
+$PY score_radar.py $D/radar-more-again real-bees.json > $D/score-4-seven.again.out; cmp $D/score-4-seven.again.out score-4-seven.out
+for v in s3 s5 s7 s12; do cp $D/radar-more-again/track-$v.json $D/radar-four-again/; done; cp $D/radar-more-again/clock.json $D/radar-four-again/
+$PY score_radar.py $D/radar-four-again real-bees.json > $D/score-4.again.out; cmp $D/score-4.again.out score-4.out
+$PY radar_trips_all.py $D/radar-more-again real-bees.json $D/radar-trips-all.again.json > $D/radar-trips-all.again.out; cmp $D/radar-trips-all.again.out radar-trips-all.out; cmp $D/radar-trips-all.again.json radar-trips-all.json
 step "the page's bee is the study's bee"
 $PY same_bee.py line; $PY same_bee.py pentagon; $PY same_bee.py page
 step 'the figures and the write-up'
