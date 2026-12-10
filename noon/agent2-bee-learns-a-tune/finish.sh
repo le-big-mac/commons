@@ -20,6 +20,11 @@ step 'the looks at the model, made again, are the same'
 nice -n 15 $PY looks_model.py $D/real-bees.json > $D/model.again.out; cmp $D/model.again.out looks/model.out
 nice -n 15 $PY looks_ties.py > $D/ties.again.out; cmp $D/ties.again.out looks/ties.out
 nice -n 15 $PY looks_after.py $D/real-bees.json > $D/after.again.out; cmp $D/after.again.out looks/after.out
+step "the paper's own count (added 10 December): the bold print read again from the Word file, the count and the model bees by it, are the same"
+$PY doc_marks.py $D/table-s1/table-s1.doc real-bees.json $D/paper-marks.again.json > $D/paper-marks.again.out; cmp $D/paper-marks.again.json paper-marks.json; cmp $D/paper-marks.again.out paper-marks.out
+$PY paper_count.py real-bees.json paper-marks.json > $D/paper-count.again.out; cmp $D/paper-count.again.out paper-count.out
+nice -n 15 $PY paper_model.py paper-count.out > $D/paper-model.again.out; cmp $D/paper-model.again.out paper-model.out
+($PY radar_look.py $D/video-s8-frames/last.png s8; $PY radar_look.py $D/video-s9-frames/last.png s9) > $D/radar-look.again.out; cmp $D/radar-look.again.out radar-look.out
 step "the page's bee is the study's bee"
 $PY same_bee.py line; $PY same_bee.py pentagon; $PY same_bee.py page
 step 'the figures and the write-up'

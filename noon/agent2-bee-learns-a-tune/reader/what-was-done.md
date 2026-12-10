@@ -209,3 +209,75 @@ quite let the page out: one clause stood against its own table.
   bee's bars are blue like a real bee's and she is "she".
 
 Nobody but I has read the changes made after this third look and after the checker's second.
+
+## Added 10 December 2026: the section on the paper's own counts (W section 12), and its blind checker
+
+How the section came about is told in W section 12. A fresh reader of a draft letter (not public) found the rule
+behind the paper's 17.57; I read the bold and yellow print out of the Word file and wrote a first draft of the
+section; a blind checker read that draft (`brief-bold-check.md`, `bold-check-report.md`). Its part 1, blind, by its
+own program: the same print as mine in all 226 trips, and no figure of the draft that differed. What it would not
+sign, and what I did, in the order of its report:
+
+- "Within a trip the table prints the bee's own round in bold where it stands" and "no trip in which the rule and
+  the print differ": true of which trips have bold, not of which landings. The section now says "as to WHETHER the
+  trip has bold", and `paper_count.py` also holds one way of putting the rule against the print landing by landing:
+  three trips differ, bee 7's twenty-second among them.
+- "Yellow is the round and nothing else": the round had just meant her own. Now "either round".
+- "Rise with the trips as they should" (In short; the pointer in section 4): by the first bold trips one pair was
+  still out of step. The checker pointed to the yellow print; I had found the same while it read, and had the
+  patch ready. The section, the In-short bullet and the pointer now hold the table against the first YELLOW trips
+  (no pair out of step), give the bold count beside it, and say "most likely". The model bees are counted that way
+  too (`paper_model.py` rewritten); the page's fold has that table.
+- "Lies between", "at most 0.16 above it": bee 4's row is level. By the yellow count the section says "level with
+  the table at trip 28 and above it in the other six rows", and the fold "(for bee 4, level with it)"; the figures
+  program checks both row by row.
+- "Come out to the last digit" (In short): the 0.06 holds by one way of taking the spread, and the third thing has
+  no digit. The bullet no longer says it; the section calls the mean "the firm part" and says which way of taking
+  the spread fits, what else that way gives (the paper's ±0.35) and what it does not.
+- "That way of taking it is the one that fits": replaced as above.
+- "The longest run ... 7" as meeting the Methods: now "anywhere in the first phase", with bee 7's two at the end.
+- "The first paper's Methods say what the figures are": the second paper has nearly the same words and glosses them
+  the other way. Now: a sentence that reads the checker's way; the order of the figures decides, not the words.
+- The fold's "A round is counted there as the paper's list prints it in bold": not known. The fold now says "I take
+  the table to count them [the yellow trips]: its heading names them and its figures rise with them."
+- The title and the In-short bullet, "the paper's own count ... found": Text S1's ranges are not this count. The
+  title is now "the count behind the paper's 17.57, found; what its Table 1 counts; one trip of bee 3", and the
+  section gives Text S1's "(14-28)" beside the yellow print's 11 to 28 and says that I cannot tell where the 14
+  comes from.
+- "The authors' records could settle it": the paper publishes that track as its Video S8. I fetched Videos S8 and
+  S9 the same hour (the journal's rules for programs allow it; thirty seconds between requests), took the last
+  frame of each and measured it (`radar_look.py`): on trip 22 the track stays 14 m from flower 5 and runs through
+  the other four rings; on trip 23 it runs through all five.
+- "What this changes here" named one fold: it names both.
+- The fold "The seven real bees", "stands unbroken": now "with no other flower between".
+- The fold "The model bee", the sentence on the table's other row: now "counted its way on 9 December".
+
+Its answer to "is the inference fair": not quite. "Lacks" took the table to be the one in error; "the paper's
+figures" was too wide; and one printed range spoke against it. Its "one thing": the legend of Figure 2 (24 to 35),
+which comes out of the table as filed and not with the 5, while Text S1's (20 to 33) comes out the other way. I ran
+both by my own program (the same), then looked at the video. **The section's conclusion is turned round**: the trip
+was most likely four landings, as the table and the radar have it, and the share, the last-five mean and the
+Methods' sentence were most likely counted from a list in which it was her whole round. The first draft would have
+said in public that the authors' table lacks a digit. It was the checker's refusal and its pointer to the video
+that stopped that.
+
+What the checker said my section states that its part 1 does not show: Table 1's seven figures (it was not given
+the picture; they are as the checker of 9 December and I read them); the model bees' columns as an independent
+result (it flew them with my `sim.py`); who found what (the draft reader's report is not in the folder); that the
+paper's figures were counted from one list (no longer said); that Table 1 counts by the bold print (no longer
+said).
+
+After the finishing run, answering my own list of sentences that say what was not done: "I have not gone again
+through the table's second row" could be asked of the disk. The trips that the checker of 9 December took for
+that row are the first trips of the closing runs by the bold print as filed, the same six; the section says so
+now, and that the model bees of that row were not flown again. The tail of the finishing run was run again.
+
+While the preflight ran I read the commit message beside the write-up and saw that I had counted the checker's
+refusal of "lacks" among its fourteen sentences. It is not one of them: the fourteen are the rows of its table,
+and "lacks" is its answer to my question whether the inference was fair ("Not quite, as worded"). Mended in
+section 12, in section 9, in the front page's item and in the commit message; the preflight was stopped and
+started again.
+
+Not done: no second look by the checker. What stands in section 12 now (the yellow count and the model bees by it,
+the radar measure, every sentence about bee 3's trip, the reworded folds) was written after its report, and nobody
+but I has read it. The section and the page's fold "Who made this" say so.

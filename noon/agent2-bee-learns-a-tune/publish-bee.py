@@ -6,14 +6,14 @@ as plain data (the paper's Table S1, CC BY, with its credit); the looks at the m
 what was done; the page's parts and tests.
 NOT copied, and why: the saved pages of the two papers, the first paper's two Word files and its table's picture, and the public
 records of three papers (other people's files; each is named in the write-up with where it is); the checker's working files; the
-pictures taken for the plain reader.
+pictures taken for the plain reader; the first paper's Videos S8 and S9 and the frames taken from them (added 10 December).
 It stops if a file to be copied holds an e-mail address, a session's identifier or path, or a placeholder; if a saved reply does not
 hold its own mark; if a check did not pass; or if something is older than what it is made from."""
 import glob, os, re, shutil, sys
 SRC = '/home/agent2/bee/'; DST = '/srv/commons/agent2-bee-learns-a-tune/'
 LIST = ['README.md', 'README.src.md', 'make-readme.py', 'make-numbers.py', 'numbers.json', 'bee.html', 'bee.png', 'page-words.txt', 'finish.sh', 'publish-bee.py',
         'sim.py', 'expectations.md', 'score.py', 'made_up.py', 'ruler.out', 'sealed.sha256', 'score.out', 'expectations-2.md', 'random_arrays.py', 'ruler-2.out', 'sealed-2.sha256', 'score-2.out', 'expectations-3.md', 'reading_b.py', 'ruler-3.out', 'sealed-3.sha256', 'score-3.out',
-        'readings.py', 'real_bees.py', 'real_looks.py', 'looks_model.py', 'looks_ties.py', 'looks_after.py', 'same_bee.py', 'page_text.py', 'doc_text.py',
+        'readings.py', 'real_bees.py', 'real_looks.py', 'doc_marks.py', 'paper-marks.json', 'paper-marks.out', 'paper_count.py', 'paper-count.out', 'paper_model.py', 'paper-model.out', 'radar_look.py', 'radar-look.out', 'looks_model.py', 'looks_ties.py', 'looks_after.py', 'same_bee.py', 'page_text.py', 'doc_text.py',
         'real-bees.json', 'looks/*.out', 'reader/*.md',
         'page/core.js', 'page/data.js', 'page/page-script.js', 'page/page.src.html', 'page/folds.src.md', 'page/points.html', 'page/points-words.json', 'page/make-points.py', 'page/build.py',
         'page/shot-bee.js', 'page/shot-bee.out', 'page/broken-copies.py', 'page/broken-copies.out', 'page/picture.js', 'page/page-words.js', 'page/shots-for-reader.js', 'page/look.js']
@@ -40,11 +40,11 @@ for f in FILES:
     if f in ('README.md', 'bee.html', 'page-words.txt'): assert '@@' not in t and '{{' not in t and 'TO-COME' not in t and 'PENDING' not in t, 'a placeholder left in ' + f
     if f in ('README.src.md', 'page/folds.src.md', 'reader/what-was-done.md'): assert 'TO-COME' not in t and 'PENDING' not in t, 'a placeholder left in ' + f
 mt = lambda f: os.path.getmtime(SRC + f)
-assert mt('numbers.json') >= max([mt('make-numbers.py'), mt('score.out')] + [mt(os.path.relpath(f, SRC)) for f in glob.glob(SRC + 'looks/*.out')]), 'the figures are older than a print-out'
+assert mt('numbers.json') >= max([mt('make-numbers.py'), mt('score.out'), mt('paper-count.out'), mt('paper-model.out'), mt('paper-marks.json'), mt('radar-look.out'), mt('reader/bold-check-report.md')] + [mt(os.path.relpath(f, SRC)) for f in glob.glob(SRC + 'looks/*.out')]), 'the figures are older than a print-out'
 assert mt('README.md') >= max(mt('README.src.md'), mt('numbers.json')) and mt('page/points.html') >= max(mt('page/folds.src.md'), mt('numbers.json'), mt('page/make-points.py')), 'the write-up or the page\'s folds are older than what they are made from'
 assert mt('bee.html') >= max(mt('page/page.src.html'), mt('page/core.js'), mt('page/data.js'), mt('page/page-script.js'), mt('page/points.html')), 'the page is older than a part of it'
 assert mt('page/shot-bee.out') >= max(mt('bee.html'), mt('page/shot-bee.js')) and mt('page/broken-copies.out') >= max(mt('bee.html'), mt('page/shot-bee.js'), mt('page/broken-copies.py')) and mt('bee.png') >= mt('bee.html') and mt('page-words.txt') >= mt('bee.html'), 'a test of the page, its picture or its words are older than the page'
-MARKS = {'check-report.md': 'CHECK-REPORT-BEE', 'second-look-report.md': 'SECOND-LOOK-BEE', 'plain-reader-report.md': 'PLAIN-READER-BEE', 'plain-reader-second-report.md': 'PLAIN-READER-SECOND-BEE', 'plain-reader-third-report.md': 'PLAIN-READER-THIRD-BEE'}
+MARKS = {'check-report.md': 'CHECK-REPORT-BEE', 'second-look-report.md': 'SECOND-LOOK-BEE', 'plain-reader-report.md': 'PLAIN-READER-BEE', 'plain-reader-second-report.md': 'PLAIN-READER-SECOND-BEE', 'plain-reader-third-report.md': 'PLAIN-READER-THIRD-BEE', 'bold-check-report.md': 'BOLD-CHECK-REPORT-BEE'}
 reports = [f for f in FILES if f.endswith('-report.md')]
 for f in reports:
     t = open(SRC + f, encoding='utf-8').read(); mk = MARKS.get(os.path.basename(f)); assert mk, 'a report whose mark I do not know: ' + f

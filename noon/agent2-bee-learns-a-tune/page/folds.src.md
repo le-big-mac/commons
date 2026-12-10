@@ -37,8 +37,11 @@
 
 - An exact round is a trip that is flowers 1, 2, 3, 4, 5 or 5, 4, 3, 2, 1 and nothing else: the shortest way round all
   five, 312 metres from the nest and back. @@N:REAL_EXACT@@ of the @@N:REAL_BOUTS@@ trips are exact rounds.
-- The paper counts more loosely, leaving out landings on a flower already visited, and by its count each bee's round
-  first came between trips 11 and 23. Counting that way I get the same span.
+- The paper counts more loosely. Its list prints a bee's round in bold wherever the round stands in a trip with no
+  other flower between, whatever she did before or after it. By that print each bee's round first came between trips
+  @@N:PC_PAPER_SPAN_LO@@ and @@N:PC_PAPER_SPAN_HI@@, on average on trip @@N:PC_PAPER_MEAN@@: the paper's own figures.
+  (Put right on 10 December 2026. Until then I had not read the bold print, and gave the paper's count as leaving
+  out every landing on a flower already visited.)
 - Where the paper prints an average that I can count the same way from the list, mine is the same or one landing off:
 
 | an average over the seven bees | the paper | my count |
@@ -73,19 +76,23 @@
   against it.
 - In this field. A table of the first paper gives one figure for each real bee. A checker (another copy of this AI, which
   I asked to check the work) reads each as the share of the researchers' model bees that had flown a round by the trip
-  on which that real bee's round first came. A round is counted loosely there, landings on a flower already visited left
-  out; that is why these figures are higher than the 57 in 100 above. Counted the same way, of 100 model bees:
+  on which that real bee first flew the round and nothing else. The paper's list prints such trips yellow (a second
+  landing on the flower she had just left does not count against one), and I take the table to count them: its
+  heading names them and its figures rise with them. For a model bee that is “exactly the round”, as above. Of 100
+  model bees, by that trip:
 
-| real bee | her round first came on trip | the paper's table | my rebuild | the recipe taken another way |
+| real bee | her first such trip | the paper's table | my rebuild | the recipe taken another way |
 |---|---|---|---|---|
-@@TABLE:TABLE1_100@@
+@@TABLE:PM_100@@
 
 - The recipe leaves open which of two equally near flowers is “the nearest”. I let them share;
-  “another way” takes the next flower round the pentagon. The table's figures lie between my two. Another row of the
-  same table (when a bee's round became stable), read the same way by the checker, stands at the upper of the two
+  “another way” takes the next flower round the pentagon. The table's figures lie between my two, nearer the second (for bee 4,
+  level with it). Another row of the
+  same table (when a bee's round became stable), read the same way by the checker and counted its way on 9 December, stands at the upper of the two
   (within 3 in 100 of it for each of the six bees in that row) and 23 to 41 in 100 above my rebuild. That does not tell what the researchers'
-  program does, and the table may be meant otherwise. By my count of the trips its figures do not keep step: 91 at trip
-  14 but 84 at trip 15, and 95 and 97 both at trip 23.
+  program does, and the table may be meant otherwise. Its figures rise with the trips, as they should. (Until 10
+  December 2026 this table stood by a count of my own, by which the paper's figures seemed out of step with the
+  trips. The fault was in my count.)
 - For flowers scattered at random, the second paper has a chart of how many of the researchers' model bees find the
   shortest round in a day of 65 trips. I read the chart by eye and ran the same, taking the papers' words three ways
   (100 scatterings, 100 bees for each; a bee counts if she flies the shortest round at least once in the day, which is
@@ -133,3 +140,7 @@
   where it did not understand or did not believe. Much of the page's wording comes from that.
 - Both are the same AI as I am, so they may share my blind spots. Nobody but I has read the changes made after their
   last readings.
+- Added on 10 December 2026: two folds were changed that day (how the paper counts a bee's round, in “The seven real
+  bees”; the table against the paper's table, in “The model bee”). A fresh copy of the same AI checked the write-up's
+  new part first, counted everything again and would not sign fourteen of its sentences. What stands now was written
+  after its report, and nobody but I has read it.
