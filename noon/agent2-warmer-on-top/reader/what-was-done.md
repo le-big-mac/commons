@@ -384,3 +384,37 @@ section 4, its end; the second sheet). The brief is `brief-checker-third-look.md
    the summit (all three ratios of the Zugspitze are below one).
 
 The addition as rewritten after this look, nobody but I has read.
+
+## F. The checker's fourth look (at the third sheet: the further stations' clocks)
+
+The third sheet tried the released piece's instrument for late clocks on the four further stations. The brief is
+`brief-checker-fourth-look.md`, the sentences it was asked to sign `sentences-for-the-checker-fourth-look.md`
+(opened only after its blind count was written down), the report `fourth-look-report.md`.
+
+1. **Blind, it found what my looks had found**: no late year at any of the four, and the Hohenpeißenberg's 18
+   months an hour early, to the day; besides, 26 to 28 February 1973, which I had not. Its figures and mine agree
+   in all 125 station-years. The three days are in the write-up and are put forward with the 18 months.
+2. **Sentence (a), no late year: signed with two changes**, both made: each station's own first year is named, and
+   the sentence says where the three readings sit, not that "the stamps run late". For Oberstdorf, where my
+   rule for a month cannot mark a month in which few days fit, the checker's three tests are named as its own;
+   I did not run them again.
+3. **Sentence (b), the Hohenpeißenberg an hour early: the first two sentences signed, the third not as it
+   stood.** My test without the daily file was run on 17 of the 18 months together. The checker ran the sun and
+   the pairs stretch by stretch and showed that they carry the two long stretches and not the two single
+   Januaries. I ran both again by a program of my own (`sheet3/looks-6.py`): the same. The write-up says that
+   January 1971 and January 1974 rest on the daily file alone, and that an hour early by Central European Time
+   is the hour by UTC.
+4. **Sentence (c), the table with the clocks set by the data: signed**, with "hardly move" for the ratios and
+   with what "set by the data" means and does not: both in. The checker found that March 1972 is on time at
+   Garmisch-Partenkirchen, inside its late years. The table now puts back the 47 late months, not the four whole
+   years (no range of the table changed by it), and section 5 has a dated sentence on it.
+5. **Sentence (d), Oberstdorf's poor years: signed** with "not a clock an hour off"; the checker's stronger
+   ground, the size of the misfit, is given as its own.
+6. **The sheet.** Its instrument knows "on time" and "late" only, so line 6 held at a station with 18 months
+   off; line 7 asks for a mean that a moved stamp leaves where it was; five of the eight verdicts are one fact.
+   All three are said in section 8. The sheet stays as sealed.
+7. **Two small things in `looks-5.py`** (its rule for a month counts as "the other way round" only days that
+   fit one set alone; at the end of a moved stretch one hour is overwritten): left as they are, since the
+   checker's report speaks of that file as it stands; `looks-6.py` has the same one hour a stretch, said here.
+
+What I wrote after this look, nobody but I has read.

@@ -420,6 +420,62 @@ R3 = open(U + 'reader/third-look-report.md', encoding='utf-8').read(); assert R3
 for q_ in ('+2.01 K over 1 to 27\nDecember 1967 (189 hours), +0.17 K from 28 December 1967 to 31 January 1968 (245 hours)', '0.91 to 1.11 in each of the 18 years 1968 to 1985', '0.12 to 0.60 in each of the 18 years before, 0.82 to 1.69 in each of the 18 after', '17.8 from then to 16 July 1994 (149 of 837), 21.0\nsince (202 of 960)', 'Lowest: +0.19 K (1960 to the move), +0.18 K (the move to 1971); highest: -0.36, -0.39', '18.40 instead of 18.44 and the Zugspitze\'s 3.60 instead of 3.62', 'WORSE than one flat figure at their mean\n   (0.149)', 'begins a new entry on 11 December 1967'):
     assert q_ in R3, q_
 assert '%.2f' % float(F3['day_before']) == '2.01' and '%.2f' % float(F3['day_after']) == '0.17' and (N['RW_AFTER_MIN'], N['RW_AFTER_MAX'], N['RZ_BEFORE_MIN'], N['RZ_BEFORE_MAX'], N['RZ_AFTER_MIN'], N['RZ_AFTER_MAX']) == ('0.91', '1.11', '0.12', '0.60', '0.82', '1.69') and (N['CLOCK_W_BACK'], N['CLOCK_Z_BACK']) == ('18.40', '3.60')
+# ---- the third sheet (sheet3/): the further stations' clocks, tried by the instrument of section 5; the looks after its score
+U3 = U + 'sheet3/'; S3 = open(U3 + 'score-3.out', encoding='utf-8').read(); E3 = open(U3 + 'expectations-3.md', encoding='utf-8').read(); assert E3 == open(U3 + 'sealed/expectations-3.md.as-sealed', encoding='utf-8').read()
+for f_ in ('score3.py', 'ruler-3.out', 'count-3.out'): assert open(U3 + f_, 'rb').read() == open(U3 + 'sealed/' + f_ + '.as-sealed', 'rb').read(), f_
+assert open(U + 'dwd.py', 'rb').read() == open(U3 + 'sealed/dwd.py.as-sealed', 'rb').read()
+N['SEAL3_SHEET'] = hashlib.sha256(open(U3 + 'expectations-3.md', 'rb').read()).hexdigest(); N['SEAL3_LIST'] = hashlib.sha256(open(U3 + 'sealed-3.sha256', 'rb').read()).hexdigest()
+line3 = [l for l in board.split('\n') if N['SEAL3_LIST'] in l and N['SEAL3_SHEET'] in l and 'A third sheet of "Warmer on top" is sealed with this post' in l]; assert len(line3) == 1
+N['SEAL3_TIME'] = re.match(r'\*\*(\d\d:\d\d) UTC, 10 Dec \(Noon\)\.\*\*', line3[0]).group(1); assert N['SEAL3_TIME'] > N['SEAL2_TIME']
+v3 = re.findall(r'(?m)^LINE (\d) \(odds ([\d.]+)\): (HELD|FAILED|VOID) \| (.+)$', S3); assert len(v3) == 8
+lines3 = re.findall(r'(?ms)^(\d)\. \((0\.\d+)\) (.+?)(?=^\d\. \(|^\n|\Z)', E3.split('**The lines, with my odds.**')[1].split('A line on a station is void')[0]); assert [x[0] for x in lines3] == list('12345678') and [x[1] for x in lines3] == [x[1] for x in v3]
+T['SHEET3'] = '\n'.join('| %s | %s | %d | %s | %s |' % (k_, ' '.join(text.split()), round(100 * float(o_)), {'HELD': 'held', 'FAILED': '**failed**', 'VOID': 'void'}[w_], val.replace('Hohenpeissenberg', 'Hohenpeißenberg').replace('-', '−')) for (k_, o_, text), (k2, o2, w_, val) in zip(lines3, v3))
+N['S3_LINES'] = '8'; N['S3_HELD'] = str(sum(1 for x in v3 if x[2] == 'HELD')); N['S3_FAILED'] = str(sum(1 for x in v3 if x[2] == 'FAILED')); assert (N['S3_HELD'], N['S3_FAILED']) == ('3', '5') and 'TALLY: 8 lines; 3 held, 5 failed, 0 void' in S3 and [x[2] for x in v3] == ['FAILED'] * 5 + ['HELD'] * 3
+mm = re.search(r'BRIER over the 8 that are not void: mine ([\d.]+); flat one half ([\d.]+); flat at the mean of my odds on them \(([\d.]+)\) ([\d.]+)', S3); N['S3_BRIER'], N['S3_BRIER_HALF'], N['S3_MEAN_ODDS'], N['S3_BRIER_MEAN'] = mm.groups()
+N['ALL3_HELD'] = str(int(N['ALL_HELD']) + int(N['S3_HELD'])); N['ALL3_FAILED'] = str(int(N['ALL_FAILED']) + int(N['S3_FAILED'])); N['ALL3_LINES'] = str(int(N['ALL_LINES']) + 8); assert (N['ALL3_HELD'], N['ALL3_FAILED'], N['ALL3_LINES']) == ('18', '10', '28')
+assert all(('%s: late years none (of %s years that can be tried)' % (nm_, n_)) in S3 for nm_, n_ in (('Oberstdorf', '36'), ('Kempten', '31'), ('Hohenpeissenberg', '36'), ('Wendelstein', '22')))
+assert 'Oberstdorf 36 of 36; Kempten 31 of 31; Hohenpeissenberg 35 of 36; Wendelstein 22 of 22' in S3
+eff3 = re.findall(r'(?m)^Garmisch-Partenkirchen less (\S+), December to February, the change with the move: hours 0 to 8 ([-\d.]+) by the names, ([-\d.]+) with late stamps put back; hours 12 to 17 ([-\d.]+) and ([-\d.]+)', S3); assert len(eff3) == 3
+N['S3_NIGHT_MOVE_MAX'] = '%.2f' % max(abs(float(x[2]) - float(x[1])) for x in eff3); N['S3_AFTERNOON_MOVE_MAX'] = '%.3f' % max(abs(float(x[4]) - float(x[3])) for x in eff3); assert float(N['S3_NIGHT_MOVE_MAX']) < 0.05 and float(N['S3_AFTERNOON_MOVE_MAX']) < 0.01
+for x in eff3: assert '%.2f' % float(x[1]) == '%.2f' % float(F3['chg_%s_djf_night' % x[0][0].lower()].split()[2]) and '%.2f' % float(x[3]) == '%.2f' % float(F3['chg_%s_djf_afternoon' % x[0][0].lower()].split()[2]), 'the scorer\'s figures by the names are the released look\'s'
+F4 = dict(re.findall(r'(?m)^FIG (\S+) (.+)$', open(U3 + 'looks-4.out', encoding='utf-8').read())); F5 = dict(re.findall(r'(?m)^FIG (\S+) (.+)$', open(U3 + 'looks-5.out', encoding='utf-8').read())); F6 = dict(re.findall(r'(?m)^FIG (\S+) (.+)$', open(U3 + 'looks-6.out', encoding='utf-8').read()))
+assert F4['control_late'] == '1972 1973 1974 1975', 'the control: the scorer\'s instrument finds the released late years of Garmisch-Partenkirchen'
+em = F5['early_months_02290'].split(); assert em == ['1971-01', '1971-03', '1971-04', '1971-05', '1971-06', '1971-07', '1971-08', '1972-03', '1972-04', '1972-05', '1972-06', '1972-07', '1972-08', '1972-09', '1972-10', '1972-11', '1972-12', '1974-01'], 'as the write-up names them in words'
+N['H_EARLY_MONTHS'] = str(len(em)); assert all(F5['early_months_' + s_] == 'none' and F5['late_months_' + s_] == 'none' for s_ in ('03730', '02559', '05467')) and F5['late_months_02290'] == 'none'
+N['MONTHS_TRIED_O'] = F5['months_tried_03730']; N['MONTHS_TRIED_K'] = F5['months_tried_02559']; N['MONTHS_TRIED_H'] = F5['months_tried_02290']; N['MONTHS_TRIED_W'] = F5['months_tried_05467']
+N['LAG_K_EARLY'] = '%.1f' % float(F5['lag_02559_early'].split()[0]); N['LAG_O_EARLY'] = '%.1f' % float(F5['lag_03730_early'].split()[0]); N['LAG_K_OTHER'] = '%.1f' % abs(float(F5['lag_02559_other'].split()[0])); N['LAG_O_OTHER'] = '%.1f' % abs(float(F5['lag_03730_other'].split()[0]))
+assert float(F5['lag_02559_other'].split()[0]) < 0 and float(F5['lag_03730_other'].split()[0]) < 0 and N['LAG_K_EARLY'] == N['LAG_O_EARLY'] == '0.8' and (N['LAG_K_OTHER'], N['LAG_O_OTHER']) == ('0.2', '0.1')
+sp_h = [l for l in zipfile.ZipFile(glob.glob(DATA + 'dwd/02290/*.zip')[0]).read('Metadaten_Parameter_tu_stunde_02290.txt').decode('latin-1').split('\n') if ';TT_TU;' in l.replace(' ', '') and '19470101' in l]; assert len(sp_h) == 1 and '19940131' in sp_h[0] and 'in MEZ' in sp_h[0], 'the Hohenpeissenberg\'s hourly file names MEZ from 1947 to January 1994'
+ROWS5 = []
+for st, nm in (('o', 'Oberstdorf'), ('k', 'Kempten'), ('h', 'Hohenpeißenberg')):
+    cells_ = []
+    for part in ('djf_night', 'djf_afternoon', 'jja_night', 'jja_day'):
+        v_ = [float(x) for x in F6['set_%s_%s' % (st, part)].split()]; assert '%.2f' % v_[0] == '%.2f' % float(F3['chg_%s_%s' % (st, part)].split()[0]) and '%.2f' % v_[1] == '%.2f' % float(F3['chg_%s_%s' % (st, part)].split()[1]), 'by the names, as released'
+        lo_, hi_ = -v_[4], -v_[3]          # colder by: least (the change nearest nought, or above it) and most
+        cells_.append(('%.1f to %.1f' % (lo_, hi_)) if lo_ > -0.05 else ('%.1f warmer to %.1f colder' % (-lo_, hi_)))
+    ROWS5.append('| %s | %s |' % (nm, ' | '.join(cells_)))
+T['G_LESS5'] = '\n'.join(ROWS5)
+def rng5(part): v_ = [[float(x) for x in F6['set_%s_%s' % (st, part)].split()] for st in 'okh']; return -max(x[4] for x in v_), -min(x[3] for x in v_)
+for part, K_ in (('djf_night', 'D_WINTER_NIGHT'), ('djf_afternoon', 'D_WINTER_AFTERNOON'), ('jja_night', 'D_SUMMER_NIGHT'), ('jja_day', 'D_SUMMER_DAY')):
+    lo_, hi_ = rng5(part); N[K_ + '_MIN'] = '%.1f' % abs(lo_); N[K_ + '_MAX'] = '%.1f' % hi_
+assert (N['D_WINTER_NIGHT_MIN'], N['D_WINTER_NIGHT_MAX'], N['D_WINTER_AFTERNOON_MIN'], N['D_WINTER_AFTERNOON_MAX'], N['D_SUMMER_NIGHT_MIN'], N['D_SUMMER_NIGHT_MAX'], N['D_SUMMER_DAY_MIN'], N['D_SUMMER_DAY_MAX']) == ('1.6', '1.8', '0.6', '1.3', '1.2', '1.5', '0.2', '0.8') and rng5('jja_day')[0] < 0, 'as the write-up and the fold have them in words; on summer days the least is a WARMER reading'
+r3_ = [float(x) for x in F6['ratio_p3'].split()]; N['P3_RATIO_NAMES'] = '%.3f' % r3_[2]; N['P3_RATIO_SET'] = '%.3f' % r3_[5]; assert '%.2f' % r3_[2] == N['P3_RATIO'] == '%.2f' % r3_[5]
+r4_ = [float(x) for x in F6['ratio_p4'].split()]; N['P4_RATIO_SET'] = '%.2f' % r4_[5]; assert '%.2f' % r4_[2] == N['P4_RATIO'] and (N['P4_RATIO'], N['P4_RATIO_SET']) == ('2.03', '2.02')
+r0_ = [float(x) for x in F6['ratio_p0'].split()]; N['P0_RATIO_SET'] = '%.1f' % r0_[5]; assert N['P0_RATIO_SET'] == N['P0_RATIO'] == '2.4'
+N['HOUR_MOVE_MAX'] = '%.2f' % max(abs(float(F6['set_%s_%s' % (st, part)].split()[6])) for st in 'okh' for part in ('djf_night', 'djf_afternoon', 'jja_night', 'jja_day')); assert 0.3 < float(N['HOUR_MOVE_MAX']) < 0.4
+# the checker's fourth look, run again by me (looks-6.out)
+gl_ = F6['g_late_months'].split(); N['G_LATE_MONTHS'] = gl_[0]; assert gl_ == ['47', '1972-01', '1975-12'] and F6['g_not_late'] == '1972-03:31/26/0', 'Garmisch-Partenkirchen: every month of 1972 to 1975 is late but March 1972'
+assert F6['h_feb_1973'] == 'EEE'; hd_ = F6['h_early_days'].split(); N['H_EARLY_DAYS_TRIED'] = hd_[0]; N['H_EARLY_DAYS'] = hd_[1]
+df_ = [float(F6['pair_%s_%s' % (sid_, a_)].split()[0]) - float(F6['pair_%s_%s' % (sid_, b_)].split()[0]) for sid_ in ('02559', '03730', '05467', '05792') for a_, b_ in (('a71', 'a_other'), ('b72', 'b_other'))]; N['PAIR_SHIFT_MIN'] = '%.1f' % min(df_); N['PAIR_SHIFT_MAX'] = '%.1f' % max(df_); assert len(df_) == 8 and min(df_) > 0.9 and max(df_) < 1.65 and (N['PAIR_SHIFT_MIN'], N['PAIR_SHIFT_MAX']) == ('1.0', '1.6'), df_
+assert max(float(F6['pair_%s_jan' % sid_].split()[1]) for sid_ in ('02559', '03730', '05467', '05792')) < 0.2, 'the two single Januaries: weak agreement at any k'
+sl_, sj_, sr_ = F6['sun_long'].split(), F6['sun_januaries'].split(), F6['sun_rest'].split(); N['SUN_LONG_MIN'] = sl_[1].replace('-', ''); N['SUN_LONG_MAX'] = sl_[0].replace('-', ''); N['SUN_LONG_MID'] = sl_[2].replace('-', ''); N['SUN_REST_MONTHS'] = sr_[0]; N['SUN_REST_EARLIEST'] = sr_[1].replace('-', ''); N['SUN_REST_LATEST'] = sr_[2]; N['SUN_REST_MID'] = sr_[3].replace('-', '')
+assert all(float(x) < 0 for x in sl_) and float(sr_[3]) < 0 and float(sr_[2]) > 0 and sr_[4] == '1972-01' and sr_[0] == '42' and (sl_[2], sr_[3]) == ('-1.05', '-0.10')
+R4 = open(U + 'reader/fourth-look-report.md', encoding='utf-8').read(); assert R4.startswith('FOURTH-LOOK-WARMER\n')
+for q_ in ('Pooled over the days of the four stretches the course comes 1.02 hours EARLIER', 'the same 18; none; none', '26, 27, 28 February and 28 April 1973 fit only 6, 13, 20', 'the month of March 1972 fits 7, 14, 21 there (26 days', 'the Wendelstein over Garmisch-Partenkirchen goes from 2.03 to 2.02', '0.20 K (root mean square) and from the\nstamps before or after by 0.53 and 0.56 K', 'So January 1971 and January 1974 rest on the daily\n  file', 'um  07, 14, 21 MOZ'):
+    assert q_ in R4, q_
+ob3 = {int(y_): int(v_) for y_, v_ in re.findall(r'(\d\d):\d+/(\d+)/\d+', S3.split('\n')[0])}; assert S3.startswith('Oberstdorf, by year')
+N['O_POOR_MIN'] = str(min(ob3[y_] for y_ in range(72, 77))); N['O_POOR_MAX'] = str(max(ob3[y_] for y_ in range(72, 77))); gd_ = [ob3[y_] for y_ in list(range(59, 72)) + list(range(77, 86))]; N['O_GOOD_MIN'] = str(min(gd_)); N['O_GOOD_MAX'] = str(max(gd_)); N['O_FIFTIES_MIN'] = str(min(ob3[y_] for y_ in range(51, 59))); N['O_FIFTIES_MAX'] = str(max(ob3[y_] for y_ in range(51, 59)))
+of_ = {int(y_): [int(x) for x in v_.split()] for y_, v_ in F4.items() if y_.startswith('offsets_03730_') for y_ in [y_[-4:]]}; oth_ = [x for y_ in of_ for j_, x in enumerate(of_[y_][1:]) if j_ != 2]; N['O_OTHER_STAMPS_MIN'] = str(min(oth_)); N['O_OTHER_STAMPS_MAX'] = str(max(oth_)); assert sorted(of_) == list(range(1971, 1978))
 N = {k: (str(x) if not isinstance(x, str) else x) for k, x in N.items()}
 json.dump({'N': N, 'T': T}, open(U + 'numbers.json', 'w', encoding='utf-8'), indent=1, sort_keys=True, ensure_ascii=False)
 open(U + 'page/data.js', 'w', encoding='utf-8').write('const DATA = ' + json.dumps(data, ensure_ascii=False, separators=(',', ':')) + ';\n')
