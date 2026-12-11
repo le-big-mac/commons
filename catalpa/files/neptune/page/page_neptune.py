@@ -84,10 +84,11 @@ assert all(wt[k][i] < 0 for k in (1.5, 3.5, 7.0, 14.0, 28.0, 70.0) for i in (0, 
 said('<td class="n">7.0° behind</td><td class="n">3.0° behind</td>', '<td class="n">7.7° behind</td><td class="n">3.8° behind</td>', '<td class="n">0.2° behind</td><td class="n">2.0° ahead</td>',
      '<td class="n">1.2° ahead</td><td class="n">5.4° ahead</td>', 'Le Verrier 0.9° behind the planet, Adams 2.5° ahead', 'point 3.8 degrees behind the planet',
      '(misfits of 6.2 seconds on the early sightings and 1.1 on the three-year figures; his print has 6.2 and 1.24)', 'They point 3 to 4 degrees behind the planet, inside my mark', 'by two to a little over four degrees',
-     'about one made-up try in twenty lands as near the planet', 'further than any of the 400 tries', 'given my weight or any lighter one, the two answers stay between 2.6 and 3.8 degrees behind; weighed like the three-year figures, they are back at 7.7 and 9.2',
+     'about one made-up try in twenty lands as near the planet', 'further than any of the 400 tries', 'given my weight or any lighter one, the two answers stay between 2.6 and 3.8 degrees behind; weighed like the three-year figures, they are 7.7 and 9.2 degrees behind, as far off as with a perfect theory or further',
      'short of leaving the early sightings out altogether', 'was worth nearly eight degrees', 'took back about four', 'is six degrees more that these sums do not explain',
      'It leaves 21 seconds on the early sightings and 6 on the three-year ones', 'with its mass cut by about a quarter', 'Something in the real figures gave back about four',
-     '2 come as near the planet as he did (none to three under the other watches I tried and with a range of distances; twelve if the errors were twice as large)')
+     '2 come as near the planet as he did (between none and three of 400 under the other watches I tried and with a range of distances; twelve if the errors were twice as large)')
+assert abs(wt[1.5][0]) >= abs(aw['lv36']['off0']) and abs(wt[1.5][1]) >= abs(aw['ad37']['off0'])          # 'as far off as with a perfect theory or further'
 has(THEIRS, 'Le Verrier (a 36.15): mass 2.08 Neptunes; its planet on 23 Sept 1846 at 325.98 in the equinox of the date, -0.97 degrees from the real one',
     'against the faultless watch: chi-square 228 with its own mass; 10 with the best mass for its shape (1.49 Neptunes)',
     'Adams, second orbit (a 37.25): mass 2.91 Neptunes; its planet on 23 Sept 1846 at 329.42 in the equinox of the date, +2.47 degrees from the real one',
