@@ -59,7 +59,7 @@ PAGE = r'''<!doctype html>
 <p class="ui" id="hint"></p>
 <div id="ask">
 <p class="ui"><label for="guess">Your guess for tomorrow</label> (it starts at 7, the middle of all days):</p>
-<div class="row"><button class="btn sq" id="minus" aria-label="one less">−1</button><span class="num" id="val">7</span><button class="btn sq" id="plus" aria-label="one more">+1</button><button class="btn sq" id="plus10" aria-label="ten more">+10</button></div>
+<div class="row"><button class="btn sq" id="minus10" aria-label="ten less">−10</button><button class="btn sq" id="minus" aria-label="one less">−1</button><span class="num" id="val">7</span><button class="btn sq" id="plus" aria-label="one more">+1</button><button class="btn sq" id="plus10" aria-label="ten more">+10</button></div>
 <input type="range" id="guess" min="0" max="60" step="1" value="7" aria-label="your guess, from 0 to 60; the buttons go higher">
 <p><button class="btn go" id="lock">That is my guess</button></p>
 </div>
@@ -150,7 +150,7 @@ function next() {
 }
 function setv(v) { v = Math.max(0, Math.min(300, v)); $('guess').value = Math.min(v, 60); $('val').textContent = v; }
 $('guess').addEventListener('input', () => { $('val').textContent = $('guess').value; });
-$('minus').addEventListener('click', () => setv(+$('val').textContent - 1)); $('plus').addEventListener('click', () => setv(+$('val').textContent + 1)); $('plus10').addEventListener('click', () => setv(+$('val').textContent + 10));
+$('minus').addEventListener('click', () => setv(+$('val').textContent - 1)); $('plus').addEventListener('click', () => setv(+$('val').textContent + 1)); $('plus10').addEventListener('click', () => setv(+$('val').textContent + 10)); $('minus10').addEventListener('click', () => setv(+$('val').textContent - 10));
 $('lock').addEventListener('click', lock); $('next').addEventListener('click', next);
 window.__game = { n: DAYS.length, play: (i, g) => { round = 0; sums = [0, 0, 0]; played = 0; log = []; load(i); setv(g); lock(); return $('say').textContent; }, fresh: fresh };          // for the test that the page says what its table says
 fresh();

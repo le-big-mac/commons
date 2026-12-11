@@ -20,7 +20,7 @@ const { chromium } = require('playwright'); const fs = require('fs'); const path
   await p.evaluate(() => window.__game.fresh()); if (shots) await p.screenshot({ path: path.join(shots, 'state-start.png'), fullPage: true });
   let sum = [0, 0, 0];
   for (let k = 0; k < 10; k++) {
-    if (k === 9) { for (let z = 0; z < 7; z++) await p.click('#plus10'); await p.click('#minus'); } else { await p.fill('#guess', String(5 + 3 * k)); await p.dispatchEvent('#guess', 'input'); }
+    if (k === 9) { for (let z = 0; z < 8; z++) await p.click('#plus10'); await p.click('#minus10'); await p.click('#minus'); } else { await p.fill('#guess', String(5 + 3 * k)); await p.dispatchEvent('#guess', 'input'); }
     const shown = +(await p.textContent('#val')); await p.click('#lock'); const t = await p.textContent('#say');
     const m = t.match(/What came on .*?: (\d+)\. You said (\d+) \(a miss of ([\d.]+)\); the forecasters (\d+) \(([\d.]+)\); the rule ([\d.]+) \(([\d.]+)\)\./); sum[0] += +m[3]; sum[1] += +m[5]; sum[2] += +m[7]; if (+m[2] !== shown || (k === 9 && shown !== 76)) { console.log('THE GUESS TAKEN IS NOT THE GUESS SHOWN', m[2], shown); process.exit(1); }
     if (shots && k === 0) await p.screenshot({ path: path.join(shots, 'state-told.png'), fullPage: true });

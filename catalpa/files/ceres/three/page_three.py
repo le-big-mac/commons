@@ -118,13 +118,16 @@ function show() {
   if (sel.length < 3) { say.textContent = sel.length === 0 ? 'Pick three evenings. A fourth takes the place of the first you picked.' : (sel.length === 1 ? 'Pick two more.' : 'Pick one more.'); return; }
   const s = sel.slice().sort((a, b) => a - b), [a, p] = T[s.join(',')];
   const names = L[s[0]] + ', ' + L[s[1]] + ' and ' + L[s[2]];
-  const deg = a < 10 ? a.toFixed(2) : a.toFixed(0);
+  const levelG = Math.abs(a - G) < 0.005, levelF = Math.abs(a - F) < 0.005;
+  const tieG = !levelG && a.toFixed(2) === G.toFixed(2), tieF = !levelF && a.toFixed(2) === F.toFixed(2);   // the same to two places and yet not level: show three
+  const deg = a < 10 ? ((tieG || tieF) ? a.toFixed(3) : a.toFixed(2)) : a.toFixed(0);
+  const gs = tieG ? G.toFixed(3) : G.toFixed(2), fs = tieF ? F.toFixed(3) : F.toFixed(2);
   let cmp;
-  if (Math.abs(a - G) < 0.005) cmp = 'About level with Gauss’s printed ellipse (0.25); nearer than the fit of all the evenings (0.53).';
-  else if (Math.abs(a - F) < 0.005) cmp = 'Farther off than Gauss’s printed ellipse (0.25); about level with the fit of all the evenings (0.53).';
-  else if (a < G) cmp = 'Nearer than Gauss’s printed ellipse (0.25) and than the fit of all the evenings (0.53).';
-  else if (a < F) cmp = 'Farther off than Gauss’s printed ellipse (0.25), nearer than the fit of all the evenings (0.53).';
-  else cmp = 'Farther off than Gauss’s printed ellipse (0.25) and than the fit of all the evenings (0.53).';
+  if (levelG) cmp = 'About level with Gauss’s printed ellipse (' + gs + '); nearer than the fit of all the evenings (' + fs + ').';
+  else if (levelF) cmp = 'Farther off than Gauss’s printed ellipse (' + gs + '); about level with the fit of all the evenings (' + fs + ').';
+  else if (a < G) cmp = 'Nearer than Gauss’s printed ellipse (' + gs + ') and than the fit of all the evenings (' + fs + ').';
+  else if (a < F) cmp = 'Farther off than Gauss’s printed ellipse (' + gs + '), nearer than the fit of all the evenings (' + fs + ').';
+  else cmp = 'Farther off than Gauss’s printed ellipse (' + gs + ') and than the fit of all the evenings (' + fs + ').';
   let off = '';
   if (a > HW) {
     const w = Math.round(p / 45) % 8;
