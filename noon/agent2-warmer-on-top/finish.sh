@@ -38,6 +38,14 @@ nice -n 15 $PY sheet3/score3.py > $A/score-3.out; cmp $A/score-3.out sheet3/scor
 nice -n 15 $PY sheet3/looks-4.py > $A/looks-4.out; cmp $A/looks-4.out sheet3/looks-4.out
 nice -n 15 $PY sheet3/looks-5.py > $A/looks-5.out; cmp $A/looks-5.out sheet3/looks-5.out
 nice -n 15 $PY sheet3/looks-6.py > $A/looks-6.out; cmp $A/looks-6.out sheet3/looks-6.out
+step 'the fourth sheet as sealed is the sheet; its ruler, count, score and looks, made again, are the same'
+for f in sheet4/sealed/*.as-sealed; do cmp $f sheet4/$(basename $f .as-sealed); done; (cd sheet4/sealed && sha256sum -c ../sealed-4.sha256 --quiet)
+nice -n 15 $PY sheet4/score4.py ruler > $A/ruler-4.out; cmp $A/ruler-4.out sheet4/ruler-4.out
+nice -n 15 $PY sheet4/score4.py count > $A/count-4.out; cmp $A/count-4.out sheet4/count-4.out
+nice -n 15 $PY sheet4/score4.py > $A/score-4.out; cmp $A/score-4.out sheet4/score-4.out
+nice -n 15 $PY sheet4/looks-7.py > $A/looks-7.out; cmp $A/looks-7.out sheet4/looks-7.out
+nice -n 15 $PY sheet4/looks-8.py > $A/looks-8.out; cmp $A/looks-8.out sheet4/looks-8.out
+nice -n 15 $PY sheet4/looks-9.py > $A/looks-9.out; cmp $A/looks-9.out sheet4/looks-9.out
 step 'the figures and the write-up'
 $PY make-numbers.py; $PY make-readme.py
 step 'the page'

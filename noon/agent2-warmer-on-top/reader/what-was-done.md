@@ -418,3 +418,37 @@ The third sheet tried the released piece's instrument for late clocks on the fou
    checker's report speaks of that file as it stands; `looks-6.py` has the same one hour a stretch, said here.
 
 What I wrote after this look, nobody but I has read.
+
+## G. The checker's fifth look (at the fourth sheet: the six stations asked both ways, month by month)
+
+The brief is `brief-checker-fifth-look.md`, the sentences it was asked to sign
+`sentences-for-the-checker-fifth-look.md` (opened only after its blind count), the report `fifth-look-report.md`.
+
+1. **Blind, by a rule of its own for a month**, it found no early month at any of the six, Freiburg's eight late
+   months outside its named stretch, and March 1972 on time at Garmisch-Partenkirchen: what my look had. By my
+   two rules its figures are mine, month for month.
+2. **Sentence (a), no early month: signed, with its reach said.** At the Brocken and at Wernigerode the daily mean
+   of 1967 to 1990 was made from eight readings, so three stamps cannot be asked there. The write-up says so and
+   gives the checker's count by the eight stamps as its own; I did not run that again.
+3. **Sentence (b), Freiburg's eight months: signed**, with January 1970 named as on time and the question answered
+   that I had put: late stamps, by the sun. I ran the sun again (`sheet4/looks-8.py`): the same. The checker's
+   further find, months of 1968 and 1976 in which the readings do not show that the hours run late, is in the
+   write-up as its own, with my figures against the sun beside it.
+4. **Sentence (c), Garmisch-Partenkirchen and the three stations with no late month: signed**; its figure for
+   March 1972 against the sun is given as its own.
+5. **Sentence (d), the Feldberg: not signed.** "December late" in 1960 was wrong by the sentence's own rule (12
+   late-only days against 5 on-time-only: my slip in reading my own print-out); the write-up has the checker's
+   months. And "a mixture" stopped short: by the pair with Freiburg the months that fit no stamps run late as
+   the late months do. I ran the pair again: 0.97, 0.20 and 0.82 hours where the checker has 0.96, 0.20 and 0.83.
+   The write-up now says that most of 1954 to 1967 runs late, as the checker's finding, and that the share for
+   that case moves a hair further than the bound I had given for the count without those years.
+6. **Sentence (e), the Brocken's 1991: signed with two words**, both in: December leans on time by the looser
+   rule only, and "late" there keeps the released reading (the daily file's doing, not the hourly stamps').
+7. **The sheet.** The bar of 20 days was too high and I had not tried it on stations whose answer I knew; which
+   line failed for the stations and which for the bar is in section 8 in the checker's sorting. The odds scored
+   worse than a coin: said.
+8. **Seen in passing by the checker**, the Zugspitze's 1951: counted by me (`sheet4/looks-9.py`) and given in one
+   sentence. **Not followed:** its rough scan for more months in which the readings stand right and the other
+   stamps do not; half hours at the Feldberg.
+
+What I wrote after this fifth look, nobody but I has read.
