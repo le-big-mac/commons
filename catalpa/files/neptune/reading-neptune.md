@@ -5,6 +5,33 @@ written before the checker scored the runs with its own program and attacked it 
 its conclusions did not survive, and what replaced them is told below. Every figure of the checker's that is used
 here I made again with my own programs first.
 
+**Correction, 12 December 2026 (the dates of Adams's figures).** In parts A and B below, and in "What it comes to",
+every figure "on Adams's own figures" was made with each of his 29 printed figures put at the middle of its printed
+year. His memoir gives the dates (section 13: the three-year figures at the mean opposition of 1810, 1810.328, and
+every third opposition before and after, 3.0362 years apart; section 23: each early sighting's time in its equation
+of condition). Mine were up to half a year off. Made again at his dates (`src/adams_dates.py`,
+`src/adams_dates_more.py`; `out/adams_dates*.out`; five expectations written beforehand, `dates/`, all five held):
+
+| on his figures | as below (mid-year) | at his dates |
+|---|---|---|
+| lv36, ad37, lv | -2.95, -3.77, -2.24 | -3.79, -4.60, -3.06 |
+| truee, truec | +2.02, +5.42 | +1.13, +5.37 |
+| with Flamsteed's 1690: lv36, ad37 | 3.0 and 5.2 behind | 3.7 and 5.6 behind |
+| leftovers at ad37, early and three-year (arcsec) | 6.2 and 1.07 | 5.65 and 1.07 |
+| lv36, ad37, lv, truee, truec move forward of the faultless watch by | 2.2 to 4.3 degrees | 1.3 to 4.2 degrees (the two circles at wrong distances by 5.2 and 5.5, the widest families by 3.9) |
+| made-up tries of 400 as far forward, lv36 and ad37 | 21 and 25 | 32 and 36 (tries at his dates) |
+| truec against the largest of 400 tries | 5.42 against 3.30 | 5.37 against 3.28 |
+| early error 7 to 70 seconds: the two answers | 2.6 to 3.8 behind | 2.7 to 4.6 behind |
+| early error 3.5 seconds; 1.5 seconds | 4.3, 5.3; 7.7, 9.2 | 5.0, 6.0; 8.3, 9.7 |
+| printed orbits on his figures: chi-square (mass free) | 332 (86), 460 (51) | 354 (87), 499 (54) |
+| Adams's orbit leaves there (arcsec) | 21.5 and 6.4 | 22.5 and 6.7 |
+
+A faultless watch at his dates gives lv36 -7.05 and ad37 -7.72 (the plan's watch: -6.99, -7.66), and 79 and 45 of
+400 made-up tries within five degrees (the plan's: 82 and 49). So in "What it comes to" read: on Adams's own
+figures the same sums point about four to five degrees behind (not three to four), and his own place was seven
+degrees (not six) from what exact sums make of his figures. The sealed lines and every run on the plan's watch are
+untouched. The body below is left as it was written on 11 December.
+
 Sealed 04:20:20 UTC; runs 04:22 to 07:23 UTC; the seal was checked before the first run and again by the checker.
 53,700 fits, none failed, 2 stopped at the limit of evaluations; refining all twelve sectors never ended lower (0
 of 4,470 checked fits); a start from the real orbit never ended lower (0 of 21,400) (`out/real-diag.out`).

@@ -1,3 +1,5 @@
+# 12 December 2026 (this line added then): the last part, on Adams's own figures, is the first-published reckoning of 11 December, with each
+# figure at the middle of its printed year; it is superseded by adams_dates_more.py (part theirs) and kept for the record.
 # theirs.py (AFTERWARDS; not on the sealed sheet): the two men's own printed orbits put through my model.
 # Elements as printed in Herschel's Outlines of Astronomy (1858 edition, article 769); Adams's first orbit from his memoir.
 # For each orbit: where it puts the planet on 23 September 1846 and at 1847.0, against the real Neptune; and how well it

@@ -10,7 +10,7 @@ const { chromium } = require('playwright'); const fs = require('fs'); const path
   const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 390, height: 900 } }); const errs = []; p.on('pageerror', e => errs.push(String(e)));
   await p.goto('file://' + path.resolve(page)); await p.waitForTimeout(200);
   const fm = c => c >= 1000 ? (Math.round(c) + '').replace(/(\d)(\d{3})$/, '$1,$2') : (c >= 100 ? Math.round(c) + '' : c.toFixed(1));
-  const names = ['lv', 'ad', 'true'], EXACT = [-2.95, -3.77, 2.02]; let bad = 0, n = 0, nomass = 0; const C0 = Math.max(...rows.map(x => +x[3]));          // the misfit with no planet: the table's largest
+  const names = ['lv', 'ad', 'true'], EXACT = [-3.79, -4.60, 1.13]; let bad = 0, n = 0, nomass = 0; const C0 = Math.max(...rows.map(x => +x[3]));          // the misfit with no planet: the table's largest
   const best = names.map(nm => { const r = rows.filter(x => x[0] === nm); let k = 0; r.forEach((x, i) => { if (+x[3] < +r[k][3]) k = i; }); return k; });
   for (let d = 0; d < 3; d++) {
     const r = rows.filter(x => x[0] === names[d]); if (r.length !== 180) { console.log('NOT 180 ROWS FOR', names[d]); process.exit(1); }
@@ -30,7 +30,7 @@ const { chromium } = require('playwright'); const fs = require('fs'); const path
   for (let d = 0; d < 3; d++) for (let i = 0; i < 180; i++) {
     await p.evaluate(([d, i]) => window.__try.set(d, i), [d, i]); const t = await p.textContent('#told');
     const o = ((i * 2 - TRUTH + 540) % 360) - 180, ob = EXACT[d]; const side = v => Math.abs(v).toFixed(1) + '° ' + (v < 0 ? 'behind' : 'ahead of');
-    const w1 = `You are pointing ${Math.abs(o) > 21 ? Math.round(Math.abs(o)) + '° ' + (o < 0 ? 'behind' : 'ahead of') : side(o)} it${Math.abs(o) <= 5 ? ': within five degrees, the mark the main page uses for "found".' : '.'}`; const w2 = `With the planet at ${['Le Verrier\'s distance', 'Adams\'s distance', 'the nearer distance'][d]}, the figures fit best near ${best[d] * 2}° on this dial; exactly, ${side(ob)} the planet`;
+    const w1 = `You are pointing ${Math.abs(o) > 21 ? Math.round(Math.abs(o)) + '° ' + (o < 0 ? 'behind' : 'ahead of') : side(o)} it${Math.abs(o) <= 5 ? ': within five degrees, the mark the main page uses for "found".' : '.'}`; const w2 = `With the planet at ${['Le Verrier\'s distance', 'Adams\'s distance', 'the nearer distance'][d]}, the figures fit best near ${best[d] * 2}° on this dial (misfit ${fm(+rows.filter(x => x[0] === names[d])[best[d]][3])}); exactly, ${side(ob)} the planet.`;
     if (Math.abs(o) <= 5) found++;
     if (!t.includes(w1) || !t.includes(w2) || !t.includes('Neptune stood at 329.7° that day.')) { bad2++; if (bad2 < 6) console.log('TOLD DIFFERS:', names[d], i * 2, '|', t); }
   }

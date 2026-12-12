@@ -2,12 +2,15 @@
 # sky) the best-fitting orbit that puts the unseen planet in that direction on 1 January 1847, fitted to Adams's own
 # 29 printed figures with the study's estimator: its misfit (chi-square), mass, eccentricity, and the planet's pull
 # at the 29 dates after Uranus's own corrections are taken out (seconds of arc).
+# 12 December 2026: the 29 figures now stand at ADAMS'S OWN DATES (his memoir, sections 13 and 23; adams_dates.py),
+# not at the middle of each printed year; the table as first published is profile.midyear.tsv (profile.midyear.py).
 #   out: profile.tsv, profile.out
 import numpy as np, sys, os
 sys.path.insert(0, os.path.expanduser('~/neptune/src'))
 import mach
 from mach import *
 from adams_watch import EARLY_V, MODERN_V
+from adams_dates import his_setting
 from scipy.optimize import least_squares
 from multiprocessing import Pool
 DIST = [('lv', 36.15), ('ad', 37.25), ('true', 30.07)]
@@ -37,18 +40,18 @@ def work(Ldeg):
 if __name__ == '__main__':
     set_truth_real()
     y = np.array(list(EARLY_V.values()) + list(MODERN_V.values()))
-    rows = []; out = []
+    rows = []; out = []; LABELS = list(EARLY_V) + list(MODERN_V)          # the columns keep the printed years as names
     for name, a in DIST:
         FAM = 'p' + name; mach.FAMILIES[FAM] = (a, a, 0.20)
         G = grid([a], [0, 0.025, 0.05, 0.075, 0.10, 0.125, 0.15, 0.175, 0.20], 24, 180)
-        S = make_setting(0.0, 'adams'); S.load(G); prepare(S); V = S.proj(S.w * y)
+        S, yh = his_setting('adams'); assert np.array_equal(y, yh); S.load(G); prepare(S); V = S.proj(S.w * y)
         if not rows: data = V / S.w; c0 = float(V @ V); truth = np.degrees(S.true_pred)
         with Pool(16) as pool: res = pool.map(work, list(np.arange(0, 360, STEP)))
         for Ldeg, chi, m, e, mod in res: rows.append((name, a, Ldeg, chi, m, e, mod))
         k = int(np.argmin([r[1] for r in res])); far = [r for r in res if r[1] >= c0 - 0.5]          # the best planet takes away less than half a unit of the misfit
         out.append(f'{name} (a = {a}): {len(res)} directions; the lowest misfit {res[k][1]:.1f} at {res[k][0]:.0f} deg ({(res[k][0]-truth+180)%360-180:+.1f} from the planet), mass {res[k][2]:.2f} Neptunes, e {res[k][3]:.3f}; directions where no planet helps (the misfit within half a unit of that with none): {len(far)}; where the best takes away less than a tenth of the misfit: {sum(1 for r in res if (c0 - r[1]) / c0 < 0.1)}; less than half: {sum(1 for r in res if (c0 - r[1]) / c0 < 0.5)}; the misfit within 1 of the lowest at: ' + ', '.join(f'{r[0]:.0f}' for r in res if r[1] <= res[k][1] + 1.0) + '; within 4 of the lowest: ' + ', '.join(f'{r[0]:.0f}' for r in res if r[1] <= res[k][1] + 4.0))
     with open('profile.tsv', 'w') as f:
-        f.write('distance\ta\tdirection\tmisfit\tmass\te\t' + '\t'.join(f'y{int(t)}' for t in S.yrs) + '\n')
+        f.write('distance\ta\tdirection\tmisfit\tmass\te\t' + '\t'.join(f'y{l}' for l in LABELS) + '\n')
         for name, a, Ldeg, chi, m, e, mod in rows: f.write(f'{name}\t{a}\t{Ldeg:.0f}\t{chi:.2f}\t{m:.3f}\t{e:.3f}\t' + '\t'.join(f'{x:.2f}' for x in mod) + '\n')
-    head = [f'the planet on 1 January 1847: {truth:.2f} deg (ecliptic of J2000); misfit with no planet: {c0:.0f}; the 29 figures after Uranus\'s own corrections (arcsec): ' + ' '.join(f'{x:+.1f}' for x in data)]
+    head = [f'the planet on 1 January 1847: {truth:.2f} deg (ecliptic of J2000); misfit with no planet: {c0:.0f}; the 29 figures after Uranus\'s own corrections (arcsec): ' + ' '.join(f'{x:+.1f}' for x in data), 'the dates of the 29 figures (years; Adams\'s own, from his memoir): ' + ' '.join(f'{t:.2f}' for t in S.yrs)]
     open('profile.out', 'w').write('\n'.join(head + out) + '\n'); print('\n'.join(head + out))

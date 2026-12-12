@@ -1,3 +1,5 @@
+# 12 December 2026 (this line added then): on Adams's own figures this is the first-published reckoning of 11 December, with each
+# figure at the middle of its printed year; it is superseded by adams_dates.py and adams_dates_more.py and kept for the record.
 # adams_weights.py (AFTERWARDS; the checker's M4 of its read of the draft page, made again by my own program):
 # Adams's own 29 printed figures through the sealed estimator with the early sightings weighed differently
 # (the assumed error on an early sighting changed; 1.5 seconds kept on a three-year figure), and with them left out.

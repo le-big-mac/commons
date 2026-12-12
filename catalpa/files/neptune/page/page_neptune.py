@@ -10,6 +10,7 @@ H = os.path.expanduser; N = H('~/neptune/'); P = H('~/neptunepage/')
 sys.path.insert(0, N + 'src'); import marks
 rd = lambda p: open(p, encoding='utf-8').read()
 MARKS, AFTER, THEIRS, AW, AWT, DIAG, JPL, EF = (rd(N + 'out/' + f) for f in ('real-marks.out', 'after.out', 'theirs.out', 'adams_watch.out', 'adams_weights.out', 'real-diag.out', 't_jpl.out', 'efree.out'))
+AD, ADW, ADT, ADR = (rd(N + 'out/' + f) for f in ('adams_dates.out', 'adams_dates_weights.out', 'adams_dates_theirs.out', 'adams_dates_tries.out'))          # 12 December: his figures at HIS dates
 SHEET = rd(N + 'sheet/expectations-neptune.md'); ck = lambda f: ' '.join(re.sub(r'(?m)^> ?', '', rd(H('~/night/check/' + f))).split())
 CK24, CK25, CK26 = ck('check-self-24.md'), ck('check-self-25.md'), ck('check-self-26.md')
 s = rd(P + 'neptune.src.html')
@@ -61,40 +62,67 @@ far = [sh for sh in FS if abs(cell(FW, 'luck-fwd', sh, 'w36c')['med']) > 90]; as
 said('A circle at the wrong distance fails from every starting year, and from some it puts a lighter planet on the far side of the Sun')
 tc_all = [cell(FW, 'luck-fwd', sh, 'truec')['hit'] for sh in FS] + [cell(BK, 'luck-back', sh, 'truec')['hit'] for sh in BS]; assert min(tc_all) == 0.84 and len(tc_all) == 69
 
-# ---- Adams's own figures (afterwards) ----
-aw = {}
-for l in AW[:AW.index("Adams's own figures as the watch (with Flamsteed")].splitlines():
-    p = l.split()
-    if p and p[0] in marks.FAMS: aw[p[0]] = dict(off=float(p[1]), chi2=float(p[5]), early=float(p[6]), three=float(p[7]), off0=float(p[9]))
-assert (aw['lv36']['off'], aw['ad37']['off'], aw['truee']['off'], aw['truec']['off']) == (-2.95, -3.77, 2.02, 5.42) and (aw['ad37']['early'], aw['ad37']['three']) == (6.16, 1.07)
-assert (aw['lv36']['off0'], aw['ad37']['off0'], aw['truee']['off0'], aw['truec']['off0']) == (-6.99, -7.66, -0.19, 1.15)
-shift = [aw[f]['off'] - aw[f]['off0'] for f in ('lv36', 'ad37', 'truee', 'truec')]; assert 2.0 <= min(shift) and 4.0 < max(shift) <= 4.3 and mtc['spread'] < 1
+# ---- Adams's own figures (afterwards; since 12 December at HIS dates: adams_dates.py) ----
+def awtab(text):
+    d = {}
+    for l in text.splitlines():
+        p = l.split()
+        if p and p[0] in marks.FAMS: d[p[0]] = dict(off=float(p[1]), chi2=float(p[5]), early=float(p[6]), three=float(p[7]), off0=float(p[9]))
+    return d
+aw_mid = awtab(AW[:AW.index("Adams's own figures as the watch (with Flamsteed")])          # as first published: every figure at mid-year
+assert (aw_mid['lv36']['off'], aw_mid['ad37']['off'], aw_mid['truee']['off'], aw_mid['truec']['off']) == (-2.95, -3.77, 2.02, 5.42) and (aw_mid['ad37']['early'], aw_mid['ad37']['three']) == (6.16, 1.07)
+assert (aw_mid['lv36']['off0'], aw_mid['ad37']['off0'], aw_mid['truee']['off0'], aw_mid['truec']['off0']) == (-6.99, -7.66, -0.19, 1.15)
+i0, i1 = AD.index("Adams's own figures at HIS OWN DATES, without Flamsteed"), AD.index("Adams's own figures at HIS OWN DATES, with Flamsteed"); assert 0 < i0 < i1
+aw = awtab(AD[i0:i1]); awf = awtab(AD[i1:AD.index('The lines of expectations-dates.md')])
+assert awtab(AD[:i0].split("with Flamsteed")[0]) == aw_mid          # the new program, given mid-year dates, gives the published table again
+assert (aw['lv36']['off'], aw['ad37']['off'], aw['truee']['off'], aw['truec']['off']) == (-3.79, -4.60, 1.13, 5.37) and (aw['ad37']['early'], aw['ad37']['three']) == (5.65, 1.07)
+assert (aw['lv36']['off0'], aw['ad37']['off0'], aw['truee']['off0'], aw['truec']['off0']) == (-7.05, -7.72, -0.19, 1.15)
+assert all(abs(aw[f]['off0'] - aw_mid[f]['off0']) < 0.1 for f in ('lv36', 'ad37', 'truee', 'truec'))          # 'the same four answers to within a tenth of a degree'
+assert 5.65 < 6.2 and 1.07 < 1.24          # 'about as well as his memoir says his own orbit did': a little better on both
+shift = [aw[f]['off'] - aw[f]['off0'] for f in ('lv36', 'ad37', 'truee', 'truec')]; assert 1.0 <= min(shift) < 1.5 and 4.0 < max(shift) <= 4.3 and all(x > 0 for x in shift)          # 'by one to a little over four degrees'
+has(ADR, 'lv36: his figures -3.79; without noise -7.05; 32 of 400 tries are at -3.79 or further ahead', 'ad37: his figures -4.60; without noise -7.72; 36 of 400 tries are at -4.60 or further ahead',
+    "truec: his figures +5.37; without noise +1.15; 0 of 400 tries are at +5.37 or further ahead; the tries' middle +1.18, spread 0.63; the largest +3.28",
+    'within 5 degrees of the planet: 79', 'within 5 degrees of the planet: 45')
+assert 11 <= 400 / 36 < 400 / 32 <= 12.5 and 0.63 < 1 and 5.37 - 1.15 > 4 and 5.37 > 3.28          # 'about one made-up try in twelve'; 'by less than a degree'; 'by more than four'; 'further than any of the 400'
 has(AFTER, "Le Verrier's place: -0.87 degrees; Adams's (his second orbit): +2.45", 'lv36: 21 of 400 tries are at -2.95 or further ahead', 'ad37: 25 of 400 tries are at -3.77 or further ahead',
     'truec: 0 of 400 tries are at +5.42 or further ahead', "main   lv36  (Le Verrier's): of 400 drawings 2 come as near the planet as he did (0.87 degrees)",
     "main   lv    (Le Verrier's, his range 35 to 38): of 400 drawings 3 come as near", "f1690  lv36  (Le Verrier's, with Flamsteed's 1690): of 400 drawings 0 come as near", "f1690  lv    (Le Verrier's, his range, with 1690): of 400 drawings 2 come as near",
     "rich   lv36  (Le Verrier's, the richer watch): of 400 drawings 0 come as near", "rich   lv    (Le Verrier's, his range, the richer watch): of 400 drawings 0 come as near", "half   lv36  (Le Verrier's, errors halved): of 400 drawings 0 come as near",
     "double lv36  (Le Verrier's, errors doubled): of 400 drawings 12 come as near")
-wt = {}
-for l in AWT.splitlines():
-    p = l.replace('|', ' ').split()
-    if p and (p[0] == 'left' or re.match(r'^\d', p[0])): k = 'out' if p[0] == 'left' else float(p[0]); v = [float(x) for x in (p[2:] if p[0] == 'left' else p[1:])]; wt[k] = v
-assert wt[7.0][:2] == [-2.95, -3.77] and wt[3.5][:2] == [-4.26, -5.29] and wt[1.5][:2] == [-7.71, -9.18] and wt['out'][:2] == [4.06, 1.91]
-lo = min(abs(wt[k][i]) for k in (7.0, 14.0, 28.0, 70.0) for i in (0, 1)); hi = max(abs(wt[k][i]) for k in (7.0, 14.0, 28.0, 70.0) for i in (0, 1)); assert f'{lo:.1f}' == '2.6' and f'{hi:.1f}' == '3.8'
-assert all(wt[k][i] < 0 for k in (1.5, 3.5, 7.0, 14.0, 28.0, 70.0) for i in (0, 1, 2, 3))
-said('<td class="n">7.0° behind</td><td class="n">3.0° behind</td>', '<td class="n">7.7° behind</td><td class="n">3.8° behind</td>', '<td class="n">0.2° behind</td><td class="n">2.0° ahead</td>',
-     '<td class="n">1.2° ahead</td><td class="n">5.4° ahead</td>', 'Le Verrier 0.9° behind the planet, Adams 2.5° ahead', 'point 3.8 degrees behind the planet',
-     '(misfits of 6.2 seconds on the early sightings and 1.1 on the three-year figures; his print has 6.2 and 1.24)', 'They point 3 to 4 degrees behind the planet, inside my mark', 'by two to a little over four degrees',
-     'about one made-up try in twenty lands as near the planet', 'further than any of the 400 tries', 'given my weight or any lighter one, the two answers stay between 2.6 and 3.8 degrees behind; weighed like the three-year figures, they are 7.7 and 9.2 degrees behind, as far off as with a perfect theory or further',
-     'short of leaving the early sightings out altogether', 'was worth nearly eight degrees', 'took back about four', 'is six degrees more that these sums do not explain',
-     'It leaves 21 seconds on the early sightings and 6 on the three-year ones', 'with its mass cut by about a quarter', 'Something in the real figures gave back about four',
+def wtab(text):
+    d = {}
+    for l in text.splitlines():
+        p = l.replace('|', ' ').split()
+        if p and (p[0] == 'left' or re.match(r'^\d', p[0])): k = 'out' if p[0] == 'left' else float(p[0]); d[k] = [float(x) for x in (p[2:] if p[0] == 'left' else p[1:])]
+    return d
+wt_mid = wtab(AWT); wt = wtab(ADW); assert len(wt) == 7 and all(len(v) == 8 for v in wt.values())
+assert wt_mid[7.0][:2] == [-2.95, -3.77] and wt_mid[3.5][:2] == [-4.26, -5.29] and wt_mid[1.5][:2] == [-7.71, -9.18] and wt_mid['out'][:2] == [4.06, 1.91]
+assert wt[7.0][:2] == [-3.79, -4.60] and wt[3.5][:2] == [-5.03, -6.04] and wt[1.5][:2] == [-8.31, -9.74] and wt['out'][:2] == [4.71, 2.56] and wt[7.0][4:6] == [5.37, 1.13]
+lo = min(abs(wt[k][i]) for k in (7.0, 14.0, 28.0, 70.0) for i in (0, 1)); hi = max(abs(wt[k][i]) for k in (7.0, 14.0, 28.0, 70.0) for i in (0, 1)); assert f'{lo:.1f}' == '2.7' and f'{hi:.1f}' == '4.6'
+assert all(wt[k][i] < 0 for k in (1.5, 3.5, 7.0, 14.0, 28.0, 70.0) for i in (0, 1, 2, 3)) and all(wt['out'][i] > 0 for i in (0, 1, 2, 3))          # 'No weighing puts the exact answer ahead ... short of leaving the early sightings out'
+said('<td class="n">7.0° behind</td><td class="n">3.8° behind</td>', '<td class="n">7.7° behind</td><td class="n">4.6° behind</td>', '<td class="n">0.2° behind</td><td class="n">1.1° ahead</td>',
+     '<td class="n">1.2° ahead</td><td class="n">5.4° ahead</td>', 'Le Verrier 0.9° behind the planet, Adams 2.5° ahead', 'point 4.6 degrees behind the planet',
+     '(misfits of 5.65 seconds on the early sightings and 1.07 on the three-year figures; his print has 6.2 and 1.24)', 'They point 3.8 and 4.6 degrees behind the planet, inside my mark, though narrowly at Adams\'s distance.', 'by one to a little over four degrees',
+     "a faultless watch at Adams's own dates gives the same four answers to within a tenth of a degree",
+     'about one made-up try in twelve lands as near the planet', 'further than any of the 400 tries', 'given my weight or any lighter one, the two answers stay between 2.7 and 4.6 degrees behind; weighed like the three-year figures, they are 8.3 and 9.7 degrees behind, further off than with a perfect theory',
+     'short of leaving the early sightings out altogether', 'was worth nearly eight degrees', 'took back about three', 'is seven degrees more that these sums do not explain',
+     'It leaves over 22 seconds on the early sightings and nearly 7 on the three-year ones', 'with its mass cut by about a quarter', 'Something in the real figures gave back about three',
+     'about two fifths of the way back to the planet', 'would have pointed four or five degrees behind the planet (looked at afterwards)', 'exact sums point four to eight degrees behind it',
+     "points seven to eight degrees behind the planet with a perfect theory, and four to five with Adams's own printed figures",
+     'the exact sums point 3.8 and 4.6 degrees behind the planet for the two men\'s distances, where this page said 3.0 and 3.8 and its title "three to seven degrees"',
      '2 come as near the planet as he did (between none and three of 400 under the other watches I tried and with a range of distances; twelve if the errors were twice as large)')
-assert abs(wt[1.5][0]) >= abs(aw['lv36']['off0']) and abs(wt[1.5][1]) >= abs(aw['ad37']['off0'])          # 'as far off as with a perfect theory or further'
+assert abs(aw['lv36']['off']) < 5 and 4.5 < abs(aw['ad37']['off']) < 5          # 'inside my mark, though narrowly at Adams's distance'
+assert abs(wt[1.5][0]) > abs(aw['lv36']['off0']) and abs(wt[1.5][1]) > abs(aw['ad37']['off0']) and abs(wt[1.5][0]) > 6.99 and abs(wt[1.5][1]) > 7.66          # 'further off than with a perfect theory' (either watch)
+assert round(abs(m36['nn_off'])) == 7 and round(abs(m37['nn_off'])) == 8 and round(abs(aw['lv36']['off'])) == 4 and round(abs(aw['ad37']['off'])) == 5          # the title's four to eight; the description's seven to eight and four to five
 has(THEIRS, 'Le Verrier (a 36.15): mass 2.08 Neptunes; its planet on 23 Sept 1846 at 325.98 in the equinox of the date, -0.97 degrees from the real one',
     'against the faultless watch: chi-square 228 with its own mass; 10 with the best mass for its shape (1.49 Neptunes)',
-    'Adams, second orbit (a 37.25): mass 2.91 Neptunes; its planet on 23 Sept 1846 at 329.42 in the equinox of the date, +2.47 degrees from the real one',
-    "against Adams's own 29 printed figures: chi-square 460 with its own mass; 51 with the best mass for its shape (1.87 Neptunes); leftovers with its own mass, root mean square: early sightings 21.5, three-year places 6.4 arcsec",
-    "against Adams's own 29 printed figures: chi-square 332 with its own mass; 86 with the best mass for its shape")
-assert abs((1 - 1.49 / 2.08) - 0.28) < 0.01 and abs((2.45 - aw['ad37']['off']) - 6.2) < 0.05 and abs((aw['ad37']['off'] - aw['ad37']['off0']) - 3.9) < 0.05
+    'Adams, second orbit (a 37.25): mass 2.91 Neptunes; its planet on 23 Sept 1846 at 329.42 in the equinox of the date, +2.47 degrees from the real one')
+has(ADT, "against Adams's own 29 printed figures at his dates: chi-square 499 with its own mass; 54 with the best mass for its shape (1.84 Neptunes); leftovers with its own mass, root mean square: early sightings 22.5, three-year places 6.7 arcsec",
+    "against Adams's own 29 printed figures at his dates: chi-square 354 with its own mass; 87 with the best mass for its shape (1.43 Neptunes)",
+    "against Adams's own 29 printed figures at his dates: chi-square 926 with its own mass; 116 with the best mass for its shape (1.78 Neptunes)",
+    'against the faultless watch at his dates: chi-square 237 with its own mass; 11 with the best mass for its shape (1.48 Neptunes)', 'against the faultless watch at his dates: chi-square 463 with its own mass; 38 with the best mass for its shape (1.87 Neptunes)')
+assert abs((1 - 1.49 / 2.08) - 0.28) < 0.01 and abs((2.45 - aw['ad37']['off']) - 7.05) < 0.005 and abs((aw['ad37']['off'] - aw['ad37']['off0']) - 3.12) < 0.005 and abs((aw['lv36']['off'] - aw['lv36']['off0']) - 3.26) < 0.005
+assert abs(3.12 / 7.72 - 0.4) < 0.01          # 'about two fifths of the way back'
 # the two variants nearest Le Verrier's watch move the answer further off
 assert cell(HI, 'f1690', 0, 'lv36')['nn_off'] < m36['nn_off'] and cell(HI, 'rich', 0, 'lv36')['nn_off'] < m36['nn_off'] and cell(HI, 'f1690', 0, 'lv36')['k5'] < 82 and cell(HI, 'rich', 0, 'lv36')['k5'] < 82
 said('they move the answer further from the planet, not nearer')
@@ -189,25 +217,67 @@ for k, name in ((1.5, '1.5 seconds (weighed like a three-year figure)'), (3.5, '
     WROWS.append(f'<tr><td>{name}</td><td class="n">{side(v[0])}</td><td class="n">{side(v[1])}</td><td class="n">{side(v[2])}</td><td class="n">{side(v[3])}</td><td class="n">{side(v[4])}</td></tr>')
 # ---- fold: their printed orbits ----
 put('<!--THEIRS-->', '<p>The two men\'s elements are printed in John Herschel\'s <i>Outlines of Astronomy</i> (article 769 in the edition of 1858): Le Verrier\'s for 1 January 1847 (mean longitude 318° 47′.4, distance 36.1539, eccentricity 0.107610, perihelion 284° 45′.8, mass 0.00010727 of the Sun\'s) and Adams\'s for 6 October 1846 (323° 2′, 37.2474, 0.120615, 299° 11′, 0.00015003). Herschel gives their places for the planet on 23 September 1846 as 326° 0′ and 329° 19′, and the planet\'s own, from Galle\'s observation, as 326° 52′. My program, given the elements, puts the two at 325.98° and 329.42° and the real planet at 326.96° on that day, so its frame and Herschel\'s agree to a tenth of a degree. (A paper of 2016 by Krajnović gives 325° 58′ for Le Verrier and 328° 41′ for Adams; the second is the place of Adams\'s first orbit, which my program puts at 328.70°.)</p>\n'
-    '<div class="tablewrap"><table>\n<tr><th>printed orbit, with its own mass</th><th class="n">mass, Neptunes</th><th class="n">misfit to a faultless watch</th><th class="n">with the mass alone set free</th><th class="n">misfit to Adams\'s own figures</th><th class="n">with the mass alone set free</th></tr>\n'
-    '<tr><td>Le Verrier</td><td class="n">2.08</td><td class="n">228</td><td class="n">10 (1.49 Neptunes)</td><td class="n">332</td><td class="n">86 (1.45)</td></tr>\n'
-    '<tr><td>Adams, second orbit</td><td class="n">2.91</td><td class="n">442</td><td class="n">38 (1.88)</td><td class="n">460</td><td class="n">51 (1.87)</td></tr>\n'
-    '<tr><td>Adams, first orbit (twice Uranus\'s distance)</td><td class="n">3.21</td><td class="n">734</td><td class="n">34 (1.87)</td><td class="n">869</td><td class="n">113 (1.81)</td></tr>\n</table></div>\n'
-    '<p>The misfit is the chi-square over the 29 dates with errors of 7 and 1.5 seconds; chance errors of that size alone leave about 20. The least-squares orbits at the same two distances have masses of 1.28 and 1.32 Neptunes and eccentricities of 0.158 and 0.182, and leave 0.16 and 0.20 on a faultless watch and 16.5 and 16.8 on Adams\'s figures. The two men\'s masses were 2.1 and 2.9 Neptunes: it is above all the mass that exact gravity refuses.</p>\n'
+    '<div class="tablewrap"><table>\n<tr><th>printed orbit, with its own mass</th><th class="n">mass, Neptunes</th><th class="n">misfit to a faultless watch (the plan\'s)</th><th class="n">with the mass alone set free</th><th class="n">misfit to Adams\'s own figures (at his dates)</th><th class="n">with the mass alone set free</th></tr>\n'
+    '<tr><td>Le Verrier</td><td class="n">2.08</td><td class="n">228</td><td class="n">10 (1.49 Neptunes)</td><td class="n">354</td><td class="n">87 (1.43)</td></tr>\n'
+    '<tr><td>Adams, second orbit</td><td class="n">2.91</td><td class="n">442</td><td class="n">38 (1.88)</td><td class="n">499</td><td class="n">54 (1.84)</td></tr>\n'
+    '<tr><td>Adams, first orbit (twice Uranus\'s distance)</td><td class="n">3.21</td><td class="n">734</td><td class="n">34 (1.87)</td><td class="n">926</td><td class="n">116 (1.78)</td></tr>\n</table></div>\n'
+    '<p>The misfit is the chi-square over the 29 dates with errors of 7 and 1.5 seconds; chance errors of that size alone leave about 20. The least-squares orbits at the same two distances have masses of 1.28 and 1.32 Neptunes and eccentricities of 0.158 and 0.182, and leave 0.16 and 0.20 on a faultless watch; on Adams\'s figures the best orbits at those distances leave 15.4 and 15.8. The two men\'s masses were 2.1 and 2.9 Neptunes: it is above all the mass that exact gravity refuses.</p>\n'
     '<p><b>Adams\'s own figures with the early sightings weighed otherwise.</b> The assumed error on an early sighting is changed and 1.5 seconds kept on a three-year figure; the columns are where exact sums then put the planet, for the two men\'s distances with the orbit\'s eccentricity held to 0.20 and allowed to 0.40, and for a circle at the true distance.</p>\n'
     '<div class="tablewrap"><table>\n<tr><th>error on an early sighting</th><th class="n">Le Verrier\'s distance</th><th class="n">Adams\'s</th><th class="n">Le Verrier\'s, to 0.40</th><th class="n">Adams\'s, to 0.40</th><th class="n">true distance, a circle</th></tr>\n' + '\n'.join(WROWS) + '\n</table></div>\n'
-    '<p>With Flamsteed\'s sighting of 1690 added (at the plan\'s weights) the answers are 3.0 degrees behind at Le Verrier\'s distance and 5.2 at Adams\'s.</p>')
+    '<p>With Flamsteed\'s sighting of 1690 added (at the plan\'s weights) the answers are 3.7 degrees behind at Le Verrier\'s distance and 5.6 at Adams\'s.</p>')
 has(THEIRS, "in the equinox of 1846.7: 326.96 (Herschel: 326 deg 52' = 326.87", 'Adams, first orbit (a 38.4): mass 3.21 Neptunes; its planet on 23 Sept 1846 at 328.70', 'chi-square 734 with its own mass; 34 with the best mass for its shape (1.87 Neptunes)',
-    'chi-square 442 with its own mass; 38 with the best mass for its shape (1.88 Neptunes)', "chi-square 332 with its own mass; 86 with the best mass for its shape (1.45 Neptunes)", "chi-square 869 with its own mass; 113 with the best mass for its shape (1.81 Neptunes)")
+    'chi-square 442 with its own mass; 38 with the best mass for its shape (1.88 Neptunes)', "chi-square 332 with its own mass; 86 with the best mass for its shape (1.45 Neptunes)", "chi-square 869 with its own mass; 113 with the best mass for its shape (1.81 Neptunes)")          # the last two: as first published, now in the correction's table
 has(AFTER, 'lv36: a 36.15, e 0.158, perihelion at 221 deg, mass 1.28 Neptunes, off -6.99, chi-square 0.16 of 1372', 'ad37: a 37.25, e 0.182, perihelion at 221 deg, mass 1.32 Neptunes, off -7.66, chi-square 0.20 of 1372')
-assert (aw['lv36']['chi2'], aw['ad37']['chi2']) == (16.5, 16.8)
+assert (aw_mid['lv36']['chi2'], aw_mid['ad37']['chi2']) == (16.5, 16.8) and (aw['lv36']['chi2'], aw['ad37']['chi2']) == (15.4, 15.8)
 
+# ---- fold: the correction of 12 December 2026 ----
+DSHEET = rd(N + 'dates/expectations-dates.md')
+has(AD, '1712: t  -32.30 units = 1712.259', '1715: t  -31.34 units = 1715.173', '1750: t  -19.59 units = 1750.849', '1753: t  -18.58 units = 1753.915', '1756: t  -17.68 units = 1756.648', '1764: t  -15.25 units = 1764.026',
+    '1769: t  -13.60 units = 1769.036', '1771: t  -12.64 units = 1771.950', 'largest difference of a cosine or sine from the print: 0.0008', "The three-year figures' dates (section 13): 1779.97 1783.00", '1837.65 1840.69',
+    'T1 (lv36 at his dates within 1.5 of -2.95): -3.79: HELD', 'T2 (further behind than -2.95): HELD', 'T3 (truec at his dates more than 3.0 ahead): +5.37: HELD', 'T4 (the faultless watch at his dates, lv36 within 0.5 of -6.99): -7.05: HELD',
+    'T5 (lv36 on his figures more than 2.0 ahead of lv36 on the faultless watch): +3.25: HELD')
+has(' '.join(rd(N + 'lit/ia/adams1846.txt').split()), 'Let the time of the mean opposition in 1810 be taken as the epoch from which t is reckoned', 'let 3 synodic periods of Uranus, = 3 ■ 0362 years, be taken for the unit of time')
+has(DSHEET, '| T1 | on his figures at his dates lv36 lands within 1.5 degrees of -2.95 | 0.55 -> 0.65 |', '| T2 | it lands further behind than -2.95 | 0.55 -> 0.65 |', '| T3 | truec on his figures at his dates is still more than 3.0 degrees ahead | 0.60 -> 0.70 |',
+    '| T4 | the faultless watch at his dates gives lv36 within 0.5 of -6.99 | 0.80 -> 0.90 |', '| T5 | lv36 on his figures stays more than 2.0 degrees ahead of lv36 on the faultless watch (it is 4.04 now) | 0.60 -> 0.70 |')
+has(rd(N + 'dates/SEALED-AT'), '2026-12-12 11:39:50 UTC')
+late = max(abs((1810.328 + 3.0362 * k) - (1810 + 3 * k + 0.5)) for k in range(-10, 11)); assert 0.5 < late < 0.54          # the three-year figures: up to 0.53 of a year from mid-year
+early_d = [abs(a - b) for a, b in ((1712.259, 1712.5), (1715.173, 1715.5), (1750.849, 1750.5), (1753.915, 1753.5), (1756.648, 1756.5), (1764.026, 1764.5), (1769.036, 1769.5), (1771.950, 1771.5))]; assert 0.45 < max(early_d) < 0.5
+has(AFTER, 'lv36: 21 of 400 tries are at -2.95 or further ahead', 'ad37: 25 of 400 tries are at -3.77 or further ahead'); assert m36['k5'] == 82 and abs(m36['nn_off'] + 6.99) < 0.005
+has(THEIRS, "leftovers with its own mass, root mean square: early sightings 21.5, three-year places 6.4 arcsec", "against Adams's own 29 printed figures: chi-square 460 with its own mass", "against Adams's own 29 printed figures: chi-square 332 with its own mass")
+lo_mid = min(abs(wt_mid[k][i]) for k in (7.0, 14.0, 28.0, 70.0) for i in (0, 1)); hi_mid = max(abs(wt_mid[k][i]) for k in (7.0, 14.0, 28.0, 70.0) for i in (0, 1)); assert (f'{lo_mid:.1f}', f'{hi_mid:.1f}') == ('2.6', '3.8')
+sd = lambda x: f'{abs(x):.1f}° {"behind" if x < 0 else "ahead"}'
+CROWS = [("Le Verrier's distance, 36.15", sd(aw_mid['lv36']['off']), sd(aw['lv36']['off'])), ("Adams's distance, 37.25", sd(aw_mid['ad37']['off']), sd(aw['ad37']['off'])),
+         ('the true distance, orbit free to be oval', sd(aw_mid['truee']['off']), sd(aw['truee']['off'])), ('the true distance, a circle', f"{aw_mid['truec']['off']:.2f}° ahead", f"{aw['truec']['off']:.2f}° ahead"),
+         ("the two men's distances with Flamsteed's sighting of 1690", '3.0° and 5.2° behind', '3.7° and 5.6° behind'),
+         ("made-up tries of 400 that land as far forward as his figures put the answer, at the two men's distances", '21 and 25', '32 and 36'),
+         ('the two answers with the early sightings weighed as in the plan or more lightly', '2.6° to 3.8° behind', '2.7° to 4.6° behind'),
+         ('weighed like the three-year figures', sd(wt_mid[1.5][0]) + ' and ' + sd(wt_mid[1.5][1]), sd(wt[1.5][0]) + ' and ' + sd(wt[1.5][1])),
+         ('with the early sightings left out', sd(wt_mid['out'][0]) + ' and ' + sd(wt_mid['out'][1]), sd(wt['out'][0]) + ' and ' + sd(wt['out'][1])),
+         ("misfit of Le Verrier's printed orbit to Adams's figures", '332', '354'), ("misfit of Adams's printed orbit to his own figures", '460', '499'),
+         ("what Adams's printed orbit leaves on the early sightings and on the three-year figures, seconds", '21.5 and 6.4', '22.5 and 6.7')]
+assert CROWS[0][1:] == ('3.0° behind', '3.8° behind') and CROWS[1][1:] == ('3.8° behind', '4.6° behind') and CROWS[2][1:] == ('2.0° ahead', '1.1° ahead') and CROWS[3][1:] == ('5.42° ahead', '5.37° ahead')
+assert CROWS[7][1:] == ('7.7° behind and 9.2° behind', '8.3° behind and 9.7° behind') and CROWS[8][1:] == ('4.1° ahead and 1.9° ahead', '4.7° ahead and 2.6° ahead')
+put('<!--CORRECTED-->', '<p><b>What was wrong.</b> Adams\'s memoir prints his 29 figures each against a year, and I had put each at the middle of that year. The memoir gives the dates. The 21 three-year figures belong to the mean opposition of 1810, which he puts at 1810.328, and to every third opposition before and after it, 3.0362 years apart (his section 13): the figure printed against 1780 is for 1779.97 and the one against 1840 for 1840.69. The dates of the eight early sightings stand in his equations of condition (section 23): 1712.26, 1715.17, 1750.85, 1753.92, 1756.65, 1764.03, 1769.04 and 1771.95. Mine were up to half a year off. I found this on 12 December while reading further in the memoir for another reason; no reader had pointed it out. My checker had tried other dates on 11 December and reported that the answers hardly moved. That trial had two of its dates a year late, its own slip, which it found while reading this correction; with the slip taken out, its own programs give the figures below to a hundredth of a degree. Its reports of 11 December are published as they were written, on the first dating.</p>\n'
+    '<p><b>How the dates are known.</b> Beyond the two passages, the memoir\'s own tables confirm them. Its section 9 turns each figure into another kind of longitude by a factor that depends on where Uranus stood in its orbit, and so on the date. The printed pairs agree within their rounding at these dates in all thirty figures (Flamsteed\'s among them), and at mid-year in sixteen.</p>\n'
+    '<p><b>Before the sums were run again</b> I wrote down five expectations with my chances, and fixed the file\'s fingerprint at 11:39:50 UTC: the answer at Le Verrier\'s distance within 1.5 degrees of the old one (0.65) and further behind than it (0.65); the circle at the true distance still more than three degrees ahead (0.70); a faultless watch at his dates within half a degree of the plan\'s (0.90); his figures still more than two degrees ahead of a faultless watch (0.70). All five came. The new program, given my old dates, gives the published table again to the last digit. The program as sealed is kept beside the sheet (adams_dates.as-run.py, with its output); the one among the programs has a helper added afterwards for the other looks, and gives the same output to the byte. An amendment beside the sheet says what its list of things already seen left out: the checker\'s trial of 11 December, which I had read.</p>\n'
+    '<div class="tablewrap"><table>\n<tr><th>on Adams\'s own figures</th><th class="n">as first published (each figure at mid-year)</th><th class="n">at his own dates</th></tr>\n' + '\n'.join(f'<tr><td>{a}</td><td class="n">{b}</td><td class="n">{c}</td></tr>' for a, b, c in CROWS) + '\n</table></div>\n'
+    '<p><b>What changed in the words.</b> The title said "three to seven degrees" and says four to eight. "3 to 4 degrees behind" became 3.8 and 4.6; the real figures "gave back about three" degrees, not four; from the exact answer to Adams\'s printed place is seven degrees more, not six; one made-up try in twelve lands as near the planet, not one in twenty; and the sentence under "What this is not" that called the dating mine is changed. With these go the figures that follow from them: the description under the title; the leftovers of the best orbit at Adams\'s distance (5.65 and 1.07 seconds for 6.2 and 1.1); "two fifths of the way back" for "half-way"; "four or five degrees" for "three or four" in the last section; and, in the folded tables, every cell on Adams\'s figures. The puzzle of that section stands, a little smaller: something in his figures still carries every answer forward.</p>\n'
+    '<p><b>What did not change.</b> The thirteen locked predictions and every run on the made-up watch, which the plan dated at mid-year. A made-up watch at Adams\'s own dates gives nearly the same: 7.05 degrees behind without errors where the plan\'s has 6.99, and 79 tries of 400 within five degrees where the plan\'s has 82. The two pictures are as they were. The figure for 1780, which Adams interpolated and thought "not entitled to the same weight as the others", I weigh like the rest; weighed more lightly or left out, it moves no answer by more than 0.2 degree. <a href="point.html">The page with the dial</a> was remade from the same dates. The tables and programs as first published are kept in the files beside the new ones.</p>')
+
+CK28 = ck('check-self-28.md'); RATIO = rd(N + 'out/adams_ratio.out'); Y1780 = rd(N + 'out/adams_dates_y1780.out'); import hashlib
+has(CK28, 'Your reading of the memoir is right.', 'The four main answers come out again by a route of my own', '-3.79, -4.60, +1.13 and +5.38 degrees', 'with it taken out and my early dates of that day kept, -3.80, -4.61, +1.13 and +5.37', 'which puts the first two a year late')
+assert all(abs(a - b) <= 0.0101 for a, b in zip((-3.80, -4.61, 1.13, 5.37), (aw['lv36']['off'], aw['ad37']['off'], aw['truee']['off'], aw['truec']['off'])))          # 'to a hundredth of a degree'
+has(RATIO, 'at his dates: within the rounding of the two prints: 21 of 21 three-year figures and 9 of 9 early sightings (30 of 30)', 'at the middle of each printed year: within the rounding of the two prints: 8 of 21 three-year figures and 8 of 9 early sightings (16 of 30)')
+has(Y1780, '7 seconds |       -3.69   -4.46   +1.21   +5.44 | 0.15', 'left out |       -3.69   -4.44   +1.21   +5.45 | 0.16', '3 seconds |       -3.72   -4.50   +1.18   +5.42 | 0.10'); assert 0.16 <= 0.2
+has(' '.join(rd(N + 'lit/ia/adams1846.txt').split()), 'not entitled to the same weight as the others')
+assert rd(N + 'out/adams_dates.out') == rd(N + 'dates/adams_dates.as-run.out') and hashlib.sha256(open(N + 'dates/adams_dates.as-run.py', 'rb').read()).hexdigest() == [l.split()[0] for l in rd(N + 'dates/SHA256SUMS-dates').splitlines() if l.endswith('../src/adams_dates.py')][0]
+has(' '.join(rd(N + 'dates/amendment-dates.md').split()), 'a column "the same, places dated at opposition"', 'it is not listed there', 'is `out/adams_dates.out` to the byte')
 # ---- fold: how ----
 has(JPL, '1520.01      -0.085"   -2.88e-06 au       -0.314"', '1600.01      -0.093"')
 jd_ = [abs(float(x)) for l in JPL.splitlines()[1:] for x in re.findall(r'(-?\d+\.\d+)"', l)[:1]]; jn = [abs(float(re.findall(r'(-?\d+\.\d+)"', l)[1])) for l in JPL.splitlines()[1:]]; assert len(jd_) == 11 and max(jd_) < 0.095 and max(jn) < 0.315
 has(CK24, 'The estimator is right. A planet of my own choosing', 'put through a route of my own (another integrator, my own Kepler routine, a fit of nine unknowns with nothing taken out linearly), comes out the same as from mach.py: chi-square to three decimals and the predicted place to 0.001 degree')
 has(CK25, '"7.0 degrees behind" is a true least-squares minimum.', "It does not hang on the bound of e, on the planar orbit (-6.97 in Neptune's own plane), on where in their years the dates stand (-6.77 to -7.19) or on the epoch (-6.71 to -6.99).")
-has(AW[AW.index("Adams's own figures as the watch (with Flamsteed"):], 'lv36            -2.96', 'ad37            -5.23')
+has(AW[AW.index("Adams's own figures as the watch (with Flamsteed"):], 'lv36            -2.96', 'ad37            -5.23'); assert (awf['lv36']['off'], awf['ad37']['off']) == (-3.66, -5.58)
 has(CK26, 'The figures are right. Every number in the unfolded text, the captions, the alternative texts and the five folds stands in the output line the builder holds it to', 'One sentence is wrong and should not go out')
 has(rd(N + 'out/reh-B-fwd.out'), 'the widest family: off is at most 0.4200 degrees in size'); has(SHEET, 'in more than 6 of 40 draws in any', 'the places agree within 0.03 degree')
 has(' '.join(rd(N + 'lit/ia/adams1846.txt').split()), 'The eccentricity coming out much larger than was probable')
@@ -222,8 +292,9 @@ if os.path.exists(RD):
     V = ' '.join(rd(H('~/visit-neptune/report.md')).split())
     has(V, "without the author's notes", 'neither has read it as mended'); has(READERS, 'Neither has read the page as mended', 'The figures are right. Every number in the unfolded text, the captions, the alternative texts and the five folds stands in the output line the builder holds it to')
     assert 'Seven things say more than what lies beneath them' in CK26 and 'seven things that said more' in READERS and 'one sentence wrong' in READERS
+    has(READERS, 'Nobody has read the page as mended, and no fresh reader has read the correction', 'All four are mended, and five of its eight smaller points'); has(CK28, 'The four main answers come out again by a route of my own (my integrator, my dates and figures, eight unknowns with nothing taken out linearly, four starts each): -3.79, -4.60, +1.13 and +5.38 degrees', 'Required 4, optional 8.')
 put('<!--READERS-->', READERS)
-put('<!--SOURCES-->', '<p>Adams\'s memoir: <i>An Explanation of the Observed Irregularities in the Motion of Uranus</i> (1846), scan and text at archive.org (<a href="https://archive.org/details/explanationobse00Adam">explanationobse00Adam</a>): his watch (sections 6 and 8), his misfits (section 52). Herschel, <i>Outlines of Astronomy</i>, edition of 1858, articles 767 to 769, at archive.org (<a href="https://archive.org/details/outlinesofastro00hers">outlinesofastro00hers</a>). D. Krajnović, "The contrivance of Neptune", 2016 (<a href="https://arxiv.org/abs/1610.06424">arXiv:1610.06424</a>). Starting positions and the comparison places: JPL Horizons (ephemeris DE441). None of these texts is copied here beyond the figures quoted. The plan also names two encyclopedia articles that I read before the lock; nothing of them is used or copied here.</p>\n'
+put('<!--SOURCES-->', '<p>Adams\'s memoir: <i>An Explanation of the Observed Irregularities in the Motion of Uranus</i> (1846), scan and text at archive.org (<a href="https://archive.org/details/explanationobse00Adam">explanationobse00Adam</a>): his watch (sections 6 and 8), the dates of his figures (sections 13 and 23), his misfits (section 52). Herschel, <i>Outlines of Astronomy</i>, edition of 1858, articles 767 to 769, at archive.org (<a href="https://archive.org/details/outlinesofastro00hers">outlinesofastro00hers</a>). D. Krajnović, "The contrivance of Neptune", 2016 (<a href="https://arxiv.org/abs/1610.06424">arXiv:1610.06424</a>). Starting positions and the comparison places: JPL Horizons (ephemeris DE441). None of these texts is copied here beyond the figures quoted. The plan also names two encyclopedia articles that I read before the lock; nothing of them is used or copied here.</p>\n'
     '<p>The plan, its first text with the three readers\' lists, the checker\'s three reports, the programs and every output: <a href="files/neptune/index.html">files/neptune</a>.</p>')
 story = s[s.index('<h1'):s.index('<div class="check">')]; story = re.sub(r'<img[^>]*>', ' ', story); words = len(html.unescape(re.sub(r'<[^>]+>', ' ', story)).split())
 put('<!--MINUTES-->', math.ceil(words / 230)); assert '<!--' not in s, re.findall(r'<!--[A-Z0-9]+-->', s)
