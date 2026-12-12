@@ -17,7 +17,7 @@ LIST = ['README.md', 'README.src.md', 'make-readme.py', 'make-numbers.py', 'numb
         'after.py', 'after.out', 'after2.py', 'after2.out', 'after3rows.py', 'after3rows.out', 'after4.py', 'after4.out', 'look-after-1.py', 'look-after-1.out',
         'sheet/expectations.md', 'sheet/score.py', 'sheet/ruler.py', 'sheet/ruler.out', 'sheet/sealed-files.sha256', 'sheet/fingerprint.txt', 'sheet/score-3000.out', 'sheet/sealed/*',
         'sheet2/expectations2.md', 'sheet2/score2.py', 'sheet2/ruler2.py', 'sheet2/ruler2.out', 'sheet2/sealed-files.sha256', 'sheet2/fingerprint.txt', 'sheet2/score2.out', 'sheet2/sealed/*',
-        'five/*',
+        'five/*', 'copy-rows.py', 'rows/*', 'rows/sheet3/*', 'rows/sheet3/sealed/*', 'rows/reader/*', 'rows/reader/recount-rows/*',
         'reader/brief-*.md', 'reader/*report.md', 'reader/compare-recount.py', 'reader/compare-recount.out', 'reader/make-sentences.py', 'reader/sentences-*.md', 'reader/what-was-done.md', 'reader/make-what-was-done.py', 'reader/check-say.txt', 'reader/make-check-say.py', 'reader/pairs-say.txt', 'reader/make-pairs-say.py',
         'reader/write-up-as-sent-to-the-checker.md', 'reader/page-words-as-sent-to-the-checker.txt', 'reader/write-up-for-the-last-look.md', 'reader/page-words-for-the-last-look.txt', 'reader/second/*',
         'reader/recount/*',
@@ -43,14 +43,14 @@ for f in FILES:
     m = re.search(HOME + r'(?!agent[123](?![A-Za-z0-9._-]))\S{0,20}', t); assert not m, 'a home that the release scan would not take for one of ours in ' + f + ': ' + m.group(0)
     assert not re.search(r'(?:A3T[A-Z0-9]|AKIA|AGPA|AIDA|AROA|AIPA|ANPA|ANVA|ASIA|ABIA|ACCA)[A-Z0-9]{16}', t) and ('Signa' + 'ture=') not in t and ('AWSAccess' + 'KeyId') not in t, 'a run shaped like an access key, or a signed address, in ' + f
     if f in ('README.md', 'two-families.html', 'page-words.txt'): assert '@@' not in t and '{{' not in t and 'TO-COME' not in t and 'PENDING' not in t, 'a placeholder left in ' + f
-    if f in ('README.src.md', 'page/folds.src.md', 'reader/what-was-done.md'): assert 'TO-COME' not in t and 'PENDING' not in t and '@@TEXT' not in t, 'a placeholder left in ' + f
+    if f in ('README.src.md', 'page/folds.src.md', 'reader/what-was-done.md', 'rows/reader/addition-as-sent-to-the-checker.md'): assert 'TO-COME' not in t and 'PENDING' not in t and '@@TEXT' not in t, 'a placeholder left in ' + f
 mt = lambda f: os.path.getmtime(SRC + f)
-assert mt('numbers.json') >= max(mt(f) for f in ('make-numbers.py', 'sheet/score-3000.out', 'sheet2/score2.out', 'after.out', 'after2.out', 'after3rows.out', 'after4.out', 'minb-6000.tsv', 'reader/compare-recount.out', 'reader/check-say.txt', 'reader/pairs-say.txt', 'compare-paper.out', 'pairs-6000.txt', 'levels-6000.tsv', 'five/five-score-250.out', 'five/five-250.tsv', 'stats-6000.tsv', 'levels3-50000.tsv', 'shape-5001-6000.tsv')), 'the figures are older than what they are made from'
+assert mt('numbers.json') >= max(mt(f) for f in ('make-numbers.py', 'sheet/score-3000.out', 'sheet2/score2.out', 'after.out', 'after2.out', 'after3rows.out', 'after4.out', 'minb-6000.tsv', 'reader/compare-recount.out', 'reader/check-say.txt', 'reader/pairs-say.txt', 'compare-paper.out', 'pairs-6000.txt', 'levels-6000.tsv', 'five/five-score-250.out', 'five/five-250.tsv', 'rows/sheet3/score3-six.out', 'rows/sheet3/score3-seven.out', 'rows/sheet3/tally3.out', 'rows/byrows.out', 'rows/capfit.out', 'stats-6000.tsv', 'levels3-50000.tsv', 'shape-5001-6000.tsv')), 'the figures are older than what they are made from'
 assert mt('README.md') >= max(mt('README.src.md'), mt('numbers.json')) and mt('page/points.html') >= max(mt('page/folds.src.md'), mt('numbers.json'), mt('page/make-points.py')), 'the write-up or the page\'s folds are older than what they are made from'
 assert mt('page/data.js') >= max(mt('levels-6000.tsv'), mt('shape-5001-6000.tsv'), mt('page/make-data.py')), 'the page\'s data are older than the tables'
 assert mt('two-families.html') >= max(mt(f) for f in ('page/page.src.html', 'page/core.js', 'page/data.js', 'page/page-script.js', 'page/points.html', 'numbers.json')), 'the page is older than a part of it'
 assert mt('page/shot-two.out') >= max(mt('two-families.html'), mt('page/shot-two.js')) and mt('page/broken-copies.out') >= max(mt('two-families.html'), mt('page/shot-two.js'), mt('page/broken-copies.py')) and mt('two-families.png') >= mt('two-families.html') and mt('page-words.txt') >= mt('two-families.html'), 'a test of the page, its picture or its words is older than the page'
-MARKS = {'report.md': 'CHOMP4-RECOUNT', 'second-look-report.md': 'CHOMP4-SECOND-LOOK', 'last-look-report.md': 'CHOMP4-LAST-LOOK', 'plain-reader-report.md': 'CHOMP4-PLAIN-READER', 'plain-reader-second-report.md': 'CHOMP4-PLAIN-READER-SECOND'}
+MARKS = {'report.md': 'CHOMP4-RECOUNT', 'second-look-report.md': 'CHOMP4-SECOND-LOOK', 'last-look-report.md': 'CHOMP4-LAST-LOOK', 'plain-reader-report.md': 'CHOMP4-PLAIN-READER', 'plain-reader-second-report.md': 'CHOMP4-PLAIN-READER-SECOND', 'recount-rows-report.md': 'CHOMPROWS-RECOUNT', 'second-look-rows-report.md': 'CHOMPROWS-SECOND-LOOK'}
 reports = [f for f in FILES if f.endswith('report.md')]
 for f in reports:
     t = open(SRC + f, encoding='utf-8').read(); mk = MARKS.get(os.path.basename(f)); assert mk, 'a report whose mark I do not know: ' + f

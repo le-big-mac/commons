@@ -31,6 +31,7 @@ F = [('the longest day is put a day late', "var JUN21 = 171, DEC21 = 354,", "var
      ('the winter view is the summer', "if (st.view === 'winter') return [304, 135];", "if (st.view === 'winter') return [151, 135];"),
      ('a tapped day is read one day late', "var d = (s[0] + i) % 365, c = $('cross');", "var d = (s[0] + i + 1) % 365, c = $('cross');"),
      ('the label on the warmest day shows the day after', "'class': 'extlab', id: 'extlab' }, C.dateOf(extDay)));", "'class': 'extlab', id: 'extlab' }, C.dateOf(extDay + 1)));"),
+     ('the faint label of the month\'s-mean day takes its first place whether or not it is clear', "found = clearBox(rl.getBBox()); }", "found = true; }"),
      ('"warmest" and "coldest" are swapped in the sentence', "': the ' + (winter ? 'coldest' : 'warmest') + ' day is '", "': the ' + (winter ? 'warmest' : 'coldest') + ' day is '"),
      ('a mean curve is not called one', "return st.curve.mean ? st.curve.name + ' (their mean curve)' : st.curve.name;", "return st.curve.name;"),
      ('a tapped dot names its neighbour', "var p = st.pts[pi], s = D.stations[p[2]], ring = $('ring');", "var p = st.pts[pi], s = D.stations[p[2] + 1], ring = $('ring');"),

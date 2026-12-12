@@ -39,6 +39,18 @@ $PY after4.py ~/chomp4-scratch/perd/perd levels-6000.tsv 6000 5001 6000 > $A/aft
 step 'five rows: the earlier study'"'"'s program on a small box against the head of the kept table; the score again'
 gcc -O2 -march=native -fopenmp -o $A/solve ~/chomp/solve.c; OMP_NUM_THREADS=2 $A/solve 5 80 dump 2>/dev/null | $PY five/five.py 80 levels-6000.tsv $A/five-80.hist > $A/five-80.tsv 2> $A/five-80.err; head -81 five/five-250.tsv | cmp - $A/five-80.tsv; grep -q ': 0 of 80' $A/five-80.err
 $PY five/five-score.py five/five-250.tsv five/five-250.hist 100 > $A/five-score-250.out; cmp $A/five-score-250.out five/five-score-250.out
+step 'six and seven rows: the sealed files, the program on small boxes, the ruler, the scores and the looks again, the copy in rows/'
+( cd ~/chomp-rows/sheet3/sealed && sha256sum -c ../sealed-files.sha256 | grep -v ': OK$' || true ) | tee $A/sealed-sheet3.out; test ! -s $A/sealed-sheet3.out; test "$(sha256sum ~/chomp-rows/sheet3/sealed-files.sha256 | cut -c1-64)" = "$(cat ~/chomp-rows/sheet3/fingerprint.txt)"
+gcc -O2 -march=native -fopenmp -o $A/solveh ~/chomp-rows/solveh.c
+( cd $A && OMP_NUM_THREADS=2 ./solveh 6 60 s-6x60.hist > s-6x60.bars 2>/dev/null && OMP_NUM_THREADS=2 ./solveh 7 45 s-7x45.hist > s-7x45.bars 2>/dev/null )
+$PY ~/chomp-rows/rows.py $A/s-6x60.bars $A/s-6x60.hist 6 $A/s60-6.tsv > /dev/null; cmp $A/s60-6.tsv rows/t60-6.tsv; $PY ~/chomp-rows/rows.py $A/s-7x45.bars $A/s-7x45.hist 7 $A/s45-7.tsv > /dev/null; cmp $A/s45-7.tsv rows/t45-7.tsv
+for r in 3 4 5; do $PY ~/chomp-rows/rows.py $A/s-6x60.bars $A/s-6x60.hist $r $A/s60-$r.tsv > /dev/null; done; $PY ~/chomp-rows/check-small.py $A/s60 60 | cut -c1-60
+$PY ~/chomp-rows/ruler3.py > $A/ruler3.out; cmp $A/ruler3.out rows/ruler3.out
+( cd rows && $PY check-small.py box6 250 > $A/check-box6.out && $PY score-rows.py box6-6.tsv box6-6.hist 6 100 250 > $A/score6.out && $PY score-rows.py box7-7.tsv box7-7.hist 7 70 140 > $A/score7.out )
+{ cat $A/check-box6.out; echo "(the check's exit: 0)"; cat $A/score6.out; } | cmp - rows/sheet3/score3-six.out; { head -1 rows/sheet3/score3-seven.out; cat $A/score7.out; } | cmp - rows/sheet3/score3-seven.out; head -141 rows/box6-6.tsv | cmp - rows/box7-6.tsv
+$PY ~/chomp-rows/sheet3/tally3.py | cmp - rows/sheet3/tally3.out; tail -2 rows/sheet3/tally3.out | head -1
+( cd rows && $PY byrows.py 3:box6-3.tsv:box6-3.hist:100:250 4:box6-4.tsv:box6-4.hist:100:250 5:box6-5.tsv:box6-5.hist:100:250 6:box6-6.tsv:box6-6.hist:100:250 7:box7-7.tsv:box7-7.hist:70:140 | cmp - byrows.out && { for r in 3 4 5 6; do $PY capfit.py box6-$r.tsv box6-$r.hist $r 100 250; done; $PY capfit.py box7-7.tsv box7-7.hist 7 70 140; } | cmp - capfit.out )
+$PY copy-rows.py | tail -1; for f in $(cd rows && find . -type f | sort); do case $f in ./reader/recount-rows/*) cmp rows/$f ~/chomp-rows-check/${f#./reader/recount-rows/};; *) cmp rows/$f ~/chomp-rows/${f#./};; esac; done
 step 'the paper'"'"'s own table of widths against mine (the paper'"'"'s file is not in this folder: it is its author'"'"'s)'
 $PY compare-paper.py ~/chomp-data/garg-repo/a_stats_3000.csv > $A/compare-paper.out; cmp $A/compare-paper.out compare-paper.out; sed -n 3p compare-paper.out
 $PY reader/compare-recount.py reader/recount/four.tsv reader/recount/three.tsv > $A/compare-recount.out; cmp $A/compare-recount.out reader/compare-recount.out; tail -1 reader/compare-recount.out

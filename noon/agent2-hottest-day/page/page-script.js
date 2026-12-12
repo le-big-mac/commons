@@ -42,7 +42,23 @@
     if (inView(start)) { svg.appendChild(el('line', { x1: xOf(start), x2: xOf(start), y1: Y0, y2: Y1, 'class': 'sun' })); var leftOk = xOf(start) > X0 + 62; svg.appendChild(el('text', { x: xOf(start) + (leftOk ? -4 : 4), y: Y0 + 9, 'text-anchor': leftOk ? 'end' : 'start', 'class': 'sunlab' }, winter ? 'shortest day' : 'longest day')); }
     if (inView(extDay)) { svg.appendChild(el('line', { x1: xOf(extDay), x2: xOf(extDay), y1: Y0, y2: Y1, 'class': 'ext', id: 'extline' })); var right = xOf(extDay) < X1 - 60; svg.appendChild(el('text', { x: xOf(extDay) + (right ? 5 : -5), y: winter ? Y0 + 21 : Y1 - 6, 'text-anchor': right ? 'start' : 'end', 'class': 'extlab', id: 'extlab' }, C.dateOf(extDay))); }          // the date stands where the curve is not: low for a top, high for a bottom
     // with another smoothing chosen, the day a month's running mean names stays on the chart as a faint mark, so that the gap shows at one look
-    if (st.how !== 'r31') { var e31 = start + (winter ? C.coldest(raw, 'r31') : C.warmest(raw, 'r31')); if (inView(e31)) { var rr = xOf(e31) < X1 - 130; svg.appendChild(el('line', { x1: xOf(e31), x2: xOf(e31), y1: Y0, y2: Y1, 'class': 'ref', id: 'refline' })); svg.appendChild(el('text', { x: xOf(e31) + (rr ? 4 : -4), y: Y0 + (winter ? 33 : 21), 'text-anchor': rr ? 'start' : 'end', 'class': 'reflab', id: 'reflab' }, 'month’s mean: ' + C.dateOf(e31))); } }
+    if (st.how !== 'r31') { var e31 = start + (winter ? C.coldest(raw, 'r31') : C.warmest(raw, 'r31')); if (inView(e31)) { var rr = xOf(e31) < X1 - 130; svg.appendChild(el('line', { x1: xOf(e31), x2: xOf(e31), y1: Y0, y2: Y1, 'class': 'ref', id: 'refline' })); var rl = el('text', { x: xOf(e31) + (rr ? 4 : -4), y: winter ? Y0 + 33 : Y1 - 19, 'text-anchor': rr ? 'start' : 'end', 'class': 'reflab', id: 'reflab' }, 'month’s mean: ' + C.dateOf(e31)); svg.appendChild(rl);
+      // a name never stands on a line: the label takes the first place whose box is clear of both curves, of the upright lines and of the other labels
+      var ys = winter ? [Y0 + 33, Y0 + 45, Y1 - 19, Y1 - 32, (Y0 + Y1) / 2 + 20, (Y0 + Y1) / 2 - 20, Y0 - 2] : [Y1 - 19, Y1 - 32, Y0 + 21, Y0 + 33, (Y0 + Y1) / 2 + 20, (Y0 + Y1) / 2 - 20, Y0 - 2], sides = rr ? [1, -1] : [-1, 1], offs = [4, 10, 18], found = false, ci, cj, ck;
+      var clearBox = function (b) {
+        if (b.x < X0 + 1 || b.x + b.width > X1 - 1) return false;
+        var k, d0, d1, xa, xb, j, arr, ya, yb, q, o = svg.querySelectorAll('text.extlab, text.sunlab'), up = svg.querySelectorAll('line.ext, line.sun');
+        for (k = 0; k + 1 < s[1]; k++) { d0 = (s[0] + k) % 365; d1 = (s[0] + k + 1) % 365; xa = xOf(d0); xb = xOf(d1); if (xb < b.x - 1 || xa > b.x + b.width + 1) continue;
+          for (j = 0; j < 2; j++) { arr = j ? sm : raw; ya = yOf(arr[d0]); yb = yOf(arr[d1]); if (Math.max(ya, yb) > b.y - 1 && Math.min(ya, yb) < b.y + b.height + 1) return false; } }
+        // (the last place is above the frame, where no upright line reaches)
+        if (b.y + b.height > Y0 + 0.5) for (k = 0; k < up.length; k++) { q = +up[k].getAttribute('x1'); if (q > b.x - 1 && q < b.x + b.width + 1) return false; }
+        for (k = 0; k < o.length; k++) { q = o[k].getBBox(); if (q.x < b.x + b.width + 2 && q.x + q.width > b.x - 2 && q.y < b.y + b.height + 1 && q.y + q.height > b.y - 1) return false; }
+        return true;
+      };
+      // (a little further from its own line where the day's line stands close beside it)
+      for (ci = 0; ci < ys.length && !found; ci++) for (cj = 0; cj < 2 && !found; cj++) for (ck = 0; ck < offs.length && !found; ck++) { rl.setAttribute('x', xOf(e31) + offs[ck] * sides[cj]); rl.setAttribute('text-anchor', sides[cj] > 0 ? 'start' : 'end'); rl.setAttribute('y', ys[ci]); found = clearBox(rl.getBBox()); }
+      if (!found) { rl.setAttribute('x', xOf(e31) + 4 * sides[0]); rl.setAttribute('text-anchor', sides[0] > 0 ? 'start' : 'end'); rl.setAttribute('y', ys[0]); }
+    } }
     svg.appendChild(el('line', { x1: 0, x2: 0, y1: Y0, y2: Y1, 'class': 'cross', id: 'cross', visibility: 'hidden' }));
     svg.appendChild(el('rect', { x: X0, y: Y0, width: X1 - X0, height: Y1 - Y0, 'class': 'hit', id: 'hit' }));
     say();

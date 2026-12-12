@@ -184,6 +184,69 @@ assert len(re.findall(r'(?m)^[123]\. .*HELD', F5)) == 3 and 'FAILED' not in F5
 f5 = [l.split('\t') for l in open(U + 'five/five-250.tsv', encoding='utf-8').read().split('\n')[1:] if l]; N['F5_TOTAL'] = num(sum(int(x[1]) for x in f5)); assert len(f5) == int(N['FIVE_TOP'])
 mm = re.search(r'first bites by row, widths \d+ to \d+: row 2: (\d+), row 3: (\d+), row 4: (\d+), row 5: (\d+)', F5); N['F5_ROWS'] = 'row 2: %s, row 3: %s, row 4: %s, row 5: %s' % mm.groups()
 g5 = re.findall(r'widths with the bite in row (\d) \((\d+)\): middle from ([\d.]+) to ([\d.]+), mean ([\d.]+)', F5); assert len(g5) == 3; N['F5_MEANS345'] = ', '.join(x[4] for x in g5)
+# ---- six and seven rows (sheet 3): the scorer's two print-outs, the tally, the looks after the scores (rows/)
+RW = U + 'rows/'; S6 = open(RW + 'sheet3/score3-six.out', encoding='utf-8').read(); S7 = open(RW + 'sheet3/score3-seven.out', encoding='utf-8').read(); TL = open(RW + 'sheet3/tally3.out', encoding='utf-8').read()
+assert 'three rows 0, four rows 0, five rows 0 (to 250); bars whose bites differ: 0, 0, 0' in S6 and "the second box's table of six rows is the first box's at every width to 140" in S7
+mm = re.search(r'scored (\d+) lines; held (\d+), failed (\d+)', TL); N['S3_LINES'], N['S3_HELD'], N['S3_FAILED'] = mm.groups(); assert re.search(r'6a FAILED', TL) and len(re.findall(r'HELD', TL)) == int(N['S3_HELD'])
+mm = re.search(r'Brier score of the sealed odds: ([\d.]+); of one half on every line: 0.250; of the mean of my odds \(([\d.]+)\) on every line: ([\d.]+)', TL); N['S3_BRIER'], N['S3_MEAN'], N['S3_BRIER_MEAN'] = mm.groups()
+T['SCORE3'] = '```\n' + S6.rstrip('\n') + '\n' + S7.rstrip('\n') + '\n' + TL.rstrip('\n') + '\n```'
+for R_, S_ in ((6, S6), (7, S7)):
+    mm = re.search(r'%d rows, widths (\d+) to (\d+) \(the table reaches (\d+)\): (\d+) widths with a winning first bite in row 2, (\d+) without' % R_, S_); N['R%d_LO' % R_], N['R%d_HI' % R_], N['R%d_TOP' % R_], N['R%d_N2' % R_], N['R%d_NO' % R_] = mm.groups()
+    mm = re.search(r'%da  (HELD|FAILED)\s+the middle of the last row\'s share: at the row-2 widths ([\d.]+) to ([\d.]+) \(mean ([\d.]+)\), at the others ([\d.]+) to ([\d.]+) \(mean ([\d.]+)\)' % R_, S_)
+    N['R%d_A' % R_] = mm.group(1).lower(); N['R%d_LOW_LO' % R_], N['R%d_LOW_HI' % R_], N['R%d_LOW_MEAN' % R_], N['R%d_HIGH_LO' % R_], N['R%d_HIGH_HI' % R_], N['R%d_HIGH_MEAN' % R_] = mm.groups()[1:]
+    mm = re.search(r"%dc  HELD\s+row 2's t is on average ([\d.]+) of the width \(times the number of rows: ([\d.]+)\); at the other widths the share of lost positions with a last row longer than that: mean ([\d.]+) of 100" % R_, S_); N['R%d_T' % R_], N['R%d_TR' % R_], N['R%d_ABOVE' % R_] = mm.groups()
+    mm = re.search(r'%dd  HELD\s+the mean middle at the row-2 widths over the mean middle at the others: ([\d.]+)' % R_, S_); N['R%d_RATIO' % R_] = mm.group(1)
+    mm = re.search(r'%db  HELD\s+widths with a row-2 bite whose longest last row is that bite\'s t: (\d+) of (\d+)' % R_, S_); assert mm.group(1) == mm.group(2); N['R%d_CAP_N' % R_] = mm.group(1)
+    mm = re.search(r'bars of %d to \d+ columns with other than one winning first bite: (\d+)' % R_, S_); N['R%d_MULTI' % R_] = mm.group(1)
+    tb = [l.split('\t') for l in open(RW + ('box6-6.tsv' if R_ == 6 else 'box7-7.tsv'), encoding='utf-8').read().split('\n')[1:] if l]; N['R%d_TOTAL' % R_] = num(sum(int(x[1]) for x in tb)); assert len(tb) == int(N['R%d_TOP' % R_])
+assert N['R6_A'] == 'failed' and N['R7_A'] == 'held'
+CF = open(RW + 'capfit.out', encoding='utf-8').read(); blocks = re.split(r'(?m)^(?=\d rows, widths)', CF); blocks = [b for b in blocks if b.strip()]; assert len(blocks) == 5
+for b in blocks:
+    R_ = int(b[0]); mm = re.search(r'apart by ([\d.]+) on average, by at most ([\d.]+)', b); N['CF%d_MEAN' % R_], N['CF%d_MAX' % R_] = mm.groups()
+    mm = re.search(r'row-2 widths on the line \(t/a at most 1.2 times its middle value\): (\d+), their own middles ([\d.]+) to ([\d.]+) \(mean [\d.]+\); they lie (below|NOT below) every other width', b); assert mm.group(4) == 'below'; N['CF%d_ON' % R_], N['CF%d_ON_LO' % R_], N['CF%d_ON_HI' % R_] = mm.groups()[:3]
+    mm = re.search(r'the longest last row as a share of the width: on the line ([\d.]+) to ([\d.]+); at the widths without a row-2 bite ([\d.]+) to ([\d.]+)', b); N['CF%d_CAP_LO' % R_], N['CF%d_CAP_HI' % R_], N['CF%d_FREE_LO' % R_], N['CF%d_FREE_HI' % R_] = mm.groups()
+    off = re.findall(r'a row-2 width far above the line: width (\d+) leaves (\d+) \(([\d.]+) of the width\): the cut spread\'s middle ([\d.]+), its own middle ([\d.]+)', b)
+    N['CF%d_OFF_N' % R_] = str(len(off))
+    if R_ == 6:
+        assert len(off) == 3; N['R6_OFF_WIDTHS'] = '%s, %s and %s' % tuple(o[0] for o in off); N['R6_OFF_T'] = '%s, %s and %s' % tuple(o[1] for o in off); N['R6_OFF_SHARE'] = '%.2f, %.2f and %.2f' % tuple(int(o[1]) / int(o[0]) for o in off)
+        N['R6_OFF_OWN'] = '%s, %s and %s' % tuple(o[4] for o in off); N['R6_OFF_CUT'] = '%s, %s and %s' % tuple(o[3] for o in off); N['R6_OFF_SHARE_LO'] = '%.2f' % min(int(o[1]) / int(o[0]) for o in off); N['R6_OFF_SHARE_HI'] = '%.2f' % max(int(o[1]) / int(o[0]) for o in off)
+    if R_ == 7: assert len(off) == 1; N['R7_OFF_WIDTH'], N['R7_OFF_T'], N['R7_OFF_SHARE'], N['R7_OFF_CUT'], N['R7_OFF_OWN'] = off[0][0], off[0][1], '%.2f' % (int(off[0][1]) / int(off[0][0])), off[0][3], off[0][4]
+assert N['CF3_OFF_N'] == N['CF4_OFF_N'] == N['CF5_OFF_N'] == '0'
+BR = [l.split(' | ') for l in open(RW + 'byrows.out', encoding='utf-8').read().split('\n')[1:] if l]; assert [r[0] for r in BR] == ['3', '4', '5', '6', '7']
+rows = ['| rows | widths | of 100 with a row-2 bite | the cut: mean t/width | times the rows | mean middle: row-2 widths | the others | of 100 above the cut, at the others | the two groups of middles |', '|---|---|---|---|---|---|---|---|---|'] + ['| %s | %s | %s | %s | %s | %s | %s | %s | %s |' % (r[0], r[1], r[2], r[3], r[4], r[5], r[6], r[8], r[9]) for r in BR]
+T['BYROWS'] = '\n'.join(rows)
+rows = ['| rows | widths | of 100 with a row-2 bite | where it caps | middle there | middle elsewhere |', '|---|---|---|---|---|---|'] + ['| %s | %s | %s | %.3f | %.3f | %.3f |' % (r[0], r[1], '%.0f' % float(r[2]), float(r[3]), float(r[5]), float(r[6])) for r in BR]
+T['BYROWS_PAGE'] = '\n'.join(rows); assert 1.70 <= min(float(r[4]) for r in BR) and max(float(r[4]) for r in BR) <= 1.77; N['ABOVE3'] = BR[0][8]
+# the second look's findings as run again by capfit2.py
+C2 = open(RW + 'capfit2.out', encoding='utf-8').read(); B2 = [b for b in re.split(r'(?m)^(?=\d ROWS, widths)', C2.split('SEVEN ROWS, below')[0]) if b.strip()]; assert len(B2) == 5
+offrows = []
+for b in B2:
+    R_ = int(b[0]); mm = re.search(r'(\d+) widths with a row-2 bite \((\d+) on the line, (\d+) off it\), (\d+) without', b); N['L%d_N2' % R_], N['L%d_ON' % R_], N['L%d_OFF' % R_], N['L%d_NO' % R_] = mm.groups()
+    mm = re.search(r'the widest gap is ([\d.]+), between ([\d.]+) and ([\d.]+) \(the next widest: ([\d.]+)\); below it (\d+) widths, above it (\d+); the widths below it are (exactly|NOT exactly) the row-2 widths on the line', b)
+    N['G%d_GAP' % R_], N['G%d_LO' % R_], N['G%d_HI' % R_], N['G%d_NEXT' % R_], N['G%d_BELOW' % R_], N['G%d_ABOVE' % R_] = mm.groups()[:6]; N['G%d_EXACT' % R_] = mm.group(7)
+    mm = re.search(r'row-2 widths \(of \d+\) that lie below every width without a row-2 bite: (\d+); the lowest such other width has ([\d.]+)', b); N['L%d_BELOW' % R_], N['L%d_LOWEST_OTHER' % R_] = mm.groups()
+    mm = re.search(r'the bites on the line leave ([\d.]+) to ([\d.]+) of the width \(mean ([\d.]+); times the rows: ([\d.]+)\); above that cut at the other widths: ([\d.]+) of 100', b); N['L%d_SH_LO' % R_], N['L%d_SH_HI' % R_], N['L%d_SH' % R_], N['L%d_TR' % R_], N['L%d_ABOVE' % R_] = mm.groups()
+    mm = re.search(r'the cut spread\'s middle is ([\d.]+) from the width\'s own on average; one flat number \(their mean, ([\d.]+)\) is ([\d.]+) from it', b); N['L%d_CUT' % R_], N['L%d_FLATMEAN' % R_], N['L%d_FLAT' % R_] = mm.groups()
+    mm = re.search(r'the widths on the line hold ([\d.]+) of it on average; the cut would leave ([\d.]+)', b); N['L%d_HOLD' % R_], N['L%d_LEAVE' % R_] = mm.groups()
+    mm = re.search(r'held against ITS six nearest others: ([\d.]+) on average, spread ([\d.]+)', b); N['L%d_SCATTER' % R_] = mm.group(2)
+    for o in re.findall(r"off the line: width (\d+) leaves (\d+) \(([\d.]+) of the width\): its own middle ([\d.]+); the cut spread's ([\d.]+); the uncut spread's ([\d.]+); the lower group's mean ([\d.]+)\n\s+lost positions against the six nearest others: it holds ([\d.]+); the cut would leave ([\d.]+)\.  The running sums of its spread: at most ([\d.]+) from the cut spread's, ([\d.]+) from the uncut one's", b): offrows.append((R_,) + o)
+assert [(r[0], r[1]) for r in offrows] == [(6, '133'), (6, '147'), (6, '215'), (7, '133')] and N['G6_EXACT'] == 'exactly' and N['L6_BELOW'] == '40' and N['L7_BELOW'] == N['L7_N2'] and all(N['L%d_OFF' % r] == '0' for r in (3, 4, 5))
+rows = ['| rows, width | the bite leaves | own middle | the cut spread\'s | the uncut spread\'s | lost positions against the six nearest other widths: it holds | the cut would leave | its running sums: farthest from the cut spread\'s | from the uncut one\'s |', '|---|---|---|---|---|---|---|---|---|']
+rows += ['| %d rows, %s | %s (%s) | %s | %s | %s | %s | %s | %s | %s |' % (r[0], r[1], r[2], r[3], r[4], r[5], r[6], r[8], r[9], r[10], r[11]) for r in offrows]
+T['OFFLINE'] = '\n'.join(rows)
+mm = re.search(r'the bar of 66 columns has the row-2 bite \[(\d+)\] \(([\d.]+) of the width\); its middle ([\d.]+); the widths 46 to 69 without a row-2 bite: ([\d.]+) to ([\d.]+)', C2); N['R7_66_T'], N['R7_66_SHARE'], N['R7_66_MID'], N['R7_66_LO'], N['R7_66_HI'] = mm.groups(); assert float(N['R7_66_LO']) < float(N['R7_66_MID']) < float(N['R7_66_HI'])
+mm = re.search(r'SIX ROWS, from 30 columns on: row-2 bites off the line: (.*)', C2); o6 = re.findall(r'(\d+) leaves (\d+) \(([\d.]+)\)', mm.group(1)); N['R6_OFF_ALL_N'] = {7: 'seven'}[len(o6)]; N['R6_OFF_ALL_LO'] = min(x[2] for x in o6); N['R6_OFF_ALL_HI'] = max(x[2] for x in o6); N['R6_OFF_ALL_WIDTHS'] = ', '.join(x[0] for x in o6)
+for R_ in (3, 4, 5):
+    mm = re.search(r'%d ROWS, from 30 columns on: the row-2 bites leave ([\d.]+) to ([\d.]+) of the width' % R_, C2); N['R%d_SH30_LO' % R_], N['R%d_SH30_HI' % R_] = mm.groups()
+# figures that the write-up's section 4.7 names in words: they must be these
+assert N['R6_OFF_OWN'].split(', ')[1].startswith('0.1361') and int(N['G6_BELOW']) + int(N['G6_ABOVE']) == 151 and N['CF7_ON'] == '17' and N['R6_OFF_WIDTHS'] == '133, 147 and 215' and N['R7_OFF_WIDTH'] == '133'
+t7 = {int(l.split('\t')[0]): l.split('\t') for l in open(RW + 'box7-7.tsv', encoding='utf-8').read().split('\n')[1:] if l}; assert t7[133][4] == '13' and t7[76][4] == '8' and '%.4f' % (8 / 76) == N['R7_HIGH_LO'] and '%.4f' % (13 / 133) == N['R7_LOW_HI']
+SL2 = open(RW + 'reader/second-look-rows-report.md', encoding='utf-8').read()
+# what the write-up says of the checker's further recount is held against its report
+assert '| 6 | 150 columns |' in SL2 and '| 7 | 120 columns |' in SL2 and '| 3, 4, 5 | 250 columns |' in SL2 and 'so it is 40 of 42 and two widths in the overlap' in SL2
+tm = lambda f: [l.split(' ')[0] for l in open(RW + f).read().split('\n') if 'UTC' in l]; secs = lambda s: int(s[:2]) * 3600 + int(s[3:5]) * 60 + int(s[6:8])
+t6 = tm('run-six.times'); t7 = tm('run-seven.times'); N['R6_MIN'] = str(round((secs(t6[-1]) - secs(t6[0])) / 60)); N['R7_MIN'] = str(round((secs(t7[-1]) - secs(t7[0])) / 60))
+cr = open(RW + 'reader/compare-recount-rows.out', encoding='utf-8').read(); assert cr.count('byte for byte') == 3
 N['SL_HELD'] = re.search(r'\| Figures recomputed from my own tables, same formats \| (\d+) \|', open(U + 'reader/second-look-report.md', encoding='utf-8').read()).group(1)
 ps = open(U + 'reader/pairs-say.txt', encoding='utf-8').read().strip().split('\n'); assert len(ps) == 2; N['PAIRS_SAY'], N['PAIRS_SHORT'] = ps
 json.dump({'N': N, 'T': T}, open(U + 'numbers.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1, sort_keys=True)

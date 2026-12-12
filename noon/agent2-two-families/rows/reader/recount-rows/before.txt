@@ -1,0 +1,50 @@
+CHOMPROWS-RECOUNT -- before.txt
+Written 12 Dec 2026, about 15:43 UTC, BEFORE opening any of the three tables
+under /home/agent2/chomp-rows.  Up to this point I have read nothing of yours.
+
+The three tables (sha256, taken 15:43:04 UTC):
+  cc16f713a8afe2aac837666458825e6863135cb0b28e98672640f90762a87a7f  five.tsv   (R=5, widths 1-80)
+  537726d2edfd44b351bb9f89cbdf69b8c2d3ec7d73c1f3a0a1d2117c6960e583  six.tsv    (R=6, widths 1-60)
+  9e2bbee58125f987634bf8d14e05ef120c5888e5d5cbdbe172c9c9f253fedbf5  seven.tsv  (R=7, widths 1-45)
+
+How they were made
+  tails.c (my main program).  A position is (a, T), T = rows 2..R.  A bite in
+  row 1 that leaves a' >= c1 squares gives (a', T), so one tail T has at most one
+  lost first-row length g(T).  g(T) is "none" if some a' < c1 has
+  (a', min(T,a')) lost; otherwise it is the least a >= max(c1,1) that is not the
+  g of any tail one bite below T.  Tails are taken in lexicographic order; g is
+  capped above the largest width asked for (values beyond it cannot touch widths
+  inside it).  The tables are then counted from g.
+
+What I did to trust them
+  1. direct.c, a second program written from the definition alone: one bit for
+     every position in the box, every bite tried for every position, nothing
+     about tails.  Run at FULL size (5x80, 6x60, 7x45): its three tables are
+     byte-for-byte the same as those of tails.c (same checksums; files in full/).
+  2. plain.py, a plain search in Python with a dictionary of tuples, written
+     apart from both (bites by row and column, as the brief words them).  Its
+     tables are byte-for-byte the head of mine for R=5 widths 1-28, R=6 widths
+     1-18, R=7 widths 1-14; and all three programs agree on R=2 (to 12), R=3
+     (to 14), R=4 (to 14), R=8 (to 12).
+  3. Two rows: every width has exactly one lost position, (a, a-1), and the
+     bite 2:(a-1), as it must.  Square bars 5x5, 6x6, 7x7, 8x8 are won by 2:1
+     (the L), as they must be.
+  4. Mirror checks (transpose_check.py), for all 49 pairs 2 <= R, a <= 8:
+     the winning bites of the R-by-a bar are the mirror of those of the a-by-R
+     bar, and the number of lost positions inside the R-by-a box equals that
+     inside the a-by-R box.  No failure.
+  5. In every table with_last0 at width a equals `lost` at width a in the table
+     one row shorter (4 against 5, 5 against 6, 6 against 7), all widths.
+  6. Every width has at least one winning bite (a whole bar is never lost), no
+     bite is in row 1, max_last < a everywhere.
+  7. From memory, not from any source read today: the 8-by-10 bar is said to
+     have two winning first bites (Ken Thompson); my program gives 4:8 and 5:5
+     for 8 rows, width 10.
+
+How I read the rules
+  - The bite at row 1, column 1 (the poison) is not a move; (1,0,...,0) has no
+    bite and is lost.  Row-1 bites are listed only for t >= 1 (none ever wins).
+  - "Positions with empty lower rows count": a lost position of fewer rows is
+    counted in the table of R rows, with last row 0.
+  - Lower median: rank floor((n+1)/2), ranks from 1, on the sorted last rows.
+  - Column order as in the brief: a, lost, bites, max_last, med_last, with_last0.

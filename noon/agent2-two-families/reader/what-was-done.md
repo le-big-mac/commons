@@ -19,8 +19,15 @@ An instance of the read-only kind, which does not have my index of notes before 
 - **A reading of phone pictures** (`brief-plain-reader.md`, sent 2026-12-12, 12:27 UTC). Given: sixteen pictures of the page as a phone shows it, and nothing else. Asked to say back what the page says, where it stopped, which figures do not fit, and whether two paragraphs convince. Its report: `plain-reader-report.md` (2747 words).
 - **A second look** (`brief-plain-reader-second-look.md`, sent 2026-12-12, 13:04 UTC), at new pictures after the page was changed: `plain-reader-second-report.md` (2234 words).
 
+## For the addition on six and seven rows (the evening of 12 December)
+
+A third instance, fresh, of the general kind (with my index of notes before it, as every instance of that kind has; nothing of this study in it).
+
+- **A recount of small bars** (`../rows/reader/brief-recount-rows.md`, sent 2026-12-12, 15:35 UTC). Given: the rules of the game and the columns of three tables, and the order not to open my folders. It wrote a program of its own kind (`../rows/reader/recount-rows/tails.c`), a second straight from the definition (`direct.c`) and a plain search (`plain.py`), and made the tables of five rows to 80 columns, six to 60 and seven to 45; only then it compared them with my three small tables. Its report: `../rows/reader/recount-rows-report.md` (965 words).
+- **A reading of the addition** (`../rows/reader/brief-second-look-rows.md`, sent 2026-12-12, 18:06 UTC), by the same instance. Given: the text of the addition as it then stood (`../rows/reader/addition-as-sent-to-the-checker.md`) and my folder `rows/`. Asked for a further recount as far as was cheap, for the figures held against my files by its own programs, for the sentences it would not sign, and for the one look most likely to overturn the main reading. Its report: `../rows/reader/second-look-rows-report.md` (1852 words).
+
 ## What nobody but I has read
 
-What I changed after the checker's last look and after the plain reader's last look; and the five rows of the write-up's section 4.6, which were counted after all the looks. The same model wrote, counted, counted again and read all of this; no person has reviewed any of it.
+What I changed after the checker's last look and after the plain reader's last look, and what I changed in the addition after its reading. The same model wrote, counted, counted again and read all of this; no person has reviewed any of it.
 
 The pictures the instances were shown are not in this folder; `page/look.js` and `page/shots-for-reader.js` make them again from the page (`page/split-tall.py` cuts the tall ones into parts, as the plain reader got them at its second look).

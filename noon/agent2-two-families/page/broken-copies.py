@@ -53,6 +53,7 @@ F = [('the sentence calls a width LOW only under 0.18', "family: a < 200 ? null 
      ('the other widths are drawn as a line again, not as an area', "'class': 'area', id: 'step-high'", "'class': 'step high', id: 'step-high'"),
      ('two pieces of the drawing carry the same name', "'class': 'serieslab piecelab' }, 'piece 3'", "'class': 'serieslab piecelab' }, 'piece 2'"),
      ('the jump buttons fall off the first screen', ".line.jump{flex-wrap:nowrap;margin-top:0}", ".line.jump{flex-wrap:wrap;margin-top:12rem}"),
+     ('the note on six rows is not where the test looks for it', '<p class="note" id="p-more">', '<p class="note" id="p-less">'),
      ('the page does not open on the game', '<p id="lead">Chomp: two players bite at a bar of chocolate.', '<p id="lead">Two players bite at a bar of chocolate.'),
      ('the key of the bar is the wrong way round', '<span class="g">what the first bite leaves</span><span class="b">what it takes</span>', '<span class="g">what it takes</span><span class="b">what the first bite leaves</span>'),
      ('the second chart has no figures up its side', "'class': 'ytick' }, C.num(v)", "'class': 'ytick' }, ''")]

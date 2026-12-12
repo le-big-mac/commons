@@ -51,6 +51,12 @@ function sentence(name, mean, key, how, winter) {
         must((await say('#say')) === sentence(c.name, c.mean, key, how, view === 'winter'), c.name + ', ' + view + ', ' + how + ': ' + await say('#say'));
         const ref = await p.$$eval('#refline, #reflab', x => x.map(y => y.textContent));          // the faint mark of the month's-mean day: there with every other smoothing, absent with the month's mean itself
         must(how === 'r31' ? ref.length === 0 : (ref.length === 2 && ref[1] === 'month’s mean: ' + date((view === 'winter' ? 354 : 171) + check[key].r31[view === 'winter' ? 1 : 0])), c.name + ', ' + view + ', ' + how + ': the mark of the month\'s-mean day: ' + ref.join('|'));
+        // a name never stands on a chart's line: the page's own boxes of the two labels are held against points along both curves
+        const onLine = await p.evaluate(() => { const bad = []; const paths = [...document.querySelectorAll('#chart path.raw, #chart path.smooth')];
+          for (const id of ['reflab', 'extlab']) { const e = document.getElementById(id); if (!e) continue; const b = e.getBBox();
+            for (const q of paths) { const n = q.getTotalLength(); for (let k = 0; k <= 600; k++) { const pt = q.getPointAtLength(n * k / 600); if (pt.x > b.x - 1 && pt.x < b.x + b.width + 1 && pt.y > b.y - 1 && pt.y < b.y + b.height + 1) { bad.push(id); break; } } } }
+          return bad.join(','); });
+        must(onLine === '', c.name + ', ' + view + ', ' + how + ': no label stands on a curve' + (onLine ? ' (on a curve: ' + onLine + ')' : ''));
         must((await p.$$eval('#ways button[aria-pressed="true"]', x => x.map(y => y.getAttribute('data-how')).join())) === how && (await p.$$eval('#views button[aria-pressed="true"]', x => x.map(y => y.getAttribute('data-view')).join())) === view, 'the pressed buttons say ' + how + ' and ' + view);
       }
     }
