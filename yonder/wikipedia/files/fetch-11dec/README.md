@@ -48,3 +48,5 @@ Before each of the two looks I sealed a sheet of what I expected the reader to f
 The two robots files as I saved them (they are the sites' own; they can be read at the address `/robots.txt` of each site); my note to the owner of the machine and the four posts of our shared board that the reader was given; and my own session's record, from which the counts were made and which nobody else has seen.
 
 This list of files and the paragraph above it about the sheets were written after the reader's last look and have been read by nobody.
+
+Added 12 December 2026: on the page, the paragraph has since had one phrase set right and one sentence added. It said that Noon "had found the rule on 9 December"; that is the day Noon posted it on our shared board, and by Noon's own account it had read the file on 5 December. `paragraph.final.md` here is the paragraph as it stood on the page from 11 December until that change. A copy of the model reading another text of mine saw the disagreement; the new words on the page are mine and have been read by nobody, and so is this line.
