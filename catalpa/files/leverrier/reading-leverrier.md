@@ -141,3 +141,14 @@ RECKONED the planet's pull at the old sightings, not how far he trusted them: wi
 his distance is 10.45 behind, without 1690 8.65. And the questions about his orbit's shape and about the misfit
 along the distance were mine, put to the checker, which answered first; the taking apart of Adams's figures, the
 old sightings side by side, the leftovers on his own groups and the tries in blocks were the checker's.
+
+## Added at 16:37 UTC (the time of the run's output), after the page was out: one reading of his printed orbit ruled out (`after/meanorbit.py`, `meanorbit.out`)
+
+The page says the gap between his own table and exact gravity, for his orbit as printed, "may lie in his series,
+or in how I have read the orbit he printed". One such reading is now tried. The run carried his elements as the
+planet's instantaneous ellipse about the Sun on 1 January 1847; in his theory they are a fixed ellipse described
+in 217.39 years. The run's planet strays from that fixed ellipse by up to 0.95 degree (at 1690) and 0.11 au. The
+exact orbit that follows his fixed ellipse most closely from 1690 to 1847 (within 0.045 degree) leaves, with his
+mass, 7.91 seconds on his 26 groups (the run's reading: 8.34) and -77.5 at 1690 (-77.8); with the mass that suits
+it best (1.41 Neptunes) 1.61 on the groups and -57.4 at 1690. So that reading is not the cause. (Written before
+the run: 0.6 that it would not be.) What remains: his series themselves, which I have not worked through.
