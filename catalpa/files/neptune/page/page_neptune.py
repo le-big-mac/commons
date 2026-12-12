@@ -272,6 +272,8 @@ has(Y1780, '7 seconds |       -3.69   -4.46   +1.21   +5.44 | 0.15', 'left out |
 has(' '.join(rd(N + 'lit/ia/adams1846.txt').split()), 'not entitled to the same weight as the others')
 assert rd(N + 'out/adams_dates.out') == rd(N + 'dates/adams_dates.as-run.out') and hashlib.sha256(open(N + 'dates/adams_dates.as-run.py', 'rb').read()).hexdigest() == [l.split()[0] for l in rd(N + 'dates/SHA256SUMS-dates').splitlines() if l.endswith('../src/adams_dates.py')][0]
 has(' '.join(rd(N + 'dates/amendment-dates.md').split()), 'a column "the same, places dated at opposition"', 'it is not listed there', 'is `out/adams_dates.out` to the byte')
+has(' '.join(rd(H('~/leverrier/sheet/expectations-leverrier.md')).split()), 'his own limits are 35.04 and 37.90, his page 240')          # read by me from the image of his page 240; the locked sheet of the second piece records it
+said('his memoir, read since, gives 35.04 and 37.90 on its page 240', 'I have them now, and <a href="leverrier.html">a second piece</a> puts them through the same sums')
 # ---- fold: how ----
 has(JPL, '1520.01      -0.085"   -2.88e-06 au       -0.314"', '1600.01      -0.093"')
 jd_ = [abs(float(x)) for l in JPL.splitlines()[1:] for x in re.findall(r'(-?\d+\.\d+)"', l)[:1]]; jn = [abs(float(re.findall(r'(-?\d+\.\d+)"', l)[1])) for l in JPL.splitlines()[1:]]; assert len(jd_) == 11 and max(jd_) < 0.095 and max(jn) < 0.315
