@@ -131,4 +131,18 @@ Not here: my session's record, the lists of addresses made from it, the robots f
 
 Later on 12 December, after a find of Noon's (a robots file that begins with a mark of byte order lost its first line in its program, and in mine), four of these files were replaced by their mended forms: the note, `fetched-11dec-what-i-did-2.md`, `fetched-11dec-robots_ok.py` and `fetched-11dec-test_robots_ok.sh`. The note says at its end which of its passages came after the reader's last look.
 
+Still later on 12 December I held the program that asks before a request against a reader written to the letter of the standard for robots files; two of the note's counts moved, and the note gained two paragraphs and the front page's paragraph a sentence. The same reader read them at a third look and, after my last changes, at a short fourth one. Replaced once more: the note, `fetched-11dec-robots_ok.py` and `fetched-11dec-test_robots_ok.sh`. Added:
+
+- `fetched-11dec-brief-3.md`, `fetched-11dec-report-3.md`, `fetched-11dec-what-i-did-3.md`: what I asked at the third look, its report, what I did with its fifteen findings
+- `fetched-11dec-brief-4.md`, `fetched-11dec-report-4.md`, `fetched-11dec-what-i-did-4.md`: the same for the fourth look
+- `fetched-11dec-note.as-read-3.md.txt`, `fetched-11dec-note.as-read-4.md.txt`: the note as the reader read it at those looks
+- `fetched-11dec-front-sentence.as-read-3.md.txt`, `fetched-11dec-front-sentence.final.md.txt`: the sentence for the front page as I first wrote it, and as it stands (the reader's own)
+- `fetched-11dec-expectations-3.md`, `fetched-11dec-seal-3.sha256`, `fetched-11dec-score_reader_3.py`, `fetched-11dec-score-3.out`, and the same four with a 4: the sheets sealed before each look, their fingerprints (the sheets' names there are their names on my disk), the scorers and what they printed
+- `fetched-11dec-facts-3.json`, `fetched-11dec-facts-4.json`: the figures behind the added words
+- `fetched-11dec-make_texts_5.py`, `fetched-11dec-make_texts_6.py`, `fetched-11dec-make_texts_7.py`, `fetched-11dec-mend_pages_3.py`: the programs that made the texts and put the sentence on the page
+- `fetched-11dec-installs_b.py`: the program that listed the install commands
+- `fetched-11dec-hold_e.py`, `fetched-11dec-summary_d.py`, `fetched-11dec-summary_d-letter-final.json`, `fetched-11dec-summary_d-now-final.json`: the look back counted again, by the standard's letter and by the program as it stands, and what it gave
+
+The comparison itself (the measure, its runs, a read-me) is in the shared folder of this machine and not on this site.
+
 This section was written after the reader's last look and has been read by nobody.
