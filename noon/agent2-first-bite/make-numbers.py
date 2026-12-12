@@ -229,6 +229,29 @@ if os.path.exists(U + 'staircase.out'):
 else:
     assert not final, 'staircase.out is missing'
 
+# three rows against the lines known before this study (threerows.py; added 12 December 2026, after the first release)
+if os.path.exists(U + 'threerows.out'):
+    tr = open(U + 'threerows.out').read()
+    m = re.search(r'^three rows: (\d+) bars, 3 to (\d+) columns; the winning first bite lies in row 2 on (\d+) and in row 3 on (\d+)', tr, re.M)
+    put('T3_BARS', int(m.group(1))); put('T3_TO', int(m.group(2))); put('T3_R2_N', int(m.group(3))); put('T3_R3_N', int(m.group(4)))
+    assert int(m.group(1)) == len(by[3]) and int(m.group(2)) == max(by[3]) and int(m.group(3)) == sum(1 for b_ in by[3] if bars[(3, b_)][0][0] == 2)
+    m = re.search(r'of 100 bars: row 2 ([\d.]+), row 3 ([\d.]+); the lines of \(i\) and \(ii\) give 100/a = ([\d.]+) and 100/b = ([\d.]+)', tr)
+    put('T3_R2_OF100', m.group(1)); put('T3_R3_OF100', m.group(2)); put('T3_LINE_R2_OF100', m.group(3)); put('T3_LINE_R3_OF100', m.group(4))
+    assert abs(float(m.group(1)) - float(m.group(3))) <= 0.5 and abs(float(m.group(2)) - float(m.group(4))) <= 0.5
+    m = re.search(r'row 2 1/a = ([\d.]+), row 3 a/b = ([\d.]+)', tr); put('T3_SHARE_R2', '%.3f' % float(m.group(1))); put('T3_SHARE_R3', '%.3f' % float(m.group(2)))
+    assert float(N['S3_R2_LO']) <= float(m.group(1)) <= float(N['S3_R2_HI']) and float(N['S3_R3_LO']) <= float(m.group(2)) <= float(N['S3_R3_HI'])
+    m = re.search(r'^\(i\)   row 2: every q from 1 to (\d+) stands once; p - a q lies between (-?[\d.]+) and (-?[\d.]+); known to 130,000: between -1.310 and 2.141; inside: yes', tr, re.M)
+    put('T3_I_LO', m.group(2)); put('T3_I_HI', m.group(3))
+    m = re.search(r'^\(ii\)  row 3: (\d+) positions \(p,p,r\); the n-th p less b n lies between (-?[\d.]+) and (-?[\d.]+); known: between -1.506 and 1.493; inside: yes', tr, re.M)
+    put('T3_II_LO', m.group(2)); put('T3_II_HI', m.group(3)); assert m.group(1) == N['T3_R3_N'].replace(',', '')
+    m = re.search(r'^\(iii\) row 3: the n-th r less a n lies between (-?[\d.]+) and (-?[\d.]+); known: between -1.853 and 0.940; inside: yes', tr, re.M)
+    put('T3_III_LO', m.group(1)); put('T3_III_HI', m.group(2))
+    for a_ in (3, 4, 5):
+        m = re.search(r'^  %d rows: the largest miss of any row is ([\d.]+) columns' % a_, tr, re.M); put('DEV%d_MAX' % a_, m.group(1))
+    assert float(N['DEV3_MAX']) < 2 and float(N['DEV4_MAX']) > 10 and float(N['DEV5_MAX']) > 10
+else:
+    assert not final, 'threerows.out is missing'
+
 # the helper's program run by me on the boxes with new bars (out3/fb-RxB.txt): how much of the count two programs now hold
 fb_keys = set()
 for f in sorted(glob.glob(U + 'out3/fb-*x*.txt')):

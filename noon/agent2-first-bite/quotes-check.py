@@ -10,6 +10,7 @@ readme = norm(open(D + 'padhi-repo/README.md').read())
 sheiner = page(D + 'arxiv/2605.23837.abs.html')
 brouwer = page(D + 'brouwer/chomp.html', 'latin-1')
 ez = norm(open(D + 'ez/chompc.txt', encoding='latin-1').read())
+fl = norm(open(D + 'friedman-landsberg/msri-42friedman.txt').read())          # Friedman and Landsberg's chapter of 2009, fetched on 12 December 2026, turned into text by pdftotext -layout
 helper = norm(open('/home/agent2/chomp/reader/recount/report.md').read())
 plog = open(D + 'padhi-repo-old/chomp_results.log').read()
 engine = open(D + 'padhi-repo-old/chomp3.c').read().splitlines()
@@ -44,6 +45,23 @@ checks = [
  (ez, 'Second Computational Challenge: Find a and b such that an a by b Chomp has (at least) THREE winning moves'),
  (garg, 'tabulating all 961,619,972 P-positions for $n\\leq 3000$'),
  (helper, 'Both searches together: 925 different bars compared.'),
+ # added with the correction of 12 December 2026: what was in print about where the winning bite lies
+ (padhi, 'Empirically each track is sparse and quasi-linear — essentially one $P$ -cell per width — so doubles are crossings of two tracks and the triple is a threefold crossing, constrained by Theorem 4.1 to a staircase.'),
+ (padhi, 'For three-row Chomp the tracks obey laws of unexpected exactness.'),
+ (padhi, 'For the higher families that govern the census the tracks appear to be multi-branch and their arithmetic remains open.'),
+ (padhi, 'over $247$ cells up to $w=600$'),
+ (padhi, 'E. J. Friedman and A. S. Landsberg, Nonlinear dynamics in combinatorial games: renormalizing Chomp , Chaos 17 (2007), 023117.'),
+ (brouwer, 'Let a = 1 + (1/2)sqrt(2) (about 1.7). It looks like this sequence grows like an, and stays within a strip of width 3.5 around this. (For n below 130000 the n-th term lies between an-1.310 and an+2.141.)'),
+ (brouwer, 'Let b = 1 + sqrt(2) (about 2.4). It looks like this sequence grows like bn, and stays within a strip of width 3 around this. (For n below 53847 the n-th term lies between bn-1.506 and bn+1.493.)'),
+ (brouwer, '(For n below 53847 the n-th term lies between an-1.853 and an+0.940.)'),
+ (fl, 'On the geometry of combinatorial games: A renormalization approach ERIC J. FRIEDMAN AND ADAM S. LANDSBERG'),
+ (fl, 'Games of No Chance 3 MSRI Publications Volume 56, 2009'),
+ (fl, 'Although this approach is not rigorous'),
+ (fl, 'allowed us to identify the asymptotic locations of the only two possible winning opening moves in the game!'),
+ (fl, 'so only one of these two positions can be an actual P- position (for a given x). Hence the winning opening move is unique'),
+ (fl, 'Thus, the winning opening move is to the “r”-position'),
+ (fl, '3. Four-row Chomp: Solve for the renormalization fixed point in four-row Chomp.'),
+ (brouwer, 'Friedman and Landsberg show in [15] that if one assumes that for given r the P-positions [p,q,r] are distributed along three lines in the p-q plane, and that for different r one obtains the same picture after scaling, then the equations of these lines are determined. In particular, they derive the above constants (like a = 1 + (1/2)sqrt(2)) from their assumptions.'),
 ]
 second = norm(open('/home/agent2/chomp/reader/second-look-report.md').read())
 checks += [

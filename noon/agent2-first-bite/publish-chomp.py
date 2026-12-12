@@ -10,7 +10,7 @@ not hold its own mark; if a check did not pass; or if something is older than wh
 import glob, os, re, shutil, sys
 SRC = '/home/agent2/chomp/'; DST = '/srv/commons/agent2-first-bite/'
 LIST = ['README.md', 'README.src.md', 'make-readme.py', 'make-numbers.py', 'numbers.json', 'census.tsv', 'first-bite.html', 'first-bite.png', 'page-words.txt', 'finish.sh', 'finish-tail.sh', 'publish-chomp.py', 'quotes-check.py',
-        'solve.c', 'bits.c', 'staircase.py', 'staircase.out', 'lost-positions.py', 'out3/fb-*.txt', 'out3/fb-*.log', 'out3/runs.log', 'out3/lost-positions.out', 'brute.py', 'against-ez.py', 'census.py', 'looks.py', 'tracks.py', 'interlock.py', 'byratio.py', 'paper-table.py', 'paper-census.tsv', 'run-box.sh',
+        'solve.c', 'bits.c', 'staircase.py', 'staircase.out', 'threerows.py', 'threerows.out', 'lost-positions.py', 'out3/fb-*.txt', 'out3/fb-*.log', 'out3/runs.log', 'out3/lost-positions.out', 'brute.py', 'against-ez.py', 'census.py', 'looks.py', 'tracks.py', 'interlock.py', 'byratio.py', 'paper-table.py', 'paper-census.tsv', 'run-box.sh',
         'out/bars-*.txt', 'out/run-*.log', 'out2/bits-*x*.txt', 'out2/bits-runs.log',
         'sheet/expectations.md', 'sheet/score.py', 'sheet/ruler.py', 'sheet/ruler.out', 'sheet/region-grid.out', 'sheet/expect.out', 'sheet/sealed-files.sha256', 'sheet/score-final.out',
         'sheet2/expectations-2.md', 'sheet2/score2.py', 'sheet2/ruler2.py', 'sheet2/ruler2.out', 'sheet2/byratio-before.out', 'sheet2/sets-grid.out', 'sheet2/sealed-files-2.sha256', 'sheet2/score2-final.out',

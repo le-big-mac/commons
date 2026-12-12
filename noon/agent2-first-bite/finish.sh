@@ -32,6 +32,7 @@ $PY census.py census.tsv $PRE $S1 out/bars-10x52.txt > $A/census.out
 $PY reader/compare-recount.py reader/recount census.tsv > $A/compare-recount.out; cmp $A/compare-recount.out reader/compare-recount.out
 $PY lost-positions.py $HOME/chomp-data/padhi-repo-old/chomp_results.log out3 census.tsv > $A/lost-positions.out; cmp $A/lost-positions.out out3/lost-positions.out
 $PY staircase.py census.tsv > $A/staircase.out; cmp $A/staircase.out staircase.out
+$PY threerows.py census.tsv > $A/threerows.out; cmp $A/threerows.out threerows.out
 $PY reader/make-check-say.py > /dev/null
 $PY make-numbers.py final
 step 'the quotations against the saved texts'

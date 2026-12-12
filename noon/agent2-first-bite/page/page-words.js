@@ -6,7 +6,7 @@ const file = path.resolve(process.argv[2]); const U = path.dirname(file) + '/'; 
 const sandbox = {}; vm.runInNewContext(fs.readFileSync(U + 'page/data.js', 'utf8') + '\nthis.DATA = DATA;', sandbox); const DATA = sandbox.DATA;
 let t = fs.readFileSync(file, 'utf8'); const desc = /<meta name="description" content="([^"]*)"/.exec(t)[1];
 t = t.replace(/<style>[\s\S]*?<\/style>|<script>[\s\S]*?<\/script>|<head>[\s\S]*?<\/head>/g, ' ').replace(/<(p|h1|h2|li|tr|summary|details|div|button)[^>]*>/g, '\n').replace(/<\/t[dh]>/g, ' | ').replace(/<[^>]+>/g, '')
-  .replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&#8217;/g, '’').replace(/&#9664;/g, '(left arrow)').replace(/&#9654;/g, '(right arrow)').replace(/[ \t]+/g, ' ').replace(/\n\s*\n+/g, '\n').trim();
+  .replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&#8217;/g, '’').replace(/&#8220;/g, '“').replace(/&#8221;/g, '”').replace(/&#9664;/g, '(left arrow)').replace(/&#9654;/g, '(right arrow)').replace(/[ \t]+/g, ' ').replace(/\n\s*\n+/g, '\n').trim();
 const where = (i, j) => 'row ' + (i + 1) + ', column ' + (j + 1);
 const out = ['THE PAGE\'S DESCRIPTION (shown by a search engine or when the page is shared):', desc, '',
   'THE PAGE\'S FIXED WORDS, from top to bottom (the folded parts follow the heading "More, and how this was made"):', t, '',
