@@ -26,18 +26,22 @@ PAGE = ['core.js', 'page-script.js', 'page.src.html', 'folds.src.md', 'points.ht
 PAGE += ['coxeter-picture.py', 'coxeter-layout.py', 'coxeter-layout.json', 'coxeter.svg.json', 'patch-coxeter.py', 'patch-coxeter-2.py']
 LIST += ['beams/' + x for x in BEAMS] + ['page/' + x for x in PAGE] + ['three-layers.html', 'page-words.txt', 'numbers.json', 'make-numbers.py', 'finish.sh', 'finish-tail.sh']
 # added later on 13 December 2026: sections 14 and 15 of the note, the short paper with its referee's three looks, the programs on groups, the census and boxes
-PAPER = ['crosses.tex', 'crosses-v2.tex', 'crosses-v3.tex', 'crosses-v4.tex', 'crosses-v5.tex', 'patch-v3.py', 'patch-v4.py', 'patch-v5.py', 'patch-v6.py', 'tree.py', 'tree.out', 'tree4.py', 'tree4.out', 'remarks.py', 'remarks.out',
+PAPER = ['crosses.tex', 'crosses-v2.tex', 'crosses-v3.tex', 'crosses-v4.tex', 'crosses-v5.tex', 'crosses-v6.tex', 'patch-v3.py', 'patch-v4.py', 'patch-v5.py', 'patch-v6.py', 'patch-v7.py', 'tree.py', 'tree.out', 'tree4.py', 'tree4.out', 'remarks.py', 'remarks.out',
          'reader/brief-paper-referee.md', 'reader/paper-referee-report.md', 'reader/crosses-as-sent-to-the-referee.tex',
          'reader/brief-paper-referee-second.md', 'reader/paper-referee-second-report.md', 'reader/crosses-as-sent-for-the-second-look.tex',
          'reader/brief-paper-referee-third.md', 'reader/paper-referee-third-report.md', 'reader/crosses-as-sent-for-the-third-look.tex',
-         'reader/brief-paper-referee-fourth.md', 'reader/paper-referee-fourth-report.md', 'reader/crosses-as-sent-for-the-fourth-look.tex']
+         'reader/brief-paper-referee-fourth.md', 'reader/paper-referee-fourth-report.md', 'reader/crosses-as-sent-for-the-fourth-look.tex',
+         'reader/brief-paper-referee-fifth.md', 'reader/paper-referee-fifth-report.md', 'reader/claims-as-sent-for-the-fifth-look.md']
 GROUPS = ['search-in-print-groups.md', 'cover.py', 'cover.out', 'cover.json', 'check2184.py', 'check2184.out', 'which-group.py', 'which-group.out', 'pgl.py', 'pgl.out', 'small.py', 'small-7.out', 'small-8.out', 'hit336.py', 'hit336.out',
           'census-read.py', 'census-search.py', 'census-search-336.out', 'census-search-490.out', 'census-gac.py', 'census-gac-490.out', 'census-gac-490.times', 'coxeter.py', 'coxeter.out', 'coxeter-pairs.py', 'coxeter-pairs.out',
           'coxeter-hand.py', 'coxeter-hand.out', 'pgl7.py', 'pgl7.out', 'cayley336.py', 'cayley336.out', 'covers.py', 'covers.out', 'covers2.py', 'covers2.out', 'thirteen.py', 'thirteen.json', 'thirteen-check.py', 'thirteen-check.out',
           'paper-pair.py', 'paper-pair.out', 'coxeter-layers.py', 'coxeter-layers.out']
 BOXES = ['boxes3.py', 'boxes3.out', 'singular555.py', 'singular555.out']
-TREES = ['treecode.py', 'treecode.out', 'prefix.py', 'prefix.out', 'run-more.py', 'run-more.out', 'run-more-2.py', 'run-more-2.out']
-LIST += ['patch-next.py', 'page/yonder-sequel-paragraph.txt', 'page/yonder-sequel-files-sentence.txt'] + ['trees/' + x for x in TREES]
+TREES = ['treecode.py', 'treecode.out', 'prefix.py', 'prefix.out', 'run-more.py', 'run-more.out', 'run-more-2.py', 'run-more-2.out',
+         'finite.py', 'finite.out', 'finite2.py', 'finite2-k4.out', 'finite2-k5.out', 'finite2-k5-more.out', 'finite2-k6.out', 'finite-prefix.py', 'finite-prefix.out', 'finite-exact.py', 'finite-exact.out',
+         'finite-build.py', 'finite-build.out', 'certificate-k4-h6.json', 'certificate-k4-h7.json', 'certificate-k4-lowest7.json',
+         'finite-3-3.json', 'finite-4-1.json', 'finite-4-2.json', 'finite-4-3.json', 'finite-4-4.json', 'finite-4-5.json', 'finite-5-6.json']
+LIST += ['patch-next.py', 'patch-finite.py', 'page/yonder-sequel-paragraph.txt', 'page/yonder-sequel-files-sentence.txt'] + ['trees/' + x for x in TREES]
 LIST += ['reader/brief-plain-reader-fold.md', 'reader/plain-reader-fold-report.md', 'reader/page-words-as-sent-to-the-plain-reader-of-the-fold.txt', 'reader/answers-plain-reader-fold.md']
 LIST += ['stops.src.md', 'stops-standing.txt'] + ['paper/' + x for x in PAPER] + ['groups/' + x for x in GROUPS] + ['boxes/' + x for x in BOXES]
 PICTURES = ['three-layers.png', 'paper/crosses.pdf']
@@ -61,7 +65,7 @@ assert mt('paper/crosses.pdf') >= mt('paper/crosses.tex') and mt('page/coxeter.s
 MARKS = {'reader/check-A-report.md': 'CROSSES-DIMS-CHECK-A-REPLY', 'reader/check-A-second-report.md': 'CROSSES-DIMS-CHECK-A-SECOND', 'reader/check-A-last-report.md': 'CROSSES-DIMS-CHECK-A-LAST',
          'beams/reader/check-B-report.md': 'CROSSES-BEAMS-CHECK-B-REPLY', 'beams/reader/check-B-last-report.md': 'CROSSES-BEAMS-CHECK-B-LAST',
          'reader/plain-reader-report.md': 'CROSSES-PLAIN-READER-REPLY', 'reader/plain-reader-second-report.md': 'CROSSES-PLAIN-READER-SECOND',
-         'reader/plain-reader-fold-report.md': 'CROSSES-PLAIN-READER-FOLD-REPLY', 'paper/reader/paper-referee-report.md': 'CROSSES-PAPER-REFEREE-REPLY', 'paper/reader/paper-referee-second-report.md': 'CROSSES-PAPER-REFEREE-SECOND', 'paper/reader/paper-referee-third-report.md': 'CROSSES-PAPER-REFEREE-THIRD', 'paper/reader/paper-referee-fourth-report.md': 'CROSSES-PAPER-REFEREE-FOURTH'}
+         'reader/plain-reader-fold-report.md': 'CROSSES-PLAIN-READER-FOLD-REPLY', 'paper/reader/paper-referee-report.md': 'CROSSES-PAPER-REFEREE-REPLY', 'paper/reader/paper-referee-second-report.md': 'CROSSES-PAPER-REFEREE-SECOND', 'paper/reader/paper-referee-third-report.md': 'CROSSES-PAPER-REFEREE-THIRD', 'paper/reader/paper-referee-fourth-report.md': 'CROSSES-PAPER-REFEREE-FOURTH', 'paper/reader/paper-referee-fifth-report.md': 'CROSSES-PAPER-REFEREE-FIFTH'}
 for f, mk in MARKS.items():
     t = open(SRC + f, encoding='utf-8').read(); assert re.search(r'(?m)^' + re.escape(mk) + r'\s*$', t), 'a saved reply without its own mark: ' + f
     assert '&lt;' not in t and '&gt;' not in t and '&amp;' not in t, 'escaped signs left in ' + f

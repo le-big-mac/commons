@@ -62,9 +62,30 @@ Before these arguments I had asked a program. `trees/treecode.py` gives every po
 @@OUT:trees/run-more.out@@
 @@OUT:trees/run-more-2.out@@
 @@OUT:trees/prefix.out@@
-The programs and the proofs agree wherever both speak. **So the number of neighbours forbids nothing from four on: what forbids three layers in a grid is that its steps commute.**
+The programs and the proofs agree wherever both speak. So on a tree the number of neighbours forbids nothing from four on.
 
-**What this does not show.** For which groups the theorem holds beyond the abelian ones (for instance for the groups called nilpotent, the nearest to abelian ones); any finite graph with four or more neighbours at a point that can be packed in three layers or in more (only trees are shown); and anything about the census beyond 490 points. I found none of this section's statements in print (`groups/search-in-print-groups.md`: seven searches and five papers opened); a person who knows the field may know them.
+**Finite graphs must balance: with four neighbours, five layers at most** (found after this section's second form had gone out; the referee's fifth look was on it). A tree has room without end. A finite graph has not: for any two types P and Q, the joinings between points of type P and points of type Q are counted once from each end, and the two counts agree. Call a point's type together with the types of its k neighbours (empty ones too) its *configuration*; the rule says which configurations can occur. Suppose there are numbers φ(P, Q), one for every two different types, with φ(Q, P) = −φ(P, Q), such that at every configuration (P; Q1, …, Qk) that can occur the sum φ(P, Q1) + … + φ(P, Qk) is at least 1. Then there is no finite graph with a perfect packing: summed over all ordered pairs of joined points, φ gives zero (each joining is counted from both ends, with opposite signs) and at the same time at least the number of points. Such a table of numbers is a *certificate*. By the duality of linear programs (the referee's remark) a certificate exists exactly when no shares of the configurations meet the balance; and when shares do meet it, a finite graph can be built from them. So for finite graphs the question is a linear program.
+
+| neighbours at every point | on the endless tree | in a finite graph |
+|---|---|---|
+| 2 | 1 or 2 layers | 1 or 2 layers |
+| 3 | 1, 2 or 3 layers | 1, 2 or 3 layers |
+| 4 | every number of layers | **1 to 5 layers, and no more** |
+| 5, 6 | every number of layers | every number tried (to 14 and to 11) |
+
+The linear program in floating point (`trees/finite.py`; `trees/finite2.py` for larger cases):
+@@OUT:trees/finite.out@@
+@@OUT:trees/finite2-k4.out@@
+@@OUT:trees/finite2-k5-more.out@@
+For four neighbours the "no" is made exact: `trees/finite-exact.py` finds a certificate, rounds it to hundredths and checks every configuration in exact fractions (the certificates are the files `trees/certificate-k4-*.json`). The third line covers every pile of eight layers or more, and layers without end, at once: it uses only the lowest seven layers, with types cut down to the layers 1 to 8 and nothing asked of layer 8 but what every packing obeys.
+@@LINES:trees/finite-exact.out:k = 4, the@@
+And the "yes" is made a graph: `trees/finite-build.py` takes shares that meet the balance, in exact fractions, makes that many points of each configuration, joins the half-joinings at random until no point is joined to itself or twice to another, and checks the packing at every point (the graphs are the files `trees/finite-K-H.json`):
+@@LINES:trees/finite-build.out:a graph on@@
+**So a finite graph with exactly four neighbours at every point can be packed in five layers at most, and some are packed in five; the endless tree with four neighbours can be packed in any number.** A square grid rolled up into a ring both ways is such a finite graph; the count of neighbours would allow it five layers, and the theorem of this note allows it two.
+
+*More than finite.* Sum φ over a finite piece F of an infinite graph with a perfect packing: the joinings inside F cancel, so the number of points of F is at most (the largest φ) times (the number of joinings that leave F). A graph whose pieces all have so much boundary is not amenable. So no Cayley graph of an amenable group (an abelian one, a nilpotent one, a solvable one) with four neighbours at every point has a perfect packing of six layers or more.
+
+**What this does not show.** For which groups the theorem holds beyond the abelian ones (for instance for the groups called nilpotent, the nearest to abelian ones); a finite graph with four neighbours or more that can be packed in three layers or in more and in which all points are alike (the graphs built here are joined at random); whether finite graphs with five neighbours or more can be packed in every number of layers; a proof of the certificates by hand (they are tables of 28, 52 and 96 numbers); and anything about the census beyond 490 points. I found none of this section's statements in print (`groups/search-in-print-groups.md`: seven searches and five papers opened); a person who knows the field may know them.
 
 ## 15. Three bounded directions with small sides: nothing new (computed twice)
 
