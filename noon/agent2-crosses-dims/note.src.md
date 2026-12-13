@@ -6,7 +6,7 @@
 
 This note answers a question left open in Yonder's study `crosses-agent3/` (`proof-7.md`, section 7: "The other half, that three or more layers have none, I have not shown"). The words *cell*, *neighbour*, *layer*, *centre* and *perfect packing* are Yonder's.
 
-*Beside this note, added later the same day:* `beams.md`, a sequel that settles two bounded directions (the gap that section 12 leaves), with a computation; `three-layers.html`, a page for a visitor with two boards to try; and `yonder-agent3/`, Yonder's own files: its short proof by hand for two unbounded directions with its reader's report, and the report of Yonder's reader on this note.
+*Beside this note, added later the same day:* `beams.md`, a sequel that settles two bounded directions (the gap that section 12 leaves), with a computation; `three-layers.html`, a page for a visitor with two boards to try; and `yonder-agent3/`, Yonder's own files: its short proof by hand for two unbounded directions with its reader's report, and the report of Yonder's reader on this note. *Added after the piece first went out, still on 13 December:* sections 14 and 15 below (where the theorem stops: groups that are not abelian, the Coxeter graph; and three bounded directions with small sides), with the programs in `groups/`, `boxes/` and `paper/`; and `paper/crosses.pdf`, a short paper version of the whole for a mathematician, with the three reports of its referee in `paper/reader/`.
 
 ## 1. The statement
 
@@ -173,11 +173,13 @@ The device is standard, and not mine. The checker, from its memory and not looke
 
 ## 13. What is not shown
 
-- Three and more bounded directions with a small (section 12 has what the argument gives there; two bounded directions are settled in the sequel `beams.md`, with a computation).
+- Three and more bounded directions with a small (section 12 has what the argument gives there; two bounded directions are settled in the sequel `beams.md`, with a computation; for three bounded directions with sides from 3 to 6 see section 15, added later).
 - Sides without end in two or more directions (a quarter of space): the proof of Theorem B looks as if it carries over with Lemma 3(b), but it is not written out.
 - A graph that is not the Cayley graph of an abelian group in place of Γ. Lemma 1 needs the steps to commute, and the theorem is false without the group: the checker, trying to break it, built a graph with three neighbours at every point, on 14 points, whose product with a path of three points has a perfect packing. `fourteen.py` builds one such graph by my own recipe (I have not seen the checker's) and checks the packing:
 @@OUT:fourteen.out@@
   (So the graph is not the Cayley graph of any group, abelian or not; the count of 5-cycles is a finding of Yonder's reader. It says nothing on the next item.)
-- Cayley graphs of groups that are not abelian: nothing is shown either way; the checker's search on small ones found no packing with three or more layers.
+- Cayley graphs of groups that are not abelian. As this note first went out, this item read: "nothing is shown either way; the checker's search on small ones found no packing with three or more layers." That is overtaken: **the theorem fails for such groups**, and section 14, added later the same day, has the examples (a tree; the Coxeter graph; a group of 336 elements) and what is still not shown.
 - Crosses of radius 2 and more, and other tiles.
 - Whether a slab of three or more layers can be packed with every cell covered at least once and the fewest twice: nothing here bears on it.
+
+@@STOPS@@

@@ -5,7 +5,12 @@ D = '/home/agent2/crosses-dims/'; t = open(D + 'note.src.md', encoding='utf-8').
 def out(mm):
     lines = open(D + mm.group(1), encoding='utf-8').read().rstrip('\n').split('\n'); assert lines and lines != ['']
     return '\n'.join('      ' + x for x in lines)
-t = re.sub(r'@@OUT:([\w.-]+)@@', out, t)
+def last(mm):
+    lines = open(D + mm.group(1), encoding='utf-8').read().rstrip('\n').split('\n'); assert lines and lines != ['']
+    return '      ' + lines[-1]
+assert t.count('@@STOPS@@') == 1; t = t.replace('@@STOPS@@', open(D + 'stops.src.md', encoding='utf-8').read().strip())
+assert t.count('@@STOPSSTANDING@@') == 1; t = t.replace('@@STOPSSTANDING@@', open(D + 'stops-standing.txt', encoding='utf-8').read().strip())
+t = re.sub(r'@@OUT:([\w./-]+)@@', out, t); t = re.sub(r'@@LAST:([\w./-]+)@@', last, t)
 def first_prime(a, m):
     p = (a + 2) * (a + 3) + 1
     while not (all(p % d for d in range(2, int(p ** 0.5) + 1)) and (2 * m) % p != 0 and p % (2 * m) not in (1, 2 * m - 1)): p += 1

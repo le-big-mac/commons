@@ -85,6 +85,26 @@ F = [('a cross on the bar misses the slice before', "'b' + ((c.s + 2) % 3) + c.i
      ('the bar is not said to be no pile of layers', '<p class="how" id="p-beam">A bar, not a pile of layers: three cells', '<p class="how" id="p-beam">Three layers: three cells'),
      ('a bar two by two is said to be fillable', 'a bar two by two cannot be filled.)', 'a bar two by two can be filled too.)'),
      ('the bound on the prime is another', 'the prime must be larger than 56 and not', 'the prime must be larger than 65 and not')]
+# the fold on other networks: faults in the picture (found in the built page itself, so that each stands there once) and in the fold's words
+import json
+_cx = json.load(open(P + 'coxeter.svg.json', encoding='utf-8')); _e = _cx['edges'][0]; _far = next(k for k in range(28) if k not in _e and sorted((_e[0], k)) not in [sorted(x) for x in _cx['edges']])
+_tx = re.search(r'data-name="\{0, 1\}">.*?(<text [^>]*>1</text>)', t).group(1)
+F += [('a point of the Coxeter picture is put in another class', 'data-cls="H" data-name="{0, ∞}"', 'data-cls="O" data-name="{0, ∞}"'),
+      ('a joining of the Coxeter picture goes to another point', '<line data-a="%d" data-b="%d" ' % tuple(_e), '<line data-a="%d" data-b="%d" ' % (_e[0], _far)),
+      ('a point of the picture shows the number of another layer', _tx, _tx.replace('>1</text>', '>3</text>')),
+      ('a point of the picture has lost its words for a reader that cannot see', '<title>the pair {0, ∞}: a centre in layer 2</title>', '<title></title>'),
+      ('the Coxeter graph is given 26 points', 'the Coxeter graph: 28 points, each joined by lines to three others.', 'the Coxeter graph: 26 points, each joined by lines to three others.'),
+      ('the fold says twelve networks', 'Thirteen networks in that part can be filled in three layers', 'Twelve networks in that part can be filled in three layers'),
+      ('the smallest from a group is said to have 168 points', 'have 336 points, and in them two steps taken in the other order', 'have 168 points, and in them two steps taken in the other order'),
+      ('four layers are said to be fillable', 'With four layers no network with three lines at each point can be filled at all, however large', 'With four layers some networks with three lines at each point can be filled, however large'),
+      ('the numbers of the drawing are said to count from the top', 'in the bottom copy, a point marked 2 in the middle copy, a point marked 3 in the top copy', 'in the top copy, a point marked 2 in the middle copy, a point marked 3 in the bottom copy'),
+      ('six crosses are said to have their centre in the middle copy', '4 crosses with their centre in the middle copy, of six points each', '6 crosses with their centre in the middle copy, of six points each'),
+      ('one layer is said to take 8 crosses', 'One (with 7 crosses) and three', 'One (with 8 crosses) and three'),
+      ('two layers: the count of points is another', 'two copies have 56 points, which is not', 'two copies have 55 points, which is not'),
+      ('the list is said to have been searched to its end', 'points and no further. Thirteen', 'points, to its end. Thirteen'),
+      ('a person is said to have checked it', 'No person has checked any of it.', 'One person has checked it.'),
+      ('the rule is said to hold for the two-point network too', 'Where they can, and every point is joined to at least two others, the rule', 'Where they can, the rule'),
+      ('the referee is said to have checked the census itself', 'It did not check the census itself.', 'It checked the census itself.')]
 wrong = [(n, t.count(a)) for n, a, b in F if t.count(a) != 1]; assert not wrong, 'faults whose text is not in the built page exactly once: %s' % wrong
 same = [n for n, a, b in F if a == b]; assert not same, same
 env = dict(os.environ, NODE_PATH=os.path.expanduser('~/web/node_modules'), LD_LIBRARY_PATH=os.path.expanduser('~/web/sysroot/usr/lib/x86_64-linux-gnu'))

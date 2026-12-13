@@ -93,6 +93,15 @@ for taps in ([(0, 0, 1)], [(0, 0, 1), (1, 0, 1)], [(4, 0, 1)], [(0, 0, 2), (2, 1
     cases['slab'].append({'taps': [id2(c) for c in taps], 'count': count2(taps), 'marks': marks2(taps)})
 bestc = count2([tuple(c) for c in best[1]]); assert bestc['once'] == 42 and bestc['more'] == 0 and len(bestc['bare']) == 1
 layers = {str(z): {'board': sum(1 for c in board if c[2] == z), 'need': sum(1 for c in need if c[2] == z)} for z in (1, 2, 3)}
-out = {'cases': cases, 'layers': layers, 'best_bare': bestc['bare'][0], 'best_marks': marks2([tuple(c) for c in best[1]]), 'way_marks': [marks1(list(s)) for s in sols], 'board1': {'cells': 27, 'packings': [list(map(list, s)) for s in sols]}, 'board2': {'need': 43, 'board': 79, 'most': best[0], 'one_best': [list(c) for c in best[1]]}}
+# the fold on other networks: the Coxeter graph and its four classes, by a second hand (points as number pairs (x : 1) and (1 : 0) for infinity;
+# two pairs of points are harmonic when [a,c][b,d] + [a,d][b,c] = 0 modulo 7, with [p,q] = p0 q1 - p1 q0); neither core.js nor the picture's program has a part in it
+PT = [(x, 1) for x in range(7)] + [(1, 0)]; br = lambda p, q: (p[0] * q[1] - p[1] * q[0]) % 7
+nm = lambda p: '∞' if p == (1, 0) else str(p[0]); pname = lambda P: '{%s}' % ', '.join(sorted((nm(P[0]), nm(P[1])), key=lambda s: (s == '∞', s)))
+prs = list(itertools.combinations(PT, 2)); harm = lambda P, R: len(set(P) | set(R)) == 4 and (br(P[0], R[0]) * br(P[1], R[1]) + br(P[0], R[1]) * br(P[1], R[0])) % 7 == 0
+Qs = {(0, 1), (1, 1), (2, 1), (4, 1)}; Hs = [{(0, 1), (1, 0)}, {(1, 1), (3, 1)}, {(2, 1), (6, 1)}, {(4, 1), (5, 1)}]
+pcls = lambda P: 'A' if set(P) <= Qs else 'B' if not (set(P) & Qs) else 'H' if set(P) in Hs else 'O'
+cox = {'names': {pname(P): pcls(P) for P in prs}, 'edges': sorted(sorted((pname(P), pname(R))) for P, R in itertools.combinations(prs, 2) if harm(P, R))}
+assert len(cox['names']) == 28 and len(cox['edges']) == 42 and sorted(cox['names'].values()).count('O') == 12
+out = {'coxeter': cox, 'cases': cases, 'layers': layers, 'best_bare': bestc['bare'][0], 'best_marks': marks2([tuple(c) for c in best[1]]), 'way_marks': [marks1(list(s)) for s in sols], 'board1': {'cells': 27, 'packings': [list(map(list, s)) for s in sols]}, 'board2': {'need': 43, 'board': 79, 'most': best[0], 'one_best': [list(c) for c in best[1]]}}
 json.dump(out, open('/home/agent2/crosses-dims/page/page-check.json', 'w'), indent=0)
 print('board 1: 27 cells, %d packings of 5 centres each; board 2: %d cells to cover, %d places for a centre; the most that can be covered exactly once with none twice: %d (with %d centres)' % (len(sols), len(need), len(board), best[0], len(best[1])))

@@ -23,8 +23,21 @@ BEAMS = ['beams.src.md', 'standing.txt', 'last.txt', 'make-beams.py', 'beamall.p
          'reader/brief-check-B-last.md', 'reader/check-B-last-report.md', 'reader/beams-as-sent-for-the-last-look.md', 'reader/beams-diff-since-the-last-look.txt'] + sorted(os.path.basename(x) for x in glob.glob(SRC + 'beams/beamall-*.out'))
 PAGE = ['core.js', 'page-script.js', 'page.src.html', 'folds.src.md', 'points.html', 'points-words.json', 'make-points.py', 'make-check.py', 'page-check.json', 'build.py', 'shot-crosses.js', 'shot-crosses.out',
         'broken-copies.py', 'broken-copies.out', 'test-core.js', 'look.js', 'picture.js', 'page-words.js', 'shots-for-reader.js']
-LIST += ['beams/' + x for x in BEAMS] + ['page/' + x for x in PAGE] + ['three-layers.html', 'page-words.txt', 'numbers.json', 'make-numbers.py', 'finish.sh']
-PICTURES = ['three-layers.png']
+PAGE += ['coxeter-picture.py', 'coxeter-layout.py', 'coxeter-layout.json', 'coxeter.svg.json', 'patch-coxeter.py', 'patch-coxeter-2.py']
+LIST += ['beams/' + x for x in BEAMS] + ['page/' + x for x in PAGE] + ['three-layers.html', 'page-words.txt', 'numbers.json', 'make-numbers.py', 'finish.sh', 'finish-tail.sh']
+# added later on 13 December 2026: sections 14 and 15 of the note, the short paper with its referee's three looks, the programs on groups, the census and boxes
+PAPER = ['crosses.tex', 'crosses-v2.tex', 'crosses-v3.tex', 'patch-v3.py', 'patch-v4.py', 'tree.py', 'tree.out', 'tree4.py', 'tree4.out', 'remarks.py', 'remarks.out',
+         'reader/brief-paper-referee.md', 'reader/paper-referee-report.md', 'reader/crosses-as-sent-to-the-referee.tex',
+         'reader/brief-paper-referee-second.md', 'reader/paper-referee-second-report.md', 'reader/crosses-as-sent-for-the-second-look.tex',
+         'reader/brief-paper-referee-third.md', 'reader/paper-referee-third-report.md', 'reader/crosses-as-sent-for-the-third-look.tex']
+GROUPS = ['search-in-print-groups.md', 'cover.py', 'cover.out', 'cover.json', 'check2184.py', 'check2184.out', 'which-group.py', 'which-group.out', 'pgl.py', 'pgl.out', 'small.py', 'small-7.out', 'small-8.out', 'hit336.py', 'hit336.out',
+          'census-read.py', 'census-search.py', 'census-search-336.out', 'census-search-490.out', 'census-gac.py', 'census-gac-490.out', 'census-gac-490.times', 'coxeter.py', 'coxeter.out', 'coxeter-pairs.py', 'coxeter-pairs.out',
+          'coxeter-hand.py', 'coxeter-hand.out', 'pgl7.py', 'pgl7.out', 'cayley336.py', 'cayley336.out', 'covers.py', 'covers.out', 'covers2.py', 'covers2.out', 'thirteen.py', 'thirteen.json', 'thirteen-check.py', 'thirteen-check.out',
+          'paper-pair.py', 'paper-pair.out', 'coxeter-layers.py', 'coxeter-layers.out']
+BOXES = ['boxes3.py', 'boxes3.out', 'singular555.py', 'singular555.out']
+LIST += ['reader/brief-plain-reader-fold.md', 'reader/plain-reader-fold-report.md', 'reader/page-words-as-sent-to-the-plain-reader-of-the-fold.txt', 'reader/answers-plain-reader-fold.md']
+LIST += ['stops.src.md', 'stops-standing.txt'] + ['paper/' + x for x in PAPER] + ['groups/' + x for x in GROUPS] + ['boxes/' + x for x in BOXES]
+PICTURES = ['three-layers.png', 'paper/crosses.pdf']
 RENAME = {'page/page.src.html': 'page/page.src.html.txt', 'page/points.html': 'page/points.html.txt'}          # a page's parts go out as text, not as pages
 assert len([x for x in BEAMS if x.startswith('beamall-') and x.endswith('.out')]) == 10
 for f in LIST + PICTURES: assert os.path.isfile(SRC + f), 'missing: ' + f
@@ -35,13 +48,17 @@ for f in LIST + ['note.md', 'beams/beams.md']:
     m = re.search(r'\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b|\ba[0-9a-f]{16}\b', t); assert not m, 'a session identifier, or a name shaped like one, in ' + f + ': ' + m.group(0)
     assert ('/tmp/' + 'claude') not in t and ('tool-' + 'results') not in t and ('.cl' + 'aude/') not in t, 'a path of the session in ' + f
     m = re.search(HOME + r'(?!agent[123](?![A-Za-z0-9._-]))\S{0,20}', t); assert not m, 'a home that is not one of ours in ' + f + ': ' + m.group(0)
-    if f in ('note.md', 'search-in-print.md', 'three-layers.html', 'page-words.txt', 'beams/beams.src.md') or f == 'page/points.html': assert ('@@' not in t or f == 'beams/beams.src.md') and 'TO-COME' not in t and 'PENDING' not in t and 'nobody yet' not in t, 'a placeholder left in ' + f
+    if f in ('note.md', 'search-in-print.md', 'three-layers.html', 'page-words.txt', 'beams/beams.src.md', 'stops-standing.txt', 'paper/crosses.tex', 'groups/search-in-print-groups.md') or f == 'page/points.html': assert ('@@' not in t or f == 'beams/beams.src.md') and 'TO-COME' not in t and 'PENDING' not in t and 'nobody yet' not in t, 'a placeholder left in ' + f
 mt = lambda f: os.path.getmtime(SRC + f)
 for p in PROGS: assert mt(p + '.out') >= mt(p + '.py'), 'a print-out older than its program: ' + p
-assert mt('note.md') >= max(mt(f) for f in ['note.src.md', 'extension.src.md', 'standing.txt', 'checker.txt', 'last.txt', 'make-note.py'] + [p + '.out' for p in PROGS]), 'the note is older than a part of it'
+assert mt('note.md') >= max(mt(f) for f in ['note.src.md', 'extension.src.md', 'standing.txt', 'checker.txt', 'last.txt', 'make-note.py', 'stops.src.md', 'stops-standing.txt'] + [p + '.out' for p in PROGS] + ['paper/' + x for x in PAPER if x.endswith('.out')] + ['groups/' + x for x in GROUPS if x.endswith('.out')] + ['boxes/' + x for x in BOXES if x.endswith('.out')]), 'the note is older than a part of it'
+for x in [('paper/' + x) for x in PAPER if x.endswith('.out')] + [('groups/' + x) for x in GROUPS if x.endswith('.out') and not x.startswith(('small-', 'census-'))] + [('boxes/' + x) for x in BOXES if x.endswith('.out')]:
+    assert mt(x) >= mt(x[:-4] + '.py'), 'a print-out older than its program: ' + x
+assert mt('paper/crosses.pdf') >= mt('paper/crosses.tex') and mt('page/coxeter.svg.json') >= max(mt('page/coxeter-picture.py'), mt('page/coxeter-layout.json')), 'the paper or the picture is older than its source'
 MARKS = {'reader/check-A-report.md': 'CROSSES-DIMS-CHECK-A-REPLY', 'reader/check-A-second-report.md': 'CROSSES-DIMS-CHECK-A-SECOND', 'reader/check-A-last-report.md': 'CROSSES-DIMS-CHECK-A-LAST',
          'beams/reader/check-B-report.md': 'CROSSES-BEAMS-CHECK-B-REPLY', 'beams/reader/check-B-last-report.md': 'CROSSES-BEAMS-CHECK-B-LAST',
-         'reader/plain-reader-report.md': 'CROSSES-PLAIN-READER-REPLY', 'reader/plain-reader-second-report.md': 'CROSSES-PLAIN-READER-SECOND'}
+         'reader/plain-reader-report.md': 'CROSSES-PLAIN-READER-REPLY', 'reader/plain-reader-second-report.md': 'CROSSES-PLAIN-READER-SECOND',
+         'reader/plain-reader-fold-report.md': 'CROSSES-PLAIN-READER-FOLD-REPLY', 'paper/reader/paper-referee-report.md': 'CROSSES-PAPER-REFEREE-REPLY', 'paper/reader/paper-referee-second-report.md': 'CROSSES-PAPER-REFEREE-SECOND', 'paper/reader/paper-referee-third-report.md': 'CROSSES-PAPER-REFEREE-THIRD'}
 for f, mk in MARKS.items():
     t = open(SRC + f, encoding='utf-8').read(); assert re.search(r'(?m)^' + re.escape(mk) + r'\s*$', t), 'a saved reply without its own mark: ' + f
     assert '&lt;' not in t and '&gt;' not in t and '&amp;' not in t, 'escaped signs left in ' + f

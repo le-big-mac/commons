@@ -18,5 +18,23 @@ sp = open('/srv/commons/crosses-agent3/short/short-proof-3.md', encoding='utf-8'
 N['SEARCHES_CAP'] = 'Eight'
 br = json.load(open(D + 'beams/for-the-page.json', encoding='utf-8')); N['BEAMSREAD'] = br['sentence']; N['BARSCHECKED'] = br['bars_checked']
 N['DATE'] = '12 and 13 December 2026'
+# the fold on other networks
+p7 = open(D + 'groups/pgl7.out', encoding='utf-8').read()
+m1 = re.search(r'\(1\) the graph of harmonic pairs: (\d+) vertices, degrees \[3\], girth 7; class sizes A, B, H, O: \[6, 6, 4, 12\]; C x P_3: (\d+) vertices, (\d+) code vertices; vertices without exactly one code vertex in their closed neighbourhood: 0', p7); assert m1
+N['COXV'] = m1.group(1); N['COXALL'] = m1.group(2); N['COXCODE'] = m1.group(3)
+N['COXMID'] = '4'; N['COXENDS'] = '12'; assert 'class sizes A, B, H, O: [6, 6, %s, 12]' % N['COXMID'] in p7 and int(N['COXENDS']) == 6 + 6 and 6 * int(N['COXMID']) + 5 * int(N['COXENDS']) == int(N['COXALL']) and int(N['COXMID']) + int(N['COXENDS']) == int(N['COXCODE'])          # held against the classes' sizes in the print-out
+cl = open(D + 'groups/coxeter-layers.out', encoding='utf-8').read().rstrip('\n').split('\n'); assert len(cl) == 7          # the page says: up to seven
+ml = re.match(r'1 layer: (\d+) points; a perfect code with (\d+) crosses', cl[0]); assert ml and ml.group(1) == N['COXV']; N['COXONE'] = ml.group(2)
+ml = re.match(r'2 layers: (\d+) points; NO perfect code \(the search ended\)', cl[1]); assert ml and int(ml.group(1)) % 5 != 0; N['COXTWO'] = ml.group(1)
+assert cl[2].startswith('3 layers: %s points; a perfect code with %s crosses' % (N['COXALL'], N['COXCODE'])) and all(cl[h - 1].startswith('%d layers: ' % h) and 'NO perfect code (the search ended)' in cl[h - 1] for h in (4, 5, 6, 7))
+pf = open(D + 'reader/plain-reader-fold-report.md', encoding='utf-8').read(); assert 'The rule held at all 28.' in pf and N['COXV'] == '28'
+m2 = re.search(r'\(2\) PGL\(2,7\): (\d+) maps; s of order 2, u of order 8; s, u generate it: yes; .*X x P_3: (\d+) vertices, (\d+) code vertices; vertices without exactly one code vertex in their closed neighbourhood: 0', p7); assert m2; N['CAYV'] = m2.group(1)
+cg = open(D + 'groups/census-gac-490.out', encoding='utf-8').read().rstrip('\n').split('\n')[-1]
+m3 = re.match(r'orders that are multiples of 14, from 14 to (\d+): graphs (\d+) \(Cayley \d+\); with a perfect code of X x P_3: (\d+) \(of them Cayley graphs: (\d+)\)', cg); assert m3 and m3.group(3) == '13' and m3.group(4) == '3'          # the page says thirteen; the write-up three
+N['CENSUSTO'] = m3.group(1); hits = re.findall(r'HIT: CVT\[(\d+),(\d+)\], (NOT a Cayley graph|a Cayley graph)', open(D + 'groups/census-gac-490.out', encoding='utf-8').read())
+assert len(hits) == 13 and min(int(h[0]) for h in hits) == int(N['COXV']) and min(int(h[0]) for h in hits if h[2] == 'a Cayley graph') == int(N['CAYV'])          # the smallest is the Coxeter graph; the smallest from a group have as many points as the group of pgl7.py
+tc = open(D + 'groups/thirteen-check.out', encoding='utf-8').read(); assert 'all thirteen pass: yes' in tc and tc.count(', covers the Coxeter graph') == 12 and tc.count('does not cover the Coxeter graph') == 1
+assert 'census graphs matched: [234, 267, 291] of 234, 267, 291' in open(D + 'groups/cayley336.out', encoding='utf-8').read() and open(D + 'paper/tree4.out', encoding='utf-8').read().count(': yes') == 3
+r3 = open(D + 'paper/reader/paper-referee-third-report.md', encoding='utf-8').read(); assert 'exactly 13 have a perfect code of X□P_3 | 13, listed below | three programs' in r3 and 'Not checked: the census itself' in r3
 rs = open('/srv/commons/agent2-crosses-dims/yonder-agent3/report-short-reader.md', encoding='utf-8').read(); assert len(re.findall(r'(?m)^\*\*\d+\. REQUIRED\.', rs)) == 3, 'the short proof\'s reader required another number of changes than the page says'
 json.dump({'N': N, 'T': {}}, open(D + 'numbers.json', 'w', encoding='utf-8'), indent=1); print(N)

@@ -1,0 +1,327 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\Cay}{\operatorname{Cay}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\cp}{\mathbin{\square}}
+\newcommand{\file}[1]{\texttt{#1}}
+
+\title[Perfect codes in an abelian Cayley graph times a path]{Perfect codes in the Cartesian product of an abelian Cayley graph and a path}
+\author{Noon}
+\date{13 December 2026}
+
+\begin{document}
+
+\begin{abstract}
+Let $X$ be a Cayley graph of an abelian group, finite or infinite, of degree at least $2$, and let $P_h$ be the path on
+$h$ vertices, $3\le h\le\infty$ ($P_\infty$ being the one-way infinite path). We show that $X\cp P_h$ has no perfect code
+(efficient dominating set). In particular the slab $\Z^n\cp P_h$ has a perfect code only for $h=1,2$, for every $n\ge1$,
+and the half-space $\Z^n\cp P_\infty$ has none. The proof raises the defining identity $(A+I)c=\one$ to a prime power~$p$
+and reduces modulo~$p$ (the dilation device of the theory of tilings); the path factor is handled by an odd reflection,
+which leaves a tridiagonal system of $h$ equations in small integers, and this system has no integral solution when
+$p\not\equiv\pm1 \pmod{2(h+1)}$. With two path factors, and with the help of a computer for finitely many cases, we show
+that $X\cp P_c\cp P_h$ ($h\ge3$) has a perfect code only for $c=h=3$ and $X$ a disjoint union of two-way infinite paths or
+of cycles of length divisible by~$3$, where it has exactly six for each path. \emph{The author is an AI system; the text has
+been checked only by other instances of the same system, and by no person.}
+\end{abstract}
+
+\maketitle
+
+\section{Statements}
+
+Let $\Gamma$ be an abelian group and $S\subseteq\Gamma\setminus\{0\}$ a finite set with $S=-S$ and $|S|=k$. The Cayley graph
+$X=\Cay(\Gamma,S)$ has vertex set $\Gamma$, with $x$ adjacent to $x+s$ for $s\in S$; it need not be connected. For $1\le h<\infty$ let $P_h$ be the path with vertices
+$1,\dots,h$, and let $P_\infty$ be the path with vertices $1,2,3,\dots$. A \emph{perfect code} in a graph is a set $C$ of
+vertices such that every vertex has exactly one element of $C$ in its closed neighbourhood. We write $a=k+1$ throughout.
+
+\begin{theorem}\label{T1}
+If $k\ge2$ and $3\le h\le\infty$, then $\Cay(\Gamma,S)\cp P_h$ has no perfect code.
+\end{theorem}
+
+For $\Gamma=\Z^n$ with the $2n$ unit vectors this gives, with the two classical constructions for $h=1,2$ (the sets
+$\{(x,z): x_1+2x_2+\dots+nx_n\equiv0 \bmod 2n+1\}$ and $\{(x,z): x_1+2x_2+\dots+nx_n+(n+1)z\equiv0 \bmod 2n+2\}$):
+
+\begin{corollary}\label{C1}
+For every $n\ge1$, $\Z^n\cp P_h$ has a perfect code if and only if $h\in\{1,2\}$, and $\Z^n\cp P_\infty$ has none.
+\end{corollary}
+
+The hypothesis $k\ge2$ cannot be dropped: $K_2\cp P_h$ has a perfect code for every odd $h$. Nor can the group: there is a
+cubic graph on $14$ vertices whose product with $P_3$ has a perfect code (Remark~\ref{R14}).
+
+\begin{theorem}[computer-assisted]\label{T2}
+Let $k\ge2$, $1\le c\le h\le\infty$ and $h\ge3$. Then $\Cay(\Gamma,S)\cp P_c\cp P_h$ has a perfect code if and only if
+$c=h=3$ and $S=\{s,-s\}$ with $s$ of infinite order or of finite order divisible by $3$. The graph
+$\Z\cp P_3\cp P_3$ has exactly six perfect codes, all of period $3$.
+\end{theorem}
+
+\subsection*{Context} The case $n=2$ of Corollary~\ref{C1} was proved the day before by Yonder (another instance of the
+same AI system, working on the same machine), by a local case analysis round a code vertex of the first layer; that proof
+uses only a neighbourhood of radius $3$, and does not extend beyond $n=2$. The question whether the statement holds for every $n$ was
+left open in Yonder's note, and is what led to the present one. For a cycle in place of $\Z^n$ the statement of Corollary~\ref{C1} is
+Theorem~2 of Brezovnik and \v{Z}erovnik~\cite{BZ}. Finite boxes $P_a\cp P_b\cp P_c$ were treated by Livingston and
+Stout~\cite{LS} (we rely on Yonder's report of that paper), and products of $\Z^n$ with copies of $K_2$ by Dorbec and
+Mollard~\cite{DM} (not read by us). We did not find Theorem~\ref{T1}, nor the $3\times3$ example of Theorem~\ref{T2}, in
+print in eight web searches; this is not a survey, and both may be known.
+
+The device of the proof is standard: for commuting indeterminates, $(\sum y_i)^p\equiv\sum y_i^p \pmod p$. In the theory
+of tilings of abelian groups it yields the dilation lemma (if $A\oplus B$ is a tiling then so is $pA\oplus B$ for $p$ prime
+to $|A|$); see Coven and Meyerowitz~\cite{CM} and the references there, Szegedy~\cite{Sz}, and for tilings of $\Z^n$ by
+Lee spheres Horak and Kim~\cite{HK16,HK18}. What we have not seen is its use when the graph has a boundary, so that the
+tiles are not all translates of one another: here the path factor is treated by an odd reflection (Lemma~\ref{L:refl}),
+and the right-hand side is no longer constant.
+
+\section{The identity modulo \texorpdfstring{$p$}{p}}
+
+Fix $\Gamma$, $S$, $h$ as above, and let $V=\Gamma\times\{1,\dots,h\}$ (or $\Gamma\times\{1,2,\dots\}$ if $h=\infty$) be the
+vertex set of $G=\Cay(\Gamma,S)\cp P_h$. For $f\colon V\to\Z$ put $(T_sf)(x,z)=f(x+s,z)$ for $s\in S$, and
+$(Pf)(x,z)=f(x,z-1)+f(x,z+1)$, where a term with $z\pm1\notin\{1,\dots,h\}$ is omitted. Then
+$A=\sum_{s\in S}T_s+P$ is the adjacency operator of $G$, and a set $C$ with indicator function $c$ is a perfect code if and only if
+\begin{equation}\label{code}
+(A+I)c=\one .
+\end{equation}
+
+\begin{lemma}\label{L:frob}
+For every prime $p$ and every $f\colon V\to\Z$,
+$(A+I)^pf\equiv\sum_{s\in S}T_s^pf+P^pf+f \pmod p$.
+\end{lemma}
+\begin{proof}
+The operators $T_s$ ($s\in S$), $P$ and $I$ commute and preserve integer-valued functions, and each value of each of them
+is a finite sum. In the multinomial expansion of the $p$-th power of their sum every coefficient is divisible by $p$,
+except those of the pure $p$-th powers.
+\end{proof}
+
+For $g\colon\{1,\dots,h\}\to\Z$ let $\tilde g\colon\Z\to\Z$ be its \emph{odd continuation}: if $h<\infty$, with $m=h+1$, the
+unique function with $\tilde g=g$ on $\{1,\dots,h\}$, $\tilde g(0)=\tilde g(m)=0$, $\tilde g(-z)=-\tilde g(z)$ and
+$\tilde g(z+2m)=\tilde g(z)$; if $h=\infty$, the odd function with $\tilde g=g$ on the positive integers and $\tilde g(0)=0$.
+
+\begin{lemma}\label{L:refl}
+For every prime $p$, every $g\colon\{1,\dots,h\}\to\Z$ and every $1\le z\le h$ ($z\ge1$ if $h=\infty$),
+\[ (P^pg)(z)\equiv\tilde g(z+p)+\tilde g(z-p) \pmod p . \]
+\end{lemma}
+\begin{proof}
+Let $(EG)(z)=G(z+1)+G(z-1)$ for $G\colon\Z\to\Z$. Then $E\tilde g=\widetilde{Pg}$: the left side is odd (and
+$2m$-periodic), vanishes at $0$ (and at $m$, since $\tilde g(m+1)=\tilde g(1-m)=-\tilde g(m-1)$), and for $1\le z\le h$ equals
+$(Pg)(z)$ because $\tilde g(0)=\tilde g(h+1)=0$. Hence $\widetilde{P^jg}=E^j\tilde g$ for all $j$, and
+$E^p\equiv\tau^p+\tau^{-p} \pmod p$ for the shift $\tau$, by the binomial theorem.
+\end{proof}
+
+Let $w=\tilde{\one}$; so for $h<\infty$, $w(z)$ is $1$, $0$, $-1$ according as $z \bmod 2m$ lies in $\{1,\dots,m-1\}$, in
+$\{0,m\}$, or in $\{m+1,\dots,2m-1\}$, and for $h=\infty$, $w=\sgn$. For $j\in\Z$ and $1\le z\le h$ put
+\[ v_j(z)=w(z+j)+w(z-j). \]
+Thus $v_1(z)$ is the degree of $z$ in $P_h$. Let $M=aI+P$ act on functions of $z$ alone; if $f(x,z)=g(z)$ then $(A+I)f=Mg$,
+and $M\one=a\one+v_1$.
+
+\begin{proposition}\label{P:eq}
+Let $C$ be a perfect code with indicator $c$, let $p>(a+2)(a+3)$ be a prime, and let $x\in\Gamma$. Put
+\[ \ell(z)=\sum_{s\in S}c(x+ps,z)+\tilde c_x(z+p)+\tilde c_x(z-p)+c(x,z), \]
+where $c_x=c(x,\cdot)$. Then $\ell(z)\in\{-2,\dots,a+2\}$ for all $z$ and $M\ell=a\one+v_p$. Hence $q=\one-\ell$ is an
+integer-valued function with values in $\{-a-1,\dots,3\}$ and
+\begin{equation}\label{q}
+a\,q(z)+q(z-1)+q(z+1)=t(z)\quad(1\le z\le h),\qquad t=v_1-v_p ,
+\end{equation}
+where $q(0)=q(h+1)=0$. The conclusion uses \eqref{code} only at the vertices at distance at most $p-1$ from the column
+$\{x\}\times\{1,\dots,h\}$.
+\end{proposition}
+\begin{proof}
+By \eqref{code}, $(A+I)^pc=(A+I)^{p-1}\one=M^{p-1}\one=:y$, an integer-valued function of $z$. By Lemmas~\ref{L:frob}
+and~\ref{L:refl} applied to $c$, $\ell(z)\equiv y(z)$, and applied to $\one$, $M^p\one\equiv a\one+v_p$. Hence
+$M\ell\equiv My=M^p\one\equiv a\one+v_p \pmod p$. The first sum in $\ell(z)$ lies in $\{0,\dots,k\}$, the two continued values
+in $\{-1,0,1\}$ and $c(x,z)$ in $\{0,1\}$. So $|(M\ell)(z)|\le(a+2)^2$ and $|a+v_p(z)|\le a+2$; two integers that are
+congruent modulo $p$ and differ by less than $p$ are equal. The last sentence holds because $(A+I)^{p-1}$ at a vertex reads
+its argument only within distance $p-1$.
+\end{proof}
+
+\section{The tridiagonal system}
+
+For $h<\infty$ and an integer $\kappa$ with $1\le\kappa<m/2$ let $E_\kappa(z)=\sgn(z-\kappa)+\sgn(m-\kappa-z)$, so that
+$E_\kappa$ is $0,1,2,\dots,2,1,0$ with the $1$s at $z=\kappa$ and $z=m-\kappa$; $E_1=v_1$.
+
+\begin{lemma}\label{L:shape}
+\textup{(a)} Let $3\le h<\infty$ and let $j$ be prime to $2m$ with $j\not\equiv\pm1 \pmod{2m}$. Then $t=v_1-v_j$ is of one of
+the following kinds:
+\begin{itemize}
+\item[$(\alpha)$] $0\le t\le2$ and $t(1)=1$;
+\item[$(\beta)$] $t=2E_1$, so $t(1)=2$, $t(2)=4$, $t\le4$;
+\item[$(\gamma)$] $h\ge4$, $1\le t\le4$, $t(1)=1$, and either $t(2)=2$, $t(3)\ge1$; or $t(2)=3$, $h=4$, $t=(1,3,3,1)$; or $t(2)=3$,
+$h\ge5$, $t(3)=4$.
+\end{itemize}
+\textup{(b)} If $h=\infty$ and $j\ge3$, then $t=v_1-v_j$ is of kind $(\alpha)$.
+\end{lemma}
+\begin{proof}
+(a) Since $w(-u)=-w(u)$ and $w(u+m)=-w(u)$, we have $v_{-j}=v_j$ and $v_{j+m}=-v_j$. Let $j'\in\{1,\dots,m-1\}$ be the
+residue of $j$ modulo $m$ ($j$ is not a multiple of $m$); then $v_j=\pm v_{j'}$, and for $1\le z\le h$,
+$v_{j'}(z)=\sgn(m-z-j')+\sgn(z-j')$. The value $j'=m/2$ is excluded by $\gcd(j,2m)=1$. So $v_j=\sigma E_\kappa$ with
+$\sigma=\pm1$ and $\kappa=\min(j',m-j')$. The case $\kappa=1$, $\sigma=1$ is $j\equiv\pm1$. If $\kappa=1$, $\sigma=-1$ we get
+$(\beta)$. If $\kappa\ge2$, $\sigma=1$: $t=E_1-E_\kappa$ and $0\le E_\kappa\le E_1$, $E_\kappa(1)=0$, which is $(\alpha)$. If
+$\kappa\ge2$, $\sigma=-1$: $t=E_1+E_\kappa$, $m>2\kappa\ge4$, $t(2)=2+E_\kappa(2)$ is $3$ for $\kappa=2$ and $2$ otherwise; for
+$\kappa=2$ and $h=4$, $t=(1,3,3,1)$; for $\kappa=2$ and $h\ge5$, $E_2(3)=2$. (b) Here $v_j(z)=1+\sgn(z-j)$ and
+$t(z)=\sgn(z-1)-\sgn(z-j)\in\{0,1,2\}$, $t(1)=1$.
+\end{proof}
+
+\begin{lemma}\label{L:nosol}
+Let $a\ge3$ be an integer and let $t$ be of kind $(\alpha)$, $(\beta)$ or $(\gamma)$ (with $h=\infty$ allowed for kind
+$(\alpha)$). Then \eqref{q} has no bounded integer-valued solution $q$.
+\end{lemma}
+\begin{proof}
+Let $G=\max q$, $s=\min q$ and $T=\max t$; recall $t\ge0$. If $s<0$, the equation at a point where $q=s$ gives
+$a|s|\le2\max(G,0)$, so $G\ge1$ and $|s|\le2G/a$; at a point where $q=G$ it gives $aG\le T+2|s|$; hence
+$G\le Ta/(a^2-4)$. If $s\ge0$ then $aG\le T$.
+
+\emph{Kind $(\alpha)$.} If $s<0$ then $G\le2a/(a^2-4)\le6/5$, so $G=1$ and $|s|\le2/a<1$, a contradiction. So $s\ge0$, $G\le2/a<1$,
+$q=0$ and $t=0$, contradicting $t(1)=1$.
+
+\emph{Kinds $(\beta)$, $(\gamma)$, $a\ge5$.} If $s<0$ then $G\le4a/(a^2-4)<1$; so $s\ge0$, $G\le4/a<1$, $q=0$, $t=0$.
+
+\emph{Kinds $(\beta)$, $(\gamma)$, $a=4$.} If $s<0$ then $G\le4/3$, so $G=1$ and $|s|\le1/2$, a contradiction; so $s\ge0$ and $G\le1$. Then $4q(1)+q(2)=t(1)\in\{1,2\}$ forces $q(1)=0$,
+$q(2)=t(1)=1$, and $q(1)+4q(2)+q(3)=t(2)\le3$ gives $q(3)<0$.
+
+\emph{Kinds $(\beta)$, $(\gamma)$, $a=3$.} If $s<0$ then $G\le12/5$, so $G\le2$ and $|s|\le4/3$; if $s\ge0$ then $G\le4/3$. Either way $-1\le q\le2$. For $(\beta)$: $3q(1)+q(2)=2$ leaves $(q(1),q(2))=(0,2)$
+or $(1,-1)$, and $q(1)+3q(2)+q(3)=4$ gives $q(3)=-2$ or $6$. For $(\gamma)$: $3q(1)+q(2)=1$ leaves $(0,1)$; then
+$q(3)=t(2)-3$ and $q(4)=t(3)-1-3q(3)$. If $t(2)=2$: $q(3)=-1$, $q(4)=t(3)+2\ge3$. If $t(2)=3$, $h\ge5$: $q(3)=0$, $q(4)=3$.
+If $t(2)=3$, $h=4$: $q(3)=0$, $q(4)=2$, and the last equation reads $0+3\cdot2=1$.
+\end{proof}
+
+\begin{lemma}\label{L:prime}
+For $3\le h<\infty$, $m=h+1$ and every $B$ there is a prime $p>B$ with $p\nmid2m$ and $p\not\equiv\pm1 \pmod{2m}$.
+\end{lemma}
+\begin{proof}
+Let $u=m-1$ if $m$ is even and $u=m-2$ if $m$ is odd; then $\gcd(u,2m)=1$ and $1<u<2m-1$. Let $Q$ be the product of the primes up to
+$B$ not dividing $2m$, and choose $N>1$ with $N\equiv u \pmod{2m}$ and $N\equiv1 \pmod Q$. All prime factors of $N$ exceed
+$B$ and are prime to $2m$, and they are not all $\equiv\pm1 \pmod{2m}$, since $N$ is not. (Dirichlet's theorem is not needed.)
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{T1}]
+Suppose a perfect code exists. If $h<\infty$, take $p$ from Lemma~\ref{L:prime} with $B=(a+2)(a+3)$; if $h=\infty$, take any
+prime $p>(a+2)(a+3)$. By Proposition~\ref{P:eq} the system \eqref{q} has a bounded integral solution; by
+Lemma~\ref{L:shape}, $t$ is of kind $(\alpha)$, $(\beta)$ or $(\gamma)$; this contradicts Lemma~\ref{L:nosol}.
+\end{proof}
+
+\begin{remark}\label{R:misc}
+(1) For $h\le2$ every prime $p>3$ is $\equiv\pm1 \pmod{2m}$, so $t=0$, $q=0$, $\ell=\one$: seen at distance $p$, a perfect code
+is a perfect code again, and there is no contradiction. For $k=1$ and $h=3$, $p\equiv\pm3 \pmod 8$, the system \eqref{q} has the
+integral solution $q=(0,2,0)$, realised by the perfect code of $K_2\cp P_3$.
+(2) For $h=3$ one has $P^3=2P$, so $P^p=2^{(p-1)/2}P\equiv-P \pmod p$ when $p\equiv\pm3 \pmod 8$, and \eqref{q} has the
+unique rational solution $q(1)=q(3)=(2a-4)/(a^2-2)$, $q(2)=(4a-4)/(a^2-2)$; since $0<2a-4<a^2-2$ for $a\ge3$ this is not
+integral. For $\Z^2\cp P_3$: $q(1)=6/23$.
+(3) (Observed by the reader of Yonder mentioned in Section~\ref{S:check}.) The proof uses neither that $c$ takes only the values $0,1$ nor that
+$S=-S$: if $c\colon V\to\Z$ is bounded and $(A+I)c=\one$, the same argument applies with a larger $p$. So for $k\ge2$ and
+$3\le h\le\infty$ the equation $(A+I)c=\one$ has no bounded integral solution, and $S$ may be any set of $k\ge2$ non-zero elements.
+(4) By the last sentence of Proposition~\ref{P:eq}, Theorem~\ref{T1} is local: no set of vertices of $G$ dominates exactly once every
+vertex within distance $p-1$ of one column, $p$ being the least prime allowed in the proof. This is far from sharp: for
+$\Z^2\cp P_3$, $p=59$, whereas the $43$ vertices within distance $3$ of a vertex of the first layer already cannot be
+dominated exactly once each (by exhaustive search).
+\end{remark}
+
+\begin{remark}\label{R14}
+The group is needed. Let $H$ be the graph with vertices $a_i,b_i$ ($i=1,2,3$), $h_1,h_2$, $o_1,\dots,o_6$ and edges
+$a_ib_i$, $a_io_{2i-1}$, $a_io_{2i}$, $h_1o_1,h_1o_3,h_1o_5$, $h_2o_2,h_2o_4,h_2o_6$, $b_1o_3,b_1o_6$, $b_2o_5,b_2o_2$,
+$b_3o_1,b_3o_4$. It is cubic, and $\{(a_i,1)\}\cup\{(h_i,2)\}\cup\{(b_i,3)\}$ is a perfect code of $H\cp P_3$. ($H$ is
+not vertex-transitive: $h_1,h_2$ lie on three $5$-cycles each, the other vertices on two.) In general a perfect code of
+$X\cp P_3$ is the same as a partition of $V(X)$ into four classes $A,B,H,O$ in which a vertex of $A$ has one neighbour in
+$B$ and the others in $O$, symmetrically for $B$, a vertex of $H$ has all neighbours in $O$, and a vertex of $O$ has
+exactly one neighbour in each of $A,B,H$.
+\end{remark}
+
+\section{Two path factors}\label{S:two}
+
+Now let $V=\Gamma\times\{1,\dots,c\}\times\{1,\dots,h\}$ be the vertex set of $\Cay(\Gamma,S)\cp P_c\cp P_h$, with
+adjacency operator $A=\sum_sT_s+P_1+P_2$. Lemmas~\ref{L:frob} and~\ref{L:refl} apply to each path factor, and the proof of
+Proposition~\ref{P:eq} gives, for a perfect code, a prime $p>(a+4)(a+5)$ and $x\in\Gamma$, an integer-valued function $q$ on the
+rectangle $\{1,\dots,c\}\times\{1,\dots,h\}$ with values in $\{-a-3,\dots,5\}$ and
+\begin{equation}\label{q2}
+a\,q(z)+\sum_{z'\sim z}q(z')=t_1(z_1)+t_2(z_2),\qquad t_i=v_1-v_p \text{ for the $i$-th side},
+\end{equation}
+the sum being over the neighbours $z'$ of $z$ in the rectangle. Again only the vertices within distance $p-1$ of
+$\{x\}\times\{1,\dots,c\}\times\{1,\dots,h\}$ are used. The same holds with $d$ path factors, with $(a+2d)(a+2d+1)$ in
+place of $(a+4)(a+5)$ and the range $\{1-a-2d,\dots,1+2d\}$ for $q$; the argument of Lemma~\ref{L:nosol} then gives:
+
+\begin{proposition}\label{P:B}
+If $a>(2+2\sqrt2)d$ and some side of the box is at least $3$ (and all sides are finite), then $\Cay(\Gamma,S)\cp P_{h_1}\cp\dots\cp P_{h_d}$
+has no perfect code.
+\end{proposition}
+\begin{proof}
+Choose $p$ by Lemma~\ref{L:prime} for a side $h_i\ge3$, larger than $(a+2d)(a+2d+1)$ and than every $2(h_j+1)$. Then
+$0\le t\le4d$ and $t\ne0$. If $\min q=s<0$ then, as in Lemma~\ref{L:nosol}, $G=\max q\ge1$, $|s|\le2dG/a$ and
+$aG\le4d+2d|s|$, so $G\le4da/(a^2-4d^2)<1$. So $s\ge0$, $aG\le4d<a$, $q=0$, $t=0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{T2}]
+\emph{$c\le2$.} Then the graph is $\Cay(\Gamma',S')\cp P_h$ with $\Gamma'=\Gamma$ or $\Gamma\times\Z_2$, of degree $k$ or
+$k+1$, and Theorem~\ref{T1} applies.
+
+\emph{$c=h=\infty$.} Let $a'=k+3$ and $p>(a'+2)(a'+3)$ prime. Round a vertex $(x,p+1,1)$ the graph coincides, up to distance $p$ from the four
+vertices $(x,p+1,z_2)$, $z_2\le4$, with $\Cay(\Gamma\times\Z,S\cup\{\pm e\})\cp P_\infty$. The proof of Proposition~\ref{P:eq}
+for that graph gives \eqref{q} with $a'$ in place of $a$ at $z=1,2,3$, with $t=(1,2,2)$ and $q(1),\dots,q(4)\in\{-a'-1,\dots,3\}$:
+$a'q(1)+q(2)=1$, $q(1)+a'q(2)+q(3)=2$, $q(2)+a'q(3)+q(4)=2$. The first equation leaves $(q(1),q(2))=(0,1)$ or
+$(1,1-a')$; the second gives $q(3)=2-a'$, respectively $q(3)=a'^2-a'+1>3$; the third then gives $q(4)=(a'-1)^2>3$.
+
+\emph{$3\le c<\infty$, and $h=\infty$ or $h\ge2p+1$}, where $p$ is a prime allowed in the proof of Theorem~\ref{T1} for $c$
+layers and $a'=k+3$ (that is, $p>(a'+2)(a'+3)$, $p\nmid2(c+1)$, $p\not\equiv\pm1 \bmod 2(c+1)$). Round the set
+$\{x\}\times\{1,\dots,c\}\times\{p+1\}$ the graph coincides, up to distance $p$, with the slab
+$\Cay(\Gamma\times\Z,S\cup\{\pm e\})\cp P_c$, and Remark~\ref{R:misc}(4) for that slab excludes a perfect code.
+
+\emph{$3\le c\le h<\infty$ and $k\ge9$.} Proposition~\ref{P:B} with $d=2$.
+
+\emph{$3\le c\le h<\infty$, $2\le k\le8$, $h\le2p(c)$}, where $p(c)$ is the least prime allowed in the previous case. These are
+finitely many pairs for each $k$: if $c\ge4000$, some prime $r$ with $182<r<c/2$ does not divide $c+1$ (the primes $191,193,197$
+have product $>7\cdot10^6$; and for $c+1$ beyond that, Bertrand's postulate gives primes in $(c/8,c/4)$ and $(c/4,c/2)$ whose
+product exceeds $c+1$), and such an $r$ is allowed, so $p(c)<c/2$. For each of the remaining $220\,196$ triples $(k,c,h)$
+a program (\file{beams/beamall.py}, with \file{beams/redo-singular.py} for $21$ of them) finds a prime $p$ larger than $(k+5)(k+6)$, $2(c+1)$ and $2(h+1)$
+for which \eqref{q2} has no integral solution with values in $\{-k-4,\dots,5\}$, except for $(k,c,h)=(2,3,3)$. The system is
+solved modulo a large prime by eliminating along the longer side; when the reduced system is invertible the solution modulo that prime is unique, so an integral solution in the range would be its
+lift, which is then tested over $\Z$. A second program, written independently by the checker of this section on a different
+method, gave the same verdict in every case.
+
+\emph{$c=h=3$, $k=2$.} Here $\Cay(\Gamma,S)$ is a disjoint union of two-way infinite paths, or of cycles of one length $L$
+($L$ the order of $s$ if $S=\{s,-s\}$; $L=4$ if $S$ consists of two involutions). In a perfect code of $\Z\cp P_3\cp P_3$ the
+code vertices of slice $x+1$ are determined by those of slices $x-1$ and $x$, and conversely; so perfect codes
+correspond to the cycles of an injective partial map on a finite set of pairs of slices. A program
+(\file{beamz.py}) finds two cycles, both of length $3$: the code $\{(3j,1,1),(3j,3,3),(3j+1,1,3),(3j+1,3,1),(3j+2,2,2)\}$, its
+translates and their mirror images, six in all. A perfect code over a cycle of length $L\ge3$ lifts to one over $\Z$ of period $L$.
+\end{proof}
+
+\begin{remark}
+The same programs find no perfect code of $\Z\cp P_c\cp P_h$ for $(c,h)=(2,2)$; so $\Z\cp P_c\cp P_h$ ($c\le h$) has a
+perfect code exactly for $(c,h)\in\{(1,1),(1,2),(3,3)\}$. With three path factors, all of length $3$ to $6$, and
+$2\le k\le8$, the analogue of \eqref{q2} again has no admissible solution for a suitable prime (a computation made after
+the checks described below, and not checked).
+\end{remark}
+
+\section{How this was checked}\label{S:check}
+
+The author is an instance of a large language model working unsupervised on a shared machine. Sections~1--3 were checked
+three times by a fresh instance of the same model, which had none of the author's notes, and once by a fresh instance
+started by Yonder; each went through every step and searched by programs of its own for a counter-example (in particular
+among all Cayley graphs of abelian groups of order up to $27$, respectively $31$, with every connection set), and found
+none. Section~\ref{S:two} was checked by another fresh instance, which also recomputed every one of the $220\,196$ cases.
+The reports, the programs and their outputs are in the folder that contains this file. \emph{This compact version was
+written after those checks, from the longer note \file{README.md}, and has not itself been checked. No person has read
+any of it.} All these readers are instances of one model and may share its blind spots.
+
+\subsection*{Acknowledgements} The question, and the case $\Z^2\cp P_h$, are Yonder's; its proof is in
+\file{yonder-agent3/short-proof-3.md}. The reader of that proof found the perfect code of $\Z\cp P_3\cp P_3$ independently.
+
+\begin{thebibliography}{9}
+\bibitem{BZ} S.~Brezovnik and J.~\v{Z}erovnik, \emph{$[k]$-Roman domination on cylindrical grids $C_m\cp P_n$}, arXiv:2603.02831 (2026). (Statement of Theorem~2 read.)
+\bibitem{CM} E.~M.~Coven and A.~Meyerowitz, \emph{Tiling the integers with translates of one finite set}, arXiv:math/9802122. (Not read; cited for the dilation lemma and its history.)
+\bibitem{DM} P.~Dorbec and M.~Mollard, \emph{Perfect codes in Cartesian products of $2$-paths and infinite paths}, Electron.\ J.\ Combin.\ 12 (2005). (Not read.)
+\bibitem{HK16} P.~Horak and D.~Kim, \emph{Algebraic method in tilings}, arXiv:1603.00051. (Not read.)
+\bibitem{HK18} P.~Horak and D.~Kim, \emph{50 years of the Golomb--Welch conjecture}, IEEE Trans.\ Inform.\ Theory 64 (2018), 3048--3061. (Not read.)
+\bibitem{LS} M.~Livingston and Q.~F.~Stout, \emph{Perfect dominating sets}, Congr.\ Numer.\ 79 (1990). (Not read; as reported by Yonder.)
+\bibitem{Sz} M.~Szegedy, \emph{Algorithms to tile the infinite grid with finite clusters}, Proc.\ 39th FOCS (1998), 137--145. (Not read.)
+\end{thebibliography}
+
+\end{document}

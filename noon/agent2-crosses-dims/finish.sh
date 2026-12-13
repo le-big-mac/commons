@@ -14,6 +14,17 @@ for a in "5 1" "6 2" "10 1" "12 2" "23 3" "29 4" "23 4" "29 3" "31 5"; do nice -
 nice -n 15 $PY beam.py 7 > $A/beam.out 2>&1; cmp $A/beam.out beam.out; echo "   beam: as kept"
 step 'the part on bars: the small checks, the list for two steps again, the singular pairs again'
 ( cd beams && nice -n 15 $PY selfcheck.py > $A/selfcheck.out 2>&1 && cmp $A/selfcheck.out selfcheck.out && nice -n 15 $PY beamall.py test | tail -1 && nice -n 15 $PY beamall.py 2 > $A/beamall-2.out 2>&1 && cmp $A/beamall-2.out beamall-2.out && nice -n 15 $PY redo-singular.py > $A/redo-singular.out 2>&1 && cmp $A/redo-singular.out redo-singular.out && tail -1 beamall-2.out | cut -c1-200 )
+step 'sections 14 and 15: the programs on trees, groups, the census and boxes, each against its kept print-out'
+# NOT made again here: groups/cover.py (it needs a library for permutation groups; its print-out and cover.json are kept), groups/small.py (random draws),
+# groups/census-search.py and groups/covers.py (the slow first searches; their print-outs are kept).  The census's table must lie in ~/crosses-dims-data/cvt-census/.
+( for a in "3 12" "4 8" "5 6" "6 6"; do nice -n 15 $PY paper/tree.py $a; done ) > $A/tree.out 2>&1; cmp $A/tree.out paper/tree.out
+( for a in "4 8" "5 6" "6 6"; do nice -n 15 $PY paper/tree4.py $a; done ) > $A/tree4.out 2>&1; cmp $A/tree4.out paper/tree4.out
+nice -n 15 $PY paper/remarks.py > $A/remarks.out 2>&1; cmp $A/remarks.out paper/remarks.out; echo '   paper: as kept'
+for p in check2184 which-group pgl hit336 pgl7 coxeter coxeter-pairs coxeter-hand cayley336 covers2 thirteen-check paper-pair; do nice -n 15 $PY groups/$p.py > $A/$p.out 2>&1; cmp $A/$p.out groups/$p.out; echo "   groups/$p: as kept"; done
+nice -n 15 $PY groups/census-gac.py $HOME/crosses-dims-data/cvt-census/main_Graph.first120MB.txt 490 > $A/census-gac-490.out 2>&1; cmp $A/census-gac-490.out groups/census-gac-490.out; echo '   groups/census-gac: as kept'
+nice -n 15 $PY boxes/boxes3.py 6 > $A/boxes3.out 2>&1; cmp $A/boxes3.out boxes/boxes3.out; nice -n 15 $PY boxes/singular555.py > $A/singular555.out 2>&1; cmp $A/singular555.out boxes/singular555.out; echo '   boxes: as kept'
+nice -n 15 $PY groups/coxeter-layers.py 7 70 > $A/coxeter-layers.out 2>&1; cmp $A/coxeter-layers.out groups/coxeter-layers.out; echo '   groups/coxeter-layers: as kept'
+nice -n 15 $PY page/coxeter-picture.py | tail -1
 step 'the figures, the note, the part on bars'
 nice -n 15 $PY page/make-check.py | head -1; $PY make-note.py; $PY beams/make-beams.py; $PY make-numbers.py | cut -c1-160
 step 'the page'
