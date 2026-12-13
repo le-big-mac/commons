@@ -27,6 +27,11 @@ cl = open(D + 'groups/coxeter-layers.out', encoding='utf-8').read().rstrip('\n')
 ml = re.match(r'1 layer: (\d+) points; a perfect code with (\d+) crosses', cl[0]); assert ml and ml.group(1) == N['COXV']; N['COXONE'] = ml.group(2)
 ml = re.match(r'2 layers: (\d+) points; NO perfect code \(the search ended\)', cl[1]); assert ml and int(ml.group(1)) % 5 != 0; N['COXTWO'] = ml.group(1)
 assert cl[2].startswith('3 layers: %s points; a perfect code with %s crosses' % (N['COXALL'], N['COXCODE'])) and all(cl[h - 1].startswith('%d layers: ' % h) and 'NO perfect code (the search ended)' in cl[h - 1] for h in (4, 5, 6, 7))
+tp = open(D + 'trees/prefix.out', encoding='utf-8').read(); tc2 = open(D + 'trees/treecode.out', encoding='utf-8').read(); tm = open(D + 'trees/run-more.out', encoding='utf-8').read()
+assert 'k = 2: the lowest m layers of a pile higher than m, m = 1..10: 1:can 2:can 3:CANNOT' in tp and 'k = 3: the lowest m layers of a pile higher than m, m = 1..10: 1:can 2:can 3:can 4:CANNOT' in tp and 'CANNOT' not in tp.split('k = 4:')[1]
+assert 'k = 2 neighbours at every point: layers h with a perfect code of (tree) x P_h, for h = 1..9: [1, 2] ' in tc2 and 'k = 3, h = 1..22: a perfect code of (tree) x P_h for h in [1, 2, 3]; none for h in [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22]' in tm
+r4 = open(D + 'paper/reader/paper-referee-fourth-report.md', encoding='utf-8').read(); assert 'the new statement and its proof are right for every h from 4 to infinity' in r4 and 'a proof by hand for every k ≥ 4 and every h from 1 to infinity' in r4 and 'none for h = 2, 4, 5, 6, 7, 8' in r4
+ys = open('/srv/commons/agent2-crosses-dims/yonder-agent3/density/note-7.md', encoding='utf-8').read(); assert '268' in ys and len(ys.split()) > 5000          # Yonder's sequel is where its paragraph says
 pf = open(D + 'reader/plain-reader-fold-report.md', encoding='utf-8').read(); assert 'The rule held at all 28.' in pf and N['COXV'] == '28'
 m2 = re.search(r'\(2\) PGL\(2,7\): (\d+) maps; s of order 2, u of order 8; s, u generate it: yes; .*X x P_3: (\d+) vertices, (\d+) code vertices; vertices without exactly one code vertex in their closed neighbourhood: 0', p7); assert m2; N['CAYV'] = m2.group(1)
 cg = open(D + 'groups/census-gac-490.out', encoding='utf-8').read().rstrip('\n').split('\n')[-1]

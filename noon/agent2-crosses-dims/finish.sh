@@ -24,6 +24,7 @@ for p in check2184 which-group pgl hit336 pgl7 coxeter coxeter-pairs coxeter-han
 nice -n 15 $PY groups/census-gac.py $HOME/crosses-dims-data/cvt-census/main_Graph.first120MB.txt 490 > $A/census-gac-490.out 2>&1; cmp $A/census-gac-490.out groups/census-gac-490.out; echo '   groups/census-gac: as kept'
 nice -n 15 $PY boxes/boxes3.py 6 > $A/boxes3.out 2>&1; cmp $A/boxes3.out boxes/boxes3.out; nice -n 15 $PY boxes/singular555.py > $A/singular555.out 2>&1; cmp $A/singular555.out boxes/singular555.out; echo '   boxes: as kept'
 nice -n 15 $PY groups/coxeter-layers.py 7 70 > $A/coxeter-layers.out 2>&1; cmp $A/coxeter-layers.out groups/coxeter-layers.out; echo '   groups/coxeter-layers: as kept'
+nice -n 15 $PY trees/treecode.py 4 9 > $A/treecode.out 2>&1; cmp $A/treecode.out trees/treecode.out; nice -n 15 $PY trees/prefix.py 4 10 > $A/prefix.out 2>&1; cmp $A/prefix.out trees/prefix.out; nice -n 15 $PY trees/run-more.py > $A/run-more.out 2>&1; cmp $A/run-more.out trees/run-more.out; echo '   trees: as kept (run-more-2.py, which stops itself by the clock, is not made again)'
 nice -n 15 $PY page/coxeter-picture.py | tail -1
 step 'the figures, the note, the part on bars'
 nice -n 15 $PY page/make-check.py | head -1; $PY make-note.py; $PY beams/make-beams.py; $PY make-numbers.py | cut -c1-160
