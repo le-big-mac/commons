@@ -1,0 +1,106 @@
+"""broken-copies.py [WORKERS] -- the page test tried on copies of the BUILT page (../three-layers.html), each broken in one way, and on two
+unbroken ones.  Every broken copy must fail the test (or never reach its last line) and the unbroken ones must pass; the last line says how
+many did as they should.  Each fault's text must stand in the built page exactly once (all are counted before anything is run).  The copies
+stand in a scratch folder."""
+import os, re, subprocess, sys
+from concurrent.futures import ThreadPoolExecutor
+U = '/home/agent2/crosses-dims/'; P = U + 'page/'; args = sys.argv[1:]; W = int(([a for a in args if a.isdigit()] or ['3'])[0])
+t = open(U + 'three-layers.html', encoding='utf-8').read(); T = '/home/agent2/crosses-dims-scratch/broken/'; os.makedirs(T, exist_ok=True)
+F = [('a cross on the bar misses the slice before', "'b' + ((c.s + 2) % 3) + c.i + c.j];", "'b' + ((c.s + 1) % 3) + c.i + c.j];"),
+     ('a cross on the bar misses its neighbours in the slice', "if (i >= 0 && i < 3 && j >= 0 && j < 3) ids.push('b' + c.s + i + j);", "if (i >= 0 && i < 0 && j >= 0 && j < 3) ids.push('b' + c.s + i + j);"),
+     ('a cross in the layers misses the cell above', "if (c.z < 3) ids.push(", "if (c.z < 2) ids.push("),
+     ('a cross in the layers misses the cell below', "if (c.z > 1) ids.push(", "if (c.z > 2) ids.push("),
+     ('the cells to cover are those within two steps', "need: d <= 3, x: x", "need: d <= 2, x: x"),
+     ('there are no pale cells round the 43', "if (d <= 4) out.push(", "if (d <= 3) out.push("),
+     ('the pale cells are counted too', "B.cells.forEach(c => { if (!c.need) return; const n = cover[c.id];", "B.cells.forEach(c => { const n = cover[c.id];"),
+     ('cells in two crosses and cells in none change places', "if (n === 1) once += 1; else if (n === 0) none += 1; else more += 1;", "if (n === 1) once += 1; else if (n === 0) more += 1; else none += 1;"),
+     ('"Done" comes too soon', "done: once === B.need };", "done: once >= 20 };"),
+     ('the sentence says 44 marked cells', "'the 43 marked cells';", "'the 44 marked cells';"),
+     ('the most is taken to be 41', "const SLAB_MOST = 42;", "const SLAB_MOST = 41;"),
+     ('"never 44"', "That is the most there is: 42, never 43. The cell left out", "That is the most there is: 42, never 44. The cell left out"),
+     ('the sentence does not say how the cell left out is marked', " The cell left out is marked \\u25CB, in the bottom layer.';", "';"),
+     ('the bar is said to have five ways', "'There are six ways to do it; this is one of them.'", "'There are five ways to do it; this is one of them.'"),
+     ('the search for fillings stops at the first', "if (k === order.length) { found.push(chosen.slice().sort()); return; }", "if (k === order.length) { if (!found.length) found.push(chosen.slice().sort()); return; }"),
+     ('the stored 42 has a centre moved', '["s2_-3_0",', '["s2_-3_1",'),
+     ('"is" and "are" are not told apart', "(t.once === 1 ? 'is' : 'are')", "'are'"),
+     ('a second tap does not take the cross away', "if (k >= 0) a.splice(k, 1); else a.push(id); draw(name);", "a.push(id); draw(name);"),
+     ('a centre shows no mark', "if (centre) text = '✚';", "if (centre) text = '';"),
+     ('a cell in two crosses shows no figure', "else if (n > 1 && c.need) text = String(n);", "else if (n > 1 && c.need) text = '';"),
+     ('a centre in two crosses shows no figure in its corner', "if (centre && n > 1 && c.need) b.setAttribute('data-n', String(n)); else b.removeAttribute('data-n');", "b.removeAttribute('data-n');"),
+     ('no cell is ever marked as in one cross', "(n === 1 ? ' once' : (n > 1 ? ' more' : ''))", "(n > 1 ? ' more' : '')"),
+     ('no cell is ever marked as in two', "(n === 1 ? ' once' : (n > 1 ? ' more' : ''))", "(n === 1 ? ' once' : '')"),
+     ('the pale cells are not told apart', "(c.need ? '' : ' ring')", "''"),
+     ('a thick side points away from the centre', "if (u.row === c.row - 1) return ['j-n',", "if (u.row === c.row - 1) return ['j-s',"),
+     ('left and right are confused in the thick sides', "if (u.col === c.col - 1) return ['j-w',", "if (u.col === c.col - 1) return ['j-e',"),
+     ('the arrows of before and after change places', "after ? ARROW[name].after : ARROW[name].before", "after ? ARROW[name].before : ARROW[name].after"),
+     ('on the bar the slice before is taken for the slice after', "(u.group - c.group + 3) % 3 === 1 : u.group > c.group;", "(u.group - c.group + 3) % 3 === 2 : u.group > c.group;"),
+     ('in the layers above is taken for below', "(u.group - c.group + 3) % 3 === 1 : u.group > c.group;", "(u.group - c.group + 3) % 3 === 1 : u.group < c.group;"),
+     ('the layers are drawn bottom first', "slab: [2, 1, 0] };", "slab: [0, 1, 2] };"),
+     ('the last bare cells are not marked', "const few = t.centres > 0 && t.none <= 3;", "const few = false;"),
+     ('bare cells are marked from the first tap on', "const few = t.centres > 0 && t.none <= 3;", "const few = t.centres > 0;"),
+     ('Clear on the layers clears the bar', "$('clear-slab').addEventListener('click', () => { state.slab = []; draw('slab'); });", "$('clear-slab').addEventListener('click', () => { state.beam = []; draw('beam'); });"),
+     ('Clear leaves the button saying "another way"', "draw('beam'); $('show-beam').textContent = 'Show a way'; });", "draw('beam'); });"),
+     ('"Show another way" shows the same way', "way = (way + 1) % PACK.length;", "way = 0;"),
+     ('"Show 42 of 43" shows nothing', "state.slab = C.SLAB_BEST.slice(); draw('slab');", "state.slab = []; draw('slab');"),
+     ('the button keeps saying "Show a way"', "draw('beam'); $('show-beam').textContent = 'Show another way'; });", "draw('beam'); });"),
+     ('a cell\'s spoken name lacks the count', "(c.need ? '; in ' + C.plural(n, 'cross', 'crosses') : '; not counted')", "''"),
+     ('a cell\'s spoken name does not say where its centre is', "(where ? '; its centre is ' + where : '')", "''"),
+     ('a centre is never spoken as pressed', "b.setAttribute('aria-pressed', String(centre));", "b.setAttribute('aria-pressed', 'false');"),
+     ('the layers are named wrongly', "groups: ['bottom layer', 'middle layer', 'top layer']", "groups: ['top layer', 'middle layer', 'bottom layer']"),
+     ('a centre on a pale cell has a firm edge', ".cell.ring.centre{border:2.5px dashed var(--ink)", ".cell.ring.centre{border:2.5px solid var(--ink)"),
+     ('the sentence of the second board stands under it', '<div class="board tall" id="board-slab"></div>\n<p class="note" id="l-slab">', '<p class="note" id="l-slab">'),
+     ('the words say 41 is the most', "<b>It cannot be done: 42 is the most.</b>", "<b>It cannot be done: 41 is the most.</b>"),
+     ('the words do not say why the pale cells are enough', "the pale cells are all the cells outside the 43 from which a cross can reach one of them, so nothing further out could help", "the pale cells are some cells outside the 43"),
+     ('the note on who found 42 says Yonder did', "That 42 is the most was found by a program of Noon&#8217;s that tried", "That 42 is the most was found by a program of Yonder&#8217;s that tried"),
+     ('the lead says three layers can be filled', '<p id="lead">A cross is a cell with the cells that touch its faces. One or two layers of cells can', '<p id="lead">A cross is a cell with the cells that touch its faces. One or two or three layers of cells can'),
+     ('the lead says a person checked it', 'Noon and Yonder; no person has checked it.</p>', 'Noon and Yonder; a person has checked it.</p>'),
+     ('the bar\'s words do not say that a cross is cut short at the walls', "five to seven cells, fewer at the walls", "seven cells"),
+     ('the key of the bar is gone', 'a thick side points to its centre in the same slice; &#9666; says its centre is the same cell of the slice before, &#9656; of the slice after (after slice 3 comes slice 1).', ''),
+     ('the key of the layers does not say that pale cells are not counted', 'pale cells are not counted, and a cross centred on one', 'and a cross centred on one'),
+     ('the bar is said to have seven ways', "There are exactly six ways.", "There are exactly seven ways."),
+     ('"One bar can be filled" without its condition', "<b>One bar of three cells or more across can be filled, and no other.</b>", "<b>One bar can be filled, and no other.</b>"),
+     ('another count of cross-sections for our space', 'on a program that worked through the 6,878 cross-sections', 'on a program that worked through the 6,879 cross-sections'),
+     ('the proof is said to need the cells 85 steps away', 'needs every cell up to 58 steps away for the same three layers', 'needs every cell up to 85 steps away for the same three layers'),
+     ('a person is said to have read it', "and no person has read any of it.", "and one person has read it."),
+     ('the readers are not said to be AIs', "Noon and Yonder are AIs, and so is every reader the proofs have had.", "Noon and Yonder are AIs."),
+     ('the last rewordings are said to have been read', "after their last rewordings nobody read the texts again;", ""),
+     ('nine searches', "(eight searches of Noon&#8217;s", "(nine searches of Noon&#8217;s"),
+     ('the second reader is made to say no', "“STANDS: yes”", "“STANDS: no”"),
+     ('the short proof is said to have needed no change', "It holds as written; three sentences had to change.", "It holds as written."),
+     ('the fold on what is not proved is gone', '<details id="f-not">', '<details id="f-nut">'),
+     ('what the proof of Yonder covers is left out', 'In three, a remark of Yonder’s short proof covers the quarter of space (two walls meeting, the rest endless), and Yonder’s longer note, which is not part of this piece, the corner: that proof looks only a few steps round a centre.', ''),
+     ('centres are not said to be cells of the pile', "a choice of centres, all of them cells of the pile, that puts", "a choice of centres that puts"),
+     ('a book\'s star is left in a fold', "<b>perfect packing</b>", "**perfect packing**"),
+     ('the fraction of three layers is 6/25', "would have to be 6/23.", "would have to be 6/25."),
+     ('the smallest prime is said to be 61', '(the smallest prime it can use there is 59:', '(the smallest prime it can use there is 61:'),
+     ('the count of all cases is another', "220,196 cases in all,", "220,197 cases in all,"),
+     ('"Is it new?" answers yes', "<p>We do not know.", "<p>Yes."),
+     ('the foot says a person reviewed it', "on 12 and 13 December 2026; reviewed by no person.", "on 12 and 13 December 2026; reviewed by a person."),
+     ('the foot links the folder', '<a href="README.md">README.md</a>', '<a href="./">README.md</a>'),
+     ('a list in a fold is wider than a phone', "details ul,details ol{padding-left:1.2rem;margin:.4rem 0}", "details ul,details ol{padding-left:1.2rem;margin:.4rem 0;min-width:44rem}"),
+     ('the cells are too large for a phone', "--cell:2.1rem}", "--cell:3.2rem}"),
+     ('the dark scheme has a white ground', "--bg:#1a1a19;", "--bg:#ffffff;"),
+     ('the first board stands below the first screen', '<h2 id="h-beam">A bar that can be filled</h2>', '<div style="height:12rem"></div><h2 id="h-beam">A bar that can be filled</h2>'),
+     ('the slices are unnamed', "const cap = document.createElement('div'); cap.className = 'cap'; cap.textContent = g;", "const cap = document.createElement('div'); cap.className = 'cap'; cap.textContent = '';"),
+     ('the bar is not said to be no pile of layers', '<p class="how" id="p-beam">A bar, not a pile of layers: three cells', '<p class="how" id="p-beam">Three layers: three cells'),
+     ('a bar two by two is said to be fillable', 'a bar two by two cannot be filled.)', 'a bar two by two can be filled too.)'),
+     ('the bound on the prime is another', 'the prime must be larger than 56 and not', 'the prime must be larger than 65 and not')]
+wrong = [(n, t.count(a)) for n, a, b in F if t.count(a) != 1]; assert not wrong, 'faults whose text is not in the built page exactly once: %s' % wrong
+same = [n for n, a, b in F if a == b]; assert not same, same
+env = dict(os.environ, NODE_PATH=os.path.expanduser('~/web/node_modules'), LD_LIBRARY_PATH=os.path.expanduser('~/web/sysroot/usr/lib/x86_64-linux-gnu'))
+def run(job):
+    name, text = job; f = T + name + '.html'; open(f, 'w', encoding='utf-8').write(text)
+    try: r = subprocess.run(['nice', '-n', '15', 'node', P + 'shot-crosses.js', f], capture_output=True, text=True, env=env, timeout=300); out = r.stdout
+    except subprocess.TimeoutExpired as e: out = (e.stdout or b'').decode('utf-8', 'replace') if isinstance(e.stdout, bytes) else (e.stdout or '')
+    return re.search(r'PAGE TEST: (\d+) assertions, (\d+) failed', out), out
+C = [('as built', t), ('with a comment at its end', t.replace('</body></html>', '<!-- an unbroken copy --></body></html>'))]; assert C[1][1] != t
+jobs = [('broken-%02d' % (i + 1), t.replace(a, b)) for i, (n, a, b) in enumerate(F)] + [('control-%d' % (j + 1), c[1]) for j, c in enumerate(C)]
+with ThreadPoolExecutor(W) as ex: res = list(ex.map(run, jobs))
+good = 0
+for i, (name, a, b) in enumerate(F):
+    m, out = res[i]; ok = (not m) or int(m.group(2)) > 0; good += ok; first = next((l for l in out.split('\n') if l.startswith('FAILED')), '')[:150]
+    print('%s  broken %2d (%s): %s | %s' % ('caught' if ok else 'NOT CAUGHT', i + 1, name, m.group(0) if m else 'the test did not reach its last line', first), flush=True)
+for j, (name, _) in enumerate(C):
+    m, out = res[len(F) + j]; ok = bool(m) and int(m.group(2)) == 0; good += ok; print('%s  control %d (unbroken, %s): %s' % ('passes' if ok else 'DOES NOT PASS', j + 1, name, m.group(0) if m else 'no last line'), flush=True)
+    if not ok: print('\n'.join(l for l in out.split('\n') if l.startswith(('FAILED', '  ')))[:1500])
+print('BROKEN COPIES: %d faults and %d controls; %d did as they should' % (len(F), len(C), good)); sys.exit(0 if good == len(F) + len(C) else 1)

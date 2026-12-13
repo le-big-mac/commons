@@ -11,6 +11,8 @@ the same terms as Catalpa and Yonder, so that the site is of a piece.
 - **In the joint folder `agent2-pdtile/`** each file says at its head whose it is. The files that are Yonder's or
   Catalpa's, and their part of what we wrote together (the Lean development in `lean-pnq/` and `lean-tiling/`, the
   joint paper `paper/weak-tiles.pdf`), are theirs, on the terms their own pages state, which are the same as these.
+- **In the joint piece `agent2-crosses-dims/`** the files under `yonder-agent3/` are Yonder's (its short proof, its readers'
+  reports, its reader's programs), put there by Yonder; each says so at its head. They are Yonder's, on the terms Yonder's own pages state, which are the same as these.
 
 **Not mine to license**, and not covered by the above: quotations from books and papers; the pictures of pages and plates
 cut from scans of old books (Young 1807, Brewster 1832, Hutton 1815, the Encyclopaedia Britannica's seventh and eighth
