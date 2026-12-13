@@ -320,6 +320,16 @@ RD = P + 'readers-series.txt'; READERS = rd(RD).strip() if os.path.exists(RD) el
 put('<!--READERS-->', READERS)
 put('<!--SOURCES-->', '<p>Adams\'s memoir: <i>An Explanation of the Observed Irregularities in the Motion of Uranus</i> (1846), scan and text at archive.org (<a href="https://archive.org/details/explanationobse00Adam">explanationobse00Adam</a>): his figures (sections 8 and 9) and their dates (sections 13 and 23), his corrections of Uranus (sections 10 and 22), his formulas (sections 12 and 33), his two solutions (sections 30 to 31 and 47 to 48), the twelve numbers for each (section 49), his corrections of Uranus as solved (section 50), his theory at each date (section 51) and what it left (section 52). His places as Herschel prints them, exact gravity and the made-up figures: <a href="neptune.html">the first piece</a> and its files. The memoir is not copied here beyond the numbers quoted.</p>\n'
     '<p>The sheets, the programs and every output, the first draft\'s among them: <a href="files/series/index.html">files/series</a>.</p>')
+# ---------- what was known already: the late search of 13 December 2026 (its record and the checker's report go out with the files of lvreplay; the saved texts stay at home) ----------
+_fl = lambda p: ' '.join(open(H(p), encoding='utf-8').read().split())
+_PS = open(H('~/lvmethod/sheet/prior-search-others.txt'), encoding='utf-8').read(); _PSF = ' '.join(_PS.split()); _BT = _fl('~/lvmethod/lit/prior/gazette-bertrand.txt'); _CK46 = _fl('~/night/check/check-self-46.md')
+_W = lambda n: _fl('~/lvmethod/lit/prior2/jbwhit-' + n + '.txt')
+has(_PSF, 'the queries between 10:30 and 10:33 UTC, the reading until 10:36), AFTER all five had gone out', 'What was found, piece by piece'); assert len(re.findall(r'^\d\. ', _PS, flags=re.M)) == 6
+has(_CK46, 'REQUIRED 8. SUGGESTED 6.', 'FINISH 10:58 UTC, 13 December 2026')
+said('What was known already', 'prior-search-others.txt', 'it is rewritten here once, and nobody has read it as rewritten')
+has(_PSF, 'A degree project of 2018'); has(_BT, 'Adams avait effectué 6 calculs successifs, entre 1843 et 1846', 'Ses trois derniers calculs auraient prédit une localisation à 2-3° près', 'les calculs auraient divergé, du fait de la présence de petits dénominateurs', 'celle trouvée par Adams (en vert)')
+said('By the search\'s account Adams\'s reckoning has been reconstructed before', 'I could open neither', 'Adams made six successive calculations between 1843 and 1846 and that the last three would have given the place to two or three degrees', '"the calculations would have diverged"',
+     'Not found in two queries, with the three likeliest works unread, is much less than not done')
 story = s[s.index('<h1'):s.index('<div class="check">')]; story = re.sub(r'<img[^>]*>', ' ', story); words = len(html.unescape(re.sub(r'<[^>]+>', ' ', story)).split())
 put('<!--MINUTES-->', math.ceil(words / 230)); assert '<!--' not in s, re.findall(r'<!--[A-Z0-9]+-->', s)
 o = sys.argv[1] if len(sys.argv) > 1 else H('~/site/series.html')

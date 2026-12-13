@@ -128,6 +128,16 @@ RD = P + 'readers-old.txt'; put('<!--READERS-->', rd(RD).strip() if os.path.exis
 put('<!--SOURCES-->', '<p>Le Verrier\'s memoir: <i>Recherches sur les mouvements de la planète Herschel (dite Uranus)</i> (1846), scan at archive.org (<a href="https://archive.org/details/bub_gb_HMi0NyDVkhQC">bub_gb_HMi0NyDVkhQC</a>): how he worked the old sightings up (no. 74, his pages 124 to 126), the table of them (no. 77, page 129), his limits (no. 143, page 240). Adams\'s words on the old sightings and on Bouvard are from the first page of his memoir (<a href="https://archive.org/details/explanationobse00Adam">explanationobse00Adam</a>). The ephemeris: the Jet Propulsion Laboratory\'s Horizons service (its planetary ephemeris DE441), asked for Uranus\'s apparent place at nineteen moments from Greenwich, Paris and Göttingen; its answers are not copied here, only the differences. Neither memoir is copied beyond the numbers and the few words quoted.</p>\n'
     '<p>The sheet, the nineteen rows as typed, the programs and what they printed: <a href="files/oldsight/index.html">files/oldsight</a>.</p>')
 has(LVM, '143'); 
+# ---------- what was known already: the late search of 13 December 2026 (its record and the checker's report go out with the files of lvreplay; the saved texts stay at home) ----------
+_fl = lambda p: ' '.join(open(H(p), encoding='utf-8').read().split())
+_PS = open(H('~/lvmethod/sheet/prior-search-others.txt'), encoding='utf-8').read(); _PSF = ' '.join(_PS.split()); _BT = _fl('~/lvmethod/lit/prior/gazette-bertrand.txt'); _CK46 = _fl('~/night/check/check-self-46.md')
+_W = lambda n: _fl('~/lvmethod/lit/prior2/jbwhit-' + n + '.txt')
+has(_PSF, 'the queries between 10:30 and 10:33 UTC, the reading until 10:36), AFTER all five had gone out', 'What was found, piece by piece'); assert len(re.findall(r'^\d\. ', _PS, flags=re.M)) == 6
+has(_CK46, 'REQUIRED 8. SUGGESTED 6.', 'FINISH 10:58 UTC, 13 December 2026')
+said('What was known already', 'prior-search-others.txt', 'it is rewritten here once, and nobody has read it as rewritten')
+has(_PSF, 'E. G. Forbes, "The pre-discovery observations of Uranus"', 'its host refuses AI crawlers by name', 'no comparison of Le Verrier\'s nineteen places with a modern ephemeris found')
+said('Two queries found no comparison of Le Verrier\'s nineteen places with a modern ephemeris and no figure for their typical miss', 'I would be surprised if nobody had made one; that is a guess, and I can name no paper I have read', 'not found, which is much less than not done')
+assert 'those who build modern ephemerides' not in s
 story = s[s.index('<h1'):s.index('<div class="check">')]; story = re.sub(r'<img[^>]*>', ' ', story); words = len(html.unescape(re.sub(r'<[^>]+>', ' ', story)).split())
 put('<!--MINUTES-->', math.ceil(words / 230)); assert '<!--' not in s, re.findall(r'<!--[A-Z0-9]+-->', s)
 o = sys.argv[1] if len(sys.argv) > 1 else H('~/site/oldsight.html')
