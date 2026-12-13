@@ -25,16 +25,19 @@ n, X, K, P = load(); WHIS = np.where(EX == 1, 1.0, n * EX ** 2 / 10.0)
 def convention(raw, top, cut=2.0):
     """His convention as recovered: the products scaled so that the largest is 'top' (just short of 11); whole numbers by cutting off the fraction; tenths (rounded) below two."""
     x = raw / np.abs(raw).max() * top; return np.where(np.abs(x) >= cut, np.trunc(x), np.round(x, 1)), x
-def search(V, S, sig, x, fixed, eps=0.5, R2=40.0, gold=0.01, cut=2.0, drop=(), maxsol=40, sd_old=None, sd_tenth=None):
+def search(V, S, sig, x, fixed, eps=0.5, R2=40.0, gold='his', cut=2.0, drop=(), maxsol=2000, sd_old=None, sd_tenth=None):
     """Multipliers near the scaled products x that give the sums S. fixed: None (all free: whole numbers above the cut, tenths below, the old seven to hundredths) or an array of the whole-number multipliers to hold (then only the tenths and the old seven are free)."""
-    g = np.where(np.abs(x) >= cut, 1.0, 0.1); g[:7] = np.where(np.abs(x[:7]) >= cut, g[:7], gold); W = 1.0 / (2 * sig); W = W.copy()
+    g = np.where(np.abs(x) >= cut, 1.0, 0.1)          # his page 226: whole numbers, or tenths when under two; 'for the first equation only' hundredths
+    if gold == 'his': g[0] = 0.01 if abs(x[0]) < cut else g[0]
+    else: g[:7] = np.where(np.abs(x[:7]) >= cut, g[:7], gold)
+    W = 1.0 / (2 * sig); W = W.copy()
     for j in drop: W[j] = 0.0
     if fixed is None:
         free = np.arange(33); mu0 = np.where(np.abs(x) >= cut, x - 0.5 * np.sign(x), x); pw = np.sqrt(eps) * np.where(g < 0.05, 3.0, 1.0); base = np.zeros(33)
     else:
-        free = np.array([i for i in range(33) if g[i] < 0.5]); mu0 = x.copy(); pw = np.where(g < 0.05, 1.0 / sd_old, 1.0 / sd_tenth); base = np.where(g >= 0.5, fixed, 0.0)
+        free = np.array([i for i in range(33) if g[i] < 0.5]); mu0 = x.copy(); pw = np.where(np.arange(33) < 7, 1.0 / sd_old, 1.0 / sd_tenth); base = np.where(g >= 0.5, fixed, 0.0)
     B = np.hstack([(V[free] * g[free][:, None]) * W[None, :], np.diag(pw[free] * g[free])[:, :]]); t = np.concatenate([(S - V.T @ base) * W, pw[free] * mu0[free]])
-    Bred, U = lll(B); sols, cnt, perp = enumerate_close(Bred, t, R2, limit=400000, maxsol=maxsol); out = []
+    Bred, U = lll(B); sols, cnt, perp = enumerate_close(Bred, t, R2, limit=2000000, maxsol=maxsol); out = []
     for d2, c in sols:
         mu = base.copy(); mu[free] = (c @ U) * g[free]; r = (V.T @ mu - S) / sig; keep = [j for j in range(len(S)) if j not in drop]; out.append((float(r[keep] @ r[keep]), float(d2), mu, r))
     out.sort(key=lambda z: z[1]); return out
@@ -50,18 +53,22 @@ if __name__ == '__main__':
         s = [np.array(PRINTED[1], float)[eq, j] for j in range(4)] + [np.array(PRINTED[1], float)[eq, 6]]
         for k in SYS: s += [np.array(PRINTED[k], float)[eq, 4], np.array(PRINTED[k], float)[eq, 5], np.array(PRINTED[k], float)[eq, 7]]
         return np.array(s)
-    out('(1) The first four of his six equations: 33 multipliers, the same in every pair; 23 printed sums each. A search of every set of multipliers on his grid (whole numbers; tenths under two; the seven old sightings to hundredths) near the products coefficient x number of observations x exactness squared, scaled so that the largest is just short of 11: the sets that give all 23 sums')
+    out('(1) The first four of his six equations: 33 multipliers, the same in every pair; 23 printed sums each. Every set of multipliers on his grid as he states it on his page 226 (whole numbers; tenths under two; hundredths for the first of the 33 equations only) within a radius of the products coefficient x number of observations x exactness squared, scaled so that the largest is just short of 11; those that give the 23 sums')
     M = {}; J['shared'] = {}
     for eq in range(4):
         raw = X[:, eq] * n * EX ** 2; cv, x = convention(raw, 10.995); sols = search(V23, printed23(eq), sig23, x, None)
-        assert sols, eq; b = min(sols, key=lambda z: z[0]); good = [s for s in sols if s[0] < b[0] + 25]; modern = set(tuple(np.round(s[2][7:], 1)) for s in good)
-        # the scale at which the convention gives most of the modern multipliers found
+        assert sols and len(sols) < 2000, (eq, len(sols)); b = min(sols, key=lambda z: z[0]); good = [s for s in sols if s[0] < 3 * b[0]]; modern = set(tuple(np.round(s[2][7:], 1)) for s in good); whole = set(tuple(np.round(s[2][np.abs(x) >= 2.0], 1)) for s in sols)
+        nxt = sorted(s[0] for s in sols)[1] if len(sols) > 1 else float('nan')
         agree = max((int((np.abs(convention(raw, top)[0][7:] - b[2][7:]) < 1e-9).sum()), float(top)) for top in np.arange(10.5, 11.3, 0.0005)); cvb = convention(raw, agree[1])[0]
-        out(f'  equation {eq + 1}: {len(sols)} sets within the radius; the best gives the 23 sums to {np.sqrt(b[0] / 23):.1f} units of their last figures (root mean square; {np.abs(b[3]).max():.1f} at most); among the sets within reach of it the 26 modern multipliers are the same in all: {"yes" if len(modern) == 1 else "NO, " + str(len(modern)) + " ways"}')
+        out(f'  equation {eq + 1}: {len(sols)} sets within the radius; the best gives the 23 sums to {np.sqrt(b[0] / 23):.1f} units of their last figures (root mean square; {np.abs(b[3]).max():.1f} at most); the next best to {np.sqrt(nxt / 23):.1f}; the whole-number multipliers are the same in all {len(sols)}: {"yes" if len(whole) == 1 else "NO, " + str(len(whole)) + " ways"}; sets within three times the best misfit: {len(good)}, differing in ' + (', '.join(sorted(set(str(i + 1) for s in good for i in range(33) if abs(s[2][i] - b[2][i]) > 1e-9))) or 'nothing'))
         out('     found:      ' + f(b[2])); out('     products x: ' + f(x))
-        out(f'     the convention (largest {agree[1]:.3f}; whole numbers cut, tenths rounded) gives {agree[0]} of the 26 modern ones; where it differs (condition, convention, found): ' + str([(i + 1, float(cvb[i]), float(np.round(b[2][i], 1))) for i in range(7, 33) if abs(cvb[i] - b[2][i]) > 1e-9]))
-        out('     the seven old ones among the sets within reach: ' + '; '.join(f'{min(s[2][i] for s in good):.2f} to {max(s[2][i] for s in good):.2f}' for i in range(7)) + f'; by rounding to the nearest instead of cutting, the convention would give {int((np.abs(np.where(np.abs(x) >= 2, np.rint(x), np.round(x, 1))[7:] - b[2][7:]) < 1e-9).sum())} of the 26')
-        M[eq] = b[2].copy(); J['shared'][str(eq + 1)] = dict(found=[float(z) for z in b[2]], misfit=float(b[0]), worst=float(np.abs(b[3]).max()), nsets=len(sols), modern_unique=len(modern) == 1, top=agree[1], agree=agree[0], old_lo=[float(min(s[2][i] for s in good)) for i in range(7)], old_hi=[float(max(s[2][i] for s in good)) for i in range(7)])
+        others = sorted([s_ for s_ in good if np.abs(s_[2] - b[2]).max() > 1e-9], key=lambda z: z[0]); far = None
+        if others:
+            o = others[0]; wh = np.abs(o[2]) >= 2.0; far = dict(rms=float(np.sqrt(o[0] / 23)), largest=float(np.abs(o[2]).max()), whole=int(wh.sum()), by_rule=max(int((np.abs(convention(raw, top)[0][wh] - o[2][wh]) < 1e-9).sum()) for top in np.arange(9.0, 13.0, 0.002)), differs=int((np.abs(o[2] - b[2]) > 1e-9).sum()))
+            out(f'     the other set within three times the best misfit: it gives the sums to {far["rms"]:.1f} units; it differs from the best in {far["differs"]} of the 33; its largest multiplier is {far["largest"]:g}; of its {far["whole"]} whole numbers the rule (at any scale of the largest from 9 to 13) gives at most {far["by_rule"]}')
+        out(f'     the convention (largest {agree[1]:.3f}; whole numbers cut, tenths rounded) gives {agree[0]} of the 26 modern ones; where it differs (condition, convention, found): ' + str([(i + 1, float(cvb[i]), float(np.round(b[2][i], 1))) for i in range(7, 33) if abs(cvb[i] - b[2][i]) > 1e-9]) + f'; by rounding to the nearest instead of cutting, the convention would give {int((np.abs(np.where(np.abs(x) >= 2, np.rint(x), np.round(x, 1))[7:] - b[2][7:]) < 1e-9).sum())} of the 26')
+        fine = search(V23, printed23(eq), sig23, x, None, gold=0.01, maxsol=60); bf = min(fine, key=lambda z: z[0]); out(f'     with all seven old sightings allowed hundredths instead: the best gives the sums to {np.sqrt(bf[0] / 23):.1f} units, the old seven {f(bf[2][:7])}; the 26 modern ones the same as above: {"yes" if np.abs(bf[2][7:] - b[2][7:]).max() < 1e-9 else "no"}')
+        M[eq] = b[2].copy(); J['shared'][str(eq + 1)] = dict(found=[float(z) for z in b[2]], misfit=float(b[0]), worst=float(np.abs(b[3]).max()), nsets=len(sols), next=float(nxt), modern_unique=len(modern) == 1, whole_unique=len(whole) == 1, near=len(good), far=far, top=agree[1], agree=agree[0], round_agree=int((np.abs(np.where(np.abs(x) >= 2, np.rint(x), np.round(x, 1))[7:] - b[2][7:]) < 1e-9).sum()), fine_misfit=float(bf[0]), fine_old=[float(z) for z in bf[2][:7]])
     out(f'  his multipliers for the date of 1756 (condition 4) in those four equations: {f([M[e][3] for e in range(4)])}; for 1771 (condition 7): {f([M[e][6] for e in range(4)])}')
     # ---------- (2) ----------
     SIG8 = np.array([0.001, 0.01, 0.001, 0.001, 1.0, 1.0, 0.1, 0.1]); NM = ['A', 'B', 'C', 'D', 'h', 'l', 'K', 'm']
@@ -71,10 +78,10 @@ if __name__ == '__main__':
         for top in np.arange(10.4, 11.2, 0.001):
             cv, x = convention(raw, top); key = tuple(cv[np.abs(x) >= 2.0])
             if key in seen: continue
-            seen[key] = top; sols = search(cols8(k), S, SIG8, x, cv, R2=60.0, drop=drop, maxsol=6, sd_old=0.05, sd_tenth=0.12)
+            seen[key] = top; sols = search(cols8(k), S, SIG8, x, cv, R2=60.0, drop=drop, maxsol=6, sd_old=0.08, sd_tenth=0.12)
             if sols and (best is None or sols[0][1] < best[0][1]): best = (sols[0], float(top), cv, x)
         return best
-    out(); out('(2) The twelve equations that differ from pair to pair (the fifth, for m\'h\', and the sixth, for m\'l\'): eight printed sums each. The whole-number multipliers held at the convention (the scale of the largest tried from 10.4 to 11.2); the tenths within a tenth or two of it; the seven old ones near their products, to hundredths. What the eight printed sums then miss by, in units of their last figures; and the sum of the constants foretold from the other seven sums alone')
+    out(); out('(2) The twelve equations that differ from pair to pair (the fifth, for m\'h\', and the sixth, for m\'l\'): eight printed sums each. The whole-number multipliers held at the convention (the scale of the largest tried from 10.4 to 11.2); the tenths within a tenth or two of it; the seven old ones near their products, in tenths (hundredths for the first). What the eight printed sums then miss by, in units of their last figures; and the sum of the constants foretold from the other seven sums alone')
     PS = {}; J['pairs'] = {}
     for k in SYS:
         for e in (4, 5):
@@ -148,7 +155,9 @@ if __name__ == '__main__':
     for name, i, d in hits: out(f'      {name}: condition {i} (multiplier {mu25[i - 1]:g}, constant {K[i - 1]:g}, product {pr[i - 1]:+.2f}): the sum changes by {d:+.2f}')
     # two products left out, or two signs
     pairs2 = [(i + 1, j + 1, float(-pr[i] - pr[j])) for i, j in itertools.combinations(range(33), 2) if abs(-pr[i] - pr[j] - want) < 0.5]; out(f'    two products left out together, within 0.5: {len(pairs2)} of {33 * 32 // 2} pairs' + (': ' + str(pairs2) if pairs2 else ''))
-    J['how'] = dict(tried=tried, hits=hits, want=float(want), pairs=pairs2)
+    alld = [float(fn(i)) for name, fn in kinds for i in range(33) if fn(i) is not None]; tg = np.arange(20.0, 80.0001, 0.1); cnt_ = np.array([sum(abs(d - t_) < 1.0 for d in alld) for t_ in tg])
+    out(f'    what chance gives: for every other figure from 20 to 80 (in steps of 0.1) the same {tried} slips give {cnt_.mean():.1f} within 1.0 on average; at least one for {100 * (cnt_ >= 1).mean():.0f} figures in a hundred, three or more for {100 * (cnt_ >= 3).mean():.0f}')
+    J['how'] = dict(tried=tried, hits=hits, want=float(want), pairs=pairs2, chance_mean=float(cnt_.mean()), chance_any=float((cnt_ >= 1).mean()), chance_three=float((cnt_ >= 3).mean()))
     # ---------- (5) ----------
     out(); out(f'(5) The constant put right ({KR:.1f} for {S25[6]:.1f}), everything else as he had it: the lowest point of his surface, in degrees from Neptune')
     p1, q1, H1, L1, sol = parts(KR); Ha, La = HH + (H1 - H0), HL + (L1 - L0); pa = {k: ph[k] + (p1[k] - p0[k]) for k in SYS}; qa = {k: qh[k] + (q1[k] - q0[k]) for k in SYS}
@@ -166,6 +175,34 @@ if __name__ == '__main__':
     surf = lambda S_, m_, g_, b_: float((S_[0] + m_ * S_[1] + m_ * m_ * S_[2]) @ np.array([1, g_, b_, g_ * g_, b_ * b_, g_ * b_]))
     Sa_ = sums(pa, qa); out(f'    his surface is a stand-in: at its lowest point with the constant right (on his own leftovers: mass {va[1]:.3f}, gamma {va[2]:+.3f}, beta {va[3]:+.3f}) it reads {surf(Sa_, va[1], va[2], va[3]):.0f}, where the squares of his own leftovers themselves, summed there, come to {true_sum(pa, qa, va[1], va[2], va[3]):.0f}; with the constant as he had it, at its lowest point: {surf(sums(ph, qh), vh[1], vh[2], vh[3]):.0f} and {true_sum(ph, qh, vh[1], vh[2], vh[3]):.0f}')
     J['standin'] = dict(right=[surf(Sa_, va[1], va[2], va[3]), true_sum(pa, qa, va[1], va[2], va[3])], printed=[surf(sums(ph, qh), vh[1], vh[2], vh[3]), true_sum(ph, qh, vh[1], vh[2], vh[3])])
+    ANN = (1.072714, 1.02925, -0.65030)
+    out(f'    the squares of his own leftovers themselves, summed (not the surface): at the solution he announced {true_sum(ph, qh, *ANN):.0f} with the constant as he had it and {true_sum(pa, qa, *ANN):.0f} with it right; at the lowest point of the surface with the constant right {true_sum(pa, qa, va[1], va[2], va[3]):.0f}; at his fifth pair (gamma +1, beta -1) at its best mass {min(true_sum(pa, qa, m_, 1.0, -1.0) for m_ in np.arange(0.8, 1.4, 0.002)):.0f}')
+    def least_true(pp, qq, Hx, Lx, gmax):
+        best = None
+        for g_ in np.arange(-1.0, gmax + 1e-9, 0.01):
+            for b_ in np.arange(-1.0, 1.0 + 1e-9, 0.01):
+                f6 = np.array([1, g_, b_, g_ * g_, b_ * b_, g_ * b_]); pv = np.array([quad6({k: float(pp[k][i]) for k in SYS}) @ f6 for i in range(33)]) if False else None
+        return best
+    # (a grid over gamma and beta, the mass at its best for each; the leftover formulas as six-point surfaces)
+    PQ = lambda pp, qq: (np.array([quad6({k: float(pp[k][i]) for k in SYS}) for i in range(33)]), np.array([quad6({k: float(qq[k][i]) for k in SYS}) for i in range(33)]))
+    def least_true(pp, qq, Hx, Lx, gmax):
+        Pc, Qc = PQ(pp, qq); best = None
+        for g_ in np.arange(-1.0, gmax + 1e-9, 0.01):
+            for b_ in np.arange(-1.0, 1.0 + 1e-9, 0.01):
+                f6 = np.array([1, g_, b_, g_ * g_, b_ * b_, g_ * b_]); pv = Pc @ f6; qv = Qc @ f6; m_ = -float((WHIS * pv * qv).sum() / (WHIS * qv * qv).sum()); t_ = float((WHIS * (pv + m_ * qv) ** 2).sum())
+                if best is None or t_ < best[0]: best = (t_, m_, float(g_), float(b_))
+        return best[0], place(best[1], best[2], best[3], Hx, Lx)['v'] - TRUE, best[1], best[2], best[3]
+    J['true'] = dict(announced=[true_sum(ph, qh, *ANN), true_sum(pa, qa, *ANN)], at_new=true_sum(pa, qa, va[1], va[2], va[3]), least={})
+    for gmax in (1.0, 1.2, 1.5):
+        a_ = least_true(ph, qh, HH, HL, gmax); b_ = least_true(pa, qa, Ha, La, gmax)
+        out(f'    where those squares are least, the two auxiliary numbers held between -1 and +1 (gamma up to {gmax}): with the constant as he had it {a_[1]:+.2f} from Neptune (sum {a_[0]:.0f}; mass {a_[2]:.2f}, gamma {a_[3]:+.2f}, beta {a_[4]:+.2f}); with it right {b_[1]:+.2f} (sum {b_[0]:.0f}; mass {b_[2]:.2f}, gamma {b_[3]:+.2f}, beta {b_[4]:+.2f})'); J['true']['least'][str(gmax)] = dict(printed=[a_[1], a_[0], a_[3], a_[4]], right=[b_[1], b_[0], b_[3], b_[4]])
+    N2_ = np.array(PRINTED[2], float)[:, :6]; cosn = lambda u, v: float(u @ v / np.sqrt((u @ u) * (v @ v))); cs = {k: cosn(np.array(PRINTED[k], float)[3, :6], np.array(PRINTED[k], float)[4, :6]) for k in SYS}
+    out('    why one sum can do so much: the fourth and fifth equations of a set are nearly the same equation in the second pair: the cosine between their rows of six coefficients, pair by pair: ' + ' '.join(f'{k}: {cs[k]:+.3f}' for k in SYS)); J['cos45'] = {str(k): cs[k] for k in SYS}
+    chg = {}
+    for k in SYS:
+        Nk = np.array(PRINTED[k], float); Nk[4, 6] += (KR - S25[6]) if k == 2 else (S25[6] - KR); pk, qk, _, _ = residuals(n, X, K, P[k], Nk); chg[k] = (rms(pk - p0[k]), float((WHIS * (pk + 1.03 * qk) ** 2).sum()), float((WHIS * (p0[k] + 1.03 * q0[k]) ** 2).sum()))
+    out(f'    a total {abs(S25[6] - KR):.1f} out in the fifth equation of any of his six sets: put into each in turn (taken out of the second), what is left at the 33 dates changes by (root mean square, seconds; then that pair\'s sum of squares at a mass of 1.03, by the reworking, before and after): ' + '; '.join(f'pair {k}: {chg[k][0]:.1f} ({chg[k][2]:.0f} to {chg[k][1]:.0f})' for k in SYS)); J['each_pair'] = {str(k): [chg[k][0], chg[k][2], chg[k][1]] for k in SYS}
+    dold = p1[2][:7] - p0[2][:7]; out('    what is left at the seven old sightings at the second pair (the part free of the mass) changes, with the constant right, by: ' + ' '.join(f'{z:+.1f}' for z in dold) + f'; his own formulas give there, as printed: ' + ' '.join(f'{z:+.1f}' for z in ph[2][:7])); J['old_at_2'] = dict(change=[float(z) for z in dold], printed=[float(z) for z in ph[2][:7]])
     for dK5 in (-2.0, 2.0):
         p2, q2, H2, L2, _ = parts(KR + dK5); v2 = low(HS + (sums(p2, q2) - sums(p0, q0)), HH + (H2 - H0), HL + (L2 - L0)); out(f'    and if the right constant were {KR + dK5:.1f}: {v2[0] - TRUE:+.2f}')
     J['effect'] = dict(printed_sum=[float(vp[0] - TRUE), float(vb[0] - TRUE)], own_leftovers=[float(vh[0] - TRUE), float(va[0] - TRUE)], reworking=[float(vr0[0] - TRUE), float(vr1[0] - TRUE)], his_way=float(hwv), mass=float(vb[1]), gamma=float(vb[2]), beta=float(vb[3]))
@@ -193,6 +230,8 @@ if __name__ == '__main__':
                     p2, q2, H2, L2, _ = parts(**args); Sx = HS + (sums(p2, q2) - sums(p0, q0)); Hx, Lx = HH + (H2 - H0), HL + (L2 - L0); v = low(Sx, Hx, Lx)[0] - TRUE; mw, gw, bw, _ = his_way(Sx); hv = place(mw, gw, bw, Hx, Lx)['v'] - TRUE if mw == mw else float('nan'); vo = low(sums({k: ph[k] + (p2[k] - p0[k]) for k in SYS}, {k: qh[k] + (q2[k] - q0[k]) for k in SYS}), Hx, Lx)[0] - TRUE; res.append((float(v), float(hv), float(vo)))
                 lab = ', '.join(x for x, on in (('the constant of the fifth equation', k5), ('the entry of 1756', tab), ('the number for 1771', y71)) if on) or 'none of the three'
                 out(f'    put right: {lab:75s} | the last step done rightly {res[0][0]:+.2f} ({res[1][0]:+.2f}) | his own last step, slip and all {res[0][1]:+.2f} ({res[1][1]:+.2f}) | the last step done rightly, laid on his own leftovers {res[0][2]:+.2f} ({res[1][2]:+.2f})'); J['four'][lab] = dict(rightly=res[0][0], his_way=res[0][1], rightly_products=res[1][0], his_way_products=res[1][1], own=res[0][2], own_products=res[1][2])
+    M4x, M7x = mults_of(3, 'found'), mults_of(6, 'found'); p2, q2, H2, L2, _ = parts(K5=KR, P_=P2, KK=K + dK, dconst={k: M7x[k] * dK[6] for k in SYS}, dm_={3: M4x[3] * d4 + M7x[3] * d7}); pz = {k: ph[k] + (p2[k] - p0[k]) for k in SYS}; qz = {k: qh[k] + (q2[k] - q0[k]) for k in SYS}; Hz, Lz = HH + (H2 - H0), HL + (L2 - L0); vz = low(sums(pz, qz), Hz, Lz)
+    out(f'    with all four put right (on his own leftovers): the surface reads {surf(sums(pz, qz), vz[1], vz[2], vz[3]):.0f} at its lowest point, where the squares of his leftovers themselves come to {true_sum(pz, qz, vz[1], vz[2], vz[3]):.0f}; at the solution he announced they come to {true_sum(pz, qz, *ANN):.0f}'); J['standin_all'] = [surf(sums(pz, qz), vz[1], vz[2], vz[3]), true_sum(pz, qz, vz[1], vz[2], vz[3]), true_sum(pz, qz, *ANN)]
     out('    his multipliers for the date of 1756 in the six equations of the third pair: ' + f(mults_of(3, 'found')[3]) + ' (products: ' + f(mults_of(3, 'products')[3]) + '); for 1771, pair by pair: ' + '; '.join(f(mults_of(6, 'found')[k]) for k in SYS))
     J['m4_pair3'] = [float(z) for z in mults_of(3, 'found')[3]]; J['m7'] = {str(k): [float(z) for z in mults_of(6, 'found')[k]] for k in SYS}; J['neptune'] = TRUE
     json.dump(J, open(H('~/lvmethod/out/numbers8.json'), 'w'), indent=1); open(H('~/lvmethod/out/chain8.out'), 'w').write('\n'.join(lines) + '\n')
