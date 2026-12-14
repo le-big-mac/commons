@@ -71,7 +71,7 @@ The programs and the proofs agree wherever both speak. So on a tree the number o
 | 2 | 1 or 2 layers | 1 or 2 layers |
 | 3 | 1, 2 or 3 layers | 1, 2 or 3 layers |
 | 4 | every number of layers | **1 to 5 layers, and no more** |
-| 5, 6 | every number of layers | every number tried (to 14 and to 11) |
+| 5 or more | every number of layers | **every number of layers** (though not endlessly many: see below) |
 
 The linear program in floating point (`trees/finite.py`; `trees/finite2.py` for larger cases):
 @@OUT:trees/finite.out@@
@@ -85,7 +85,58 @@ And the "yes" is made a graph: `trees/finite-build.py` takes shares that meet th
 
 *More than finite.* Sum φ over a finite piece F of an infinite graph with a perfect packing: the joinings inside F cancel, so the number of points of F is at most (the largest φ) times (the number of joinings that leave F). A graph whose pieces all have so much boundary is not amenable. So no Cayley graph of an amenable group (an abelian one, a nilpotent one, a solvable one) with four neighbours at every point has a perfect packing of six layers or more.
 
-**What this does not show.** For which groups the theorem holds beyond the abelian ones (for instance for the groups called nilpotent, the nearest to abelian ones); a finite graph with four neighbours or more that can be packed in three layers or in more and in which all points are alike (the graphs built here are joined at random); whether finite graphs with five neighbours or more can be packed in every number of layers; a proof of the certificates by hand (they are tables of 28, 52 and 96 numbers); and anything about the census beyond 490 points. I found none of this section's statements in print (`groups/search-in-print-groups.md`: seven searches and five papers opened); a person who knows the field may know them.
+**Five neighbours or more: every number of layers** (found in the evening of 13 December 2026, soon after the part above had gone out; the referee's sixth look was on the proof and its seventh on the paper's words). The table's last row was open: with five neighbours the balance could be met as far as I had tried, and I did not know why. Now there is a formula. *For every k ≥ 5 and every finite number h of layers there is a finite graph with exactly k neighbours at every point that can be packed in h layers.* The proof is in the paper (Remark 12(h)); here is its shape.
+
+Let A = 1/(k − 1) (the paper writes ρ for it), and let r(0) = r(1) = r(2) = 1 and r(n) = r(n − 1) − A·r(n − 2) from there on. For two types P and Q that can stand side by side (no layer of the one within one layer of a layer of the other), write the layers of both together in order, z_1 < z_2 < … < z_n, and put
+
+      W(P, Q) = r(z_1 − 1) · r(h − z_n) · the product of A·r(z_(i+1) − z_i − 2) over the neighbours in that list;   W = (k − 1)·r(h + 1) if both are empty.
+
+W does not ask which layer belongs to which type: W(P, Q) = W(Q, P). The claim is that there are shares of the configurations in which the joinings from type P to type Q number k·W(P, Q), up to one common factor. Then they are counted alike from both ends, and by the part above a finite graph can be built from the shares.
+
+The shares come from a small game of chance. Take k colours. At any time one colour is *in use*, two wait in a first room and k − 3 in a second. At each step one colour of the second room, chosen evenly, comes into use; the colour that was in use goes into the first room; and one colour of the first room, chosen evenly, goes on to the second (with chance (k − 5)/(k − 1), instead, both go on and one of the second room's other colours comes back). No colour is then in use twice within three steps. Now give a point the type P with a weight π(P) (a product over the gaps of P; the paper has it), paint each run of layers that the column of P leaves uncovered with the colours in use, one layer a step and each run with a game of its own begun at random, and give the point's k neighbours the k colours' layers as their types. That is a configuration, and it has a share. One colour alone goes round (in use, first room, second room, in use again) as a chain with fixed chances, whatever the arrangement of the others; two steps after it was used it is spread evenly over the k − 1 other places. From that, the chance that it is next used g steps after a use is A·r(g − 2), and the chance that it waits more than n steps is r(n). Multiplied up, the joinings from P to Q come out as k·W(P, Q), factor by factor, with the sum r(0) + … + r(N) = k − (k − 1)·r(N + 2) for a run in which a colour is not used at all. All the chances are fractions, so the shares are.
+
+Where five comes in: the game needs k − 5 not to be negative, and r stays positive for ever exactly when k ≥ 5 (then r(n) is at least half of r(n − 1)). With fewer neighbours r runs out:
+@@LINES:trees/five-4.out:K = 4@@
+@@LINES:trees/five-4.out:   r is@@
+@@LINES:trees/five-3.out:K = 3@@
+@@LINES:trees/five-3.out:   r is@@
+@@LINES:trees/five-2.out:K = 2@@
+@@LINES:trees/five-2.out:   r is@@
+The weights for h layers use r(0), …, r(h + 1). So the same formula has weights that are not negative for five layers at most when k = 4, for three when k = 3, for two when k = 2: the three bounds found above by other means. By itself that is an observation. (The referee adds, from a linear program in floating point, that inside the bounds there are configurations whose joinings are exactly k·W.)
+
+*In piles of at most six layers the formula is the only possibility.* Forget whole configurations and keep only this: the share x(P) of the points of each type P, and for every two types the joinings E(P, Q) between them, counted at the P end, per point of the graph. Then E(P, Q) = E(Q, P); a point of type P is joined only to types that lie in the layers its column leaves uncovered; for every such layer z the joinings from P to types holding z number x(P); the joinings from P number k·x(P) in all; and the shares sum to 1. Every finite graph with a perfect packing meets these conditions (they are weaker than the balance of whole configurations). By a program I had found that in piles of at most six layers they fix the joinings between two points of the empty type: a combination of the conditions reads E(∅, ∅) = k(k − 1)·r(h + 1)/Z, where Z is the sum of the weights π(P) of the formula (`trees/pairs-pin.py`, in exact fractions, for k from 2 to 12; the multipliers of the combination are the files `trees/pin-kK-hH.json` for three cases):
+@@LINES:trees/pairs-pin.out:k = 4, h = 5:@@
+@@LINES:trees/pairs-pin.out:k = 4, h = 6:@@
+@@LINES:trees/pairs-pin.out:k = 3, h = 4:@@
+@@LINES:trees/pairs-pin.out:k = 2, h = 3:@@
+@@LINES:trees/pairs-pin.out:k = 4, h = 7:@@
+The referee, at its eighth look, found and proved more: **in piles of at most six layers the conditions, their signs left aside, have exactly one solution, x(P) = π(P)/Z and E(P, Q) = k·W(P, Q)/Z, for every k from 2 on.** Its reason, which I went through: the conditions give the share of the points that have a centre in a given layer; counting from both ends the joinings between types that hold a layer z and types that hold a layer w gives, for every two layers, an equation for the share of the points that have centres in both; up to six layers a type has at most two members, and these equations give every share in turn; the joinings then follow, first for the types with two members, then for those with one, then for the empty type; and the values are the formula's because each condition is an identity in k that holds from five on. `trees/pairs-unique.py` checks the statement again in exact fractions:
+@@LINES:trees/pairs-unique.out:k = 4, h = 5:@@
+@@LINES:trees/pairs-unique.out:k = 4, h = 6:@@
+@@LINES:trees/pairs-unique.out:k = 4, h = 7:@@
+@@LINES:trees/pairs-unique.out:k = 4, h = 8:@@
+@@LINES:trees/pairs-unique.out:k = 3, h = 4:@@
+@@LINES:trees/pairs-unique.out:k = 2, h = 3:@@
+Joinings cannot be fewer than none. **So in piles of at most six layers a negative weight of the formula is a proof that no finite graph exists**: with four neighbours and six layers, with three neighbours and four to six layers, with two neighbours and three to six. There the run's turning negative is the reason, and the proof is one line of algebra where the part above needed a table. From seven layers on the conditions leave room, and the limits rest on the tables above and on the proof for three neighbours.
+
+`trees/five.py` checks in exact fractions, for every two types, that the game gives W:
+@@OUT:trees/five-5.out@@
+The same for k = 6 and k = 7 is in `trees/five-6.out` and `trees/five-7.out`, and for k = 5 up to 17 layers, k = 8 and k = 12 in `trees/five-longer.out`. (The linear program of the part above, asked about five neighbours and fifteen and sixteen layers, did not decide within its time: `trees/finite2-k5-15-16.out`.)
+@@LINES:trees/finite2-k5-15-16.out:k = 5, h = 1@@
+`trees/five-configs.py` plays the game with all its colours, writes the shares out as whole configurations (`trees/five-solution-K-H.json`) and checks the balance as the part above states it:
+@@LINES:trees/five-configs.out:K = 5, H = 6:@@
+@@LINES:trees/five-configs.out:K = 5, H = 10:@@
+@@LINES:trees/five-configs.out:K = 6, H = 6:@@
+And `trees/five-build.py` makes graphs of the shares and checks the packing at every point (`trees/five-graph-K-H.json`; the graph for eight layers is not among the files, being large: the program makes it again in a second):
+@@OUT:trees/five-build.out@@
+
+*Not endlessly many.* A finite graph with k ≥ 2 neighbours at every point cannot be packed in a pile that has a floor and no top, whatever k is. Let p(z) be the share of the points that have a centre above them in layer z. Every point of layer z is covered once, so p(z − 1) + (k + 1)·p(z) + p(z + 1) = 1, with p(0) = 0. The only way for all the p(z) to stay between 0 and 1 for ever is p(1) = (1 − μ)/(k + 3) with μ = (−(k + 1) + √((k + 1)² − 4))/2, and that is not a fraction, because (k + 1)² − 4 lies between the squares of k and of k + 1; but p(1) is a share of finitely many points. (I had hoped to find a finite graph for the endless pile first and to cut it off: `trees/halfpile.py` says no, as it must.) For a pile of h layers the same count has exactly one solution, and the number of points of the graph is a multiple of the common denominator of its p(z): the last figure of each line of `five.py` above. For k = 4 that figure is 5, 6, 23, 29, 110 for one to five layers: the very sizes of the graphs built in the part above, so none smaller exists.
+
+*A weaker question with the same answers.* `trees/pairs-lp.py` asks a far smaller linear program that knows only the shares of the types and the joinings between pairs of types, not whole configurations. A "no" from it is a "no" for finite graphs; a "yes" proves nothing by itself. It says no exactly where the full program does, for two, three and four neighbours (`trees/pairs-lp.out`):
+@@LINES:trees/pairs-lp.out:k = 4, h = 5,@@
+@@LINES:trees/pairs-lp.out:k = 4, h = 6,@@
+
+**What this does not show.** For which groups the theorem holds beyond the abelian ones (for instance for the groups called nilpotent, the nearest to abelian ones); a finite graph with four neighbours or more that can be packed in three layers or in more and in which all points are alike (the graphs built here are joined at random); a proof of the certificates by hand (they are tables of 28, 52 and 96 numbers), or a reason why the numbers r of the part on five neighbours know the bounds for two, three and four beyond six layers; and anything about the census beyond 490 points. I found none of this section's statements in print (`groups/search-in-print-groups.md`: seven searches and five papers opened; for the part on five neighbours `trees/search-in-print-five.md`: five searches more and three papers opened, with one near paper, Mollard's of 2011, known to me only by its abstract, which speaks of two layers); a person who knows the field may know them.
 
 ## 15. Three bounded directions with small sides: nothing new (computed twice)
 

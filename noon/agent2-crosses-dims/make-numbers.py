@@ -38,6 +38,48 @@ assert sorted(int(h) for n_, k_, h in gb if k_ == '4') == [1, 2, 3, 4, 5], gb   
 f5 = open(D + 'trees/finite2-k5-more.out', encoding='utf-8').read() + open(D + 'trees/finite2-k5.out', encoding='utf-8').read(); ok5 = sorted(int(h) for h in re.findall(r'k = 5, h = (\d+): [^;]*; a solution', f5)); assert ok5 == list(range(3, max(ok5) + 1)) and 'NO solution' not in f5; N['FIN5MAX'] = str(max(ok5))
 f4 = open(D + 'trees/finite2-k4.out', encoding='utf-8').read(); assert sorted(int(h) for h in re.findall(r'k = 4, h = (\d+): [^;]*; a solution', f4)) == [3, 4, 5] and sorted(int(h) for h in re.findall(r'k = 4, h = (\d+): [^;]*; NO solution', f4)) == list(range(6, 13))
 r5 = open(D + 'paper/reader/paper-referee-fifth-report.md', encoding='utf-8').read(); assert 'all five claims hold' in r5 and '| (c) lowest 7 layers | 28 | 173 | 31/25 |' in r5 and 'so 7 is the least number that works' in r5
+from fractions import Fraction as _F
+def _run(k_, n_):
+    r_ = [_F(1), _F(1), _F(1)]
+    while len(r_) < n_: r_.append(r_[-1] - r_[-2] / (k_ - 1))
+    return r_
+for k_, key_ in ((4, 'RUN4'), (5, 'RUN5')):          # the run of numbers as the page prints it: from the program's print-out, held against the recurrence done here
+    rr_ = open(D + 'trees/five-%d.out' % k_, encoding='utf-8').read().split('\n')[0].split('= ')[-1].split(); assert rr_[:10] == [str(x) for x in _run(k_, 10)], rr_; N[key_] = ', '.join(rr_[:7])
+assert _run(4, 9)[6] == 0 and _run(4, 9)[7] < 0 and min(_run(4, 7)) == 0 and all(x > 0 for x in _run(5, 200)) and _run(3, 6)[4] == 0 and _run(3, 6)[5] < 0 and _run(2, 5)[3] == 0 and _run(2, 5)[4] < 0
+for k_, most_ in ((4, 5), (3, 3), (2, 2)): assert ('the weights are non-negative for piles of at most %d layers' % most_) in open(D + 'trees/five-%d.out' % k_, encoding='utf-8').read()
+r6 = open(D + 'paper/reader/paper-referee-sixth-report.md', encoding='utf-8').read(); m6 = re.search(r'for (\d+) further pairs \(k, h\)', r6); assert m6 and 'Verdict: Claims 1, 2 and 3 hold.' in r6; N['SIXTHPAIRS'] = m6.group(1)
+tex_ = open(D + 'paper/crosses.tex', encoding='utf-8').read(); f5_ = {k_: open(D + 'trees/five-%d.out' % k_, encoding='utf-8').read() for k_ in (4, 5, 6)}; fl_ = open(D + 'trees/five-longer.out', encoding='utf-8').read()
+assert not any(w_ in t_ for t_ in list(f5_.values()) + [fl_] for w_ in ('Traceback', 'Error', 'FAILED'))
+div_ = {k_: re.findall(r'(?m)^H = \d+: .*the number of points is a multiple of (\d+)$', f5_[k_]) for k_ in (4, 5, 6)}          # the paper's three rows of divisors
+assert ('$D(4,h)=%s$ for $h=1,\\dots,5$' % ','.join(div_[4][:5])) in tex_ and ('$D(5,h)=%s$ and $D(6,h)=%s$ for $h=1,\\dots,8$' % (','.join(div_[5][:8]), ','.join(div_[6][:8]))) in tex_, div_
+assert sorted(int(h_) for h_ in re.findall(r'(?m)^H = (\d+): \d+ kinds of column; W is non-negative; M\(P, Q\) pi\(P\) = W\(P, Q\) for all', f5_[5] + fl_.split('K = 6:')[0])) == list(range(1, 18)) and 'for $k=5$ up to $h=17$' in tex_
+fb_ = open(D + 'trees/five-build.out', encoding='utf-8').read(); gb_ = re.findall(r'k = (\d+), h = (\d+): .* a graph on (\d+) points, every point with \d+ different neighbours \(connected\); .*closed neighbourhood: 0', fb_); assert len(gb_) == 6
+big_ = max((int(n_), k_, h_) for k_, h_, n_ in gb_); assert ('the largest on $%d$ vertices for $k=%s$, $h=%s$' % big_) in tex_ and ('for $%s$ further pairs' % m6.group(1)) in tex_ and [n_ for k_, h_, n_ in gb_ if (k_, h_) == ('5', '3')] == [div_[5][2]]
+_neg = lambda x: str(x).replace('-', '\u2212')          # the page's figures after the plain reader's second look
+N['RUN5'] = '1, 1, 1, ' + ', '.join('%d/%d' % (n_, 2 ** (n_ - 1)) for n_ in range(3, 8)); assert all(_F(n_, 2 ** (n_ - 1)) == _run(5, 12)[n_] for n_ in range(1, 12))          # uncancelled: the top goes up by one, the bottom doubles
+N['NEG4'] = _neg(_run(4, 9)[7]); N['RUN3'] = ', '.join(str(x) for x in _run(3, 6)[:5]); N['NEG3'] = _neg(_run(3, 6)[5]); N['RUN2'] = ', '.join(str(x) for x in _run(2, 5)[:4]); N['NEG2'] = _neg(_run(2, 5)[4])
+assert (N['RUN4'], N['NEG4'], N['RUN3'], N['NEG3'], N['RUN2'], N['NEG2']) == ('1, 1, 1, 2/3, 1/3, 1/9, 0', '\u22121/27', '1, 1, 1, 1/2, 0', '\u22121/4', '1, 1, 1, 0', '\u22121'), 'the page\'s words on the runs (seven numbers, five layers; three; two) must be read again'
+for k_, key_ in ((3, 'RUN3'), (2, 'RUN2')): assert open(D + 'trees/five-%d.out' % k_, encoding='utf-8').read().split('\n')[0].split('= ')[-1].split()[:len(N[key_].split(', '))] == N[key_].split(', ')
+g4_ = [n_ for n_, k_, h_ in re.findall(r'a graph on (\d+) points, every point with (\d+) different neighbours \([^)]*\); its product with a path of (\d+):', open(D + 'trees/finite-build.out', encoding='utf-8').read()) if (k_, h_) == ('4', '5')]; assert len(g4_) == 1; N['FIN4BIG'] = g4_[0]
+ps_ = re.search(r'(?m)^- \*\*Pairs not among your files:\*\* (.+)$', r6).group(1); pr_ = [(int(a_), int(b_)) for a_, b_ in re.findall(r'\((\d+),(\d+)\)', ps_)]; assert len(pr_) == int(N['SIXTHPAIRS']) == len(set(pr_))
+W_ = {2: 'two', 3: 'three', 4: 'four', 5: 'five', 6: 'six', 7: 'seven', 8: 'eight', 9: 'nine', 10: 'ten', 11: 'eleven', 12: 'twelve'}
+N['SIXK'] = '%s to %s' % (W_[min(a_ for a_, b_ in pr_)], W_[max(a_ for a_, b_ in pr_)]); N['SIXH'] = '%s to %s' % (W_[min(b_ for a_, b_ in pr_)], W_[max(b_ for a_, b_ in pr_)])
+N['BIG5'] = format(big_[0], ','); N['BIG5H'] = W_[int(big_[2])]; assert big_[1] == '5'
+p2_ = open(D + 'reader/plain-reader-fold-second-report.md', encoding='utf-8').read(); assert 'Same as printed. Seven numbers stand before it, so 7 \u2212 2 = 5 layers.' in p2_ and 'Same as printed. Going on I get 7/64, 1/16, 9/256.' in p2_ and 'Five numbers, so three layers.' in p2_ and 'Four numbers, so two layers.' in p2_
+pin_ = open(D + 'trees/pairs-pin.out', encoding='utf-8').read(); uq_ = open(D + 'trees/pairs-unique.out', encoding='utf-8').read().rstrip('\n').split('\n')          # up to six layers the conditions leave only the formula
+pv_ = {(int(a_), int(b_)): c_ for a_, b_, c_ in re.findall(r'(?m)^k = (\d+), h = (\d+): .* reads  E\{empty, empty\} = (\S+)  \(per point\); the formula K \(K-1\) r\(H\+1\) / Z gives \S+: THE SAME', pin_)}
+assert sorted(pv_) == [(k_, h_) for k_ in range(2, 13) for h_ in range(1, 7)] and 'NOT the same' not in pin_ and len(re.findall(r'(?m)^k = \d+, h = 7: .*do NOT fix', pin_)) == 5
+assert (pv_[(4, 6)], pv_[(3, 4)], pv_[(2, 3)]) == ('-4/139', '-3/19', '-2/7') and '$-4/139$ for $k=4$, $h=6$, $-3/19$ for $k=3$, $h=4$, and $-2/7$ for $k=2$, $h=3$' in tex_
+assert _run(4, 9)[7] == _F(-1, 27) and N['NEG4'] == '\u22121/27'          # the page: with four lines and six layers the pile needs eight numbers, and the eighth is this one
+for l_ in uq_:
+    h_ = int(re.match(r'k = \d+, h = (\d+):', l_).group(1)); assert 'meet every condition' in l_ and (('exactly ONE solution' in l_) if h_ <= 6 else ('%d free dimensions' % {7: 2, 8: 10}[h_]) in l_), l_
+neg_ = sorted((int(a_), int(b_)) for a_, b_ in re.findall(r'(?m)^k = (\d+), h = (\d+): .*are negative: NO finite graph', '\n'.join(uq_))); assert neg_ == [(2, 3), (2, 4), (2, 5), (2, 6), (3, 4), (3, 5), (3, 6), (4, 6)], neg_          # the write-up: four neighbours and six layers; three and four to six; two and three to six
+r8_ = open(D + 'paper/reader/paper-referee-eighth-report.md', encoding='utf-8').read(); assert 'Verdict: Claims A and B hold, and more is true' in r8_ and 'two free dimensions' in r8_ and 'ten free dimensions' in r8_
+cx_ = json.load(open(D + 'page/coxeter.svg.json')); assert len(cx_['vertices']) == 28 and len(cx_['edges']) == 42 and not [e_ for e_ in cx_['edges'] if cx_['vertices'][e_[0]]['cls'] == 'O' and cx_['vertices'][e_[1]]['cls'] == 'O']          # the page: in the drawing no two empty rings are joined
+assert (pv_[(3, 3)], pv_[(4, 5)], pv_[(2, 2)]) == ('0', '0', '0')          # at a limit itself the last number needed is 0
+for f_ in ('trees/finite-3-3.json', 'trees/finite-4-5.json'):
+    g_ = json.load(open(D + f_)); assert not [1 for v_, r_ in enumerate(g_['neighbours']) for u_ in r_ if not g_['layers_with_a_code_vertex'][v_] and not g_['layers_with_a_code_vertex'][u_]], f_
+p4_ = open(D + 'reader/plain-reader-fold-fourth-report.md', encoding='utf-8').read(); assert 'The eighth of 1, 1, 1, 2/3, 1/3, 1/9, 0, \u22121/27 is \u22121/27, as printed.' in p4_ and 'in the drawing no two empty rings are joined' in p4_
 pf = open(D + 'reader/plain-reader-fold-report.md', encoding='utf-8').read(); assert 'The rule held at all 28.' in pf and N['COXV'] == '28'
 m2 = re.search(r'\(2\) PGL\(2,7\): (\d+) maps; s of order 2, u of order 8; s, u generate it: yes; .*X x P_3: (\d+) vertices, (\d+) code vertices; vertices without exactly one code vertex in their closed neighbourhood: 0', p7); assert m2; N['CAYV'] = m2.group(1)
 cg = open(D + 'groups/census-gac-490.out', encoding='utf-8').read().rstrip('\n').split('\n')[-1]
