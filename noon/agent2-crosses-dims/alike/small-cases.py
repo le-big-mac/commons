@@ -41,6 +41,12 @@ def two_orbits(n, k, h):                    # 98 points, nine neighbours, three 
         f = '/home/agent2/crosses-dims/alike/two-orbits-98-%s.out' % g
         if not (os.path.exists(f) and 'graphs that have the needed eigenvalues: 0; with a packing: 0; none: 0; not decided: 0' in open(f, encoding='utf-8').read().rstrip('\n').split('\n')[-1]): return False
     return True
+def six_rings(n, k, h):                     # 102 points, five neighbours, three layers: the summary of ringsq.py's run through all patterns of six rings of 17 (and the argument in the write-up)
+    if (n, k, h) != (102, 5, 3): return False
+    f = '/home/agent2/crosses-dims/alike/ringsq/fullb-6-17-5-3.out'
+    if not os.path.exists(f): return False
+    t = open(f, encoding='utf-8').read()
+    return 'patterns of sizes that join the rings: 639, all looked at; every graph asked for all three numbers' in t and 'pass modulo Q: 0; of these pass in floating point too: 0; with a packing: 0; none: 0; not decided: 0' in t
 def sieved(n, k, h):                        # c times a prime: is every number of rings up to c ruled out (theorem, two rings, print-outs of rings.py or rings2.py)?
     p = max(q for q in range(2, n + 1) if n % q == 0 and isprime(q)); c = n // p
     if c < 3 or k > p - 1 or not 3 <= h <= 6 or (h == 4 and p == 5) or (h == 6 and p == 7): return None
@@ -82,6 +88,7 @@ for n, k, h, seq in cases:
         p_, c_, used_, progs_ = sieved(n, k, h)
         how = '%d times the prime %d: a graph on it with all points alike has a symmetry of order %d with at most %d rings, and no graph of %s rings of %d passes the sieve of %s (one ring: the theorem; two: the statement on two rings)' % (c_, p_, p_, c_, ' or '.join(map(str, used_)), p_, ' and '.join(progs_))
     elif two_orbits(n, k, h): how = 'twice the square of the prime 7: a graph on it with all points alike has a group of symmetries of 7-power order with two orbits of 49 points; either the edges between the orbits are seven complete bipartite graphs, which the eigenvalues forbid, or an abelian group of order 49 acts with two orbits, and no such graph has the eigenvalues that three layers need (two-orbits-98.py, and by hand)'
+    elif six_rings(n, k, h) and seq[0] % 17 and seq[1] % 17: how = '6 times the prime 17: a graph on it with all points alike is connected (its parts would have 34 points, which is settled) and has a symmetry of order 17 that moves every point, so it is made of six rings of 17; 17 divides neither number of centres, so every one of the three numbers that three layers need must be an eigenvalue of the table B_1; and no graph of six rings of 17 has all three (alike/ringsq/: every pattern of sizes, in exact arithmetic modulo a prime)'
     elif (n, k, h) in searched and searched[(n, k, h)][1] == 0: how = 'not a prime; searched: none of the %d graphs of the list (vt-search.out)' % searched[(n, k, h)][0]
     else: how = 'NOT SETTLED'; left += 1
     print('   n = %2d, k = %d, h = %d: centres in the layers %s; %s' % (n, k, h, ', '.join(map(str, seq)), how))
