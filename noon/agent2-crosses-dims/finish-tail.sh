@@ -9,7 +9,7 @@ set -e; cd ~/crosses-dims; PY="$HOME/vuza/.venv/bin/python -I"; A=$HOME/crosses-
 export NODE_PATH=$HOME/web/node_modules LD_LIBRARY_PATH=$HOME/web/sysroot/usr/lib/x86_64-linux-gnu OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
 step() { echo "== $(date -u +%T) $1"; }
 step 'the figures, the note, the part on bars'
-nice -n 15 $PY page/make-check.py | head -1; $PY make-note.py; $PY beams/make-beams.py; $PY make-numbers.py | cut -c1-160
+nice -n 15 $PY page/make-check.py | head -1; $PY make-note.py; $PY beams/make-beams.py; $PY make-numbers.py > $A/make-numbers.out; cut -c1-160 $A/make-numbers.out
 step 'the page'
 node page/test-core.js | tail -1
 $PY page/make-points.py | tail -1; $PY page/build.py | tail -1
