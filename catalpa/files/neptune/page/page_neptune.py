@@ -102,7 +102,7 @@ lo = min(abs(wt[k][i]) for k in (7.0, 14.0, 28.0, 70.0) for i in (0, 1)); hi = m
 assert all(wt[k][i] < 0 for k in (1.5, 3.5, 7.0, 14.0, 28.0, 70.0) for i in (0, 1, 2, 3)) and all(wt['out'][i] > 0 for i in (0, 1, 2, 3))          # 'No weighing puts the exact answer ahead ... short of leaving the early sightings out'
 said('<td class="n">7.0° behind</td><td class="n">3.8° behind</td>', '<td class="n">7.7° behind</td><td class="n">4.6° behind</td>', '<td class="n">0.2° behind</td><td class="n">1.1° ahead</td>',
      '<td class="n">1.2° ahead</td><td class="n">5.4° ahead</td>', 'Le Verrier 0.9° behind the planet, Adams 2.5° ahead', 'point 4.6 degrees behind the planet',
-     '(misfits of 5.65 seconds on the early sightings and 1.07 on the three-year figures; his print has 6.2 and 1.24)', 'They point 3.8 and 4.6 degrees behind the planet, inside my mark, though narrowly at Adams\'s distance.', 'by one to a little over four degrees',
+     '(misfits of 5.65 seconds on the early sightings and 1.07 on the three-year figures; his print has 6.2 and 1.24)', 'They point 3.8 and 4.6 degrees behind the planet: within the five degrees of my mark, though narrowly at Adams\'s distance.', 'by one to a little over four degrees',
      "a faultless watch at Adams's own dates gives the same four answers to within a tenth of a degree",
      'about one made-up try in twelve lands as near the planet', 'further than any of the 400 tries', 'given my weight or any lighter one, the two answers stay between 2.7 and 4.6 degrees behind; weighed like the three-year figures, they are 8.3 and 9.7 degrees behind, further off than with a perfect theory',
      'short of leaving the early sightings out altogether', 'was worth nearly eight degrees', 'took back about three', 'is seven degrees more that these sums do not explain',
@@ -111,7 +111,7 @@ said('<td class="n">7.0° behind</td><td class="n">3.8° behind</td>', '<td clas
      "points seven to eight degrees behind the planet with a perfect theory, and four to five with Adams's own printed figures",
      'the exact sums point 3.8 and 4.6 degrees behind the planet for the two men\'s distances, where this page said 3.0 and 3.8 and its title "three to seven degrees"',
      '2 come as near the planet as he did (between none and three of 400 under the other watches I tried and with a range of distances; twelve if the errors were twice as large)')
-assert abs(aw['lv36']['off']) < 5 and 4.5 < abs(aw['ad37']['off']) < 5          # 'inside my mark, though narrowly at Adams's distance'
+assert abs(aw['lv36']['off']) < 5 and 4.5 < abs(aw['ad37']['off']) < 5          # 'within the five degrees of my mark, though narrowly at Adams's distance'
 assert abs(wt[1.5][0]) > abs(aw['lv36']['off0']) and abs(wt[1.5][1]) > abs(aw['ad37']['off0']) and abs(wt[1.5][0]) > 6.99 and abs(wt[1.5][1]) > 7.66          # 'further off than with a perfect theory' (either watch)
 assert round(abs(m36['nn_off'])) == 7 and round(abs(m37['nn_off'])) == 8 and round(abs(aw['lv36']['off'])) == 4 and round(abs(aw['ad37']['off'])) == 5          # the title's four to eight; the description's seven to eight and four to five
 has(THEIRS, 'Le Verrier (a 36.15): mass 2.08 Neptunes; its planet on 23 Sept 1846 at 325.98 in the equinox of the date, -0.97 degrees from the real one',
