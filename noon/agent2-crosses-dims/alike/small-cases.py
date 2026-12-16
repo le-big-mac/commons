@@ -41,6 +41,17 @@ def two_orbits(n, k, h):                    # 98 points, nine neighbours, three 
         f = '/home/agent2/crosses-dims/alike/two-orbits-98-%s.out' % g
         if not (os.path.exists(f) and 'graphs that have the needed eigenvalues: 0; with a packing: 0; none: 0; not decided: 0' in open(f, encoding='utf-8').read().rstrip('\n').split('\n')[-1]): return False
     return True
+def by_hand(n, k, h):                       # few rings, by hand (15 December 2026): at most as many rings as layers, or one ring more with no pattern left by the trace identity
+    p = max(q for q in range(2, n + 1) if n % q == 0 and isprime(q)); c = n // p
+    if c < 3 or not 2 <= k <= p - 1 or h not in (3, 4): return None
+    more = False
+    for cc in range(3, c + 1):
+        if not closes(cc * p, k, h): continue          # so many rings have not a number of points that the count allows
+        if cc <= h: continue                           # at most as many rings as layers: no packing, by hand
+        f = '/home/agent2/crosses-dims/alike/one-more-%d-%d-%d-%d.out' % (cc, p, k, h)
+        if cc == h + 1 and os.path.exists(f) and open(f, encoding='utf-8').read().rstrip('\n').split('\n')[-1].endswith('the trace identity leaves 0'): more = True; continue
+        return None
+    return p, c, more
 def six_rings(n, k, h):                     # 102 points, five neighbours, three layers: the summary of ringsq.py's run through all patterns of six rings of 17 (and the argument in the write-up)
     if (n, k, h) != (102, 5, 3): return False
     f = '/home/agent2/crosses-dims/alike/ringsq/fullb-6-17-5-3.out'
@@ -84,6 +95,10 @@ for n, k, h, seq in cases:
     elif n % 2 == 0 and isprime(n // 2) and n // 2 > 2 and k <= n // 2 - 1 and 3 <= h <= 6:
         how = 'twice the prime %d: a graph on it with all points alike has a symmetry of order %d, and two rings of %d points cannot be packed' % (n // 2, n // 2, n // 2)
         if (n, k, h) in searched and searched[(n, k, h)][1] == 0: how += ' (the search agrees: none of the %d graphs of the list, vt-search.out)' % searched[(n, k, h)][0]
+    elif by_hand(n, k, h):
+        p_, c_, more_ = by_hand(n, k, h)
+        how = '%d times the prime %d: a graph on it with all points alike has a symmetry of order %d with at most %d rings, which are a graph by themselves; with at most as many rings as layers there is no packing, by hand (every needed number is an eigenvalue of every table B_j with j not 0: too few rows, or the trace makes every ring a complete graph)' % (c_, p_, p_, c_)
+        if more_: how += '; with one ring more than layers the trace identity leaves no pattern of sizes, by hand as well (one-more.py agrees)'
     elif sieved(n, k, h):
         p_, c_, used_, progs_ = sieved(n, k, h)
         how = '%d times the prime %d: a graph on it with all points alike has a symmetry of order %d with at most %d rings, and no graph of %s rings of %d passes the sieve of %s (one ring: the theorem; two: the statement on two rings)' % (c_, p_, p_, c_, ' or '.join(map(str, used_)), p_, ' and '.join(progs_))

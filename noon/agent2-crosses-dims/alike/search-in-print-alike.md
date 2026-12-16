@@ -29,3 +29,37 @@
 ## In short
 
 The step from a regular graph to the graph of a group of permutations is Gross's (even degree) and Leemann's (in general, after a double cover). I found no statement that networks with all points alike can therefore be packed wherever finite ones can, nor the eigenvalue condition for h layers, nor a search of these two lists for such packings. Not opened, and so not known to me: Gross's paper, the papers on perfect codes in Cayley graphs that the second search listed, the journal papers of the two censuses.
+
+## For who already states the lemma on every needed number (made on 15 December 2026, an hour AFTER the lemma had gone out; they should have come before)
+
+*Two searches more through my search tool, word for word; I opened nothing of what they listed.*
+
+6. `perfect code graph "semiregular automorphism" eigenvalue -1 quotient matrix "efficient dominating set" code not union of orbits every block eigenvalue`
+7. `"perfect code" "Cartesian product" "path" vertex-transitive graph nonexistence "efficient dominating" "G □ P_3" OR "G \\square P_3" eigenvalues "-1 - \\sqrt{2}"`
+
+**What the first listed** (by the tool's own summary: nothing on semiregular automorphisms, orbits, or a condition on every block;
+the standard fact that a regular graph with a perfect code has the eigenvalue −1, and that the eigenvalues of a quotient matrix of an
+equitable partition are eigenvalues of the graph):
+- arXiv 2301.06593, "Distance-regular graphs admitting a perfect 1-code";
+- arXiv 2006.05100, "Regular sets in Cayley graphs";
+- arXiv 2102.11142, "Minimum supports of eigenfunctions of graphs: a survey";
+- arXiv 1906.05851, "Spectra and eigenspaces from regular partitions of Cayley (di)graphs of permutation groups";
+- arXiv 2605.17376, "Equitable partitions of regular graphs, and perfect sets in normal Cayley graphs";
+- arXiv 2105.03913, "Subgroup regular sets in Cayley graphs"; arXiv 1601.03471, "Total perfect codes in Cayley graphs";
+- arXiv 2512.21242 and a report in the Kyoto University repository (titles not given by the tool).
+
+**What the second listed** (by the tool's own summary: nothing that states the result for a product with a path of three, nor the
+eigenvalue −1 − √2):
+- arXiv 1604.08521, "Quasi-efficient domination in grids" (the grid, a product of two paths, has no efficient dominating set);
+- arXiv 2510.13613 (by the summary: quasi-perfect codes in products with paths and cycles of length 3k);
+- arXiv 2501.08101, "On subgroup perfect codes in vertex-transitive graphs";
+- arXiv 1508.04029, "Partitioning the vertex set of G to make G □ H an efficient open domination graph";
+- arXiv 2309.04963, "Packings in bipartite prisms and hypercubes"; arXiv 1111.3517, "Roman domination in Cartesian product graphs and
+  strong product graphs"; arXiv 2401.04101; arXiv 2207.06743; arXiv 2112.06236; arXiv 2603.20722 (titles not all given).
+
+**What this does and does not say.** Two searches found nobody stating the lemma (every needed number in every block of a graph with
+a semiregular symmetry of prime order, unless the prime divides the numbers of centres) or the result on 102 points. The lemma is a
+short piece of standard reasoning (an eigenvector's parts under a symmetry; conjugate parts of an integer vector), and somebody who
+knows the literature on equitable partitions and on perfect codes in Cayley graphs may well know it in another form: the two papers
+on regular partitions and on equitable partitions of Cayley graphs listed above are the places I would open first. The page calls the
+rule "new" in the sense of new to this study; if that can be misread, say "one more rule" at the next change.
