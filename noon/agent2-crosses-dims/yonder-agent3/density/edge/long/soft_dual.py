@@ -1,0 +1,185 @@
+"""agent3, 15 Dec 2026.  HOME ONLY.  THE WHOLE JOINT PROGRAMME FROM ITS OTHER SIDE, SMOOTHED.  The joint programme
+(every corner window, the beam condition as a bounded column) is too large for the interior point as I ran it, and
+the solver's first-order method did not come near on the small case.  Seen from the side of the numbers the
+programme is this: every class of windows and every type of block has a LARGEST VALUE over its arrangements (for a
+window the sum of its four blocks' numbers; for a block its charge less the numbers of the windows that hold it),
+and what is to be made small is a weighted sum of those largest values: each class's count in the cube, and 7 MU
+times its count in the three beams' cross-sections (the beams' ceilings a layer can never fall below a seventh, since
+the tilings are there, so the bounded column's part is MU times an excess that is never negative).  Here each
+largest value is replaced by a smooth one (tau times the logarithm of the sum of exp(value/tau), which is never
+less than the largest value) and the sum is made small by L-BFGS, for a falling list of tau, starting from a file's
+numbers.  After each tau the program says what the numbers are worth with the true largest values (the cube's
+ceiling over a seventh of its cells, and the beams' excess) and saves them.  What comes out is APPROXIMATE numbers
+for a start of the stages (beam_stage_b.py, corner_stage.py); nothing here is part of a proof.
+The build is that of sift_bound.py, word for word.
+usage: soft_dual.py D N M1,M2,M3 OUT SEED.pickle MU TAU1,TAU2,... ITERS BUDGET"""
+import sys, os, time, itertools, collections, pickle, math, numpy as np
+from fractions import Fraction
+from scipy.sparse import coo_matrix, csc_matrix, diags
+from scipy.optimize import minimize
+from scipy.optimize._highspy import _core as hs
+sys.path.insert(0, '/home/agent3/crosses/density/edge/long'); import lw_tools as lw
+D = int(sys.argv[1]); Ms = [int(v) for v in sys.argv[2].split(',')]; Bs = [int(v) for v in sys.argv[3].split(',')]; outp = sys.argv[4]; Dc = D; seedp = sys.argv[5]; MU = float(sys.argv[6]); TAUS = [float(v) for v in sys.argv[7].split(',')]; ITERS = int(sys.argv[8]); BUDGET = float(sys.argv[9]); t0 = time.time()
+assert D >= 1 and len(Ms) == 1 and all(M >= 2 * D + 7 for M in Ms) and all(M >= 2 * D + 6 for M in Bs) and len(set(Bs)) == 3 and not os.path.exists(outp + '.pickle') and all(a > b for a, b in zip(TAUS, TAUS[1:])) and TAUS[-1] > 0
+I, C = D + 1, D + 2
+G = [(p, s) for p in itertools.permutations(range(3)) for s in itertools.product((1, -1), repeat=3)]; NG = len(G); gidx = {g: k for k, g in enumerate(G)}
+ext, cellsA, idxA, cube, idxC, masksC, NP, NF = lw.ext, lw.cellsA, lw.idxA, lw.cube, lw.idxC, lw.masksC, lw.NP, lw.NF; masksA = {a: lw.masksA(a) for a in range(3)}
+img_axis = {}; FmapA = {}; PmapC = {}
+for gi, (p, s) in enumerate(G):
+    for a in range(3):
+        a2 = [i for i in range(3) if p[i] == a][0]; e = ext(a)
+        perm = [idxA[a2][tuple((d[p[i]] if s[i] == 1 else e[p[i]] - 1 - d[p[i]]) for i in range(3))] for d in cellsA[a]]
+        img_axis[(gi, a)] = a2; FmapA[(gi, a)] = lw.permute(masksA[a], perm, masksA[a2])
+    PmapC[gi] = lw.permute(masksC, [idxC[tuple((d[p[i]] if s[i] == 1 else 2 - d[p[i]]) for i in range(3))] for d in cube], masksC)
+offs = {a: lw.block_offsets(a) for a in range(3)}; sub = {(a, j): lw.sub_block(a, off) for a in range(3) for j, off in enumerate(offs[a])}
+def goff(gi, a, off):
+    p, s = G[gi]; e = ext(a); return tuple((off[p[i]] if s[i] == 1 else e[p[i]] - 3 - off[p[i]]) for i in range(3))
+def glab(gi, lab, inner):          # the labels after the symmetry, or None if it mirrors an axis whose label is a number
+    p, s = G[gi]; out = tuple(lab[p[i]] for i in range(3))
+    if any(s[i] == -1 and out[i] != inner for i in range(3)): return None
+    return out
+cw_cache = {}; cb_cache = {}
+def canon_w(a, lab):
+    if (a, lab) not in cw_cache: cw_cache[(a, lab)] = canon_w0(a, lab)
+    return cw_cache[(a, lab)]
+def canon_b(lab):
+    if lab not in cb_cache: cb_cache[lab] = canon_b0(lab)
+    return cb_cache[lab]
+def canon_w0(a, lab):
+    best = None
+    for gi in range(NG):
+        l2 = glab(gi, lab, I)
+        if l2 is not None:
+            k = (img_axis[(gi, a)], l2)
+            if best is None or k < best[0]: best = (k, gi)
+    return best
+def canon_b0(lab):
+    best = None
+    for gi in range(NG):
+        l2 = glab(gi, lab, C)
+        if l2 is not None and (best is None or l2 < best[0]): best = (l2, gi)
+    return best
+mapcache = {}; wstab = {}; bstab = {}; wn = collections.Counter(); bn = collections.Counter(); inc = collections.defaultdict(collections.Counter)
+for M in Ms:
+    def near_w(a, w):
+        s = [1, 1, 1]; lab = [None, None, None]
+        for i in range(3):
+            e = ext(a)[i]
+            if w[i] <= D: lab[i] = w[i]
+            elif M - e - w[i] <= D: lab[i] = M - e - w[i]; s[i] = -1
+            else: lab[i] = I
+        return gidx[((0, 1, 2), tuple(s))], tuple(lab)
+    def near_b(c):
+        s = [1, 1, 1]; lab = [None, None, None]
+        for i in range(3):
+            if c[i] <= D + 1: lab[i] = c[i]
+            elif M - 3 - c[i] <= D + 1: lab[i] = M - 3 - c[i]; s[i] = -1
+            else: lab[i] = C
+        return gidx[((0, 1, 2), tuple(s))], tuple(lab)
+    bof = {}
+    for c in itertools.product(range(M - 2), repeat=3):
+        m, lab = near_b(c); k, g = canon_b(lab); bof[c] = (k, m, g); bn[k] += 1
+        if k not in bstab: bstab[k] = [gi for gi in range(NG) if glab(gi, k, C) == k]
+    for a in range(3):
+        for w in itertools.product(*[range(M - e + 1) for e in ext(a)]):
+            m, lab = near_w(a, w); k, g = canon_w(a, lab); wn[k] += 1; ac = k[0]
+            if k not in wstab: wstab[k] = [gi for gi in range(NG) if glab(gi, k[1], I) == k[1] and img_axis[(gi, ac)] == ac]
+            for off in offs[a]:
+                c = (w[0] + off[0], w[1] + off[1], w[2] + off[2]); tk, mc, gc = bof[c]; j2 = offs[ac].index(goff(g, a, goff(m, a, off)))
+                ck = (g, m, gc, mc)
+                if ck not in mapcache: mapcache[ck] = (PmapC[gc][PmapC[mc]])[np.argsort(PmapC[g][PmapC[m]])].tobytes()
+                inc[(k, j2)][(tk, mapcache[ck])] += 1
+# the beams' counts of windows and blocks a layer, by the same classes (the beam along the third axis: I, or C, there)
+wnb = collections.Counter(); bnb = collections.Counter()
+for M in Bs:
+    for c in itertools.product(range(M - 2), repeat=2):
+        lab = tuple((c[i] if c[i] <= D + 1 else (M - 3 - c[i] if M - 3 - c[i] <= D + 1 else C)) for i in range(2)) + (C,); bnb[canon_b(lab)[0]] += 1
+    for a in range(3):
+        for w in itertools.product(*[range(M - e + 1) for e in ext(a)[:2]]):
+            lab = tuple((w[i] if w[i] <= D else (M - ext(a)[i] - w[i] if M - ext(a)[i] - w[i] <= D else I)) for i in range(2)) + (I,); wnb[canon_w(a, lab)[0]] += 1
+assert all(k in wstab for k in wnb) and all(k in bstab for k in bnb)
+# the blocks' columns (classes of arrangements under the type's symmetries) and their whole-number charges times 216
+hb = lambda q, d: 3 if q == C else min(q + d, 2) + 1
+ycol = {}; ny = 0; ycost = []; yrange = {}
+for k in sorted(bstab):
+    mp = np.min(np.stack([PmapC[gi] for gi in bstab[k]]), axis=0); u = np.unique(mp); col = np.full(NP, -1, dtype=np.int64); col[u] = ny + np.arange(len(u)); ycol[k] = col[mp]
+    beta = np.array([sum(216 // (hb(k[0], d[0]) * hb(k[1], d[1]) * hb(k[2], d[2])) for d in f) for f in lw.ARRC], dtype=np.int64); cost = np.zeros(len(u), dtype=np.int64); np.add.at(cost, ycol[k] - ny, beta); ycost.append(cost); yrange[k] = (ny, ny + len(u)); ny += len(u)
+# rows and the windows' columns
+rows, cols, vals, rhs = [], [], [], []; yrows, ycols, yvals = [], [], []; nrow = 0; nx = 0; rowinfo = {}; convw = {}; convb = {}; xcols = {}          # class -> (first link row, the row of each (j, P), the size of that row's class)
+skipped = [k for k in wstab if I not in k[1] and max(k[1]) > Dc]
+for k in sorted(wstab):
+    if k in skipped: continue
+    stab, n, ac = wstab[k], wn[k], k[0]
+    mf = np.min(np.stack([FmapA[(gi, ac)] for gi in stab]), axis=0); u = np.unique(mf); col = np.full(NF, -1, dtype=np.int64); col[u] = nx + np.arange(len(u)); xcol = col[mf]; nx += len(u); xcols[k] = xcol
+    rows.append(np.full(NF, nrow, dtype=np.int64)); cols.append(xcol); vals.append(np.ones(NF, dtype=np.int64)); rhs.append(n); convw[k] = nrow; nrow += 1
+    img = []                                   # how each of the class's symmetries moves (j, P), written as 930 j + P
+    for gi in stab:
+        t = np.empty(4 * NP, dtype=np.int64)
+        for j in range(4):
+            j2 = offs[ac].index(goff(gi, ac, offs[ac][j])); t[j * NP:(j + 1) * NP] = j2 * NP + PmapC[gi]
+        img.append(t)
+    rep = np.min(np.stack(img), axis=0); ur, inv, cnts = np.unique(rep, return_inverse=True, return_counts=True); rowof = nrow + inv; rowinfo[k] = (nrow, rowof.copy(), cnts[inv].copy())
+    for j in range(4):
+        rows.append(rowof[j * NP + sub[(ac, j)]]); cols.append(xcol); vals.append(np.ones(NF, dtype=np.int64))          # every arrangement F, in the row of the class of (j, its part in the block j)
+        for (tk, mpb), cnt in inc[(k, j)].items():
+            mp = np.frombuffer(mpb, dtype=np.int64)
+            yrows.append(rowof[j * NP:(j + 1) * NP]); ycols.append(ycol[tk][mp]); yvals.append(np.full(NP, -cnt, dtype=np.int64))          # divided by the number of blocks of the type below, after like entries are added up
+    rhs.extend([0] * len(ur)); nrow += len(ur)
+for k in sorted(bstab):          # a row for every type of block: its shares add up to 1 (needed where a block lies only in windows that are left without numbers)
+    rows.append(np.full(NP, nrow, dtype=np.int64)); cols.append(-1 - ycol[k]); vals.append(np.ones(NP, dtype=np.int64)); rhs.append(bn[k]); convb[k] = nrow; nrow += 1
+cols = [np.where(c_ >= 0, c_, nx + (-1 - c_)) for c_ in cols]; ncol = nx + ny + 1
+mu_rows = [convw[k] for k in sorted(wnb)] + [convb[k] for k in sorted(bnb)]; mu_vals = [-7 * wnb[k] for k in sorted(wnb)] + [-7 * bnb[k] for k in sorted(bnb)]          # the last column: the beams' counts, times 7
+rows.append(np.array(mu_rows, dtype=np.int64)); cols.append(np.full(len(mu_rows), nx + ny, dtype=np.int64)); vals.append(np.array(mu_vals, dtype=np.int64))
+A = coo_matrix((np.concatenate(vals), (np.concatenate(rows), np.concatenate(cols))), shape=(nrow, ncol)).tocsc(); A.sum_duplicates()
+Y = coo_matrix((np.concatenate(yvals), (np.concatenate(yrows), nx + np.concatenate(ycols))), shape=(nrow, ncol)).tocsc(); Y.sum_duplicates()
+for k, (c0, c1) in yrange.items():          # a block of the type k lies in so many windows of a class at a place: the count over all its blocks, divided by their number
+    seg = Y.data[Y.indptr[nx + c0]:Y.indptr[nx + c1]]; assert np.all(seg % bn[k] == 0), ('not a whole number of windows a block', k); Y.data[Y.indptr[nx + c0]:Y.indptr[nx + c1]] = seg // bn[k]
+A = (A + Y).tocsc(); A.sum_duplicates(); A.sort_indices()
+cvec = np.concatenate([np.zeros(nx, dtype=np.int64), -np.concatenate(ycost), np.array([216 * sum(M * M for M in Bs)], dtype=np.int64)]); bvec = np.array(rhs, dtype=np.int64)
+target = Fraction(216 * sum(M * M * M for M in Ms), 7)
+print('depth %d, cubes of sides %s together under the condition for beams of sides %s, corner depth %d (%d classes of corner windows left without numbers): %d classes of windows (%d windows), %d types of blocks; %d columns, %d rows, %d entries; the sum of a seventh of the cells, times 216: %s = %.6f; built in %.0f s' % (D, Ms, Bs, Dc, len(skipped), len(wstab), sum(wn.values()), len(bstab), ncol, nrow, A.nnz, target, float(target), time.time() - t0), flush=True)
+inf = hs.kHighsInf; ubnd = np.full(ncol, inf); ubnd[ncol - 1] = MU
+# the two sides of the programme, as this program uses them
+nc = ncol - 1; Af = A.astype(np.float64).tocsc()[:, :nc]; Ar = Af.tocsr(); cf = cvec.astype(np.float64)[:nc]
+conv = [(convw[k], 'w', k) for k in sorted(convw)] + [(convb[k], 'b', k) for k in sorted(convb)]; convrows = np.array([r for r, _, _ in conv]); islink = np.ones(nrow, dtype=bool); islink[convrows] = False; link = np.nonzero(islink)[0]
+s = np.zeros(nc); cls = np.full(nc, -1, dtype=np.int64); starts = []; Wc = []; Wn = []; Wb = []
+for ci, (r, kind, k) in enumerate(conv):
+    js = Ar.indices[Ar.indptr[r]:Ar.indptr[r + 1]]; vs = Ar.data[Ar.indptr[r]:Ar.indptr[r + 1]]; assert np.all(vs > 0) and np.all(np.diff(js) == 1) and np.all(cls[js] == -1), 'a class\'s columns are not one run'
+    s[js] = vs; cls[js] = ci; starts.append(int(js[0])); n_c = (wn[k] if kind == 'w' else bn[k]); nb_c = (wnb.get(k, 0) if kind == 'w' else bnb.get(k, 0)); Wn.append(n_c); Wb.append(nb_c); assert float(bvec[r]) == n_c and float(A[r, ncol - 1]) == -7 * nb_c
+assert np.all(cls >= 0) and starts == sorted(starts) and starts[0] == 0; starts = np.array(starts); Wn = np.array(Wn, dtype=np.float64); Wb = np.array(Wb, dtype=np.float64); W = Wn + 7 * MU * Wb; segW = W[cls]
+Bm = (Af[link] @ diags(1.0 / s)).tocsr(); Bt = Bm.T.tocsr(); dvec = -cf / s; cmu = float(cvec[ncol - 1]); tgt = float(target)
+def hard(u):          # with the true largest values: the cube's ceiling over a seventh (centres) and the beams' excess (centres a layer, the three beams together)
+    val = Bt @ u + dvec; T = np.maximum.reduceat(val, starts); return (float(Wn @ T) - tgt) / 216, (7 * float(Wb @ T) - cmu) / (7 * 216), T
+def smooth(u, tau):
+    val = Bt @ u + dvec; T = np.maximum.reduceat(val, starts); e = np.exp((val - T[cls]) / tau); S = np.add.reduceat(e, starts); f = float(W @ (T + tau * np.log(S))); q = segW * e / S[cls]; return f, Bm @ q
+# the start: a file's numbers
+seed = pickle.load(open(seedp, 'rb'))['numbers']; ufull = np.zeros(nrow); spread = 0.0
+for k in sorted(wstab):
+    first, rowof, size = rowinfo[k]
+    for j in range(4):
+        v = np.array([float(216 * f) for f in seed[k][j]]); rr = rowof[j * NP:(j + 1) * NP]; mx = np.full(nrow, -np.inf); mn = np.full(nrow, np.inf); np.maximum.at(mx, rr, v); np.minimum.at(mn, rr, v); ok = np.isfinite(mx); spread = max(spread, float((mx[ok] - mn[ok]).max())); ufull[rr] = v
+u = ufull[link].copy(); c0, z0, T0 = hard(u)
+print('the start (%s): with the true largest values the cube\'s ceiling is %.6f centres over a seventh of its cells; the beams\' excess %.3e centres a layer (the programme\'s value, the ceiling and 7 MU times the excess: %.6f); MU = %g; %d numbers sought (the link rows), %d classes and types; within a row the file\'s numbers differ by at most %.1e; %.0f s' % (seedp.split('/')[-1], c0, z0, c0 + 7 * MU * z0, MU, len(u), len(conv), spread, time.time() - t0), flush=True)
+def save(u, tag):
+    uf = np.zeros(nrow); uf[link] = u; S40 = 1 << 40; numbers = {}
+    for k in sorted(wstab):
+        first, rowof, size = rowinfo[k]; numbers[k] = [[Fraction(int(round(float(uf[int(rowof[j * NP + P])]) / 216 * S40)), S40) for P in range(NP)] for j in range(4)]
+    pickle.dump({'D': D, 'Ms': Ms, 'Bs': Bs, 'numbers': numbers, 'approximate': True, 'after': tag}, open(outp + '.pickle.new', 'wb')); os.replace(outp + '.pickle.new', outp + '.pickle')
+class Stop(Exception): pass
+best = {'u': u.copy()}; over = False
+for tau in TAUS:
+    cnt = {'it': 0, 'ev': 0}; t1 = time.time()
+    def fun(x):
+        cnt['ev'] += 1; return smooth(x, tau)
+    def cb(xk):
+        cnt['it'] += 1; best['u'] = xk.copy()
+        if cnt['it'] % 100 == 0:
+            c1, z1, _ = hard(xk); print('   tau %g, iteration %d (%d evaluations): with the true largest values %.6f over a seventh, the beams\' excess %.3e; %.0f s' % (tau, cnt['it'], cnt['ev'], c1, z1, time.time() - t0), flush=True)
+        if time.time() - t0 > BUDGET: raise Stop()
+    try:
+        res = minimize(fun, best['u'], jac=True, method='L-BFGS-B', callback=cb, options={'maxiter': ITERS, 'maxfun': 3 * ITERS, 'maxcor': 30, 'ftol': 1e-15, 'gtol': 1e-9}); best['u'] = res.x.copy(); why = str(res.message)
+    except Stop: why = 'the budget of seconds is used'; over = True
+    c1, z1, _ = hard(best['u']); fs, g = smooth(best['u'], tau); save(best['u'], 'tau %g' % tau)
+    print('tau %g: %d iterations, %d evaluations, %.0f s (%s); the smooth sum less the cube\'s seventh and MU times the beams\' seventh: %.6f centres; WITH THE TRUE LARGEST VALUES: the cube\'s ceiling %.6f centres over a seventh, the beams\' excess %.3e centres a layer (the programme\'s value %.6f); the gradient\'s largest entry %.3e; saved' % (tau, cnt['it'], cnt['ev'], time.time() - t1, why, (fs - tgt - MU * cmu) / 216, c1, z1, c1 + 7 * MU * z1, float(np.abs(g).max())), flush=True)
+    if over: break
+print('ended; the numbers are in %s.pickle (APPROXIMATE; for the stages); %.0f s' % (outp, time.time() - t0), flush=True)
