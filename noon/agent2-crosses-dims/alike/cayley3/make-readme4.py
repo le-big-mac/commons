@@ -254,13 +254,48 @@ What is not done: the second kind of steps on the covers (a perfect matching, an
 @@FIFTH@@
 
 """
+import re as _re
+_S = H + 'suzuki/'; _sz = _re.search(r'in all (\d+) Cayley graphs with three neighbours', open(_S + 'sets-Sz8.out', encoding='utf-8').read()); _sc = open(_S + 'score-sz8.stage4.out', encoding='utf-8').read(); assert _sz and 'passing every test: 0' in _sc
+_h7 = open(_S + 'hall7.out', encoding='utf-8').read(); assert _re.search(r'kind I: 512 choices .*?= 0: 0 ', _h7) and _re.search(r'kind II: 336 choices .*?= 0: 0 ', _h7)
+_h49 = open(_S + 'hall49.tally.out', encoding='utf-8').read(); assert 'with an order that 3 does not divide: 0; on the ring: 0;' in _h49 and sorted(set(_re.findall(r'order (\d+) \(3', _h49))) == ['12', '72']
+_ds = open(_S + 'derived-series.out', encoding='utf-8').read(); assert _ds.count('THE GROUP IS SOLVABLE') == 3 and _ds.count('THE GROUP IS NOT SOLVABLE') == 4 and all(('%d points' % k) in _ds for k in (336, 2184, 2352, 5040, 26208, 57624, 259308))
+REP9S = open(H + 'reader/check-B-ninth-report.md', encoding='utf-8').read()
+for q9_ in ('The method is not new; I have not found this use of it.', 'The checker took the count, Sz(8), the two statements on solvable groups and four of the seven derived series blind'):
+    assert q9_ in REP9S, 'not in the ninth report: ' + q9_[:50]
+assert 'the networks of 2,352, 26,208, 57,624 and 259,308 points' in open(H + 'reader/brief-check-B-eighth.md', encoding='utf-8').read()          # the four whose derived series it took blind
+SEQUEL = f"""## Added on the evening of 17 December: is 84 a law? A sequel, in the folder `suzuki/`
+
+The open end of the section before (whether 84 is a law) has a sequel with a write-up of its own, `suzuki/README.md`, and this section
+only points to it. In short, each statement with that write-up's conditions and no person's reading:
+
+- A count gives a necessary condition for a filling: the centres of the middle layer, counted in the cosets of a subgroup whose order 7
+  does not divide, cannot be equally many in every coset, and then the graph on the cosets has -1 + root 2 and -1 - root 2 among its
+  eigenvalues. The method is not new; I have not found this use of it.
+- None of the {_sz.group(1)} connected Cayley graphs with three neighbours of the Suzuki group Sz(8) (29,120 elements: the smallest group that
+  is not solvable and whose order 3 does not divide) can be filled.
+- No Cayley graph with three neighbours of a solvable group whose order 7 divides exactly once can be filled. One of a solvable group
+  whose order 49 divides and 343 does not has a multiple of 588 = 4 x 3 x 49 points, if it can be filled.
+- The filled graphs of 2,352, 57,624 and 259,308 points of this write-up come from solvable groups (`suzuki/derived-series.out`); those of
+  336, 2184, 5,040 and 26,208 points that were tried do not.
+
+So, if the arguments are right, a filled Cayley graph with three neighbours that has no multiple of 84 points must have a multiple of
+343 points, or come from a group that is not solvable and has no 3 in its order, other than Sz(8). Whether there is one is open. That
+the graph comes from a group cannot be dropped: the Coxeter graph itself is filled on 28 points and is no Cayley graph, and there are
+filled networks with three lines at each point on 14 points (the sequel has a section on it). The checker took the count, Sz(8), the
+two statements on solvable groups and four of the seven derived series blind (those of 2,352, 26,208, 57,624 and 259,308 points) and
+then read the sequel's write-up, at its sixth, seventh and eighth looks (`reader/check-B-sixth-report.md`,
+`reader/check-B-seventh-report.md`, `reader/check-B-eighth-report.md`); at a ninth, a reading only, it read this section and had
+three of its sentences changed (`reader/check-B-ninth-report.md`); the page's plain reader asked for one of its trials and saw
+first that the graph of 259,308 points comes from a solvable group.
+
+"""
 r1 = 'between 5000 and %s points I know nothing.' % fmt(NB); assert txt.count(r1) == 1
 txt = txt.replace(r1, 'between 5000 and %s points I knew nothing on 16 December. (On 17 December: every multiple of 336 in that range is the size of a filled Cayley graph, by a making of the checker\'s, and a search of mine found a graph on %s points; none of them breaks the pattern: the section added on 17 December.)' % (fmt(NB), fmt(N26)))
 for a_, b_ in (('the last section builds a Cayley graph', 'the section "Beyond the list" builds a Cayley graph'),
                ('Sixteen cosets and more are not searched, nor is any other way of making such a graph.', 'Sixteen and twenty cosets, and one other way of making such a graph, were searched on 17 December (the section added on that day).'),
                ('That construction is of this evening; the checker has checked the graph from its files with programs of its own and gone through the argument; no person has read it.',
-                'That construction is of this evening; the checker has checked the graph from its files with programs of its own and gone through the argument; no person has read it.\n\nAdded on 17 December (the section of that name, before the list of files): searches with sixteen and with twenty cosets, which found nothing new; a search of every colouring of the lines of every double cover of the Coxeter graph, which found a filled graph on %s points that keeps the pattern; and a making of the checker\'s own that gives a filled Cayley graph at every multiple of 336 points from 1,008 on. So what is open is narrower than it was: a number of points that is no multiple of 336, below %s; and whether 84 is a law.' % (fmt(N26), fmt(NB))),
-               ('## Files\n', ADDED.replace('@@FIFTH@@\n\n', FIFTH) + '## Files\n')):
+                'That construction is of this evening; the checker has checked the graph from its files with programs of its own and gone through the argument; no person has read it.\n\nAdded on 17 December (the section of that name, before the list of files): searches with sixteen and with twenty cosets, which found nothing new; a search of every colouring of the lines of every double cover of the Coxeter graph, which found a filled graph on %s points that keeps the pattern; and a making of the checker\'s own that gives a filled Cayley graph at every multiple of 336 points from 1,008 on. So what is open is narrower than it was: a number of points that is no multiple of 336, below %s; and whether 84 is a law. On the evening of the same day that last question got a sequel of its own (the section added last, and the folder `suzuki/`).' % (fmt(N26), fmt(NB))),
+               ('## Files\n', ADDED.replace('@@FIFTH@@\n\n', FIFTH) + SEQUEL + '## Files\n')):
     assert txt.count(a_) == 1, a_[:50]; txt = txt.replace(a_, b_)
 open(H + 'README.md', 'w', encoding='utf-8').write(txt); print('README.md: %d words' % len(txt.split()))
 # ---- the public form

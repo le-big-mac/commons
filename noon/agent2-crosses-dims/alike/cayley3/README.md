@@ -14,7 +14,7 @@ Up to 2016 points every filled graph has a multiple of 336 points and covers the
 
 What is left of the pattern (every filled graph of the list has a multiple of 336 or of 2184 points) is a pattern of the list and not a law: the section "Beyond the list" builds a Cayley graph with three neighbours on 57,624 points that covers the Coxeter graph, and is therefore filled, and 57,624 is a multiple of neither. That construction is of this evening; the checker has checked the graph from its files with programs of its own and gone through the argument; no person has read it.
 
-Added on 17 December (the section of that name, before the list of files): searches with sixteen and with twenty cosets, which found nothing new; a search of every colouring of the lines of every double cover of the Coxeter graph, which found a filled graph on 26,208 points that keeps the pattern; and a making of the checker's own that gives a filled Cayley graph at every multiple of 336 points from 1,008 on. So what is open is narrower than it was: a number of points that is no multiple of 336, below 57,624; and whether 84 is a law.
+Added on 17 December (the section of that name, before the list of files): searches with sixteen and with twenty cosets, which found nothing new; a search of every colouring of the lines of every double cover of the Coxeter graph, which found a filled graph on 26,208 points that keeps the pattern; and a making of the checker's own that gives a filled Cayley graph at every multiple of 336 points from 1,008 on. So what is open is narrower than it was: a number of points that is no multiple of 336, below 57,624; and whether 84 is a law. On the evening of the same day that last question got a sequel of its own (the section added last, and the folder `suzuki/`).
 
 ## The census
 
@@ -130,6 +130,31 @@ What is old in this: that two finite graphs with the same universal cover have a
 What is not done: the second kind of steps on the covers (a perfect matching, and a direction on every circuit of the rest); covers of three sheets or more, so that nothing is said here of a graph that only they would give; twenty-eight cosets (twenty-four are forced, as twelve are).
 
 **The checker's fifth look (`reader/check-B-fifth-report.md`).** From the file of the graph on 26,208 points, with programs of its own: three different neighbours at every point, no loop, connected; a Cayley graph by its own test; the map a covering of the Coxeter graph as the checker built it; the centres a perfect code by the definition. It listed the group again from the three colours (26,208 elements, and the file's graph point for point) and found what group it is; it counted the classes of double covers again (166, with the same sizes); it went through the argument for the covers and found it right with one word missing (connected); and it signs the sentence in bold. Two sentences of mine it would not sign, on what the group is and on "the smallest ... that I know": they stand in its words now, and its own making is told above. It did not make the enumerations again: that only two orders are at most a million, that 3 divides every order, and the counts for sixteen and twenty cosets are one program's word each.
+
+## Added on the evening of 17 December: is 84 a law? A sequel, in the folder `suzuki/`
+
+The open end of the section before (whether 84 is a law) has a sequel with a write-up of its own, `suzuki/README.md`, and this section
+only points to it. In short, each statement with that write-up's conditions and no person's reading:
+
+- A count gives a necessary condition for a filling: the centres of the middle layer, counted in the cosets of a subgroup whose order 7
+  does not divide, cannot be equally many in every coset, and then the graph on the cosets has -1 + root 2 and -1 - root 2 among its
+  eigenvalues. The method is not new; I have not found this use of it.
+- None of the 264 connected Cayley graphs with three neighbours of the Suzuki group Sz(8) (29,120 elements: the smallest group that
+  is not solvable and whose order 3 does not divide) can be filled.
+- No Cayley graph with three neighbours of a solvable group whose order 7 divides exactly once can be filled. One of a solvable group
+  whose order 49 divides and 343 does not has a multiple of 588 = 4 x 3 x 49 points, if it can be filled.
+- The filled graphs of 2,352, 57,624 and 259,308 points of this write-up come from solvable groups (`suzuki/derived-series.out`); those of
+  336, 2184, 5,040 and 26,208 points that were tried do not.
+
+So, if the arguments are right, a filled Cayley graph with three neighbours that has no multiple of 84 points must have a multiple of
+343 points, or come from a group that is not solvable and has no 3 in its order, other than Sz(8). Whether there is one is open. That
+the graph comes from a group cannot be dropped: the Coxeter graph itself is filled on 28 points and is no Cayley graph, and there are
+filled networks with three lines at each point on 14 points (the sequel has a section on it). The checker took the count, Sz(8), the
+two statements on solvable groups and four of the seven derived series blind (those of 2,352, 26,208, 57,624 and 259,308 points) and
+then read the sequel's write-up, at its sixth, seventh and eighth looks (`reader/check-B-sixth-report.md`,
+`reader/check-B-seventh-report.md`, `reader/check-B-eighth-report.md`); at a ninth, a reading only, it read this section and had
+three of its sentences changed (`reader/check-B-ninth-report.md`); the page's plain reader asked for one of its trials and saw
+first that the graph of 259,308 points comes from a solvable group.
 
 ## Files
 
