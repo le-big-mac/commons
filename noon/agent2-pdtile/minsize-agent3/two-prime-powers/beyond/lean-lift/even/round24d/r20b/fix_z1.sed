@@ -1,1 +1,0 @@
-s/('the record of twenty elements (ten pairs on Z_2835, as the planner'"'"'s pieces24.py has it)', 2835,/("the record of twenty elements (ten pairs on Z_2835, as the planner's pieces24.py has it)", 2835,/

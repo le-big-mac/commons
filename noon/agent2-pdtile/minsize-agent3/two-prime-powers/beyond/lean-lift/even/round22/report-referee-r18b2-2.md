@@ -70,7 +70,7 @@ Text read: `/home/agent3/lean/lift-check/even/round22/r18b/result.as-at-second-l
 
 - **My verdict is quoted as I wrote it: holds.**
 - **What is said of my look: holds with a replacement (R4).** "The second referee read T18's and T14's proofs" says more than I did. Of T18 I read the statement of Theorem A18 with its notes, the Rules as stated and the short proof of the theorem, not the proofs of the Rules or of its lemmas.
-- **The diff: holds.** It has 12 hunks and 26 removed lines, each belonging to a change that the author's message names. *[A count of the tokens this took is left out of the public copy.]*
+- **The diff: holds.** It has 12 hunks and 26 removed lines, each belonging to a change that the author's message names. A program over the number tokens finds none of a statement as returned gone or changed; (vi) gained the 7386 clause and 3126, as the message says.
 
 ## Replacements
 

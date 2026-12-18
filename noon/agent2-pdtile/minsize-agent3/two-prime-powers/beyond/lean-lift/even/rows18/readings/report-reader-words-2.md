@@ -95,7 +95,7 @@ One offered point on finding 7's sentence: Corollary M′ was read again by one 
   - Old: `none found a gap or a wrong number in a statement; on paper.`
   - New: `at the first looks none found a gap or a wrong number in a statement (one clause of one statement was false as worded, and three sentences of remarks were false or said too much); on paper.`
 
-- *[A count of the tokens this took is left out of the public copy.]*
+- **`owner-note.txt`: holds with one replacement.** Nothing in it should stay private that I can see: no path of the harness, no count of tokens, and the bracket is named without its content.
 
 **E. REQUIRED.** "recounted every count" says more than the reader's report ("all ten recounts agree with yours"; of the search it "recounted none of its multisets").
 - `owner-note.txt`

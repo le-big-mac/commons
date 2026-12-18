@@ -31,7 +31,7 @@ The revised text stands in my part. Every number the revision added comes out of
 - **Largest NP/Z of the table:** 0.023338 (rounded up), at 26.
 - **Pairs of odd classes:** 2500 + 99 + 1 = 2600; above 0.69 exactly four (a class above 200 with 25, 27, 7, 29: 0.698821, 0.696758, 0.692858, 0.691015); two classes above 200 give 0.683125.
 - **The seventeen numbers:** both printings in the text equal the first seventeen of T24's final "Given", and equal the numbers my programs took.
-- *[A count of the tokens this took is left out of the public copy.]*
+- **Hashes:** all nine hash tokens in the text are the hashes of the files they are said of (T200, N, L1 final, short and full; T24 final; `inputs200.out`; the circ number file).
 
 **3. "No clause and no number of the proof has changed": so.**
 - The three clause lines (a), (b), (c) and the line "No numbered hypothesis…" are equal word for word.
